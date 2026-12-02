@@ -83,25 +83,24 @@
       <section class="mcard" id="m2">
         <h2><span class="no2">03</span>参与条件</h2>
         <h3>功能与菜单路径</h3>
-        <p>设置领取门槛和防重复领取。路径：活动中心 › APP下载奖励活动 › 活动配置 › 参与条件（分「参与限制」「领取限制」两部分）。</p>
+        <p>设置 KYC 要求和领取门槛。路径：活动中心 › APP下载奖励活动 › 活动配置 › 参与条件（分「参与限制」「领取限制」两部分）。</p>
         <h3>字段说明</h3>
         <table>
           <tr><th>字段</th><th>含义</th><th>必填</th><th>取值</th><th>默认值</th></tr>
           <tr><td>是否需要 KYC</td><td>需要：未完成 KYC 认证的用户不能领取，领取弹窗显示 KYC 认证项；无需：不显示该项。默认需要。</td><td>-</td><td>需要 / 无需</td><td>需要</td></tr>
           <tr><td>APP 充值要求</td><td>活动期间 APP 内累计成功充值达到该金额（₱）才可领取；H5 充值不计入。必填，大于 0。</td><td>是</td><td>大于 0，最多两位小数</td><td>₱1,000</td></tr>
           <tr><td>有效投注要求</td><td>活动期间 APP 内累计 Slot 有效投注达到该金额（₱）才可领取；其他游戏和 H5 投注不计入。必填，大于 0。</td><td>是</td><td>大于 0，最多两位小数</td><td>₱5,000</td></tr>
-          <tr><td>防重复领取</td><td>「账号」固定勾选、不可取消；KYC、手机号、设备至少勾选一项，否则保存失败。任一勾选维度已有领取记录即不能再领，跨期有效；风控关联账户同样拦截。默认全部勾选。</td><td>-</td><td>账号、KYC、手机号、设备（多选）</td><td>全部勾选</td></tr>
         </table>
         <h3>操作步骤</h3>
         <div class="msteps">
           <div class="mstep"><i>1</i><div>选择是否需要 KYC。</div></div>
           <div class="mstep"><i>2</i><div>填写 APP 充值要求和有效投注要求（单位 ₱）。</div></div>
-          <div class="mstep"><i>3</i><div>勾选防重复领取的维度（「账号」固定，KYC、手机号、设备至少勾选一项）。</div></div>
         </div>
         <h3>注意事项</h3>
         <ul>
           <li><span class="warn-2">※ 改门槛后，前台和领取校验按新配置判断；已领取的用户不受影响。</span></li>
-          <li>没有「参与会员」「领取端」配置：只能在 Android APP、iPhone APP 领取；不设 IP 维度限制。</li>
+          <li>没有「参与会员」「领取端」配置：只能在 Android APP、iPhone APP 领取。</li>
+          <li><span class="warn-2">※ 同设备、同 IP 的领取限制不在本页设置：在【活动配置 › 活动限制管理】中找到本活动配置，上线前完成。</span></li>
         </ul>
       </section>
 

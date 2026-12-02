@@ -17,7 +17,7 @@ window.PROTO_EN = {
   "在 APP 内 Slot 游戏累计有效投注至少 ₱5,000。": "Place a total of at least ₱5,000 in valid bets on Slot games in the APP.",
   "满足全部条件后，在 APP 领奖弹窗领取 ₱188。": "When all conditions are met, claim ₱188 in the APP reward pop-up.",
   "只统计 APP 内的充值和投注，网站、PWA、PC 端的充值和投注不计入。": "Only deposits and bets made in the APP count. Deposits and bets on the website, PWA or PC do not count.",
-  "每位用户限领 1 次，KYC、手机号或设备相关联的账号视为同一用户。": "Each user can claim this reward only once. Accounts linked by KYC, phone number or device are treated as the same user.",
+  "每个账号限领 1 次；同一设备、同一 IP 的领取次数也有限制。": "Each account can claim this reward only once. Claims from the same device or IP address are also limited.",
   "本活动最终解释权归 789Bingo 所有。": "789Bingo reserves the right of final interpretation of this promotion.",
   "确定": "OK",
   "关闭": "Close",
@@ -70,7 +70,7 @@ window.PROTO_EN = {
   "请重试。": "Please try again.",
   "重试": "Try Again",
   "请先完成 KYC 认证再领取奖励。": "Please complete KYC verification to claim this reward.",
-  "该奖励已被关联账号领取。": "This reward has already been claimed by a linked account.",
+  "奖励领取限制[L01]": "Reward claim limit [L01]",
   "暂时无法领取，请联系客服。": "Unable to claim at this time. Please contact Customer Service.",
   "抱歉，活动已结束，期待您下次参与。": "Sorry, the promotion has ended. We look forward to your participation next time."
 };

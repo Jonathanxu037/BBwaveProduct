@@ -159,7 +159,7 @@
   <div class="fa">↓</div>
   <div class="fs" data-fp="F02-02"><div class="no">2</div><div><b>点击 Claim ₱188</b>：条件未满足时按钮为 In Progress → 全部满足后变为 Claim ₱188 → 用户点击领取。关闭弹窗保持未领取，可从横幅或右侧图标再次打开。</div></div>
   <div class="fa">↓</div>
-  <div class="fs key" data-fp="F02-03"><div class="no">3</div><div><b>Loading 与资格校验</b>：显示 Claiming 动效 → 服务端校验 KYC、防重复、风控、账号状态、活动预算（N8）。</div></div>
+  <div class="fs key" data-fp="F02-03"><div class="no">3</div><div><b>Loading 与资格校验</b>：显示 Claiming 动效 → 服务端校验 KYC、领取次数、风控、账号状态、活动预算，以及活动限制管理的同设备、同 IP 限制（N8）。</div></div>
 </div>
 <div class="brs">
   <div class="bc" data-fp="F02-03"><h5>A - 资格拦截</h5>
@@ -231,9 +231,9 @@
 <tr id="n5" data-fp="F03-01" data-brief="APP 累计 Slot 有效投注 ≥ ₱5,000，只统计 Slot；取消、退款、无效、免费、异常、风控判定无效的投注不计入"><td>N5</td><td class="w"><b>APP Slot 有效投注</b>：本活动只针对 Slot 游戏，APP 累计 Slot 有效投注 ≥ ₱5,000。非 Slot 游戏的投注，以及取消、退款、无效、免费、异常、风控判定无效的投注，都不计入。</td><td class="w">原始需求；后台不提供游戏类别勾选</td><td><span class="fp">F03-01</span> 资格条件与统计口径</td></tr>
 <tr id="n6" data-fp="F03-01" data-brief="后台「是否需要 KYC」为需要时，KYC 认证通过才满足；审核中、被驳回视为未完成，可重新提交"><td>N6</td><td class="w"><span class="vmark" data-v="v1.1"><b>KYC 认证</b></span><span class="vtag" data-v="v1.1">v1.1</span>：后台「是否需要 KYC」为「需要」时，KYC 认证通过才满足该条件；审核中、被驳回都视为未完成，被驳回的用户可点击 Verify Now 重新提交。为「无需」时没有此条件。</td><td class="w">运营审核反馈</td><td><span class="fp">F03-01</span> 资格条件与统计口径</td></tr>
 <tr id="n7" data-fp="F02-02" data-brief="全部条件满足后开放 Claim；只有 Android APP 和 iPhone APP 可以领取，H5、PWA 不提供领取"><td>N7</td><td class="w"><span class="vmark" data-v="v1.1"><b>开放领取</b></span><span class="vtag" data-v="v1.1">v1.1</span>：N3–N6 全部满足后开放 Claim。只有 Android APP、iPhone APP 可以领取；H5、PWA 不提供领取。这是固定规则，后台不提供领取端配置。</td><td class="w">活动目的是推动安装 APP，H5 不提供领取</td><td><span class="fp">F02-02</span> 领取弹窗与进度</td></tr>
-<tr id="n8" data-fp="F02-03" data-brief="点击 Claim 后服务端校验 KYC、防重复、风控、账号状态、活动预算，任一不通过则拦截，状态保持未领取"><td>N8</td><td class="w"><b>资格校验</b>：点击 Claim 后服务端依次校验 KYC 要求、防重复（N10）、风控、账号状态、活动预算（N11）；任一不通过则拦截并提示（5.4），状态保持未领取。账号状态受限指：冻结、停用、禁止投注、临时冻结、处于 Responsible Gaming 自我限制暂停期（冷静期）；只设置了充值或投注限额的用户不拦截。受限用户正常显示活动入口和进度，点击 Claim 时才拦截。</td><td class="w">复用现有风控 / 账号状态拦截文案，改动最小，并满足责任博彩要求</td><td><span class="fp">F02-03</span> 领取校验与结果</td></tr>
-<tr id="n9" data-fp="F03-02" data-brief="本模块各期对每位用户只能参加一次：任意一期领取过，后续各期都不能参加，各端入口都不显示"><td>N9</td><td class="w"><span class="vmark" data-v="v1.1"><b>模块唯一性</b></span><span class="vtag" data-v="v1.1">v1.1</span>：本模块各期活动对每位用户只能参加一次，以是否领取过奖励为准：在任意一期领取过，后续各期都不能参加，H5 和 APP 的全部活动入口（底部下载引导、右侧图标、侧边栏 Get ₱188、APP 底部横幅、领取弹窗）都不显示。往期未领取的用户可以参加新一期，进度从新一期开始时间重新累计。</td><td class="w">已确认决策：领取后活动对该用户已无价值</td><td><span class="fp">F03-02</span> 唯一性与防重复</td></tr>
-<tr id="n10" data-fp="F03-02" data-brief="同一账号、KYC、手机号、设备及风控关联账户只能领 1 次（按后台勾选的维度），跨期有效，不加 IP 维度"><td>N10</td><td class="w"><b>防重复领取</b>：「账号」维度固定勾选、不可取消（对应终身 1 次）；KYC、手机号、设备可多选，至少勾选一项。命中已勾选的任一维度已有领取记录即拦截；风控关联账户同样拦截。跨期有效。不使用 IP 维度，多账号风险依赖现有风控评分。</td><td class="w">避免共享 IP 误伤</td><td><span class="fp">F03-02</span> 唯一性与防重复</td></tr>
+<tr id="n8" data-fp="F02-03" data-brief="点击 Claim 后服务端校验 KYC、领取次数、风控、账号状态、活动预算和活动限制管理的同设备、同 IP 限制，任一不通过则拦截，状态保持未领取"><td>N8</td><td class="w"><b>资格校验</b>：点击 Claim 后服务端依次校验 KYC 要求、领取次数（N9）、风控、账号状态、活动预算（N11），再按【活动限制管理】校验同设备、同 IP（N10）；任一不通过则拦截并提示（5.4），状态保持未领取。账号状态受限指：冻结、停用、禁止投注、临时冻结、处于 Responsible Gaming 自我限制暂停期（冷静期）；只设置了充值或投注限额的用户不拦截。受限用户正常显示活动入口和进度，点击 Claim 时才拦截。</td><td class="w">复用现有风控 / 账号状态拦截文案，改动最小，并满足责任博彩要求</td><td><span class="fp">F02-03</span> 领取校验与结果</td></tr>
+<tr id="n9" data-fp="F03-02" data-brief="本模块各期对每位用户只能参加一次：任意一期领取过，后续各期都不能参加，各端入口都不显示"><td>N9</td><td class="w"><span class="vmark" data-v="v1.1"><b>模块唯一性</b></span><span class="vtag" data-v="v1.1">v1.1</span>：本模块各期活动对每位用户只能参加一次，以是否领取过奖励为准：在任意一期领取过，后续各期都不能参加，H5 和 APP 的全部活动入口（底部下载引导、右侧图标、侧边栏 Get ₱188、APP 底部横幅、领取弹窗）都不显示。往期未领取的用户可以参加新一期，进度从新一期开始时间重新累计。</td><td class="w">已确认决策：领取后活动对该用户已无价值</td><td><span class="fp">F03-02</span> 唯一性与同设备、同 IP 限制</td></tr>
+<tr id="n10" data-fp="F03-02" data-brief="本活动接入【活动配置 › 活动限制管理】，同设备、同 IP 的领取限制由运营在该功能中配置，判定和拦截提示沿用该功能现有规则"><td>N10</td><td class="w"><b>同设备、同 IP 限制</b>：本活动接入后台【活动配置 › 活动限制管理】，按单次领取类活动处理。同设备、同 IP 的领取限制（限制周期、最多领取次数、白名单）由运营在该功能中配置；领取时的判定、拦截提示和白名单处理沿用该功能现有规则。本活动配置页不设同设备、同 IP 等防刷配置项。</td><td class="w">平台统一用活动限制管理控制同设备、同 IP 领取</td><td><span class="fp">F03-02</span> 唯一性与同设备、同 IP 限制</td></tr>
 <tr id="n11" data-fp="F02-03 F04-01" data-brief="剩余预算不足一笔奖励金额即视为耗尽：未领取用户的全部入口不再显示，已打开的弹窗领取时提示活动已结束；不限预算时不校验"><td>N11</td><td class="w"><b>活动预算</b>：剩余预算（活动总预算 − 已发放金额）小于一笔奖励金额（默认 ₱188）时视为耗尽，含剩余大于 0 的情况。预算耗尽后，H5 和 APP 的全部活动入口（底部下载引导、右侧图标、Get ₱188、APP 横幅）对未领取用户不再显示；已打开的领取弹窗点 Claim 时提示「Sorry, the promotion has ended. We look forward to your participation next time.」。运营调高预算后入口恢复显示。多个用户同时领取时，按预算扣减成功的先后发放，剩余不足一笔后到的请求提示预算耗尽，不超发。设置「不限预算」时不做预算拦截。</td><td class="w">控制活动成本</td><td><span class="fp">F02-03</span> 领取校验与结果</td></tr>
 <tr id="n12" data-fp="F02-03" data-brief="连续点击、两端同时点击 Claim 只发放一次，后到的请求返回已领取；发奖超时但已到账时显示 Claimed，不重复发放"><td>N12</td><td class="w"><b>并发与重复领取</b>：连续点击、iPhone APP 和 Android APP 同时点击，同一账号只发放一次，后到的请求直接返回已领取。发奖超时但实际已到账：用户点 Try Again 或重新打开弹窗时先查询领取状态，已到账直接显示 Claimed，不重复发放。</td><td class="w">防止重复发奖</td><td><span class="fp">F02-03</span> 领取校验与结果</td></tr>
 <tr id="n13" data-fp="F02-03 F04-03" data-brief="领取成功即时到账，生成本活动账变订单（账变类型为活动奖励）"><td>N13</td><td class="w"><b>发奖到账</b>：校验通过后系统自动发放，奖励即时到账，生成本活动账变订单，账变类型为活动奖励（是否新增专用账变码见 Q5）。</td><td class="w">本期只开放系统自动发放</td><td><span class="fp">F04-03</span> 报表与账变同步</td></tr>
@@ -246,7 +246,7 @@
 <tr id="n20" data-fp="F02-03" data-brief="活动到期自然结束后 30 分钟内，结束前已打开的弹窗仍可领取；运营手动关闭时立即停止领取"><td>N20</td><td class="w"><b>活动关闭或到期时已打开的弹窗</b>：活动到期自然结束时，结束前已打开的领取弹窗在结束后 30 分钟内仍可点击 Claim 领取（仍做资格校验），领取成功照常记录；超过 30 分钟点 Claim 提示预算耗尽同一句文案。运营手动关闭活动状态时立即停止领取，已打开的弹窗点 Claim 提示「Sorry, the promotion has ended. We look forward to your participation next time.」。用户未领取就关闭弹窗，则没有入口再次打开。</td><td class="w">已确认决策</td><td><span class="fp">F02-03</span> 领取校验与结果</td></tr>
 <tr id="n21" data-fp="F04-01" data-brief="活动期间改配置：预算可直接调高，其他须先关闭；重新开启后未领取用户按新配置判定，已领取用户不受影响"><td>N21</td><td class="w"><b>配置修改后判定</b>：活动开启时只能调高活动总预算，其他配置须先关闭活动再修改（6.2）。重新开启后，未领取用户按新配置重新判定是否达标；已领取用户不受影响。</td><td class="w">已确认决策</td><td><span class="fp">F04-01</span> 活动配置</td></tr>
 <tr id="n22" data-fp="F01 F02-01" data-brief="领取后 APP 立即隐藏横幅和图标；H5 每次进入首页或刷新页面时按服务端领取状态显示，已打开的页面不实时刷新"><td>N22</td><td class="w"><b>领取后入口隐藏</b>：APP 在领取成功后立即隐藏底部横幅和右侧图标。H5 每次进入首页或刷新页面时，按服务端返回的领取状态显示活动元素，已领取时不显示底部下载引导、右侧图标和 Get ₱188；已打开的页面不实时刷新。</td><td class="w">领取后活动对该用户已无价值</td><td><span class="fp">F02-01</span> APP 首页入口</td></tr>
-<tr id="n23" data-fp="F01-05" data-brief="活动规则弹窗共 8 条，按后台配置动态生成：KYC 无需时隐藏第 2 条，第 7 条只列已勾选的防重复维度"><td>N23</td><td class="w"><span class="vmark" data-v="v1.1"><b>活动规则文案</b></span><span class="vtag" data-v="v1.1">v1.1</span>：底部下载引导、全屏下载宣传页、领取弹窗的「Activity Rules ›」打开同一个活动规则弹窗，文案见 3.5，按后台配置动态生成。</td><td class="w">合规要求，确保用户随时能查看完整规则</td><td><span class="fp">F01-05</span> 活动规则弹窗</td></tr>
+<tr id="n23" data-fp="F01-05" data-brief="活动规则弹窗共 8 条，按后台配置动态生成：KYC 无需时隐藏第 2 条，金额随配置变化"><td>N23</td><td class="w"><span class="vmark" data-v="v1.1"><b>活动规则文案</b></span><span class="vtag" data-v="v1.1">v1.1</span>：底部下载引导、全屏下载宣传页、领取弹窗的「Activity Rules ›」打开同一个活动规则弹窗，文案见 3.5，按后台配置动态生成。</td><td class="w">合规要求，确保用户随时能查看完整规则</td><td><span class="fp">F01-05</span> 活动规则弹窗</td></tr>
 <tr id="n24" data-fp="F02-03" data-brief="领取成功后不发站内信和 Push；账变短信按现有规则发送"><td>N24</td><td class="w"><b>通知</b>：领取成功后不发站内信和 Push（与平台活动奖励默认联动不同，见 3.3）；账变短信按现有规则发送，不发送短信的金额区间以【公告管理 › 消息通知配置】为准（默认 ₱0.01–₱0.99）。</td><td class="w">已确认决策</td><td><span class="fp">F02-03</span> 领取校验与结果</td></tr>
 <tr id="n25" data-fp="F04-03" data-brief="每笔领取成功同步计入活动费用报表「下载奖励活动」，并接入活动奖励报表和营销活动数据报表"><td>N25</td><td class="w"><b>报表同步</b>：每笔领取成功同步计入【数据报表 › 活动费用报表】的「下载奖励活动」，并接入活动奖励报表、营销活动数据报表（6.9）。</td><td class="w">便于按活动目的统计成本，并与其他活动对比 ROI</td><td><span class="fp">F04-03</span> 报表与账变同步</td></tr>
 </table></div>
@@ -263,6 +263,7 @@
 <tr><td class="w">领取成功后的通知</td><td class="w">不发站内信和 Push；账变短信按现有规则发送（N24）</td><td class="w">活动奖励发放后默认发站内信 Reward Received、APP 推送奖励到账模板（789Bingo平台知识库 9.1「发放后的联动」）</td><td class="w">以本需求为准：不发站内信和 Push；短信沿用现有规则</td></tr>
 <tr><td class="w">H5 PWA 底部引导栏</td><td class="w">活动进行中且用户未领取时，H5 首页以本活动底部下载引导替代 PWA 底部引导栏（4.2）</td><td class="w">H5 登录前后都显示 PWA 底部引导栏，首页登录后 5 秒弹 PWA 引导窗（789Bingo平台知识库 第 4 章「PWA 引导」）</td><td class="w">以本需求为准；已领取或活动未进行时恢复现有 PWA 引导</td></tr>
 <tr><td class="w">测试用户识别</td><td class="w">会员账号以 Test 开头为测试用户、Player 开头为真实用户（原方案埋点与测试说明）</td><td class="w">测试标识随代理线继承，变更代理会改变测试标识（管理后台知识库 §11.12）</td><td class="w">「过滤测试用户」沿用后台现有的测试标识口径</td></tr>
+<tr><td class="w">同设备、同 IP 领取限制的配置位置</td><td class="w">本活动接入【活动配置 › 活动限制管理】统一配置，活动配置页不设此类配置项（N10）</td><td class="w">活动防刷（同 IP / 同设备）在各活动的配置里设置（管理后台知识库「规则」类配置）</td><td class="w">以本需求为准，与平台活动限制管理功能一致</td></tr>
 </table></div>
 
 <h3 id="c3-4">3.4 依赖的现有后台配置</h3>
@@ -271,6 +272,7 @@
 <tr><td>活动目的</td><td class="w">【活动配置 › 活动目的管理】</td><td>留存、拉新</td><td><span class="fp">F04-01</span> 活动配置</td></tr>
 <tr><td>流水稽核</td><td class="w">【活动配置 › 流水稽核配置管理】</td><td>资料未覆盖</td><td><span class="fp">F03-04</span> 奖金与提现流水</td></tr>
 <tr><td>活动费用报表</td><td class="w">【数据报表 › 活动费用报表】</td><td>资料未覆盖</td><td><span class="fp">F04-03</span> 报表与账变同步</td></tr>
+<tr><td>同设备、同 IP 领取限制</td><td class="w">【活动配置 › 活动限制管理】</td><td>资料未覆盖</td><td><span class="fp">F03-02</span> 唯一性与同设备、同 IP 限制</td></tr>
 </table></div>
 <p><span class="warn-2">※ 测试环境值只用于测试和原型演示，和生产环境不一定相同；上线前由运营按生产配置核对。</span></p>
 
@@ -284,7 +286,7 @@
 <tr data-fp="F01-05"><td>4</td><td class="w">Place a total of at least ₱5,000 in valid bets on Slot games in the APP.</td><td class="w">金额随「有效投注要求」</td></tr>
 <tr data-fp="F01-05"><td>5</td><td class="w">When all conditions are met, claim ₱188 in the APP reward pop-up.</td><td class="w">金额随「奖励金额」</td></tr>
 <tr data-fp="F01-05"><td>6</td><td class="w">Only deposits and bets made in the APP count. Deposits and bets on the website, PWA or PC do not count.</td><td class="w">-</td></tr>
-<tr data-fp="F01-05"><td>7</td><td class="w">Each user can claim this reward only once. Accounts linked by KYC, phone number or device are treated as the same user.</td><td class="w">「账号」固定，句末只列出已勾选的 KYC、手机号、设备维度，例：只勾选账号和 KYC 时为「Each user can claim this reward only once. Accounts linked by KYC are treated as the same user.」</td></tr>
+<tr data-fp="F01-05"><td>7</td><td class="w">Each account can claim this reward only once. Claims from the same device or IP address are also limited.</td><td class="w">-（固定文案，不随活动限制管理的配置变化）</td></tr>
 <tr data-fp="F01-05"><td>8</td><td class="w">789Bingo reserves the right of final interpretation of this promotion.</td><td class="w">-</td></tr>
 </table></div>
 <ul>
@@ -381,7 +383,7 @@
 <tr data-fp="F02-03"><td>成功</td><td class="w">+₱188 / APP Reward Claimed ₱188 / Congratulations! Your reward has been credited.</td><td class="w">金币飞入顶部余额，余额数字递增 ₱188；约 3.5 秒后自动回到弹窗，按钮变为 Claimed；点击任意处可提前跳过</td></tr>
 <tr data-fp="F02-03"><td>发奖失败</td><td class="w">Sorry, network error. / Your reward is still available. Please try again.</td><td class="w">Try Again 回到弹窗 Claim ₱188 状态；点击关闭不做特殊处理，用户可从横幅或右侧图标再次进入</td></tr>
 <tr data-fp="F02-03"><td>拦截：KYC 不满足</td><td class="w">Please complete KYC verification to claim this reward.</td><td class="w">按钮 Verify Now，跳转 KYC 认证页</td></tr>
-<tr data-fp="F02-03"><td>拦截：防重复</td><td class="w">This reward has already been claimed by a linked account.</td><td class="w">按钮 OK，回到弹窗</td></tr>
+<tr data-fp="F02-03"><td>拦截：同设备 / 同 IP 超限</td><td class="w">沿用活动限制管理现有提示</td><td class="w">沿用活动限制管理现有处理，不发奖，状态保持未领取</td></tr>
 <tr data-fp="F02-03"><td>拦截：风控 / 账号状态</td><td class="w">Unable to claim at this time. Please contact Customer Service.</td><td class="w">按钮 OK，回到弹窗</td></tr>
 <tr data-fp="F02-03"><td>拦截：预算耗尽 / 活动已结束</td><td class="w">Sorry, the promotion has ended. We look forward to your participation next time.</td><td class="w">按钮 OK，回到弹窗</td></tr>
 </table></div>
@@ -437,9 +439,8 @@
 <tr data-fp="F04-01"><td><span class="vmark" data-v="v1.1">参与限制 · 是否需要 KYC</span><span class="vtag" data-v="v1.1">v1.1</span></td><td>单选</td><td>需要</td><td class="w">选项：需要、无需。「需要」：领取弹窗显示 KYC Verification 行，未认证时显示 Verify Now，按钮保持 In Progress；领取时服务端仍校验 KYC，状态失效则拦截（5.4）。「无需」：不显示该行，规则隐藏第 2 条（3.5）。</td></tr>
 <tr data-fp="F04-01"><td>领取限制 · APP 充值要求</td><td>金额</td><td>₱1,000</td><td class="w">必填；大于 0，最多两位小数；只统计 APP 端成功充值（N4）。</td></tr>
 <tr data-fp="F04-01"><td>领取限制 · 有效投注要求</td><td>金额</td><td>₱5,000</td><td class="w">必填；大于 0，最多两位小数；只针对 Slot，不提供游戏类别勾选；只统计 APP 端 Slot 有效投注（N5）。</td></tr>
-<tr data-fp="F04-01"><td>领取限制 · 防重复领取</td><td>多选</td><td>账号、KYC、手机号、设备</td><td class="w">「账号」固定勾选、不可取消（对应终身 1 次）；KYC、手机号、设备可多选，至少勾选一项，否则保存失败并提示「请至少勾选一项 KYC、手机号或设备。」（示意）。命中任一已勾选维度的已有领取记录即拦截，跨期有效；风控关联账户同样拦截；不提供 IP 维度（N10）。</td></tr>
 </table></div>
-<p>参与条件不提供「参与会员」「领取端」配置项。</p>
+<p>参与条件不提供「参与会员」「领取端」配置项。同设备、同 IP 的领取限制在【活动配置 › 活动限制管理】中配置（N10）。</p>
 
 <h3 id="c6-5">6.5 活动配置 › 奖励配置</h3>
 <div class="tbl"><table data-fit>
@@ -538,7 +539,6 @@
 <tr data-fp="F04-01"><td>是否需要 KYC</td><td class="w" data-help="kyc">选「需要」时，用户 KYC 认证通过才能领取，领取弹窗显示 KYC Verification 行；选「无需」时不显示该行，活动规则隐藏 KYC 条款。</td></tr>
 <tr data-fp="F04-01"><td>APP 充值要求</td><td class="w" data-help="deposit">用户在 Android APP、iPhone APP 创建的成功充值累计达到此金额才满足条件；H5、PWA、PC 的充值不计入。</td></tr>
 <tr data-fp="F04-01"><td>有效投注要求</td><td class="w" data-help="bet">用户在 APP 内的 Slot 有效投注累计达到此金额才满足条件；其他游戏和 APP 外的投注不计入。</td></tr>
-<tr data-fp="F04-01"><td>防重复领取</td><td class="w" data-help="dedupe">已勾选的任一维度（账号、KYC、手机号、设备）已有领取记录即不能再领，跨期有效；风控关联账户同样拦截。</td></tr>
 <tr data-fp="F04-01"><td>活动总预算</td><td class="w" data-help="budget">本期可发放的奖金总额，或勾选「不限预算」。剩余不足一笔奖励金额时用户无法领取；活动开启时只能调高。</td></tr>
 <tr data-fp="F04-01"><td>奖金提现流水限制</td><td class="w" data-help="turnover">奖金需完成「奖励金额 × 倍数」的 Slot 有效投注才能提款，只计领取之后的投注，提款时稽核。</td></tr>
 <tr data-fp="F04-02"><td>已领取（回滚异常）</td><td class="w" data-help="rollback">用户领取后，用于达标的充值或投注发生回滚。奖金不扣回，记录已推送风控处理。</td></tr>
@@ -574,7 +574,7 @@
 <tr data-fp="F02-02"><td>领取弹窗打开</td><td class="w">弹窗出现</td><td class="w">按钮状态：In Progress / Claim / Claimed；各条件完成情况</td><td>APP</td><td><span class="fp">F02-02</span></td></tr>
 <tr data-fp="F02-02"><td>领取弹窗按钮点击</td><td class="w">点击弹窗内按钮</td><td class="w">按钮：Verify Now / Deposit / Play Slot / Activity Rules / 关闭</td><td>APP</td><td><span class="fp">F02-02</span></td></tr>
 <tr data-fp="F02-03"><td>点击领取</td><td class="w">点击 Claim ₱188</td><td class="w">-</td><td>APP</td><td><span class="fp">F02-03</span></td></tr>
-<tr data-fp="F02-03"><td>领取结果</td><td class="w">领取结果返回</td><td class="w">结果：成功 / 发奖失败 / 拦截；拦截原因：KYC / 防重复 / 风控 / 账号状态 / 预算耗尽</td><td>APP</td><td><span class="fp">F02-03</span></td></tr>
+<tr data-fp="F02-03"><td>领取结果</td><td class="w">领取结果返回</td><td class="w">结果：成功 / 发奖失败 / 拦截；拦截原因：KYC / 领取次数 / 同设备或同 IP 超限 / 风控 / 账号状态 / 预算耗尽</td><td>APP</td><td><span class="fp">F02-03</span></td></tr>
 </table></div>
 <h3 id="c7-4">7.4 运营看板指标</h3>
 <div class="tbl"><table data-fit>
@@ -661,7 +661,7 @@
 <li data-fp="F01-02 F01-03"><span class="fp">F01-02</span> A4 H5 未领取（含访客）显示右侧 ₱188 图标和 Get ₱188；H5 不显示任何进度，没有领取入口。</li>
 <li data-fp="F01-04"><span class="fp">F01-04</span> A5 全屏下载宣传页不展示规则全文；未领取或访客：未安装 APP 时下载按钮跳转下载，已安装时唤起 APP 并显示领取弹窗（APP 未登录进入登录页）；已领取用户直接下载。</li>
 <li data-fp="F01"><span class="fp">F01-03</span> A6 H5 已领取用户进入首页或刷新页面后：不弹底部下载引导，不显示右侧图标，App Download 不显示 Get ₱188。</li>
-<li data-fp="F01-05"><span class="fp">F01-05</span> A7 底部下载引导、全屏下载宣传页、领取弹窗的提示文案末尾都有「Activity Rules ›」，点击弹出同一规则弹窗，默认配置下显示 8 条；后台「是否需要 KYC」设为「无需」时隐藏第 2 条并重新编号；「账号」维度不可取消，取消勾选 KYC、手机号、设备中的某个维度后第 7 条同步变化（只勾选账号和 KYC 时第 7 条为「Each user can claim this reward only once. Accounts linked by KYC are treated as the same user.」）；KYC、手机号、设备都不勾选时保存失败；修改金额后规则中的金额同步变化；规则不出现流水内容。</li>
+<li data-fp="F01-05"><span class="fp">F01-05</span> A7 底部下载引导、全屏下载宣传页、领取弹窗的提示文案末尾都有「Activity Rules ›」，点击弹出同一规则弹窗，默认配置下显示 8 条；后台「是否需要 KYC」设为「无需」时隐藏第 2 条并重新编号；第 7 条为固定文案「Each account can claim this reward only once. Claims from the same device or IP address are also limited.」；修改金额后规则中的金额同步变化；规则不出现流水内容。</li>
 <li data-fp="F02-01"><span class="fp">F02-01</span> A8 APP 未登录与已登录的底部横幅一致，只显示「Deposit ₱1,000 · Slot ₱5,000」，不显示进度；未登录点击横幅或图标进入登录；已登录未领取点击打开领取弹窗；横幅关闭后下次进入首页重新显示；APP 侧边栏不出现 App Download。</li>
 <li data-fp="F02-02"><span class="fp">F02-02</span> A9 领取弹窗：APP Login 下方显示 KYC Verification 行（未认证显示 Verify Now，KYC 被驳回后仍可点击 Verify Now 重新提交）；未满足行显示 Deposit / Play Slot，满足行显示 ✓ Completed；按钮依次为 In Progress / Claim ₱188 / Claimed；按钮下方显示最终解释权提示。</li>
 <li data-fp="F03-01"><span class="fp">F03-01</span> A10 APP 累计充值 ₱999.99 时 APP Deposit 未完成，₱1,000.00 时完成；APP 累计 Slot 有效投注 ₱4,999.99 时未完成，₱5,000.00 时完成。</li>
@@ -674,7 +674,7 @@
 <li data-fp="F02-03"><span class="fp">F02-03</span> A17 发奖成功：金币飞入、余额增加 ₱188，约 3.5 秒后（或点击跳过）按钮变为 Claimed；关闭弹窗后 APP 隐藏横幅和图标；默认配置下收到账变短信，没有站内信和 Push。</li>
 <li data-fp="F02-04"><span class="fp">F02-04</span> A18 Overview 和 Transaction History 有该笔 +₱188.00 记录；Detail 弹框来源显示「APP Download Reward」，订单号可复制。</li>
 <li data-fp="F03-04"><span class="fp">F03-04</span> A19 领取成功后奖金提现流水从 0 开始累计，只计领取后的 Slot 有效投注；剩余流水 ₱940 时，可提现金额 = 余额 − ₱940，申请金额超过可提现金额时提示本活动剩余 Slot 流水金额；完成后本活动流水不再扣减可提现金额。</li>
-<li data-fp="F03-02"><span class="fp">F03-02</span> A20 同账号、同 KYC、同手机号、同设备或风控关联账户终身只能领取 1 次；在任意一期已领取的用户，后续各期开启后 H5 和 APP 的全部活动入口都不显示且无法领取；往期未领取的用户在新一期从 0 开始累计。</li>
+<li data-fp="F03-02"><span class="fp">F03-02</span> A20 每个账号在本模块终身只能领取 1 次；在任意一期已领取的用户，后续各期开启后 H5 和 APP 的全部活动入口都不显示且无法领取；往期未领取的用户在新一期从 0 开始累计。本活动出现在【活动配置 › 活动限制管理】中，按该功能配置的同设备、同 IP 限制领取，超限时不发奖并显示活动限制管理现有提示。</li>
 <li data-fp="F04-01"><span class="fp">F04-01</span> A21 活动配置四个子标签页切换不丢失已填写内容；「保存配置」「重置配置」作用于全部子标签页；保存校验不通过时提示出错字段、跳到第一个出错的子标签页并显示出错标记；保存成功写入操作日志。</li>
 <li data-fp="F04-01"><span class="fp">F04-01</span> A22 活动状态默认关闭，可直接编辑全部配置；开启后除活动状态和活动总预算外的配置项都不可修改并显示锁定提示；开启状态下预算调低保存失败、调高保存成功；已保存「不限预算」时不能改回金额。</li>
 <li data-fp="F04-01"><span class="fp">F04-01</span> A23 勾选「不限预算」后金额框显示「∞」且不可编辑；取消勾选恢复上一期预算金额（首期为空）；剩余预算低于活动总预算的 10% 时顶部「预算告警」+1；活动关闭时预算低于本期已发放金额保存失败。</li>
@@ -701,7 +701,7 @@
 <tr data-fp="F03-03"><td class="w">A13 回滚</td><td><span class="fp">F03-03</span></td><td>-</td><td>✓</td><td>✓</td><td>✓</td></tr>
 <tr data-fp="F02-03"><td class="w">A14–A17 资格校验、预算、并发、领取结果</td><td><span class="fp">F02-03</span></td><td>-</td><td>✓</td><td>✓</td><td>✓</td></tr>
 <tr data-fp="F02-04"><td class="w">A18、A19 资金记录和提款流水</td><td><span class="fp">F02-04</span></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
-<tr data-fp="F03-02"><td class="w">A20 唯一性和防重复</td><td><span class="fp">F03-02</span></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr data-fp="F03-02"><td class="w">A20 唯一性与同设备、同 IP 限制</td><td><span class="fp">F03-02</span></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
 <tr data-fp="F04-01"><td class="w">A21–A27 活动配置</td><td><span class="fp">F04-01</span></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
 <tr data-fp="F04-02"><td class="w">A28 领取记录</td><td><span class="fp">F04-02</span></td><td>-</td><td>-</td><td>-</td><td>✓</td></tr>
 <tr data-fp="F04-03"><td class="w">A29 报表同步</td><td><span class="fp">F04-03</span></td><td>-</td><td>-</td><td>-</td><td>✓</td></tr>
@@ -713,7 +713,7 @@
 <h2 id="c10">10. 上线方式</h2>
 <ul>
 <li><b>开关</b>：活动状态默认关闭，配置完成后由运营开启；APP 新版本先于活动开启发布（最低版本见 Q3）。</li>
-<li><b>上线前准备</b>：在活动费用报表创建「下载奖励活动」；在【活动目的管理】补齐活动目的选项；确认账变码（Q5）；上传前台素材；核对系统参数中现有的 APP 下载链接。</li>
+<li><b>上线前准备</b>：在活动费用报表创建「下载奖励活动」；在【活动目的管理】补齐活动目的选项；在【活动配置 › 活动限制管理】完成本活动的同设备、同 IP 限制配置（N10）；确认账变码（Q5）；上传前台素材；核对系统参数中现有的 APP 下载链接。</li>
 <li><b>上线后验证</b>：首批领取后核对领取记录、资金明细、活动费用报表、活动奖励报表、营销活动数据报表的金额和人数一致。</li>
 <li><b>回滚</b>：关闭活动状态并保存，前台立即隐藏全部活动元素并停止领取（N20）；已发放奖金不回收。</li>
 </ul>
@@ -723,7 +723,7 @@
 <div class="tbl"><table data-fit>
 <tr><th>风险</th><th>等级</th><th>应对</th></tr>
 <tr><td class="w">服务端不能识别充值订单和 Slot 注单来自 APP 端，或标识可被伪造，导致 H5 数据计入、刷奖</td><td>高</td><td class="w">上线前由技术确认方案（Q1），未解决不上线</td></tr>
-<tr><td class="w">多账号刷奖（不使用 IP 维度）</td><td>中</td><td class="w">账号维度固定、KYC / 手机号 / 设备至少勾选一项防重复，加上现有风控评分和关联账户拦截（N10）</td></tr>
+<tr><td class="w">多账号刷奖</td><td>中</td><td class="w">每个账号终身限领 1 次（N9）；同设备、同 IP 由【活动限制管理】限制（N10），上线前运营在该功能中完成本活动的限制配置；加上现有风控评分（N8）</td></tr>
 <tr><td class="w">预算超支</td><td>中</td><td class="w">剩余不足一笔奖励即隐藏入口并拦截，并发时不超发（N11）；剩余低于 10% 时顶部预算告警；进度从活动开始时间起累计（N2）</td></tr>
 <tr><td class="w">内置浏览器无法唤起 APP 或下载</td><td>中</td><td class="w">按 Q2 确认判断方式和内置浏览器提示</td></tr>
 <tr><td class="w">奖金流水与已有流水叠加方式不明，影响提款稽核</td><td>中</td><td class="w">技术、风控确认（Q6）</td></tr>
@@ -744,17 +744,16 @@
 <tr id="q8" data-brief="领取记录列表的默认排序和每页条数"><td>Q8</td><td class="w">领取记录列表的每页条数（默认排序已定，见 6.8）。建议：每页默认 20 条，可选 10 / 20 / 50 / 100，与后台现有列表一致。</td><td>产品、技术</td><td>2026-12-11</td><td>待确认</td></tr>
 <tr id="q9" data-brief="营销活动数据报表在现网是否存在、本活动如何接入"><td>Q9</td><td class="w">【数据报表 › 营销活动数据报表】在现网是否存在；不存在时本活动的 ROI 和成本统计由哪张报表承接。</td><td>产品、数据</td><td>2026-12-11</td><td>待确认</td></tr>
 <tr id="q10" data-brief="送审版本号的 APP 是否隐藏本活动全部入口"><td>Q10</td><td class="w">送审版本号的 APP 是否隐藏本活动全部入口。建议：隐藏，沿用现有送审版本隐藏机制。</td><td>客户端、运营</td><td>2026-12-11</td><td>待确认</td></tr>
+<tr id="q11" data-brief="活动限制管理与本活动的上线先后，以及本活动在该功能中的限制配置"><td>Q11</td><td class="w">本活动的同设备、同 IP 限制依赖【活动配置 › 活动限制管理】（N10）。建议：该功能先于或与本活动同时上线；本活动按单次领取类在该功能中出现，具体限制周期、次数和白名单由运营在该功能中设置，上线前完成配置。</td><td>技术、运营</td><td>2026-12-11</td><td>待确认</td></tr>
 </table></div>
 
 <h3 id="c12-1">12.1 未定文案清单</h3>
 <div class="tbl"><table data-fit>
 <tr><th>文案位置</th><th>示意文案</th><th>负责人</th><th>状态</th></tr>
 <tr><td>内置浏览器下载提示（H5 全屏下载宣传页，Q2）</td><td class="w">Please open this page in your phone's browser to download the APP.（示意）</td><td>产品、运营</td><td>待确认</td></tr>
-<tr><td>活动规则第 7 条（只勾选部分防重复维度，3.5）</td><td class="w">Each user can claim this reward only once. Accounts linked by {selected dimensions} are treated as the same user.（示意）</td><td>产品、运营</td><td>待确认</td></tr>
 <tr><td>后台锁定提示（6.2）</td><td class="w">活动进行中，仅可修改活动状态和活动总预算；如需修改其他配置，请先关闭活动。（示意）</td><td>产品、运营</td><td>待确认</td></tr>
 <tr><td>开启时调低预算失败提示（6.5）</td><td class="w">活动进行中，活动总预算只能增加，不能低于当前已保存的预算。（示意）</td><td>产品、运营</td><td>待确认</td></tr>
 <tr><td>不限预算改回金额失败提示（6.5）</td><td class="w">活动进行中，已设为不限预算，不能改为具体金额。（示意）</td><td>产品、运营</td><td>待确认</td></tr>
-<tr><td>防重复维度未勾选提示（6.4）</td><td class="w">请至少勾选一项 KYC、手机号或设备。（示意）</td><td>产品、运营</td><td>待确认</td></tr>
 <tr><td>活动时间已结束提示（6.2）</td><td class="w">活动时间已结束，请修改活动时间。（示意）</td><td>产品、运营</td><td>待确认</td></tr>
 </table></div>
 
@@ -804,7 +803,7 @@
 <tr><td>1. 合规</td><td class="w">涉及：KYC 条件、账号受限和自我限制拦截、PAGCOR 和责任博彩信息、活动规则可随时查看、最终解释权提示</td><td>N6、N8、N23、4.2、5.3</td></tr>
 <tr><td>2. 资金</td><td class="w">涉及：奖金发放、预算、提现流水、回滚不扣回、并发只发一次</td><td>N11–N19</td></tr>
 <tr><td>3. 口径</td><td class="w">涉及：只计 APP 端、两端合并、充值以订单创建终端为准、活动开始起算、报表口径</td><td>N1–N5、6.7、6.9、7.5</td></tr>
-<tr><td>4. 防刷与风控</td><td class="w">涉及：四维度防重复、风控关联账户、不使用 IP、领取后回滚推送风控</td><td>N10、N19</td></tr>
+<tr><td>4. 防刷与风控</td><td class="w">涉及：账号终身限领 1 次、接入活动限制管理（同设备、同 IP）、风控校验、领取后回滚推送风控</td><td>N10、N19</td></tr>
 <tr><td>5. 多端范围</td><td class="w">涉及：H5 只引导，Android APP、iPhone APP 领取，PWA、PC 不提供领取</td><td>0、1、9.2</td></tr>
 <tr><td>6. 后台配套</td><td class="w">涉及：活动配置、领取记录、帮助提示、权限日志</td><td>6</td></tr>
 <tr><td>7. 系统约束</td><td class="w">涉及：现有终端标识不能区分 APP；活动目的、营销活动数据报表现网缺失</td><td>3.3、Q1、Q9</td></tr>
@@ -820,7 +819,7 @@
 <tr><td>边界值</td><td class="w">门槛刚好达到（A10）、预算剩余不足一笔奖励（N11、A15）、进度超过目标值按目标值显示（5.3）、金额最多两位小数（6.5）</td></tr>
 <tr><td>时间</td><td class="w">活动起止日期边界（6.3、A25）、今日不再显示次日恢复（4.2）、关闭期间不计入（N2）、日期查询 31 天（6.7）</td></tr>
 <tr><td>异常</td><td class="w">发奖失败、超时已到账、APP 版本过旧（8.3、8.4）</td></tr>
-<tr><td>并发与重复</td><td class="w">连续点击、两端同时领取（N12）、跨期唯一性（N9）、防重复（N10）</td></tr>
+<tr><td>并发与重复</td><td class="w">连续点击、两端同时领取（N12）、跨期唯一性（N9）、同设备 / 同 IP 限制（N10）</td></tr>
 <tr><td>状态</td><td class="w">活动关闭或到期时已打开的弹窗（N20）、配置修改后判定（N21）、领取后入口隐藏（N22）、H5 状态未刷新（8.6）</td></tr>
 <tr><td>用户与权限</td><td class="w">访客、未 KYC、KYC 被驳回、账号受限（8.4）；后台权限（6.11）</td></tr>
 <tr><td>端与版本</td><td class="w">H5 / APP 职能、两端合并、H5 与 APP 账号不一致、换设备（N1、8.4）；最低版本（Q3）</td></tr>
@@ -863,7 +862,7 @@
   var FP = {
     F01: "H5 下载引导", "F01-01": "底部下载引导", "F01-02": "右侧活动栏 ₱188 图标", "F01-03": "侧边栏 App Download", "F01-04": "全屏下载宣传页与下载按钮", "F01-05": "活动规则弹窗",
     F02: "APP 领取", "F02-01": "APP 首页入口", "F02-02": "领取弹窗与进度", "F02-03": "领取校验与结果", "F02-04": "资金记录与提款流水提示",
-    F03: "活动统计与发奖规则", "F03-01": "资格条件与统计口径", "F03-02": "唯一性与防重复", "F03-03": "数据回滚", "F03-04": "奖金与提现流水",
+    F03: "活动统计与发奖规则", "F03-01": "资格条件与统计口径", "F03-02": "唯一性与同设备、同 IP 限制", "F03-03": "数据回滚", "F03-04": "奖金与提现流水",
     F04: "后台 APP下载奖励活动", "F04-01": "活动配置", "F04-02": "领取记录", "F04-03": "报表与账变同步", "F04-04": "权限与日志"
   };
   var doc = document.getElementById("doc");

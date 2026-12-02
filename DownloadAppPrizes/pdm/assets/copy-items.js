@@ -8,12 +8,11 @@
    多迭代需求包：每条加 iter 写所属迭代（"v1.0"、"v1.1"…，完整需求写 "完整需求" 或 "full"），各迭代的文案确认页只显示本迭代的条目；编号每个迭代从 T01 起，没写 iter 的条目所有迭代都显示。文案定稿后，把定稿内容写回 PRD 和 proto-en.js，再从这里删掉这条。 */
 window.COPY_ITEMS = [
   { id: "T03", lang: "前台英文", use: "提示", page: "H5下载引导", place: "在 Facebook / Messenger 等内置浏览器中点下载时的提示", zh: "请在手机浏览器中打开本页面下载 APP。", en: "Please open this page in your phone's browser to download the APP.（示意）", note: "缺失：PRD 待确认事项 Q2 只写了「提示用户用系统浏览器打开」，文案未定稿" },
-  { id: "T04", lang: "前台英文", use: "弹窗", page: "H5下载引导", place: "活动规则第 7 条（后台只勾选部分防重复维度时）", zh: "每位用户只能领取一次。同一{已勾选维度}的账号视为同一用户。", en: "Each user can claim this reward only once. Accounts linked by {selected dimensions} are treated as the same user.（示意）", note: "「账号」固定，句末按已勾选的 KYC、手机号、设备列出；PRD 3.5 已给只勾选账号和 KYC 的示例，其他组合的写法请确认" },
   { id: "T06", lang: "后台中文", use: "提示", page: "后台APP下载奖励活动", place: "活动开启时页面顶部的锁定提示", zh: "活动进行中，仅可修改活动状态和活动总预算；如需修改其他配置，请先关闭活动。（示意）", en: "", note: "PRD 6.2 示意文案，未定稿" },
   { id: "T07", lang: "后台中文", use: "提示", page: "后台APP下载奖励活动", place: "活动开启时调低活动总预算，保存失败提示", zh: "活动进行中，活动总预算只能增加，不能低于当前已保存的预算。（示意）", en: "", note: "PRD 6.5 示意文案，未定稿" },
   { id: "T08", lang: "后台中文", use: "提示", page: "后台APP下载奖励活动", place: "活动开启时把「不限预算」改回具体金额，保存失败提示", zh: "活动进行中，已设为不限预算，不能改为具体金额。（示意）", en: "", note: "PRD 6.5 示意文案，未定稿" },
-  { id: "T09", lang: "后台中文", use: "提示", page: "后台APP下载奖励活动", place: "防重复领取 KYC、手机号、设备都未勾选时，保存失败提示", zh: "请至少勾选一项 KYC、手机号或设备。（示意）", en: "", note: "PRD 6.4 示意文案，未定稿" },
-  { id: "T10", lang: "后台中文", use: "提示", page: "后台APP下载奖励活动", place: "开启活动时结束日期早于当天，保存失败提示", zh: "活动时间已结束，请修改活动时间。（示意）", en: "", note: "PRD 6.2 示意文案，未定稿" },];
+  { id: "T10", lang: "后台中文", use: "提示", page: "后台APP下载奖励活动", place: "开启活动时结束日期早于当天，保存失败提示", zh: "活动时间已结束，请修改活动时间。（示意）", en: "", note: "PRD 6.2 示意文案，未定稿" },
+  { id: "T11", lang: "前台英文", use: "活动规则", page: "H5下载引导 / APP领取弹窗", place: "活动规则弹窗第 7 条", zh: "每个账号只能领取一次本奖励；同一设备或同一 IP 地址的领取次数也受限制。", en: "Each account can claim this reward only once. Claims from the same device or IP address are also limited.", note: "新写的规则句（同设备、同 IP 限制改由活动限制管理统一处理），运营未确认" },];
 /* 可选：E 类条目（英文对照表里带「示意」的条目）所在页面/模块，键 = proto-en.js 的中文原文，值 = 页面或模块名；没填的条目「位置」仍显示「英文对照表」 */
 window.COPY_EN_PAGES = {
   // "【中文文案】": "【所在页面/模块】",

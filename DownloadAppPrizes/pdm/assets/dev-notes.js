@@ -63,7 +63,7 @@ window.DEV_NOTES = {
     what: "展示完整活动规则。",
     scene: "点击任一「Activity Rules ›」后显示。",
     result: "点 OK 关闭，回到原页面。",
-    limit: "默认 8 条；金额随后台配置变化；「是否需要 KYC」为无需时隐藏第 2 条并重新编号；第 7 条「账号」固定，句末只列已勾选的 KYC、手机号、设备维度；第 6 条对玩家写「website」；不展示奖金提现流水。",
+    limit: "默认 8 条；金额随后台配置变化；「是否需要 KYC」为无需时隐藏第 2 条并重新编号；第 7 条为固定文案，不随活动限制管理的配置变化；第 6 条对玩家写「website」；不展示奖金提现流水。",
     rules: "F01-05、N23"
   },
   "D07": {
@@ -227,7 +227,7 @@ window.DEV_NOTES = {
     page: "前台 › APP领取弹窗",
     name: "拦截提示 / OK / Verify Now",
     what: "提示资格校验不通过的原因。",
-    scene: "KYC 不满足：「Please complete KYC verification to claim this reward.」，按钮 Verify Now。防重复：「This reward has already been claimed by a linked account.」。风控或账号状态受限：「Unable to claim at this time. Please contact Customer Service.」。预算耗尽或活动已手动关闭：「Sorry, the promotion has ended. We look forward to your participation next time.」。后三种按钮为 OK。",
+    scene: "KYC 不满足：「Please complete KYC verification to claim this reward.」，按钮 Verify Now。风控或账号状态受限：「Unable to claim at this time. Please contact Customer Service.」。预算耗尽或活动已手动关闭：「Sorry, the promotion has ended. We look forward to your participation next time.」。这两种按钮为 OK。同设备或同 IP 达到活动限制管理中本活动的上限：提示和处理沿用活动限制管理现有规则。",
     result: "Verify Now 进入 KYC 认证页；OK 回到领取弹窗；状态保持未领取。",
     limit: "账号状态受限包括冻结、停用、禁止投注、临时冻结、处于自我限制暂停期；只设置充值或投注限额的用户不拦截。多人同时领取最后一笔预算时按扣减成功先后发放，不超发。",
     formula: "预算耗尽 ＝ 剩余预算 ＜ 奖励金额",
@@ -314,15 +314,6 @@ window.DEV_NOTES = {
     result: "领取弹窗进度、APP 横幅第二行和活动规则按新门槛显示和判定。",
     limit: "必填；只统计 APP 端；有效投注只统计 Slot，不提供游戏类别选择。",
     rules: "F04-01、N4、N5"
-  },
-  "D58": {
-    page: "后台 › 活动中心 › APP下载奖励活动",
-    name: "防重复领取",
-    what: "设置判定为同一用户的维度。",
-    scene: "多选，默认账号、KYC、手机号、设备全选；活动开启时禁用。",
-    result: "命中任一已勾选维度的已领取记录即拦截，跨期有效；风控关联账户同样拦截；活动规则第 7 条只列已勾选维度。「账号」固定勾选、不可取消；KYC、手机号、设备至少勾选一项，否则保存失败。",
-    limit: "不提供 IP 维度。",
-    rules: "F03-02、N10"
   },
   "D59": {
     page: "后台 › 活动中心 › APP下载奖励活动",

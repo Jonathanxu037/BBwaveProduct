@@ -111,10 +111,7 @@
             <div class="frow"><label for="bet" class="ui-nw"><span class="req">*</span>有效投注要求<i class="qm" tabindex="0" data-h="bet">?</i></label>
               <div class="fctl"><span class="adr-unit">APP 内累计 Slot 有效投注 ≥</span><input class="bo-inp" id="bet" data-dev="D57" style="width:130px" inputmode="decimal"><span class="adr-unit">₱</span>
                 <div class="adr-ferr" data-err="bet" hidden></div></div></div>
-            <div class="frow"><span class="fl ui-nw">防重复领取<i class="qm" tabindex="0" data-h="dup">?</i></span>
-              <div class="fctl"><label class="adr-r" data-dev="D58"><input type="checkbox" id="dupAcc" checked data-fixed>账号（固定）</label><label class="adr-r" data-dev="D58"><input type="checkbox" id="dupKyc">KYC</label><label class="adr-r" data-dev="D58"><input type="checkbox" id="dupPhone">手机号</label><label class="adr-r" data-dev="D58"><input type="checkbox" id="dupDev">设备</label>
-                <div class="adr-ferr" data-err="dup" hidden></div></div></div>
-            <p class="ui-reqnote" style="margin-left:160px">参与条件不提供「参与会员」「领取端」配置：领取端固定为 Android APP / iPhone APP；有效投注只统计 Slot，不提供游戏类别勾选。</p>
+            <p class="ui-reqnote" style="margin-left:160px">参与条件不提供「参与会员」「领取端」配置：领取端固定为 Android APP / iPhone APP；有效投注只统计 Slot，不提供游戏类别勾选。同设备、同 IP 的领取限制在【活动配置 › 活动限制管理】中配置。</p>
           </div>
 
           <!-- 奖励配置 -->
@@ -212,7 +209,8 @@
     <h3>规则批注</h3>
     <ol>
 <li><b>子标签与保存</b>：四个子标签切换不丢失已填内容；底部「保存配置」一次保存全部，「重置配置」恢复为当前生效配置。保存成功写入【日志管理 › 操作日志】（操作人、时间、修改前后值）。活动状态开关改动后点「保存配置」才生效。<span class="ref">PRD 6.2 活动配置 › 通用规则</span></li>
-      <li><b>保存校验</b>：活动时间必填且结束日期不早于开始日期；开启时结束日期早于当天，提示「活动时间已结束，请修改活动时间」，开始日期晚于当天可保存（原型按当天 2026-10-03 演示）；APP 充值要求、有效投注要求、奖励金额必填，大于 0、最多两位小数；奖金提现流水限制为正整数；活动总预算必填，填金额时大于 0、最多两位小数；防重复领取「账号」固定勾选，KYC、手机号、设备至少勾选一项。不通过时提示出错字段，跳到第一个出错的子标签，并在出错子标签名称旁显示红色「!」。<span class="ref">PRD 6.2 活动配置 › 通用规则 · 6.4 参与条件</span></li>
+      <li><b>保存校验</b>：活动时间必填且结束日期不早于开始日期；开启时结束日期早于当天，提示「活动时间已结束，请修改活动时间」，开始日期晚于当天可保存（原型按当天 2026-10-03 演示）；APP 充值要求、有效投注要求、奖励金额必填，大于 0、最多两位小数；奖金提现流水限制为正整数；活动总预算必填，填金额时大于 0、最多两位小数。不通过时提示出错字段，跳到第一个出错的子标签，并在出错子标签名称旁显示红色「!」。<span class="ref">PRD 6.2 活动配置 › 通用规则 · 6.4 参与条件</span></li>
+      <li><b>同设备、同 IP 限制</b>：本页不设此类配置。本活动接入【活动配置 › 活动限制管理】，限制周期、次数和白名单由运营在该功能中配置；领取时的判定和拦截提示沿用该功能现有规则。每个账号在本模块终身限领 1 次（跨期有效）为本活动固定规则，见奖励配置「领取次数」。<span class="ref">PRD 3.2 本需求规则（N9、N10）</span></li>
       <li><b>编辑锁定</b>：活动状态默认关闭。开启后，除活动状态开关和活动总预算外，全部配置项禁用，顶部显示锁定提示；需修改时先关闭活动状态并保存。<span class="ref">PRD 6.2 活动配置 › 通用规则</span></li>
       <li><b>活动总预算</b>：填金额或勾选「不限预算」（二选一）。勾选后金额框显示「∞」且不可编辑；取消勾选恢复上一期预算金额（首期为空）。开启状态下只能增加：低于已保存的预算时保存失败；已保存为不限预算时不能改回具体金额。关闭状态下不能低于本期已发放金额（原型按 ₱2,820 演示）。<span class="ref">PRD 6.5 活动配置 › 奖励配置</span></li>
       <li><b>预算告警与耗尽</b>：剩余预算低于活动总预算的 10% 时，顶部「预算告警」+1，提醒追加预算（原型把预算设为 ₱3,000 并保存即可看到）；剩余不足一份奖励金额时视为预算耗尽，前台对未领取用户隐藏活动入口。<span class="ref">PRD 6.5 活动配置 › 奖励配置 · 3.2 本需求规则（N11）</span></li>
@@ -258,7 +256,6 @@
     kyc: "需要：未完成 KYC 认证的用户不能领取，领取弹窗显示 KYC 认证项；无需：不显示该项。默认需要。",
     dep: "活动期间 APP 内累计成功充值达到该金额（₱）才可领取；H5 充值不计入。必填，大于 0。",
     bet: "活动期间 APP 内累计 Slot 有效投注达到该金额（₱）才可领取；其他游戏和 H5 投注不计入。必填，大于 0。",
-    dup: "「账号」固定勾选、不可取消；KYC、手机号、设备至少勾选一项。任一勾选维度已有领取记录即不能再领，跨期有效；风控关联账户同样拦截。默认全部勾选。",
     budget: "本活动可发放的奖金总额（₱），或勾选「不限预算」。剩余不足一份奖励金额时视为预算耗尽，前台隐藏活动入口。活动开启时只能增加；活动关闭时不能低于本期已发放金额。",
     amt: "每位用户可领取的奖金（₱）。必填，大于 0，最多两位小数。",
     mul: "提款前需用 Slot 有效投注完成「奖励金额 × 倍数」的流水，从领取成功后开始累计。必填，正整数。",
@@ -288,7 +285,7 @@
   /* ---------- 模拟状态：已保存（当前生效）配置、权限 ---------- */
   var USED = 2820;   /* 演示用本期已发放金额，页面不显示 */
   var TODAY = "2026-10-03";   /* 演示用当天（GMT+8） */
-  var DEF_CFG = { on: false, start: "2026-10-01", end: "2026-12-31", purpose: "留存", kyc: true, dep: "1000.00", bet: "5000.00", dup: [true, true, true, true], budget: "500000.00", noLimit: false, amt: "188.00", mul: "5", sheet: true };
+  var DEF_CFG = { on: false, start: "2026-10-01", end: "2026-12-31", purpose: "留存", kyc: true, dep: "1000.00", bet: "5000.00", budget: "500000.00", noLimit: false, amt: "188.00", mul: "5", sheet: true };
   var PREV_BUDGET = "500000.00";   /* 上一期预算金额 */
   P.init({ defaults: { cfg: DEF_CFG, perm: "all", lastMod: "运营账号A · 2026-10-02 22:10:05" } });
   function saved() { return JSON.parse(JSON.stringify(P.get("cfg"))); }
@@ -298,17 +295,15 @@
   function msg(text, kind) { var m = document.createElement("div"); m.className = "bo-msg " + (kind || "ok"); m.textContent = text; m.setAttribute("role", "status"); document.body.appendChild(m); setTimeout(function () { m.remove(); }, 2400); }
 
   /* ---------- 活动配置：表单读写 ---------- */
-  var DUP = ["dupAcc", "dupKyc", "dupPhone", "dupDev"];
   function fill(c) {
     setSw("swOn", c.on, "开启", "关闭"); $("dStart").value = c.start; $("dEnd").value = c.end; $("purpose").value = c.purpose;
     $("kycY").checked = !!c.kyc; $("kycN").checked = !c.kyc; $("dep").value = c.dep; $("bet").value = c.bet;
-    DUP.forEach(function (id, i) { $(id).checked = !!c.dup[i]; });
     $("noLimit").checked = !!c.noLimit; budgetVal = c.budget; $("amt").value = c.amt; $("mul").value = c.mul; setSw("swSheet", c.sheet, "展示", "不展示");
     clearErr(); paintBudget(); paintLock(); paintCalc();
   }
   function read() {
     return { on: sw("swOn"), start: $("dStart").value, end: $("dEnd").value, purpose: $("purpose").value, kyc: $("kycY").checked, dep: $("dep").value.trim(), bet: $("bet").value.trim(),
-      dup: DUP.map(function (id) { return $(id).checked; }), budget: $("noLimit").checked ? budgetVal : $("budget").value.trim(), noLimit: $("noLimit").checked, amt: $("amt").value.trim(), mul: $("mul").value.trim(), sheet: sw("swSheet") };
+      budget: $("noLimit").checked ? budgetVal : $("budget").value.trim(), noLimit: $("noLimit").checked, amt: $("amt").value.trim(), mul: $("mul").value.trim(), sheet: sw("swSheet") };
   }
   function sw(id) { return $(id).getAttribute("aria-checked") === "true"; }
   function setSw(id, v, a, b) { $(id).setAttribute("aria-checked", String(!!v)); $(id + "T").textContent = v ? a : b; }
@@ -362,8 +357,8 @@
   qa(".adr-subs button").forEach(function (b) { b.onclick = function () { go("cfg-" + b.dataset.sub); }; });
 
   /* 校验 */
-  var GRP = { time: "basic", dep: "cond", bet: "cond", dup: "cond", budget: "reward", amt: "reward", mul: "reward" };
-  var FIELD = { time: ["dStart", "dEnd"], dep: ["dep"], bet: ["bet"], dup: [], budget: ["budget"], amt: ["amt"], mul: ["mul"] };
+  var GRP = { time: "basic", dep: "cond", bet: "cond", budget: "reward", amt: "reward", mul: "reward" };
+  var FIELD = { time: ["dStart", "dEnd"], dep: ["dep"], bet: ["bet"], budget: ["budget"], amt: ["amt"], mul: ["mul"] };
   function clearErr() {
     qa("[data-err]").forEach(function (e) { e.hidden = true; e.textContent = ""; });
     qa("#vCfg .bo-inp.bad").forEach(function (e) { e.classList.remove("bad"); });
@@ -374,7 +369,6 @@
     if (!c.start || !c.end) e.time = "请选择活动开始日期和结束日期";
     else if (c.end < c.start) e.time = "结束日期不能早于开始日期";
     else if (c.on && c.end < TODAY) e.time = "活动时间已结束，请修改活动时间。（示意）";
-    if (!c.dup[1] && !c.dup[2] && !c.dup[3]) e.dup = "请至少勾选一项 KYC、手机号或设备。（示意）";
     if (!c.dep) e.dep = "请输入 APP 充值要求"; else if (!isMoney(c.dep)) e.dep = "请输入大于 0 的金额，最多两位小数";
     if (!c.bet) e.bet = "请输入有效投注要求"; else if (!isMoney(c.bet)) e.bet = "请输入大于 0 的金额，最多两位小数";
     if (!c.amt) e.amt = "请输入奖励金额"; else if (!isMoney(c.amt)) e.amt = "请输入大于 0 的金额，最多两位小数";
@@ -436,7 +430,7 @@
       };
       if (rb) { r.dep = 500; r.block.push(["2026-10-02 15:40:12", "回滚异常", "充值退款 ₱500.00，数据回滚；奖金不退回，已记录异常并交风控处理"]); }
       if (i === 7) r.block.push(["2026-10-02 02:28:40", "发奖失败", "网络异常，发奖失败；用户再次领取后成功"]);
-      if (i === 16) r.block.push(["2026-10-02 19:02:11", "资格拦截", "命中防重复领取（设备）"]);
+      if (i === 16) r.block.push(["2026-10-02 19:02:11", "资格拦截", "活动限制管理：同设备达到上限"]);
       out.push(r);
     }
     return out;

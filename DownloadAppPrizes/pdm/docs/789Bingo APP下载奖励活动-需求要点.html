@@ -31,7 +31,7 @@
 </div>
 <div class="brs">
   <div class="bc br"><h5>A - 资格校验不通过</h5>
-    <p class="s"><b>显示对应拦截提示</b><small>KYC / 防重复 / 风控或账号状态 / 预算耗尽</small></p><div class="d">↓</div>
+    <p class="s"><b>显示对应拦截提示</b><small>KYC / 同设备或同 IP 超限 / 风控或账号状态 / 预算耗尽</small></p><div class="d">↓</div>
     <p class="s"><b>保持未领取</b><small>KYC 拦截点 Verify Now 去认证，其余点 OK 回弹窗</small></p></div>
   <div class="bc br"><h5>B - 校验通过，发奖失败</h5>
     <p class="s"><b>提示网络错误</b><small>资格保留</small></p><div class="d">↓</div>
@@ -117,7 +117,7 @@
     <b>要做什么</b>
     <ul>
       <li>底部下载引导、全屏下载宣传页、领取弹窗的提示文案末尾都有「Activity Rules ›」，点击打开同一个规则弹窗（共 8 条，OK 关闭）</li>
-      <li>规则里的金额随后台配置变化；「是否需要 KYC」为无需时隐藏第 2 条并重新编号；第 7 条「账号」固定，句末只列已勾选的 KYC、手机号、设备维度；第 6 条对玩家写「website」，不写 H5</li>
+      <li>规则里的金额随后台配置变化；「是否需要 KYC」为无需时隐藏第 2 条并重新编号；第 7 条为固定文案；第 6 条对玩家写「website」，不写 H5</li>
       <li>不展示奖金提现流水规则</li>
     </ul>
     <b>公式</b>
@@ -168,7 +168,7 @@
   <div class="fpgrid">
     <b>要做什么</b>
     <ul>
-      <li>点 Claim ₱188 后显示 Loading，服务端依次校验 KYC、防重复、风控、账号状态、活动预算</li>
+      <li>点 Claim ₱188 后显示 Loading，服务端依次校验 KYC、领取次数、风控、账号状态、活动预算，再按活动限制管理校验同设备、同 IP</li>
       <li>拦截：显示对应英文提示，KYC 拦截按钮为 Verify Now，其余为 OK；保持未领取</li>
       <li>发奖失败：提示网络错误，Try Again 回到 Claim ₱188</li>
       <li>发奖成功：成功动效，余额增加 ₱188，约 3.5 秒后（或点击跳过）回到弹窗显示 Claimed；关闭后隐藏横幅和图标</li>
@@ -182,7 +182,7 @@
       <li>埋点：记录领取弹窗展示和按钮点击、Claim 点击、领取结果（成功 / 发奖失败 / 拦截及原因），用于转化漏斗；事件命名和上报方式由数据团队和技术确定</li>
     </ul>
     <b>判定条件</b>
-    <div class="formula">可发奖 ＝ KYC 通过（需要 KYC 时）且 账号及风控关联账户未领过 且 风控通过<br>　　　 且 账号状态正常 且 剩余预算 ≥ 奖励金额（或不限预算）</div>
+    <div class="formula">可发奖 ＝ KYC 通过（需要 KYC 时）且 账号未领过 且 风控通过<br>　　　 且 账号状态正常 且 剩余预算 ≥ 奖励金额（或不限预算）<br>　　　 且 未超出活动限制管理的同设备、同 IP 限制</div>
     <b>涉及端</b>
     <div class="ends"><span>APP</span><span>后端</span></div>
   </div>
@@ -223,16 +223,16 @@
 </div>
 
 <div class="fpcard" id="F03-02">
-  <h3><span class="code">F03-02</span>唯一性与防重复<a href="789Bingo APP下载奖励活动-需求开发PRD文档.html#F03-02">查看 PRD ›</a></h3>
+  <h3><span class="code">F03-02</span>唯一性与同设备、同 IP 限制<a href="789Bingo APP下载奖励活动-需求开发PRD文档.html#F03-02">查看 PRD ›</a></h3>
   <div class="fpgrid">
     <b>要做什么</b>
     <ul>
       <li>每位用户在本模块终身限领 1 次，跨期有效：任意一期领过，后续各期 H5 和 APP 的全部入口都不显示</li>
-      <li>防重复：「账号」固定勾选、不可取消；KYC、手机号、设备至少勾选一项；按勾选维度和风控关联账户判断，跨期生效；不加 IP 维度</li>
+      <li>同设备、同 IP：本活动接入【活动配置 › 活动限制管理】，限制周期、次数和白名单由运营在该功能中配置，判定和拦截提示沿用该功能现有规则；本活动配置页不设此类配置项</li>
       <li>往期未领取的用户可参加新一期，进度从新一期开始时间重新累计。新一期 ＝ 上一期活动时间结束后，运营保存新的活动时间并开启；结束前修改结束日期仍属同一期</li>
     </ul>
     <b>判定条件</b>
-    <div class="formula">可参加 ＝ 本账号任意一期未领过 且 勾选维度命中的其他账号及风控关联账户未领过</div>
+    <div class="formula">可领取 ＝ 本账号任意一期未领过 且 未超出活动限制管理配置的同设备、同 IP 限制</div>
     <b>涉及端</b>
     <div class="ends"><span>后端</span><span>H5</span><span>APP</span></div>
   </div>
