@@ -157,6 +157,15 @@
       "version": "v1.0",
       "createdAt": "2026-12-01T07:05:26.597Z",
       "lastUploadAt": null
+    },
+    {
+      "id": 17,
+      "name": "后台用户&前台玩家行为日志优化",
+      "owner": "Walter",
+      "folder": "AccountActivityLog",
+      "version": "v1.0",
+      "createdAt": "2026-12-02T08:31:54.590Z",
+      "lastUploadAt": null
     }
   ]
 }
