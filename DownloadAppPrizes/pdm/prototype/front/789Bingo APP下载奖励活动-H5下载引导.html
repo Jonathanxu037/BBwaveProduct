@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>789Bingo APP下载奖励活动-H5下载引导</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+/* 本页类名统一加 dl- 前缀，避免和模板通用样式重名。画面尺寸按 UI 设计稿 384×946，视觉以 UI 设计稿为准 */
+.dl-app{width:384px;max-width:384px;height:946px;max-height:none;min-height:0;margin:0 auto;background:#fff;color:#1F1535;border-radius:12px}
+.dl-app [hidden]{display:none!important}
+.dl-app button{font-family:inherit}
+.dl-scr{position:absolute;inset:0;overflow:hidden}
+.dl-bg{position:absolute;left:0;top:0;width:384px;height:946px;display:block}
+.dl-hot{position:absolute;border:none;background:transparent;padding:0;cursor:pointer}
+.dl-hot.dl-mark{box-shadow:inset 0 0 0 2px rgba(109,40,217,.7)}
+.dl-pill{position:absolute;left:112px;top:9px;width:138px;height:38px;box-sizing:border-box;border-radius:999px;background:#F3F3F6;display:flex;align-items:center;gap:8px;padding:0 6px}
+.dl-pill i{width:24px;height:24px;border-radius:999px;background:#F5B400;border:2px solid #D18A00;box-sizing:border-box}
+.dl-pill b{flex:1;font-weight:800;font-size:16px;color:#1F1535}
+.dl-pill span{width:24px;height:24px;border-radius:6px;background:#6D4BE0;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.dl-rail{position:absolute;left:300px;top:400px;width:82px;display:flex;flex-direction:column;align-items:center;box-sizing:border-box;background:#FFF3DC;border-left:3px solid #F2B33D;border-right:3px solid #F2B33D;padding-top:4px;z-index:2}
+.dl-rail button{border:none;background:transparent;padding:0;cursor:pointer;border-radius:8px}
+.dl-rail img{width:68px;height:68px;display:block}
+.dl-railhide{width:82px;height:24px;margin-top:6px;background:#F26A1B;color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
+/* 底部下载引导：不遮罩平台页面 */
+.dl-sheet{position:absolute;left:0;bottom:0;width:384px;border-radius:12px 12px 0 0;overflow:hidden;box-shadow:0 -6px 24px rgba(31,21,53,.28);z-index:3;animation:dlsheet .3s ease-out}
+@keyframes dlsheet{0%{transform:translateY(100%)}100%{transform:translateY(0)}}
+.dl-sheet-art{position:absolute;left:0;top:0;width:384px;height:170px;overflow:hidden}
+.dl-sheet-art img{position:absolute;left:0;top:0;width:384px;height:265px}
+.dl-sheet-body{position:absolute;left:0;top:156px;right:0;bottom:0;box-sizing:border-box;padding:10px 16px 12px;background:linear-gradient(180deg,rgba(122,13,46,0) 0,#7A0D2E 10px,#5A0A22 100%);display:flex;flex-direction:column;align-items:center;gap:6px;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.dl-sheet-tip{max-width:330px;color:#fff;font-size:11px;font-weight:700;line-height:16px;text-align:center}
+.dl-sheet-tip svg{display:inline-block;vertical-align:-2px;margin-right:5px}
+.dl-rlink{display:inline;margin-left:4px;padding:0;border:none;background:transparent;color:#FFD54A;font-size:inherit;font-weight:800;text-decoration:underline;cursor:pointer}
+.dl-vd{height:26px;padding:0 16px;border:none;border-radius:999px;background:linear-gradient(180deg,#FFD54A,#F5A500);color:#4A1500;font-size:12px;font-weight:800;cursor:pointer}
+.dl-chk{margin-top:2px;height:22px;box-sizing:border-box;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);display:flex;align-items:center;gap:6px;color:#fff;font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer}
+.dl-chk input{width:12px;height:12px;margin:0;accent-color:#F5B400;cursor:pointer}
+/* 侧边栏 */
+.dl-mask{position:absolute;inset:0;background:rgba(15,8,32,.55);border:none;padding:0;cursor:pointer;z-index:4}
+.dl-drawer{position:absolute;left:0;top:0;width:325px;height:946px;background:#F4F4F4;z-index:5;animation:dldrawer .25s ease-out}
+@keyframes dldrawer{0%{transform:translateX(-100%)}100%{transform:translateX(0)}}
+.dl-drawer img{position:absolute;left:0;top:0;width:325px;height:945px}
+.dl-gettag{position:absolute;right:43px;top:569px;height:28px;box-sizing:border-box;padding:0 11px 0 9px;border-radius:999px;background:#81D8D0;color:#064E4B;font-size:13px;font-weight:700;display:flex;align-items:center;gap:5px;white-space:nowrap}
+/* 全屏下载宣传页 */
+.dl-promo{background:#F8C4B2;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;z-index:6}
+.dl-promo::-webkit-scrollbar{display:none}
+.dl-promo-in{position:relative;width:384px;height:983px}
+.dl-cut{position:absolute;left:0;width:384px;overflow:hidden}
+.dl-cut img{position:absolute;left:0;width:384px;height:927px}
+.dl-back{position:absolute;left:8px;top:8px;width:44px;height:44px;border:none;border-radius:999px;background:rgba(255,255,255,.75);color:#1F1535;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.dl-ptip{position:absolute;left:0;top:842px;width:384px;display:flex;justify-content:center}
+.dl-ptip>div{display:inline-flex;align-items:center;gap:5px;max-width:360px;box-sizing:border-box;padding:3px 10px;border-radius:12px;background:rgba(91,33,182,.86);color:#fff;font-size:11px;font-weight:700;line-height:15px}
+/* 活动规则弹窗 */
+.dl-ovl{position:absolute;inset:0;background:rgba(15,8,32,.72);z-index:8}
+.dl-rules{position:absolute;left:22px;top:170px;width:340px;box-sizing:border-box;padding:18px 16px 16px;border-radius:20px;background:#FDF3E2;border:3px solid #F1B23F;box-shadow:0 20px 50px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:8px;color:#2B0F5C}
+.dl-rules-t{text-align:center;font-size:17px;font-weight:800}
+.dl-rules ol{list-style:none;margin:0;padding:0;max-height:470px;overflow-y:auto;display:flex;flex-direction:column;gap:7px}
+.dl-rules li{display:flex;gap:8px;font-size:12px;line-height:17px;color:#3E3851}
+.dl-rules li b{flex-shrink:0;width:16px;font-weight:800;color:#7B22C9}
+.dl-okbtn{margin-top:4px;height:44px;border:none;border-radius:14px;background:linear-gradient(180deg,#A93BE8,#7B22C9);color:#fff;font-size:16px;font-weight:800;cursor:pointer}
+.dl-app .toast{bottom:auto;top:420px;background:rgba(31,21,53,.92);color:#fff;font-size:14px;padding:14px 16px;border-radius:12px;width:260px;box-sizing:border-box}
+@media (prefers-reduced-motion: reduce){.dl-sheet,.dl-drawer{animation:none}}
+</style>
+</head>
+<body>
+<!-- 前台原型：左边是手机画面，右边是批注。制作时手机画面和批注都用中文；手机画面里的中文和对应英文写在 assets/proto-en.js，发布站点显示英文（批注和模拟不翻译）。
+     底图（首页、侧边栏、宣传页主视觉）沿用 UI 设计稿切图，只在设计稿位置上叠加可点击热区；本需求新增的控件加 glow 淡色光晕。 -->
+<div class="with-nav">
+<div class="stage">
+  <div class="app dl-app" role="region" aria-label="手机画面">
+
+    <!-- ============ H5 首页（访客 / 已登录） ============ -->
+    <div class="dl-scr" id="scrHome">
+      <img class="dl-bg dl-guest" src="../../assets/img/b10f49e9ba6c797cc390560a4aa551db.png" alt="" style="left:-6px;width:396px">
+      <img class="dl-bg dl-logged" src="../../assets/img/3589f16e427ed0beefe0116dea578d67.png" alt="">
+      <div class="dl-pill dl-logged"><i></i><b id="h5Bal">0.00</b><span>+</span></div>
+      <button type="button" class="dl-hot dl-guest" data-act="login" data-dev="D11" aria-label="登录" style="left:130px;top:8px;width:60px;height:34px"></button>
+      <button type="button" class="dl-hot dl-guest" data-act="login" data-dev="D11" aria-label="注册" style="left:194px;top:8px;width:154px;height:34px"></button>
+      <button type="button" class="dl-hot" data-act="drawer" data-dev="D11" aria-label="打开菜单" style="left:0;top:4px;width:50px;height:48px"></button>
+      <!-- ② 右侧活动栏 ₱188 图标 -->
+      <div class="dl-rail" id="h5Rail">
+        <button type="button" class="glow" data-act="rail" data-dev="D07" aria-label="APP 下载奖励活动"><img src="../../assets/img/bedf36668f42cff5a0641583b0049c00.png" alt="₱188"></button>
+        <div class="dl-railhide">隐藏</div>
+      </div>
+      <!-- ① 底部下载引导（自动弹出，不遮罩页面） -->
+      <div class="dl-sheet glow" id="sheet" role="dialog" aria-label="APP 下载奖励活动" hidden>
+        <div class="dl-sheet-art"><img src="../../assets/img/869175184c616ba54a0d1a615400f941.png" alt="下载 APP 领 ₱188"></div>
+        <button type="button" class="dl-hot" data-act="promo" data-dev="D01" aria-label="查看活动详情" style="left:0;top:0;width:384px;height:170px"></button>
+        <button type="button" class="dl-hot" data-act="closeSheet" data-dev="D02" aria-label="关闭" title="关闭" style="left:340px;top:0;width:44px;height:44px"></button>
+        <div class="dl-sheet-body">
+          <div class="dl-sheet-tip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFD54A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6"></path><path d="M12 7.5v.01"></path></svg>充值、投注和领奖都需在 789Bingo APP 内完成。<button type="button" class="dl-rlink" data-act="rules" data-dev="D05">活动规则 ›</button></div>
+          <button type="button" class="dl-vd" data-act="promo" data-dev="D03">查看详情 ›</button>
+          <label class="dl-chk dl-logged" id="chkWrap" data-dev="D04"><input type="checkbox" id="chk">今日不再显示</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ ③ 侧边栏（Others › App Download） ============ -->
+    <button type="button" class="dl-mask" id="drawerMask" data-act="closeDrawer" data-dev="D11" aria-label="关闭菜单" hidden></button>
+    <div class="dl-drawer" id="drawer" hidden>
+      <img src="../../assets/img/1b118df47679a003510a50b956f6ce9a.png" alt="">
+      <button type="button" class="dl-hot" data-act="closeDrawer" data-dev="D11" aria-label="关闭菜单" style="left:276px;top:0;width:44px;height:44px"></button>
+      <div class="dl-gettag glow" id="getTag" data-dev="D08"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 10.5l5 5 5-5"></path><path d="M5 20h14"></path></svg>领 ₱188</div>
+      <button type="button" class="dl-hot dl-mark" data-act="openPromo" data-dev="D08" aria-label="App Download" style="left:8px;top:557px;width:305px;height:51px;border-radius:6px"></button>
+    </div>
+
+    <!-- ============ ④ 全屏下载宣传页 ============ -->
+    <div class="dl-scr dl-promo" id="scrPromo" hidden>
+      <div class="dl-promo-in">
+        <div class="dl-cut" style="top:0;height:836px"><img src="../../assets/img/3f7fe52f5035094d534919eaa482ffb4.png" alt="下载 APP 领 ₱188" style="top:0"></div>
+        <div style="position:absolute;left:0;top:836px;width:384px;height:56px;background:#FBCDBD"></div>
+        <div class="dl-cut" style="top:892px;height:91px"><img src="../../assets/img/3f7fe52f5035094d534919eaa482ffb4.png" alt="" style="top:-836px"></div>
+        <button type="button" class="dl-back" data-act="back" data-dev="D09" aria-label="返回" title="返回"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+        <button type="button" class="dl-hot dl-mark" data-act="dl" data-dev="D10" data-p="auto" aria-label="立即下载" style="left:31px;top:709px;width:323px;height:63px;border-radius:32px"></button>
+        <button type="button" class="dl-hot dl-mark" data-act="dl" data-dev="D10" data-p="Android APP" aria-label="Google Play 下载" style="left:50px;top:785px;width:134px;height:41px;border-radius:6px"></button>
+        <button type="button" class="dl-hot dl-mark" data-act="dl" data-dev="D10" data-p="iPhone APP" aria-label="App Store 下载" style="left:201px;top:785px;width:134px;height:41px;border-radius:6px"></button>
+        <div class="dl-ptip"><div class="glow"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex-shrink:0"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6"></path><path d="M12 7.5v.01"></path></svg><span>充值、投注和领奖都需在 789Bingo APP 内完成。<button type="button" class="dl-rlink" data-act="rules" data-dev="D05">活动规则 ›</button></span></div></div>
+      </div>
+    </div>
+
+    <!-- ============ ⑤ 活动规则弹窗 ============ -->
+    <div class="dl-ovl" id="rules" hidden>
+      <div class="dl-rules" role="dialog" aria-label="活动规则">
+        <button type="button" class="x-close" data-act="closeRules" data-dev="D06" aria-label="关闭" title="关闭">×</button>
+        <div class="dl-rules-t">活动规则</div>
+        <ol id="ruleList"></ol>
+        <button type="button" class="dl-okbtn" data-act="closeRules" data-dev="D06">确定</button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" hidden></div>
+  </div>
+
+  <aside class="notes">
+    <h2>H5下载引导</h2>
+    <p class="sub">H5 端只做宣传和下载引导，不显示进度、不提供领取。本需求在 H5 首页新增 ① 底部下载引导、② 右侧活动栏 ₱188 图标，在侧边栏现有入口 App Download 上新增 ③「领 ₱188」标签，新增 ④ 全屏下载宣传页和 ⑤ 活动规则弹窗（带淡色光晕的是本需求新增的控件）。首页、侧边栏、宣传页主视觉是 UI 设计稿切图，视觉效果以 UI 设计稿为准，原型只说明内容、交互和逻辑。</p>
+    <h3>模拟场景</h3>
+    <div class="sim">
+      <button type="button" data-go="home" data-preset="guest"><span class="simtag">状态</span>首页 · 访客</button>
+      <button type="button" data-go="home" data-preset="unclaimed"><span class="simtag">状态</span>首页 · 已登录未领取</button>
+      <button type="button" data-go="home" data-preset="suppressed"><span class="simtag">状态</span>首页 · 今日已勾选不再显示</button>
+      <button type="button" data-go="home" data-preset="claimed"><span class="simtag">状态</span>首页 · 已登录已领取</button>
+      <button type="button" data-go="sheet" data-preset="unclaimedKeep"><span class="simtag">状态</span>底部下载引导</button>
+      <button type="button" data-go="drawer"><span class="simtag">状态</span>侧边栏 App Download</button>
+      <button type="button" data-go="promo"><span class="simtag">状态</span>全屏下载宣传页</button>
+      <button type="button" data-go="rules"><span class="simtag">状态</span>活动规则弹窗</button>
+    </div>
+    <h3>模拟操作</h3>
+    <div class="sim" id="simPanel"></div>
+    <h3>规则批注</h3>
+    <ol>
+<li><b>身份判定</b>：每次进入首页或刷新页面时，由服务端返回登录状态和领取状态，按此显示活动元素；已打开的页面不实时刷新。访客不读取任何账号数据；「已领取」以服务端领取记录为准（本模块任意一期领取过即算）。预算耗尽或活动未进行时，未领取用户也不显示活动元素。<span class="ref">PRD 4.1 元素显示规则 · 3.2 本需求规则（N11、N22）</span></li>
+      <li><b>① 底部下载引导 · 自动弹出</b>：访客每次进入首页都弹出，不显示「今日不再显示」勾选框；已登录未领取用户，当前设备今日没有勾选「今日不再显示」时每次进入首页都弹出，勾选后关闭，当前设备当天不再自动弹出（「当天」按 GMT+8 自然日，次日 00:00 起恢复）；取消勾选后关闭，当天恢复每次自动弹出；已领取用户不弹出。访客登录成功回到首页时，按已登录未领取规则判断是否弹出。从宣传页返回首页时不再自动弹出（本次进入首页已展示过），下次进入首页再按规则判断。<span class="ref">PRD 4.1 元素显示规则 · 4.2 页面与元素</span></li>
+      <li><b>① 底部下载引导 · 内容和交互</b>：底部上拉，不遮罩平台页面，用户可继续浏览和操作；主视觉「下载 APP 领 ₱188」，右上角关闭；不提供 Android APP / iPhone APP 下载按钮（UI 需出去掉下载按钮的引导图，原型用设计稿裁切示意）；点击引导主视觉任意处或「查看详情 ›」进入全屏下载宣传页；说明一句「充值、投注和领奖都需在 789Bingo APP 内完成。」末尾带「活动规则 ›」链接，点击只弹出规则弹窗、不跳宣传页；「今日不再显示」只给登录用户显示，在「查看详情 ›」下方。后台「H5 底部下载引导」为不展示时只是不自动弹出，点右侧图标仍可打开。<span class="ref">PRD 4.2 页面与元素</span></li>
+      <li><b>① 与 PWA 引导的关系</b>：活动进行中且用户未领取时，首页不显示现有 PWA 底部引导栏，由本引导替代；首页登录后 5 秒的 PWA 引导窗当天与本引导只出现一个，优先显示本引导；已领取或活动未进行时恢复现有 PWA 引导。<span class="ref">PRD 4.2 页面与元素</span></li>
+      <li><b>② 右侧活动栏 ₱188 图标</b>：放在首页右侧现有活动栏，访客和已登录未领取用户显示，点击重新打开底部下载引导（勾选框显示当前设备今日的勾选状态）；已领取不显示。<span class="ref">PRD 4.2 页面与元素</span></li>
+      <li><b>③ 侧边栏 App Download</b>：Others 分组现有入口。未领取（含访客）显示「领 ₱188」标签；已领取不显示标签。点击都进入全屏下载宣传页。<span class="ref">PRD 4.2 页面与元素</span></li>
+      <li><b>④ 全屏下载宣传页</b>：自上而下为主视觉与「DOWNLOAD NOW」→ Google Play / App Store → 提示条（同一句说明 +「活动规则 ›」）→ PAGCOR 与责任博彩信息，各区块互不重叠；左上角返回首页；页面不展示规则全文。各下载按钮沿用系统参数中现有的 APP 下载链接；DOWNLOAD NOW 按设备识别，华为及无法打开 Google Play 的安卓机沿用平台现有强制下载规则下载安装包。<span class="ref">PRD 4.2 页面与元素 · 6.6 前台展示</span></li>
+      <li><b>④ 下载按钮判断</b>：是否已安装靠尝试唤起 APP 判断，超时未唤起视为未安装。A 已领取：直接下载，不强制唤起 APP；B 未领取或访客、未安装：跳转下载；C 未领取或访客、已安装：唤起 APP，APP 已登录直接显示领取弹窗，APP 未登录先进登录页，登录后进入领取流程。APP 以服务端状态为准：H5 未刷新但服务端已领取时，唤起后直接进 APP 首页，不弹领取弹窗。原型里「正在下载…」「正在打开 789Bingo APP…」提示是示意（真实环境跳商店或唤起 APP），唤起后跳到「APP领取弹窗」原型对应状态。<span class="ref">PRD 4.3 · 8.6 入口与显示</span></li>
+      <li><b>⑤ 活动规则弹窗</b>：底部下载引导、宣传页、APP 领取弹窗三处「活动规则 ›」打开同一套规则（默认 8 条），「确定」或右上角 × 关闭，等同取消。规则按后台配置动态生成：金额随配置变化；「是否需要 KYC」为无需时隐藏第 2 条并重新编号；第 7 条「账号」固定，句末只列后台勾选的 KYC、手机号、设备维度；原型按默认配置展示。前台不展示奖金提现流水（5 倍、₱940），该流水按平台现行可提现金额规则处理。<span class="ref">PRD 3.5 活动规则文案（C 端）</span></li>
+      <li><b>已领取后</b>：在 APP 领取后，H5 再次进入首页或刷新页面时不弹引导、不显示右侧图标和「领 ₱188」；已打开的页面不实时刷新。<span class="ref">PRD 3.2 本需求规则（N22）· 8.6 入口与显示</span></li>
+    </ol>
+    <h3>评审待确认</h3>
+    <ol>
+      <li><b>判断方式与内置浏览器提示</b>：见 PRD 12. 待确认事项 Q2。<span class="ref">PRD 12. 待确认事项</span></li>
+    </ol>
+    <div class="pager"><span></span><a href="789Bingo APP下载奖励活动-APP领取弹窗.html">下一页：APP领取弹窗 →</a></div>
+  </aside>
+</div>
+</div>
+<script>window.NAV_ROOT = "../../";</script>
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script src="../../assets/proto-en.js"></script>
+<script src="../../assets/proto.js"></script>
+<script>
+(function () {
+  /* 模拟状态两个前台原型页共用（存 sessionStorage）：H5 身份、设备、APP 安装 / 登录、服务端领取状态、进度、拦截类型等 */
+  P.init({ defaults: { h5id: "guest", os: "Android", installed: false, dontShow: false, appLogin: false, kycNeed: true, kyc: false, dep: 0, bet: 0, bal: 0, claimed: false, block: "none", failNext: false, budgetOut: false } });
+  var APP_PAGE = "789Bingo APP下载奖励活动-APP领取弹窗.html";
+  var $ = function (id) { return document.getElementById(id); };
+  var st = { view: "home", sheet: false, rbase: "promo" };
+  function logged() { return P.get("h5id") !== "guest"; }
+  function claimedH5() { return P.get("h5id") === "claimed"; }
+  /* 不显示活动元素：已领取，或预算耗尽（PRD N11） */
+  function hideAct() { return claimedH5() || !!P.get("budgetOut"); }
+  function money(n) { return Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+
+  /* 活动规则（默认配置；「是否需要 KYC」为无需时隐藏第 2 条并重新编号） */
+  var RULES = [
+    "活动期间登录 789Bingo 官方 APP（Android / iPhone）。",
+    "完成 KYC 认证。",
+    "在 APP 内累计充值至少 ₱1,000。",
+    "在 APP 内 Slot 游戏累计有效投注至少 ₱5,000。",
+    "满足全部条件后，在 APP 领奖弹窗领取 ₱188。",
+    "只统计 APP 内的充值和投注，网站、PWA、PC 端的充值和投注不计入。",
+    "每位用户限领 1 次，KYC、手机号或设备相关联的账号视为同一用户。",
+    "本活动最终解释权归 789Bingo 所有。"
+  ];
+  function paintRules() {
+    var ol = $("ruleList"); ol.textContent = ""; var n = 0;
+    RULES.forEach(function (t, i) {
+      if (i === 1 && !P.get("kycNeed")) return;
+      var li = document.createElement("li"), b = document.createElement("b"), s = document.createElement("span");
+      b.textContent = (++n) + "."; s.textContent = t; li.appendChild(b); li.appendChild(s); ol.appendChild(li);
+    });
+  }
+
+  function paint() {
+    var base = st.view === "rules" ? st.rbase : st.view, g = !logged();
+    [].forEach.call(document.querySelectorAll(".dl-guest"), function (e) { e.hidden = !g; });
+    [].forEach.call(document.querySelectorAll(".dl-logged"), function (e) { e.hidden = g; });
+    $("h5Bal").textContent = money(P.get("bal"));
+    $("h5Rail").hidden = hideAct();
+    $("getTag").hidden = hideAct();
+    $("sheet").style.height = (g ? 246 : 272) + "px";
+    $("sheet").hidden = !(st.sheet && base !== "promo");
+    $("drawer").hidden = $("drawerMask").hidden = st.view !== "drawer";
+    $("scrPromo").hidden = base !== "promo";
+    $("rules").hidden = st.view !== "rules";
+    paintRules();
+  }
+
+  function openSheet() { st.sheet = true; $("chk").checked = !!P.get("dontShow"); }
+  /* 关闭底部引导：登录用户按勾选框记录当前设备今日是否不再自动弹出 */
+  function closeSheet() { if (st.sheet && logged()) P.set("dontShow", $("chk").checked); st.sheet = false; }
+
+  /* 状态：home 首页（enter=true 时按弹出规则判断是否自动弹出底部引导）/ sheet 底部引导 / drawer 侧边栏 / promo 全屏下载宣传页 / rules 活动规则弹窗 */
+  function show(view, opt) {
+    opt = opt || {};
+    if (["home", "sheet", "drawer", "promo", "rules"].indexOf(view) < 0) view = "home";
+    if (view === "home") { if (opt.enter) { if (hideAct() || (logged() && P.get("dontShow"))) st.sheet = false; else openSheet(); } }
+    if (view === "sheet") { if (hideAct()) { view = "home"; st.sheet = false; } else openSheet(); }
+    if (view === "rules" && st.view !== "rules") st.rbase = (st.view === "home" && st.sheet) ? "home" : "promo";
+    if (view === "promo") st.sheet = false;
+    if (view === "rules" && st.rbase === "promo") st.sheet = false;
+    st.view = view === "sheet" ? "home" : view;
+    paint();
+    var h = st.view === "home" && st.sheet ? "sheet" : st.view;
+    if (location.hash.slice(1) !== h) history.replaceState(null, "", "#" + h);
+    /* 嵌在「运营需求确认」页时，把当前状态告诉外层，用来同步切换按钮 */
+    if (window.self !== window.top) window.parent.postMessage({ type: "proto-view", view: h }, "*");
+  }
+
+  /* 下载按钮判断（PRD 4.3） */
+  function download(p) {
+    if (p === "auto") p = P.get("os") === "iPhone" ? "iPhone APP" : "Android APP";
+    if (claimedH5()) { P.toast("正在下载 " + p + "…"); return; }
+    if (!P.get("installed")) { P.toast("正在下载 " + p + "…"); P.set("installed", true); buildPanel(); return; }
+    P.toast("正在打开 789Bingo APP…", 1200);
+    P.go(encodeURI(APP_PAGE) + (P.get("claimed") ? "#home" : "#popup"), 1000);
+  }
+
+  var ACT = {
+    login: function () { P.set("h5id", "unclaimed"); buildPanel(); show("home", { enter: true }); },
+    drawer: function () { show("drawer"); },
+    closeDrawer: function () { show("home"); },
+    openPromo: function () { closeSheet(); show("promo"); },
+    rail: function () { show("sheet"); },
+    promo: function () { closeSheet(); show("promo"); },
+    closeSheet: function () { closeSheet(); show("home"); },
+    rules: function () { show("rules"); },
+    closeRules: function () { show(st.rbase); },
+    back: function () { show("home"); },
+    dl: function (el) { download(el.getAttribute("data-p")); }
+  };
+  document.querySelector(".dl-app").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-act]"); if (!b) return;
+    e.preventDefault(); ACT[b.getAttribute("data-act")](b);
+  });
+
+  /* 模拟场景：先按 data-preset 设置身份，再切换状态 */
+  var PRESET = {
+    guest: function () { P.set("h5id", "guest"); },
+    unclaimed: function () { P.set("h5id", "unclaimed"); P.set("dontShow", false); P.set("claimed", false); },
+    suppressed: function () { P.set("h5id", "unclaimed"); P.set("dontShow", true); P.set("claimed", false); },
+    claimed: function () { P.set("h5id", "claimed"); P.set("claimed", true); },
+    unclaimedKeep: function () { if (claimedH5()) P.set("h5id", "unclaimed"); }
+  };
+  document.querySelector(".notes").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-go]"); if (!b) return;
+    e.preventDefault();
+    var p = b.getAttribute("data-preset"); if (p) { PRESET[p](); buildPanel(); }
+    show(b.getAttribute("data-go"), { enter: true });
+  });
+
+  var last = null;
+  $("simPanel").addEventListener("click", function (e) { last = e.target.closest("button,label") || last; }, true);
+  function buildPanel() {
+    P.panel($("simPanel"), [
+      { title: "H5 身份（服务端返回）", items: [{ type: "radio", key: "h5id", tag: "身份", options: [["guest", "访客"], ["unclaimed", "已登录 · 未领取"], ["claimed", "已登录 · 已领取"]], change: function (v) { if (v === "claimed") P.set("claimed", true); show("home", { enter: true }); } }] },
+      { title: "进入首页", items: [
+        { type: "button", label: "重新进入首页（按弹出规则判断）", run: function () { show("home", { enter: true }); } },
+        { type: "button", label: "到第二天（清除当前设备的「今日不再显示」）", run: function () { P.set("dontShow", false); P.note("当前设备今日不再显示已清除，再进入首页会自动弹出", last); } },
+        { type: "check", key: "dontShow", label: "当前设备今日已勾选「今日不再显示」" },
+        { type: "check", key: "budgetOut", label: "预算耗尽（未领取用户隐藏全部活动元素，再次进入首页生效）" }
+      ] },
+      { title: "设备与 APP", items: [
+        { type: "select", key: "os", label: "设备系统（DOWNLOAD NOW 按此识别）", options: [["Android", "Android"], ["iPhone", "iPhone"]] },
+        { type: "check", key: "installed", label: "本机已安装 789Bingo APP（唤起成功）" },
+        { type: "check", key: "appLogin", label: "APP 内已登录" },
+        { type: "check", key: "claimed", label: "服务端：已在 APP 领取（H5 未同步）" }
+      ] },
+      { title: "后台配置", items: [{ type: "check", key: "kycNeed", label: "「是否需要 KYC」= 需要（无需时规则隐藏第 2 条）" }] },
+      { title: "演示值说明", items: [{ type: "note", text: "余额、身份均为虚构演示数据；APP 安装、唤起、跳转商店都是模拟，真实环境由 Deep Link / Universal Link 判断。下载一次后视为已安装，再点下载按钮会唤起 APP。" }] },
+      { items: [{ type: "reset" }] }
+    ]);
+  }
+  buildPanel();
+  window.addEventListener("proto-change", function () { paint(); });
+  window.addEventListener("hashchange", function () { show(location.hash.slice(1) || "home", { enter: true }); });
+  show(location.hash.slice(1) || "home", { enter: true });
+})();
+</script>
+</body>
+</html>

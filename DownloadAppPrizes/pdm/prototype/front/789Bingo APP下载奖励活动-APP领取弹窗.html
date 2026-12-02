@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>789Bingo APP下载奖励活动-APP领取弹窗</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+/* 本页类名统一加 dl- 前缀，避免和模板通用样式重名。画面尺寸按 UI 设计稿 384×946，视觉和动效以 UI 设计稿为准 */
+.dl-app{width:384px;max-width:384px;height:946px;max-height:none;min-height:0;margin:0 auto;background:#fff;color:#1F1535;border-radius:12px}
+.dl-app [hidden]{display:none!important}
+.dl-app button{font-family:inherit}
+.dl-scr{position:absolute;inset:0;overflow:hidden}
+.dl-bg{position:absolute;left:0;top:0;width:384px;height:946px;display:block}
+.dl-hot{position:absolute;border:none;background:transparent;padding:0;cursor:pointer}
+.dl-pill{position:absolute;left:112px;top:9px;width:138px;height:38px;box-sizing:border-box;border-radius:999px;background:#F3F3F6;display:flex;align-items:center;gap:8px;padding:0 6px;z-index:1}
+.dl-pill i{width:24px;height:24px;border-radius:999px;background:#F5B400;border:2px solid #D18A00;box-sizing:border-box}
+.dl-pill b{flex:1;font-weight:800;font-size:16px;color:#1F1535}
+.dl-pill span{width:24px;height:24px;border-radius:6px;background:#6D4BE0;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.dl-pill.dl-glowpill{background:#FFE8A3;border:2px solid #F5B400;z-index:12;animation:dlpill .6s ease-in-out 2.1s 3}
+@keyframes dlpill{0%,100%{transform:scale(1);box-shadow:0 0 0 rgba(255,210,80,0)}50%{transform:scale(1.1);box-shadow:0 0 18px rgba(255,210,80,.9)}}
+.dl-rail{position:absolute;left:300px;top:400px;width:82px;display:flex;flex-direction:column;align-items:center;box-sizing:border-box;background:#FFF3DC;border-left:3px solid #F2B33D;border-right:3px solid #F2B33D;padding-top:4px;z-index:2}
+.dl-rail button{border:none;background:transparent;padding:0;cursor:pointer;border-radius:8px}
+.dl-rail img{width:68px;height:68px;display:block}
+.dl-railhide{width:82px;height:24px;margin-top:6px;background:#F26A1B;color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
+/* 底部活动横幅：层级 弹窗 > 底部导航 > 横幅 > 首页内容 */
+.dl-banner{position:absolute;left:0;top:771px;width:384px;height:128px;pointer-events:none;z-index:2;animation:dlsheet .3s ease-out}
+@keyframes dlsheet{0%{transform:translateY(100%)}100%{transform:translateY(0)}}
+.dl-banner img{position:absolute;left:0;top:0;width:384px;height:128px}
+.dl-banner .dl-shine{position:absolute;left:3px;top:60px;width:338px;height:52px;border-radius:8px;overflow:hidden}
+.dl-banner .dl-shine i{position:absolute;top:0;left:-70px;width:56px;height:100%;background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.26) 50%,rgba(255,255,255,0) 100%);animation:dlshine 8s ease-in-out 1.5s infinite}
+@keyframes dlshine{0%{transform:translateX(0)}16%{transform:translateX(470px)}100%{transform:translateX(470px)}}
+.dl-btxt{position:absolute;left:123px;top:89px;font-size:12.5px;font-weight:800;color:#fff;white-space:nowrap;text-shadow:0 0 2px #3B0764,0 1px 2px #3B0764}
+.dl-banner .dl-hot{pointer-events:auto}
+.dl-nav{position:absolute;pointer-events:none;z-index:3}
+/* 登录页（简化示意） */
+.dl-login{background:#fff;display:flex;flex-direction:column;gap:18px;padding:90px 28px 28px;box-sizing:border-box;z-index:4}
+.dl-logo{font-weight:800;font-size:40px;color:#6D28D9;text-align:center;letter-spacing:1px}
+.dl-login h3{margin:0;font-weight:800;font-size:22px;text-align:center}
+.dl-login label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}
+.dl-login input{height:48px;box-sizing:border-box;border:1px solid #CFC8DD;border-radius:10px;padding:0 14px;font-size:15px;color:#1F1535;background:#fff}
+.dl-login .dl-lbtn{height:52px;border:none;border-radius:14px;background:#6D28D9;color:#fff;font-weight:800;font-size:17px;cursor:pointer}
+.dl-jump{background:#F4F2F8;padding:64px 24px;box-sizing:border-box;z-index:4}
+.dl-jback{position:absolute;left:8px;top:8px;width:44px;height:44px;border:none;border-radius:999px;background:#fff;color:#1F1535;display:flex;align-items:center;justify-content:center;cursor:pointer}
+/* 侧边栏 */
+.dl-mask{position:absolute;inset:0;background:rgba(15,8,32,.55);border:none;padding:0;cursor:pointer;z-index:6}
+.dl-drawer{position:absolute;left:0;top:0;width:325px;height:946px;background:#F4F4F4;z-index:7;animation:dldrawer .25s ease-out}
+@keyframes dldrawer{0%{transform:translateX(-100%)}100%{transform:translateX(0)}}
+.dl-drawer img{position:absolute;left:0;top:0;width:325px;height:945px}
+/* 领取弹窗及结果弹窗 */
+.dl-ovl{position:absolute;inset:0;background:rgba(15,8,32,.72);z-index:8}
+.dl-pop{position:absolute;left:22px;top:150px;width:340px;animation:dlpop .35s ease-out}
+@keyframes dlpop{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
+.dl-pop>.dl-head{position:absolute;left:-5px;top:0;width:349px;height:166px;pointer-events:none}
+.dl-card{position:relative;margin:158px 0 0 5px;width:330px;box-sizing:border-box;background:#FDF3E2;border:3px solid #F1B23F;border-radius:22px;padding:18px 10px 12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 20px 50px rgba(0,0,0,.45);color:#2B0F5C}
+.dl-row{box-sizing:border-box;padding:0 12px;border-radius:14px;background:#FFF9F0;border:1px solid #F3DCC0}
+.dl-row.dl-line{display:flex;align-items:center;justify-content:space-between;height:44px}
+.dl-row.dl-prog{display:flex;flex-direction:column;gap:8px;padding:10px 12px}
+.dl-row .dl-h{display:flex;align-items:center;justify-content:space-between}
+.dl-row .dl-n{font-weight:800;font-size:14px}
+.dl-row .dl-v{font-weight:800;font-size:13px}
+.dl-row .dl-v small{color:#6A5A86;font-size:13px}
+.dl-row .dl-b{display:flex;align-items:center;gap:8px;min-height:30px}
+.dl-bar{flex:1;height:10px;border-radius:999px;background:#E6D9EE;overflow:hidden}
+.dl-bar i{display:block;height:10px;border-radius:999px;background:linear-gradient(90deg,#E73FB2,#FF6B3D,#FFB627)}
+.dl-bar i.dl-full{background:#22A15A}
+.dl-done{flex-shrink:0;height:26px;box-sizing:border-box;padding:0 10px;border-radius:999px;background:#DDF5E3;border:1px solid #A9DDB8;color:#17703A;font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:4px}
+.dl-go{flex-shrink:0;height:30px;padding:0 12px;border:none;border-radius:999px;background:#9D1FC8;color:#fff;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.dl-ptip{display:flex;align-items:flex-start;gap:6px;padding:7px 10px;border-radius:10px;background:#F3EDFF;color:#5B21B6;font-size:12px;font-weight:700;line-height:1.35}
+.dl-ptip svg{flex-shrink:0;margin-top:2px}
+.dl-rlink{display:inline;margin-left:4px;padding:0;border:none;background:transparent;color:#7B22C9;font-size:inherit;font-weight:800;text-decoration:underline;cursor:pointer}
+.dl-reward{display:flex;align-items:center;justify-content:space-between;height:52px;box-sizing:border-box;padding:0 16px;border-radius:14px;background:linear-gradient(180deg,#FFF3CC,#FFD978);border:2px solid #F2B33D}
+.dl-reward span{font-weight:800;font-size:17px}
+.dl-reward b{font-weight:800;font-size:30px;line-height:1;color:#C8160E;text-shadow:0 1px 0 #FFE7A0}
+.dl-cbtn{width:100%;height:48px;border-radius:14px;font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;border:2px solid #B9ADCB;background:#D3C9DE;color:#5A4A74}
+.dl-cbtn.dl-claim{border-color:#F6C04A;background:linear-gradient(180deg,#FF8A1F,#E0441B);color:#fff;cursor:pointer}
+.dl-cbtn.dl-claimed{border-color:#A9DDB8;background:#DDF5E3;color:#17703A}
+.dl-final{text-align:center;font-size:10.5px;line-height:14px;color:#8A7AA6}
+.dl-res{align-items:center;text-align:center;gap:10px;padding:26px 16px 16px}
+.dl-ico{width:76px;height:76px;border-radius:999px;padding:3px;box-sizing:border-box;background:linear-gradient(180deg,#FFE98A,#F2A81C);box-shadow:0 6px 14px rgba(138,44,180,.28)}
+.dl-ico div{width:100%;height:100%;border-radius:999px;background:radial-gradient(circle at 35% 30%,#B158F0 0%,#7A1FC8 55%,#4E0E96 100%);display:flex;align-items:center;justify-content:center;color:#fff}
+.dl-res .dl-t{font-weight:800;font-size:19px;line-height:1.3}
+.dl-res .dl-s{font-size:13px;font-weight:600;color:#6A5A86;line-height:1.4}
+.dl-res .dl-cbtn{margin-top:6px}
+/* 活动规则弹窗 */
+.dl-rules{position:absolute;left:22px;top:170px;width:340px;box-sizing:border-box;padding:18px 16px 16px;border-radius:20px;background:#FDF3E2;border:3px solid #F1B23F;box-shadow:0 20px 50px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:8px;color:#2B0F5C}
+.dl-rules-t{text-align:center;font-size:17px;font-weight:800}
+.dl-rules ol{list-style:none;margin:0;padding:0;max-height:470px;overflow-y:auto;display:flex;flex-direction:column;gap:7px}
+.dl-rules li{display:flex;gap:8px;font-size:12px;line-height:17px;color:#3E3851}
+.dl-rules li b{flex-shrink:0;width:16px;font-weight:800;color:#7B22C9}
+.dl-okbtn{margin-top:4px;height:44px;border:none;border-radius:14px;background:linear-gradient(180deg,#A93BE8,#7B22C9);color:#fff;font-size:16px;font-weight:800;cursor:pointer}
+/* 领取中 / 领取成功动效（正式开发用 UI 提供的透明底切图或 Lottie） */
+.dl-fx{position:absolute;inset:0;z-index:10}
+.dl-fx .dl-dim{position:absolute;inset:0;background:rgba(15,8,32,.82)}
+.dl-halo{position:absolute;border-radius:999px;background:radial-gradient(circle,rgba(255,196,80,.4) 0%,rgba(255,196,80,0) 70%)}
+.dl-lart{position:absolute;left:22px;top:220px;width:340px;height:280px;transform-origin:50% 70%;animation:dlpopin .5s cubic-bezier(.2,1.4,.4,1) both,dlfloat 1.8s ease-in-out .5s infinite alternate}
+@keyframes dlpopin{0%{transform:scale(.45);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes dlfloat{0%{transform:translateY(0)}100%{transform:translateY(-5px)}}
+.dl-lbar{position:absolute;left:39px;top:501px;width:306px;height:26px;box-sizing:border-box;padding:4px;border-radius:999px;background:#2B0058;border:3px solid #A511F2;box-shadow:0 0 10px rgba(165,17,242,.6)}
+.dl-lbar i{display:block;height:12px;border-radius:999px;width:6%;background:linear-gradient(90deg,#8F1DE6,#E93FB6 45%,#FF8E4D 75%,#FFD84A);transition:width .3s ease-out}
+.dl-rays{position:absolute;left:22px;top:130px;width:340px;height:340px;border-radius:999px;background:repeating-conic-gradient(rgba(255,206,84,.22) 0deg 9deg,rgba(255,206,84,0) 9deg 24deg);animation:dlrays 14s linear infinite}
+@keyframes dlrays{to{transform:rotate(360deg)}}
+.dl-sart{position:absolute;left:22px;top:150px;width:340px;height:426px;transform-origin:50% 80%;animation:dlpopin .6s cubic-bezier(.2,1.4,.4,1) both}
+.dl-plus{position:absolute;left:196px;top:52px;padding:4px 10px;border-radius:999px;background:#16A34A;color:#fff;font-weight:800;font-size:13px;z-index:12;animation:dlpop .35s ease-out}
+.dl-coin{position:absolute;left:204px;top:402px;width:36px;height:30px;background-repeat:no-repeat;background-position:center;background-size:contain;opacity:0;filter:drop-shadow(0 0 6px rgba(255,200,60,.9));animation:dlfly 2.2s cubic-bezier(.3,.6,.4,1) forwards}
+@keyframes dlfly{0%{opacity:0;transform:translate(0,0) scale(.2)}8%{opacity:1}35%{opacity:1;transform:translate(var(--mx),var(--my)) scale(var(--s))}75%{opacity:1;transform:translate(-92px,-389px) scale(.45)}100%{opacity:0;transform:translate(-92px,-389px) scale(.4)}}
+.dl-toast{position:absolute;left:52px;top:420px;width:280px;padding:14px 16px;box-sizing:border-box;border-radius:12px;background:rgba(31,21,53,.92);color:#fff;font-size:14px;text-align:center}
+.dl-app .toast{bottom:auto;top:420px;background:rgba(31,21,53,.92);color:#fff;font-size:14px;padding:14px 16px;border-radius:12px;width:280px;box-sizing:border-box;z-index:20}
+@media (prefers-reduced-motion: reduce){.dl-banner,.dl-drawer,.dl-pop,.dl-lart,.dl-sart,.dl-rays,.dl-pill.dl-glowpill,.dl-banner .dl-shine i{animation:none}.dl-coin{display:none}}
+</style>
+</head>
+<body>
+<!-- 前台原型：左边是手机画面，右边是批注。制作时手机画面和批注都用中文；手机画面里的中文和对应英文写在 assets/proto-en.js，发布站点显示英文（批注和模拟不翻译）。
+     首页、侧边栏、弹窗头图、动效主图沿用 UI 设计稿切图；本需求新增的控件加 glow 淡色光晕。 -->
+<div class="with-nav">
+<div class="stage">
+  <div class="app dl-app" role="region" aria-label="手机画面">
+
+    <!-- ============ APP 未登录版首页 ============ -->
+    <div class="dl-scr" id="scrGuest">
+      <img class="dl-bg" src="../../assets/img/b10f49e9ba6c797cc390560a4aa551db.png" alt="" style="left:-6px;width:396px">
+      <button type="button" class="dl-hot" data-act="toLogin" data-dev="D33" aria-label="登录" style="left:130px;top:8px;width:60px;height:34px"></button>
+      <button type="button" class="dl-hot" data-act="toLogin" data-dev="D33" aria-label="注册" style="left:194px;top:8px;width:154px;height:34px"></button>
+      <button type="button" class="dl-hot" data-act="drawer" data-dev="D33" aria-label="打开菜单" style="left:0;top:4px;width:50px;height:48px"></button>
+    </div>
+
+    <!-- ============ APP 已登录首页 ============ -->
+    <div class="dl-scr" id="scrHome" hidden>
+      <img class="dl-bg" src="../../assets/img/3589f16e427ed0beefe0116dea578d67.png" alt="">
+      <div class="dl-pill"><i></i><b id="bal">0.00</b><span>+</span></div>
+      <button type="button" class="dl-hot" data-act="drawer" data-dev="D33" aria-label="打开菜单" style="left:0;top:4px;width:50px;height:48px"></button>
+    </div>
+
+    <!-- ② 右侧活动栏 ₱188 图标（未登录、已登录未领取显示） -->
+    <div class="dl-rail" id="rail">
+      <button type="button" class="glow" data-act="entry" data-dev="D22" aria-label="APP 下载奖励活动"><img src="../../assets/img/bedf36668f42cff5a0641583b0049c00.png" alt="₱188"></button>
+      <div class="dl-railhide">隐藏</div>
+    </div>
+    <!-- ① 底部活动横幅（未登录与已登录同一版，只显示活动规则） -->
+    <div class="dl-banner glow" id="banner">
+      <img src="../../assets/img/2d83d126b2b926cdb8f45b4f26008c9b.png" alt="APP 下载奖励 ₱188">
+      <div class="dl-shine"><i></i></div>
+      <div class="dl-btxt">充值 ₱1,000 · Slot ₱5,000</div>
+      <button type="button" class="dl-hot" data-act="entry" data-dev="D20" aria-label="打开 APP 下载奖励活动" style="left:0;top:58px;width:340px;height:56px"></button>
+      <button type="button" class="dl-hot" data-act="closeBanner" data-dev="D21" aria-label="关闭横幅" title="关闭横幅" style="left:344px;top:40px;width:40px;height:44px"></button>
+    </div>
+    <img class="dl-nav" id="navGuest" src="../../assets/img/a023e5e3fede18cf0664b280571c57ff.png" alt="" style="left:-6px;top:856px;width:396px;height:90px">
+    <img class="dl-nav" id="navHome" src="../../assets/img/4e55897f4808aadda21e8c14ed235b3e.png" alt="" style="left:0;top:866px;width:384px;height:80px" hidden>
+
+    <!-- ============ APP 登录页（沿用现有流程，简化示意） ============ -->
+    <div class="dl-scr dl-login" id="scrLogin" hidden>
+      <div class="dl-logo">789 BINGO</div>
+      <h3>登录</h3>
+      <label>手机号<input data-dev="D33" placeholder="09XXXXXXXXX" inputmode="numeric"></label>
+      <button type="button" class="dl-lbtn" data-act="doLogin" data-dev="D33">登录</button>
+      <div class="ui-reqnote">登录页为简化示意，沿用 APP 现有登录 / 注册流程（本需求不改）；登录成功即记录 APP Login。</div>
+    </div>
+
+    <!-- ============ 跳转到现有页面（KYC 认证 / 钱包充值 / Slot 游戏列表）示意 ============ -->
+    <div class="dl-scr dl-jump" id="scrJump" hidden>
+      <button type="button" class="dl-jback" data-act="jumpBack" data-dev="D33" aria-label="返回" title="返回"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+      <div class="ui-reqnote" id="jumpNote"></div>
+    </div>
+
+    <!-- ============ APP 侧边栏（无 App Download 选项） ============ -->
+    <button type="button" class="dl-mask" id="drawerMask" data-act="closeDrawer" data-dev="D33" aria-label="关闭菜单" hidden></button>
+    <div class="dl-drawer" id="drawer" hidden>
+      <img src="../../assets/img/705696b8b40099c905e95ef2004b1e53.png" alt="">
+      <button type="button" class="dl-hot" data-act="closeDrawer" data-dev="D33" aria-label="关闭菜单" style="left:276px;top:0;width:44px;height:44px"></button>
+    </div>
+
+    <!-- ============ ③ 领取弹窗 ============ -->
+    <div class="dl-ovl" id="popup" hidden>
+      <div class="dl-pop" role="dialog" aria-label="APP 下载奖励活动">
+        <div class="dl-card glow">
+          <div class="dl-row dl-line"><span class="dl-n">APP 登录</span><span class="dl-done" data-dev="D23"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>已完成</span></div>
+          <div class="dl-row dl-line" id="rowKyc"><span class="dl-n">KYC 认证</span><span class="dl-done" id="kycDone" data-dev="D24"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>已完成</span><button type="button" class="dl-go" id="kycGo" data-dev="D24" data-act="jump" data-to="kyc">去认证</button></div>
+          <div class="dl-row dl-prog">
+            <div class="dl-h"><span class="dl-n">APP 充值</span><span class="dl-v"><span id="depTxt">₱0.00</span> <small>/ ₱1,000</small></span></div>
+            <div class="dl-b"><div class="dl-bar"><i id="depBar"></i></div><button type="button" class="dl-go" id="depGo" data-dev="D25" data-act="jump" data-to="deposit">去充值</button><span class="dl-done" id="depDone" data-dev="D25"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>已完成</span></div>
+          </div>
+          <div class="dl-row dl-prog">
+            <div class="dl-h"><span class="dl-n">APP Slot 有效投注</span><span class="dl-v"><span id="betTxt">₱0.00</span> <small>/ ₱5,000</small></span></div>
+            <div class="dl-b"><div class="dl-bar"><i id="betBar"></i></div><button type="button" class="dl-go" id="betGo" data-dev="D26" data-act="jump" data-to="slot">玩 Slot</button><span class="dl-done" id="betDone" data-dev="D26"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>已完成</span></div>
+          </div>
+          <div class="dl-ptip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6"></path><path d="M12 7.5v.01"></path></svg><span>充值、投注和领奖都需在 789Bingo APP 内完成。<button type="button" class="dl-rlink" data-act="rules" data-dev="D05">活动规则 ›</button></span></div>
+          <div class="dl-reward"><span>奖励</span><b>₱188</b></div>
+          <button type="button" class="dl-cbtn" id="cbtn" data-act="claim" data-dev="D27" disabled>进行中</button>
+          <div class="dl-final">本活动最终解释权归 789Bingo 所有。</div>
+        </div>
+        <img class="dl-head" src="../../assets/img/872a0a1f08350849dd39d9010c584110.png" alt="下载 APP 领 ₱188">
+        <button type="button" class="dl-hot" data-act="closePopup" data-dev="D28" aria-label="关闭" title="关闭" style="left:297px;top:3px;width:44px;height:44px"></button>
+      </div>
+    </div>
+
+    <!-- ============ ⑤ 活动规则弹窗 ============ -->
+    <div class="dl-ovl" id="rules" hidden style="z-index:9">
+      <div class="dl-rules" role="dialog" aria-label="活动规则">
+        <button type="button" class="x-close" data-act="closeRules" data-dev="D06" aria-label="关闭" title="关闭">×</button>
+        <div class="dl-rules-t">活动规则</div>
+        <ol id="ruleList"></ol>
+        <button type="button" class="dl-okbtn" data-act="closeRules" data-dev="D06">确定</button>
+      </div>
+    </div>
+
+    <!-- ============ ④ 领取中（Loading，服务端资格校验） ============ -->
+    <div class="dl-fx" id="loading" hidden>
+      <div class="dl-dim"></div>
+      <div class="dl-halo" style="left:32px;top:180px;width:320px;height:320px"></div>
+      <div class="dl-lart"><img src="../../assets/img/16f9b450c4c6c36488ee49360259614f.png" alt="领取中…" style="width:340px;height:280px;display:block"></div>
+      <div class="dl-lbar" data-dev="D29"><i id="lbar"></i></div>
+      <img src="../../assets/img/1e7374f11e4ce7076a2f626bb2592e36.png" alt="奖励正在发放到你的钱包！" style="position:absolute;left:22px;top:528px;width:340px;height:32px">
+    </div>
+
+    <!-- ============ ④ 领取成功（金币飞入余额 +₱188，约 3.5 秒或点击跳过） ============ -->
+    <div class="dl-fx" id="success" hidden>
+      <div class="dl-dim" style="background:rgba(15,8,32,.78)"></div>
+      <div class="dl-rays"></div>
+      <div class="dl-halo" style="left:52px;top:170px;width:280px;height:280px"></div>
+      <div class="dl-sart"><img src="../../assets/img/d518a7d63b1b1881760ffea73f6578f4.png" alt="+₱188 APP 奖励已领取 ₱188 恭喜！奖励已到账。" style="width:340px;height:426px;display:block"></div>
+      <div class="dl-pill dl-glowpill"><i></i><b id="sbal">0.00</b><span>+</span></div>
+      <div class="dl-plus" data-dev="D30">+ ₱188.00</div>
+      <div id="coins"></div>
+      <button type="button" class="dl-hot" data-act="skip" data-dev="D30" aria-label="跳过" style="inset:0;z-index:13"></button>
+    </div>
+
+    <!-- ============ 发奖失败 ============ -->
+    <div class="dl-ovl" id="fail" hidden>
+      <div class="dl-pop" style="top:200px" role="dialog">
+        <div class="dl-card dl-res">
+          <div class="dl-ico"><div><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.8a14 14 0 0 1 6-3.1"></path><path d="M14.5 5.6a14 14 0 0 1 7 3.2"></path><path d="M5.5 12.2a9.5 9.5 0 0 1 3.7-2.2"></path><path d="M15.6 10.3a9.5 9.5 0 0 1 2.9 1.9"></path><path d="M8.8 15.4a4.8 4.8 0 0 1 6.4 0"></path><path d="M12 19.2h.01"></path><path d="M3.5 3.5l17 17" stroke="#FFD24A" stroke-width="2.6"></path></svg></div></div>
+          <div class="dl-t">抱歉，网络异常。</div>
+          <div class="dl-s">奖励仍可领取。<br>请重试。</div>
+          <button type="button" class="dl-cbtn dl-claim" data-act="retry" data-dev="D31">重试</button>
+        </div>
+        <img class="dl-head" src="../../assets/img/872a0a1f08350849dd39d9010c584110.png" alt="下载 APP 领 ₱188">
+        <button type="button" class="dl-hot" data-act="closeFail" data-dev="D31" aria-label="关闭" title="关闭" style="left:297px;top:3px;width:44px;height:44px"></button>
+      </div>
+    </div>
+
+    <!-- ============ 资格拦截 ============ -->
+    <div class="dl-ovl" id="block" hidden>
+      <div class="dl-pop" style="top:200px" role="dialog">
+        <div class="dl-card dl-res">
+          <div class="dl-ico"><div><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 6v8"></path><path d="M12 18.5v.01"></path></svg></div></div>
+          <div class="dl-t" id="blockMsg" data-dev="D32"></div>
+          <button type="button" class="dl-cbtn dl-claim" id="blockBtn" data-act="blockBtn" data-dev="D32"></button>
+        </div>
+        <img class="dl-head" src="../../assets/img/872a0a1f08350849dd39d9010c584110.png" alt="下载 APP 领 ₱188">
+        <button type="button" class="dl-hot" data-act="closeBlock" data-dev="D32" aria-label="关闭" title="关闭" style="left:297px;top:3px;width:44px;height:44px"></button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" hidden></div>
+  </div>
+
+  <aside class="notes">
+    <h2>APP领取弹窗</h2>
+    <p class="sub">进度统计和领取只在 Android APP / iPhone APP 内完成。本需求在 APP 首页新增 ① 底部活动横幅、② 右侧活动栏 ₱188 图标，新增 ③ 领取弹窗、④ 领取动效（Loading / 成功 / 失败 / 拦截）和 ⑤ 活动规则弹窗（带淡色光晕的是本需求新增的控件）。首页、侧边栏、弹窗头图、动效主图是 UI 设计稿切图，视觉和动效以 UI 设计稿为准，原型只说明内容、交互和逻辑。</p>
+    <h3>模拟场景</h3>
+    <div class="sim">
+      <button type="button" data-go="guest"><span class="simtag">状态</span>未登录首页</button>
+      <button type="button" data-go="login"><span class="simtag">状态</span>登录页</button>
+      <button type="button" data-go="home" data-preset="progress"><span class="simtag">状态</span>已登录首页 · 未领取</button>
+      <button type="button" data-go="popup" data-preset="progress"><span class="simtag">状态</span>领取弹窗 · 进行中</button>
+      <button type="button" data-go="popup" data-preset="ready"><span class="simtag">状态</span>领取弹窗 · 可领取</button>
+      <button type="button" data-go="popup" data-preset="claimed"><span class="simtag">状态</span>领取弹窗 · 已领取</button>
+      <button type="button" data-go="rules"><span class="simtag">状态</span>活动规则弹窗</button>
+      <button type="button" data-go="loading" data-preset="ready"><span class="simtag">状态</span>领取中</button>
+      <button type="button" data-go="success" data-preset="ready"><span class="simtag">状态</span>领取成功</button>
+      <button type="button" data-go="fail" data-preset="ready"><span class="simtag">状态</span>发奖失败</button>
+      <button type="button" data-go="block" data-preset="ready"><span class="simtag">状态</span>资格拦截</button>
+      <button type="button" data-go="home" data-preset="claimed"><span class="simtag">状态</span>已领取后首页</button>
+      <button type="button" data-go="drawer"><span class="simtag">状态</span>APP 侧边栏</button>
+    </div>
+    <h3>模拟操作</h3>
+    <div class="sim" id="simPanel"></div>
+    <h3>规则批注</h3>
+    <ol>
+      <li><b>① 底部活动横幅</b>：紧贴底部导航上方，层级为 弹窗 &gt; 底部导航 &gt; 横幅 &gt; 首页内容。未登录与已登录同一版，第二行只显示活动规则「充值 ₱1,000 · Slot ₱5,000」，不显示个人进度（数值随后台配置）。未登录点击进入 APP 现有登录 / 注册流程；已登录未领取点击打开领取弹窗；可关闭，再次进入首页重新显示；已领取不显示。横幅动效以 UI 设计稿为准，系统开启「减少动态效果」时关闭。<span class="ref">PRD 5.1 元素显示规则 · 5.2 首页入口</span></li>
+      <li><b>② 右侧活动栏 ₱188 图标</b>：与 H5 同款。未登录点击进登录；已登录未领取点击打开领取弹窗；已领取不显示。APP 侧边栏不提供 App Download 选项，APP 入口只有横幅和图标。<span class="ref">PRD 5.2 首页入口</span></li>
+      <li><b>③ 领取弹窗 · 进度行</b>：APP 登录：本期活动开启期间以已登录状态打开 APP（含保持登录后再次打开）即「已完成」。KYC 认证：认证通过显示「已完成」，未通过（含审核中、被驳回）显示「去认证」跳转 KYC 认证页，被驳回仍可重新提交；后台「是否需要 KYC」为无需时不显示此行。APP 充值：₱XXX / ₱1,000 + 进度条，未满足显示「去充值」跳转钱包充值页。APP Slot 有效投注：₱XXX / ₱5,000 + 进度条（只统计 Slot），未满足显示「玩 Slot」跳转 Slot 游戏列表。满足后按钮换成「已完成」；进度超过目标值时按目标值显示。<span class="ref">PRD 5.3 领取弹窗</span></li>
+      <li><b>③ 领取弹窗 · 提示和按钮</b>：进度行下方始终显示「充值、投注和领奖都需在 789Bingo APP 内完成。」+「活动规则 ›」；奖励 ₱188；按钮三态：条件未满足「进行中」（不可点）→ 全部满足「领取 ₱188」→ 领取成功「已领取」（不可点）；按钮下方「本活动最终解释权归 789Bingo 所有。」。右上角 × 关闭，关闭后保持未领取，可从横幅或图标再次进入。<span class="ref">PRD 5.3 领取弹窗</span></li>
+      <li><b>统计口径</b>：只累计 APP 端（iPhone APP 与 Android APP 按账号合并）从活动开始时间起的成功充值和 Slot 有效投注；充值以创建充值订单的终端为准（在 APP 内下单、跳转 GCash / Maya / QRPH 支付也计入）。H5、PWA、PC 端，非 Slot 游戏，失败 / 退款 / 撤销 / 拒付的充值，取消 / 退款 / 无效 / 免费 / 异常 / 风控无效投注都不计入。<span class="ref">PRD 3.2 本需求规则（N1、N4、N5）· 8.1 统计口径</span></li>
+      <li><b>数据回滚</b>：未领取时按回滚类型只回退对应一项进度，另一项不变；因此不再满足条件时按钮回到「进行中」。领取后发生回滚：奖金不退回、不扣回，各条件行保持「已完成」和领取时的进度、不再变化，领取状态不变，领取记录标记「已领取（回滚异常）」并推送风控。<span class="ref">PRD 3.2 本需求规则（N18、N19）· 8.2 数据回滚</span></li>
+      <li><b>④ 领取中</b>：点「领取 ₱188」后显示领取中动效（文案「领取中…」「奖励正在发放到你的钱包！」，带真实进度条），服务端依次校验 KYC、防重复、风控、账号状态、活动预算。重复点击或两端同时点击由服务端按账号幂等控制，只发一次，后到的请求直接返回已领取。<span class="ref">PRD 5.4 领取动效与结果 · 8.3 领取与发奖</span></li>
+      <li><b>资格拦截</b>：任一校验不通过显示对应提示，状态保持未领取。KYC 不满足「请先完成 KYC 认证再领取奖励。」按钮「去认证」跳转 KYC 认证；防重复（同账号、KYC、手机号、设备及风控关联账户，跨期有效）「该奖励已被关联账号领取。」；风控、账号状态受限（冻结、停用、禁止投注、临时冻结、处于 Responsible Gaming 自我限制暂停期；只设置限额的不拦截）「暂时无法领取，请联系客服。」；预算耗尽（含剩余不足 ₱188）或活动已手动关闭「抱歉，活动已结束，期待您下次参与。」。除 KYC 外按钮为「确定」，回到领取弹窗。账号状态受限的用户照常显示入口和进度，点领取时才拦截。<span class="ref">PRD 5.4 领取动效与结果 · 3.2 本需求规则（N8、N11）· 8.4 资格与账号</span></li>
+      <li><b>发奖成功</b>：显示领取成功动效（「+₱188」「APP 奖励已领取 ₱188」「恭喜！奖励已到账。」），金币飞入顶部余额，余额递增 ₱188；约 3.5 秒后自动回到弹窗，按钮变为「已领取」，点击任意处可提前跳过。关闭弹窗后隐藏横幅和图标，H5 再次进入首页或刷新页面时隐藏。奖励即时到账、不设有效期、不发站内信和 Push，账变短信按现有规则发送；Overview / Transaction History 记 +₱188.00，Detail 来源显示「APP Download Reward」。弹窗、按钮、成功动效、资金记录里的奖励金额都按后台「奖励金额」显示，₱188 为默认值。领取后新增一笔 5 倍、只限 Slot 的流水稽核记录（₱940），按平台现行可提现金额规则处理，领取前用于达标的投注不计入。<span class="ref">PRD 5.4 领取动效与结果 · 5.5 资金记录与提款提示 · 3.2 本需求规则（N14、N24）</span></li>
+      <li><b>发奖失败</b>：校验通过但发奖失败（多为网络问题）时提示「抱歉，网络异常。」「奖励仍可领取。请重试。」，点「重试」回到弹窗「领取 ₱188」，由用户决定何时再领，资格保留；点右上角 × 关闭不做特殊处理，可从横幅或图标再次进入。发奖超时但实际已到账：重新打开弹窗或点重试时先查询状态，已到账直接显示「已领取」，不重复发放。<span class="ref">PRD 5.4 领取动效与结果 · 8.3 领取与发奖</span></li>
+      <li><b>动效</b>：动效形式和视觉以 UI 设计稿为准，系统开启「减少动态效果」时关闭非必要动效；正式开发由 UI 提供透明底切图或 Lottie。原型里的跳转 KYC 认证页、钱包充值页、Slot 游戏列表只做示意（沿用现有页面）。<span class="ref">PRD 5.4 领取动效与结果</span></li>
+      <li><b>活动状态与预算耗尽</b>：活动到期自然结束时，结束前已打开的领取弹窗在结束后 30 分钟内仍可领取，超过后提示活动已结束；运营手动关闭活动时立即停止领取，已打开的弹窗点领取提示「抱歉，活动已结束，期待您下次参与。」（模拟面板「预算耗尽 / 活动已手动关闭」）。预算耗尽后未领取用户的横幅和右侧图标都不显示，运营调高预算后恢复（模拟面板勾选「预算耗尽」）。未领取就关闭弹窗则没有入口再打开。活动关闭期间的 APP 登录、充值、投注不计入进度。<span class="ref">PRD 3.2 本需求规则（N11、N20）· 8.5 活动状态</span></li>
+    </ol>
+    <h3>评审待确认</h3>
+    <ol>
+      <li><b>APP 来源识别、最低版本和送审版本</b>：见 PRD 12. 待确认事项 Q1、Q3、Q10。<span class="ref">PRD 12. 待确认事项</span></li>
+    </ol>
+    <div class="pager"><a href="789Bingo APP下载奖励活动-H5下载引导.html">← 上一页：H5下载引导</a><a href="../admin/789Bingo APP下载奖励活动-后台APP下载奖励活动.html">下一页：后台APP下载奖励活动 →</a></div>
+  </aside>
+</div>
+</div>
+<script>window.NAV_ROOT = "../../";</script>
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script src="../../assets/proto-en.js"></script>
+<script src="../../assets/proto.js"></script>
+<script>
+(function () {
+  /* 模拟状态与「H5下载引导」页共用（存 sessionStorage） */
+  P.init({ defaults: { h5id: "guest", os: "Android", installed: false, dontShow: false, appLogin: false, kycNeed: true, kyc: false, dep: 0, bet: 0, bal: 0, claimed: false, block: "none", failNext: false, budgetOut: false } });
+  var H5_PAGE = "789Bingo APP下载奖励活动-H5下载引导.html";
+  var IMG = "../../assets/img/";
+  var $ = function (id) { return document.getElementById(id); };
+  var st = { view: "guest", bannerClosed: false, pending: false, jump: "", shown: null, timers: [], iv: 0 };
+  function money(n) { return Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function kycOk() { return !P.get("kycNeed") || P.get("kyc"); }
+  function eligible() { return P.get("appLogin") && kycOk() && P.get("dep") >= 1000 && P.get("bet") >= 5000 && !P.get("claimed"); }
+  function clearTimers() { st.timers.forEach(clearTimeout); st.timers = []; if (st.iv) { clearInterval(st.iv); st.iv = 0; } }
+  function later(fn, ms) { st.timers.push(setTimeout(fn, ms)); }
+
+  var RULES = [
+    "活动期间登录 789Bingo 官方 APP（Android / iPhone）。",
+    "完成 KYC 认证。",
+    "在 APP 内累计充值至少 ₱1,000。",
+    "在 APP 内 Slot 游戏累计有效投注至少 ₱5,000。",
+    "满足全部条件后，在 APP 领奖弹窗领取 ₱188。",
+    "只统计 APP 内的充值和投注，网站、PWA、PC 端的充值和投注不计入。",
+    "每位用户限领 1 次，KYC、手机号或设备相关联的账号视为同一用户。",
+    "本活动最终解释权归 789Bingo 所有。"
+  ];
+  var BLOCK = {
+    kyc: { msg: "请先完成 KYC 认证再领取奖励。", btn: "去认证" },
+    dup: { msg: "该奖励已被关联账号领取。", btn: "确定" },
+    risk: { msg: "暂时无法领取，请联系客服。", btn: "确定" },
+    status: { msg: "暂时无法领取，请联系客服。", btn: "确定" },
+    budget: { msg: "抱歉，活动已结束，期待您下次参与。", btn: "确定" }
+  };
+  var JUMP = {
+    kyc: "此处跳转到平台现有的 KYC 认证页（本需求不改）。认证通过后回到首页，从横幅或图标重新打开领取弹窗即可看到「KYC 认证 · 已完成」。",
+    deposit: "此处跳转到平台现有的钱包充值页（本需求不改）。在 APP 内创建的充值订单成功后计入 APP 充值进度。",
+    slot: "此处跳转到平台现有的 Slot 游戏列表（本需求不改）。APP 内 Slot 有效投注计入进度，其他游戏不计入。"
+  };
+
+  function paintRules() {
+    var ol = $("ruleList"); ol.textContent = ""; var n = 0;
+    RULES.forEach(function (t, i) {
+      if (i === 1 && !P.get("kycNeed")) return;
+      var li = document.createElement("li"), b = document.createElement("b"), s = document.createElement("span");
+      b.textContent = (++n) + "."; s.textContent = t; li.appendChild(b); li.appendChild(s); ol.appendChild(li);
+    });
+  }
+  function paintPopup() {
+    var dep = Math.min(P.get("dep"), 1000), bet = Math.min(P.get("bet"), 5000), claimed = P.get("claimed");
+    $("rowKyc").hidden = !P.get("kycNeed");
+    $("kycDone").hidden = !P.get("kyc"); $("kycGo").hidden = !!P.get("kyc");
+    $("depTxt").textContent = "₱" + money(dep); $("depBar").style.width = (dep / 10) + "%"; $("depBar").className = dep >= 1000 ? "dl-full" : "";
+    $("depDone").hidden = dep < 1000; $("depGo").hidden = dep >= 1000;
+    $("betTxt").textContent = "₱" + money(bet); $("betBar").style.width = (bet / 50) + "%"; $("betBar").className = bet >= 5000 ? "dl-full" : "";
+    $("betDone").hidden = bet < 5000; $("betGo").hidden = bet >= 5000;
+    var b = $("cbtn"), CK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>';
+    if (claimed) { b.className = "dl-cbtn dl-claimed"; b.disabled = true; b.innerHTML = CK + "已领取"; }
+    else if (eligible()) { b.className = "dl-cbtn dl-claim"; b.disabled = false; b.textContent = "领取 ₱188"; }
+    else { b.className = "dl-cbtn"; b.disabled = true; b.textContent = "进行中"; }
+  }
+  function paint() {
+    var v = st.view, login = P.get("appLogin"), claimed = P.get("claimed");
+    var screen = v === "login" ? "login" : v === "jump" ? "jump" : (login ? "home" : "guest");
+    $("scrGuest").hidden = screen !== "guest"; $("scrHome").hidden = screen !== "home";
+    $("scrLogin").hidden = screen !== "login"; $("scrJump").hidden = screen !== "jump";
+    var onHome = screen === "guest" || screen === "home";
+    $("navGuest").hidden = screen !== "guest"; $("navHome").hidden = screen !== "home";
+    var entry = onHome && !P.get("budgetOut") && (screen === "guest" || !claimed);
+    $("rail").hidden = !entry;
+    $("banner").hidden = !entry || st.bannerClosed;
+    $("bal").textContent = money(st.shown == null ? P.get("bal") : st.shown);
+    $("sbal").textContent = money(st.shown == null ? P.get("bal") : st.shown);
+    $("drawer").hidden = $("drawerMask").hidden = v !== "drawer";
+    $("popup").hidden = !(v === "popup" || v === "rules");
+    $("rules").hidden = v !== "rules";
+    ["loading", "success", "fail", "block"].forEach(function (k) { $(k).hidden = v !== k; });
+    $("jumpNote").textContent = JUMP[st.jump] || "";
+    var bk = BLOCK[P.get("block")] || BLOCK.kyc;
+    $("blockMsg").textContent = bk.msg; $("blockBtn").textContent = bk.btn;
+    paintPopup(); paintRules();
+  }
+
+  /* 状态：guest 未登录首页 / login 登录页 / home 已登录首页 / drawer 侧边栏 / popup 领取弹窗 / rules 活动规则 / loading 领取中 / success 领取成功 / fail 发奖失败 / block 资格拦截 / jump 跳转现有页面示意 */
+  var VIEWS = ["guest", "login", "home", "drawer", "popup", "rules", "loading", "success", "fail", "block", "jump"];
+  function show(view, opt) {
+    opt = opt || {};
+    if (VIEWS.indexOf(view) < 0) view = "guest";
+    if (view !== "success") clearTimers();
+    st.shown = null;
+    if (view === "guest") P.set("appLogin", false);
+    if (view === "home" && !P.get("appLogin")) view = "guest";
+    if (["popup", "rules", "loading", "success", "fail", "block"].indexOf(view) >= 0 && !P.get("appLogin")) { st.pending = true; view = "login"; }
+    if (opt.enter) st.bannerClosed = false;
+    st.view = view;
+    if (view === "loading") { $("lbar").style.width = "6%"; later(function () { $("lbar").style.width = "94%"; }, 30); }
+    paint();
+    if (location.hash.slice(1) !== view) history.replaceState(null, "", "#" + view);
+    /* 嵌在「运营需求确认」页时，把当前状态告诉外层，用来同步切换按钮 */
+    if (window.self !== window.top) window.parent.postMessage({ type: "proto-view", view: view }, "*");
+  }
+
+  /* 领取流程：Loading → 服务端校验（拦截 / 发奖失败 / 成功） */
+  function claim() {
+    if (!eligible()) return;
+    show("loading");
+    later(function () {
+      if (P.get("block") !== "none") { show("block"); return; }
+      if (P.get("failNext")) { P.set("failNext", false); buildPanel(); show("fail"); return; }
+      success();
+    }, 1500);
+  }
+  function success() {
+    clearTimers();
+    var from = Number(P.get("bal")) || 0, to = from + 188;
+    P.set("bal", to); P.set("claimed", true);
+    st.view = "success"; st.shown = from;
+    var box = $("coins"); box.textContent = "";
+    var C = ["81e7fec477abd04264f485edffb20c07", "1a89d9337a85f000989f5007821f1c01", "b197fa6f28fef679dcfe344a82660906"];
+    var M = [[69, -202, 1.6], [125, -190, .5], [102, -161, 1.5], [28, -148, .7], [79, -128, 1.6], [61, -89, .6], [107, -54, 2], [62, -39, .8], [-167, -39, 1.1], [77, -10, 1], [-131, 0, 1.8], [-193, 2, 1.2], [120, 3, 1], [-170, 33, 1.1], [116, 39, 1.4]];
+    M.forEach(function (m, i) {
+      var c = document.createElement("div"); c.className = "dl-coin";
+      c.style.backgroundImage = "url(" + IMG + C[i % 3] + ".png)";
+      c.style.setProperty("--mx", m[0] + "px"); c.style.setProperty("--my", m[1] + "px"); c.style.setProperty("--s", m[2]);
+      c.style.animationDelay = (0.15 + i * 0.07) + "s"; box.appendChild(c);
+    });
+    paint();
+    if (location.hash.slice(1) !== "success") history.replaceState(null, "", "#success");
+    if (window.self !== window.top) window.parent.postMessage({ type: "proto-view", view: "success" }, "*");
+    later(function () {
+      var i = 0; st.iv = setInterval(function () {
+        i++; st.shown = from + 188 * i / 30; paint();
+        if (i >= 30) { clearInterval(st.iv); st.iv = 0; st.shown = null; paint(); }
+      }, 30);
+    }, 2100);
+    later(function () { if (st.view === "success") show("popup"); }, 3500);
+  }
+
+  var ACT = {
+    toLogin: function () { st.pending = false; show("login"); },
+    doLogin: function () {
+      P.set("appLogin", true); st.bannerClosed = false;
+      var go = st.pending && !P.get("claimed"); st.pending = false;
+      show(go ? "popup" : "home");
+    },
+    drawer: function () { show("drawer"); },
+    closeDrawer: function () { show(P.get("appLogin") ? "home" : "guest"); },
+    entry: function () { if (P.get("appLogin")) show("popup"); else { st.pending = false; show("login"); } },
+    closeBanner: function () { st.bannerClosed = true; paint(); },
+    closePopup: function () { show("home"); },
+    rules: function () { show("rules"); },
+    closeRules: function () { show("popup"); },
+    claim: function () { claim(); },
+    skip: function () { if (st.view === "success") show("popup"); },
+    retry: function () { show("popup"); },
+    closeFail: function () { show("home"); },
+    closeBlock: function () { show("popup"); },
+    blockBtn: function () { if (P.get("block") === "kyc") { st.jump = "kyc"; show("jump"); } else show("popup"); },
+    jump: function (el) { st.jump = el.getAttribute("data-to"); show("jump"); },
+    jumpBack: function () { show("home"); }
+  };
+  document.querySelector(".dl-app").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-act]"); if (!b || b.disabled) return;
+    e.preventDefault(); ACT[b.getAttribute("data-act")](b);
+  });
+
+  /* 模拟场景预设 */
+  function set(o) { Object.keys(o).forEach(function (k) { P.set(k, o[k]); }); }
+  var PRESET = {
+    progress: function () { set({ appLogin: true, kyc: false, dep: 350, bet: 1250, claimed: false }); },
+    ready: function () { set({ appLogin: true, kyc: true, dep: 1000, bet: 5000, claimed: false }); },
+    claimed: function () { set({ appLogin: true, kyc: true, dep: 1000, bet: 5000, claimed: true }); }
+  };
+  document.querySelector(".notes").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-go]"); if (!b) return;
+    e.preventDefault();
+    var p = b.getAttribute("data-preset"), go = b.getAttribute("data-go");
+    if (p) PRESET[p]();
+    if (go === "block" && P.get("block") === "none") P.set("block", "kyc");
+    if (go === "success") { buildPanel(); success(); return; }
+    buildPanel(); show(go, { enter: true });
+  });
+
+  /* 模拟操作面板 */
+  var last = null;
+  $("simPanel").addEventListener("click", function (e) { last = e.target.closest("button,label") || last; }, true);
+  function needLogin() { if (P.get("appLogin")) return true; P.note("APP 未登录：进度按账号统计，请先在 APP 登录", last); return false; }
+  function add(k, n, msg) { if (!needLogin()) return; P.set(k, Math.max(0, (Number(P.get(k)) || 0) + n)); P.note(msg, last); }
+  function buildPanel() {
+    P.panel($("simPanel"), [
+      { title: "计入活动进度", items: [
+        { type: "button", label: "KYC 认证通过", run: function () { if (!needLogin()) return; P.set("kyc", true); P.note("KYC 认证 → 已完成", last); } },
+        { type: "button", label: "APP 内充值成功 +₱500（余额 +₱500）", run: function () { if (!needLogin()) return; P.set("bal", P.get("bal") + 500); add("dep", 500, P.get("claimed") ? "已领取：充值不再影响本活动" : "计入 APP 充值"); } },
+        { type: "button", label: "APP 内 Slot 有效投注 +₱2,500", run: function () { add("bet", 2500, P.get("claimed") ? "已领取：计入奖金提现流水稽核（₱940，仅 Slot）" : "计入 APP Slot 有效投注"); } },
+        { type: "button", label: "一键全部达标（KYC + ₱1,000 + ₱5,000）", run: function () { if (!needLogin()) return; set({ kyc: true, dep: Math.max(1000, P.get("dep")), bet: Math.max(5000, P.get("bet")) }); P.note("全部条件满足，按钮变为「领取 ₱188」", last); } }
+      ] },
+      { title: "不计入 / 回滚", items: [
+        { type: "button", label: "H5 端充值 +₱500", run: function () { P.set("bal", P.get("bal") + 500); P.note("余额 +₱500，不计入 APP 充值", last); } },
+        { type: "button", label: "H5 端 Slot 投注 +₱2,500", run: function () { P.note("不计入 APP Slot 有效投注", last); } },
+        { type: "button", label: "APP 内 Casino 投注 +₱2,500", run: function () { P.note("本活动只统计 Slot，不计入", last); } },
+        { type: "button", label: "APP 充值退款 −₱500", run: function () {
+          if (!needLogin()) return; var was = eligible();
+          if (!P.get("claimed")) P.set("dep", Math.max(0, P.get("dep") - 500)); P.set("bal", Math.max(0, P.get("bal") - 500));
+          P.note(P.get("claimed") ? "领取后回滚：₱188 不退回，各条件行保持领取时的进度和「已完成」，记录回滚异常并推送风控" : "只回退 APP 充值，Slot 投注不变" + (was && !eligible() ? "；不再满足，按钮回到「进行中」" : ""), last); } },
+        { type: "button", label: "APP 注单回滚 −₱2,500", run: function () {
+          if (!needLogin()) return; var was = eligible();
+          if (!P.get("claimed")) P.set("bet", Math.max(0, P.get("bet") - 2500));
+          P.note(P.get("claimed") ? "领取后回滚：₱188 不退回，各条件行保持领取时的进度和「已完成」，记录回滚异常并推送风控" : "只回退 APP Slot 有效投注，充值不变" + (was && !eligible() ? "；不再满足，按钮回到「进行中」" : ""), last); } }
+      ] },
+      { title: "服务端校验结果（点领取时）", items: [
+        { type: "radio", key: "block", tag: "校验", options: [["none", "通过"], ["kyc", "KYC 不满足"], ["dup", "防重复命中"], ["risk", "风控拦截"], ["status", "账号状态受限"], ["budget", "预算耗尽 / 活动已手动关闭"]] },
+        { type: "check", key: "budgetOut", label: "预算耗尽（未领取用户隐藏横幅和右侧图标）" },
+        { type: "check", key: "failNext", label: "下次发奖失败（网络异常，只生效一次）" }
+      ] },
+      { title: "后台配置", items: [{ type: "check", key: "kycNeed", label: "「是否需要 KYC」= 需要（无需时隐藏 KYC 行和规则第 2 条）" }] },
+      { title: "进入 / 切换", items: [
+        { type: "button", label: "再次进入首页（关闭的横幅重新显示）", run: function () { show("home", { enter: true }); } },
+        { type: "button", label: "APP 退出登录", run: function () { show("guest", { enter: true }); } },
+        { type: "button", label: "切到 H5 端（H5下载引导页）", run: function () { P.go(encodeURI(H5_PAGE) + "#home"); } }
+      ] },
+      { title: "演示值说明", items: [{ type: "note", text: "余额、充值、投注金额均为虚构演示数据；默认配置：充值 ₱1,000、Slot 有效投注 ₱5,000、奖励 ₱188，以后台配置为准。跳转 KYC / 充值 / Slot 页只做示意。" }] },
+      { items: [{ type: "reset" }] }
+    ]);
+  }
+  buildPanel();
+  window.addEventListener("proto-change", function (e) { if (e.detail && e.detail.key === "*") return; paint(); });
+  window.addEventListener("hashchange", function () { show(location.hash.slice(1) || "guest", { enter: true }); });
+  var h = location.hash.slice(1);
+  if (h === "success") { PRESET.ready(); success(); } else show(h || (P.get("appLogin") ? "home" : "guest"), { enter: true });
+})();
+</script>
+</body>
+</html>

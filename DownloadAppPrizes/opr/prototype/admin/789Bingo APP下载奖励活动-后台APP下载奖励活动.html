@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>789Bingo APP下载奖励活动-后台APP下载奖励活动</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+.bo-tabs span{cursor:pointer}.bo-tabs span:hover{color:#409EFF}
+/* 本页自用类名一律带 adr- 前缀 */
+.adr-subs{display:flex;gap:0;border-bottom:1px solid #E4E7ED;margin:0 0 6px}
+.adr-subs button{all:unset;cursor:pointer;padding:8px 16px;font-size:13px;color:#303133;border-bottom:2px solid transparent;display:inline-flex;align-items:center;gap:4px}
+.adr-subs button[aria-selected="true"]{color:#409EFF;border-bottom-color:#409EFF}
+.adr-subs button:focus-visible{outline:2px solid #409EFF;outline-offset:-2px}
+.adr-err{display:inline-grid;place-items:center;width:14px;height:14px;border-radius:50%;background:#F56C6C;color:#fff;font-size:10px;font-style:normal;font-weight:700}
+.adr-lock{display:flex;gap:8px;align-items:flex-start;background:#FDF6EC;border:1px solid #FAECD8;color:#E6A23C;border-radius:4px;padding:8px 12px;margin:8px 0;font-size:12.5px}
+.adr-lock b{flex:none;display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#E6A23C;color:#fff;font-size:11px}
+.adr-sw{all:unset;cursor:pointer;position:relative;width:40px;height:20px;border-radius:10px;background:#DCDFE6;transition:background .2s;flex:none}
+.adr-sw::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s}
+.adr-sw[aria-checked="true"]{background:#409EFF}
+.adr-sw[aria-checked="true"]::after{left:22px}
+.adr-sw:disabled{opacity:.5;cursor:not-allowed}
+.adr-sw:focus-visible{outline:2px solid #409EFF;outline-offset:2px}
+.adr-swt{color:#606266;min-width:42px}
+.adr-r{display:inline-flex;align-items:center;gap:4px;margin-right:14px;color:#606266;cursor:pointer}
+.adr-r input{margin:0;accent-color:#409EFF}
+.adr-r.dis{color:#C0C4CC;cursor:not-allowed}
+.adr-later{font-size:11px;color:#909399;background:#F4F4F5;border:1px solid #E9E9EB;border-radius:3px;padding:0 5px;line-height:18px}
+.adr-unit{color:#909399}
+.bo-inp.bad{border-color:#F56C6C}
+.bo-inp:disabled{background:#F5F7FA;color:#A8ABB2;cursor:not-allowed}
+.adr-ro{color:#303133}
+.adr-tv{color:#409EFF}
+.adr-imgs{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.adr-img{border:1px solid #EBEEF5;border-radius:4px;background:#FAFAFA;padding:6px;display:grid;gap:4px;justify-items:center}
+.adr-img img{display:block;max-width:100%;object-fit:contain}
+.adr-img .adr-cap{font-size:11px;color:#909399}
+.adr-bn{position:relative;width:360px}
+.adr-bn img{width:360px}
+.adr-bn span{position:absolute;left:30%;right:8%;bottom:19%;text-align:center;font-size:11px;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.adr-foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px;padding-top:12px;border-top:1px solid #EBEEF5}
+.adr-foot small{color:#909399;font-size:12px}
+.adr-sum{display:flex;flex-wrap:wrap;gap:8px 24px;background:#F4F8FD;border:1px solid #D9ECFF;border-radius:4px;padding:10px 14px;margin-bottom:10px;font-size:13px;color:#606266}
+.adr-sum b{color:#303133}
+.adr-dlg{width:min(620px,94vw);position:relative}
+.adr-dlg table td:first-child{width:130px;background:#FAFAFA;color:#555;font-weight:700}
+.adr-dlg td{white-space:normal}
+.adr-ferr{color:#F56C6C;font-size:12px;width:100%}
+.bo-filter .bo-inp{height:30px}
+.adr-perm{font-size:12px;color:#909399}
+</style>
+</head>
+<body>
+<div class="with-nav">
+<div class="adm-stage">
+  <div class="bo">
+    <div class="bo-top1"><span>当前时间：2026/10/03 05:13:15 -04:00</span><span class="sp">简体中文</span><span>运营账号A ▾</span></div>
+    <div class="bo-top2"><span>在线人数<b class="bo-n r">12</b></span><span>当日注册<b class="bo-n g">8</b></span><span>当日充值成功<b class="bo-n g">15</b></span><span>提款<b class="bo-n g">0</b></span><span>风控审核<b class="bo-n r">1</b></span><span>预算告警<b class="bo-n g" id="alertN">0</b></span></div>
+    <div class="bo-body">
+      <nav class="bo-menu" aria-label="后台菜单">
+        <div class="mt">菜单 ≡</div>
+        <div class="g">用户管理</div><div class="g">财务管理</div><div class="g">数据报表</div><div class="g">日志管理</div><div class="g">活动配置</div>
+        <div class="g open">活动中心</div>
+        <div class="i">老用户充值转盘</div><div class="i">绑定手机号码活动</div><div class="i">KYC认证送彩金活动</div><div class="i">登录送彩金活动</div><div class="i">充值活动</div><div class="i">每日首充活动</div><div class="i">新用户转盘活动</div><div class="i">邀请好友活动</div><div class="i">签到活动</div>
+        <div class="i on glow">APP下载奖励活动</div>
+        <div class="g">系统管理</div>
+      </nav>
+      <div class="bo-main">
+        <div class="bo-crumb" id="crumb">位置 › 活动中心 › <b>APP下载奖励活动</b></div>
+        <div class="bo-tabs" role="tablist">
+          <span role="tab" tabindex="0" id="tabCfg" data-dev="D50" data-go="cfg-basic">活动配置</span>
+          <span role="tab" tabindex="0" id="tabRec" data-dev="D50" data-go="rec">领取记录</span>
+        </div>
+
+        <!-- ============ Tab 1 · 活动配置 ============ -->
+        <section id="vCfg" class="bo-content" hidden>
+          <div class="adr-subs" role="tablist" aria-label="活动配置子标签">
+            <button type="button" role="tab" data-dev="D51" data-sub="basic">基本信息<i class="adr-err" hidden>!</i></button>
+            <button type="button" role="tab" data-dev="D51" data-sub="cond">参与条件<i class="adr-err" hidden>!</i></button>
+            <button type="button" role="tab" data-dev="D51" data-sub="reward">奖励配置<i class="adr-err" hidden>!</i></button>
+            <button type="button" role="tab" data-dev="D51" data-sub="show">前台展示<i class="adr-err" hidden>!</i></button>
+          </div>
+          <div class="adr-lock" id="lockBar" role="status" hidden><b>!</b><span>活动进行中，仅可修改活动状态和活动总预算；如需修改其他配置，请先关闭活动。（示意）</span></div>
+          <p class="adr-perm" id="permBar" hidden>当前账号只有查看权限，不能修改配置。</p>
+
+          <!-- 基本信息 -->
+          <div data-pane="basic">
+            <div class="frow"><span class="fl ui-nw">活动状态<i class="qm" tabindex="0" data-h="on">?</i></span>
+              <div class="fctl"><button type="button" class="adr-sw" id="swOn" data-dev="D52" role="switch" aria-checked="false" aria-label="活动状态" data-keep></button><span class="adr-swt" id="swOnT">关闭</span></div></div>
+            <div class="frow"><span class="fl ui-nw"><span class="req">*</span>活动时间<i class="qm" tabindex="0" data-h="time">?</i></span>
+              <div class="fctl"><input class="bo-inp" type="date" id="dStart" data-dev="D53" aria-label="开始日期" style="width:150px"><span>至</span><input class="bo-inp" type="date" id="dEnd" data-dev="D53" aria-label="结束日期" style="width:150px"><span class="adr-unit">GMT+8</span>
+                <div class="adr-ferr" data-err="time" hidden></div></div></div>
+            <div class="frow"><span class="fl ui-nw">领取方式<i class="qm" tabindex="0" data-h="claim">?</i></span>
+              <div class="fctl"><label class="adr-r" data-dev="D54"><input type="radio" name="claimMode" checked>用户手动领取</label><label class="adr-r dis" data-dev="D54"><input type="radio" name="claimMode" disabled data-fixed>用户自动领取</label><span class="adr-later">后续版本开放</span></div></div>
+            <div class="frow"><span class="fl ui-nw">发放方式<i class="qm" tabindex="0" data-h="pay">?</i></span>
+              <div class="fctl"><label class="adr-r" data-dev="D54"><input type="radio" name="payMode" checked>系统自动发放</label><label class="adr-r dis" data-dev="D54"><input type="radio" name="payMode" disabled data-fixed>人员审核发放</label><span class="adr-later">后续版本开放</span></div></div>
+            <div class="frow"><label for="purpose" class="ui-nw">活动目的<i class="qm" tabindex="0" data-h="purpose">?</i></label>
+              <div class="fctl"><select class="bo-inp" id="purpose" data-dev="D55" style="width:150px"><option>拉新</option><option>留存</option><option>激活</option><option>转化</option><option>复充</option><option>召回</option><option>裂变</option><option>品牌</option></select></div></div>
+            <p class="ui-reqnote" style="margin-left:160px">活动目的的选项与【活动配置 › 活动目的管理】一致：现网只有留存、拉新，其余 6 项需在活动目的管理中新增；本期来不及时只保留留存、拉新。</p>
+          </div>
+
+          <!-- 参与条件 -->
+          <div data-pane="cond" hidden>
+            <div class="fsec">参与限制</div>
+            <div class="frow"><span class="fl ui-nw">是否需要 KYC<i class="qm" tabindex="0" data-h="kyc">?</i></span>
+              <div class="fctl"><label class="adr-r" data-dev="D56"><input type="radio" name="kyc" id="kycY" value="1">需要</label><label class="adr-r" data-dev="D56"><input type="radio" name="kyc" id="kycN" value="0">无需</label></div></div>
+            <div class="fsec">领取限制</div>
+            <div class="frow"><label for="dep" class="ui-nw"><span class="req">*</span>APP 充值要求<i class="qm" tabindex="0" data-h="dep">?</i></label>
+              <div class="fctl"><span class="adr-unit">APP 内累计充值 ≥</span><input class="bo-inp" id="dep" data-dev="D57" style="width:130px" inputmode="decimal"><span class="adr-unit">₱</span>
+                <div class="adr-ferr" data-err="dep" hidden></div></div></div>
+            <div class="frow"><label for="bet" class="ui-nw"><span class="req">*</span>有效投注要求<i class="qm" tabindex="0" data-h="bet">?</i></label>
+              <div class="fctl"><span class="adr-unit">APP 内累计 Slot 有效投注 ≥</span><input class="bo-inp" id="bet" data-dev="D57" style="width:130px" inputmode="decimal"><span class="adr-unit">₱</span>
+                <div class="adr-ferr" data-err="bet" hidden></div></div></div>
+            <div class="frow"><span class="fl ui-nw">防重复领取<i class="qm" tabindex="0" data-h="dup">?</i></span>
+              <div class="fctl"><label class="adr-r" data-dev="D58"><input type="checkbox" id="dupAcc" checked data-fixed>账号（固定）</label><label class="adr-r" data-dev="D58"><input type="checkbox" id="dupKyc">KYC</label><label class="adr-r" data-dev="D58"><input type="checkbox" id="dupPhone">手机号</label><label class="adr-r" data-dev="D58"><input type="checkbox" id="dupDev">设备</label>
+                <div class="adr-ferr" data-err="dup" hidden></div></div></div>
+            <p class="ui-reqnote" style="margin-left:160px">参与条件不提供「参与会员」「领取端」配置：领取端固定为 Android APP / iPhone APP；有效投注只统计 Slot，不提供游戏类别勾选。</p>
+          </div>
+
+          <!-- 奖励配置 -->
+          <div data-pane="reward" hidden>
+            <div class="frow"><label for="budget" class="ui-nw">活动总预算<i class="qm" tabindex="0" data-h="budget">?</i></label>
+              <div class="fctl"><input class="bo-inp" id="budget" data-dev="D59" style="width:150px" inputmode="decimal" data-keep><span class="adr-unit">₱</span><label class="adr-r" data-dev="D59"><input type="checkbox" id="noLimit" data-keep>不限预算</label>
+                <div class="adr-ferr" data-err="budget" hidden></div></div></div>
+            <div class="frow"><label for="amt" class="ui-nw"><span class="req">*</span>奖励金额<i class="qm" tabindex="0" data-h="amt">?</i></label>
+              <div class="fctl"><input class="bo-inp" id="amt" data-dev="D60" style="width:130px" inputmode="decimal"><span class="adr-unit">₱</span>
+                <div class="adr-ferr" data-err="amt" hidden></div></div></div>
+            <div class="frow"><label for="mul" class="ui-nw"><span class="req">*</span>奖金提现流水限制<i class="qm" tabindex="0" data-h="mul">?</i></label>
+              <div class="fctl"><span class="adr-unit">奖金 ×</span><input class="bo-inp" id="mul" data-dev="D61" style="width:80px" inputmode="numeric"><span class="adr-unit">倍 =</span><b class="adr-tv" id="turnover">₱940.00</b><span class="adr-unit">（仅限 Slot）</span>
+                <div class="adr-ferr" data-err="mul" hidden></div></div></div>
+            <div class="frow"><span class="fl ui-nw">领取次数<i class="qm" tabindex="0" data-h="times">?</i></span>
+              <div class="fctl"><span class="adr-ro">每位用户在本模块终身 1 次（跨期有效）</span></div></div>
+            <p class="ui-reqnote" style="margin-left:160px">原型按本期已发放 ₱2,820 演示（页面不显示该数值）：剩余预算低于活动总预算的 10% 时顶部「预算告警」+1（例如设为 ₱3,000 并保存）；活动关闭时预算低于 ₱2,820 保存失败。</p>
+          </div>
+
+          <!-- 前台展示 -->
+          <div data-pane="show" hidden>
+            <div class="frow"><span class="fl ui-nw">H5 底部下载引导<i class="qm" tabindex="0" data-h="sheet">?</i></span>
+              <div class="fctl"><button type="button" class="adr-sw" id="swSheet" data-dev="D62" role="switch" aria-checked="true" aria-label="H5 底部下载引导"></button><span class="adr-swt" id="swSheetT">展示</span></div></div>
+            <div class="frow" style="align-items:start"><span class="fl ui-nw">底部下载引导图<i class="qm" tabindex="0" data-h="imgSheet">?</i></span>
+              <div class="fctl"><div class="adr-img"><img src="../../assets/img/869175184c616ba54a0d1a615400f941.png" alt="底部下载引导图" style="width:360px" data-img="sheet"><span class="adr-cap">示例为前台实际展示效果，说明区由前端渲染</span></div><button type="button" class="bo-btn" data-dev="D63" data-up="sheet">上传</button></div></div>
+            <div class="frow" style="align-items:start"><span class="fl ui-nw">右侧活动栏图标<i class="qm" tabindex="0" data-h="imgIcon">?</i></span>
+              <div class="fctl"><div class="adr-img"><img src="../../assets/img/bedf36668f42cff5a0641583b0049c00.png" alt="右侧活动栏图标" style="width:72px" data-img="icon"></div><button type="button" class="bo-btn" data-dev="D63" data-up="icon">上传</button></div></div>
+            <div class="frow" style="align-items:start"><span class="fl ui-nw">APP 底部活动横幅<i class="qm" tabindex="0" data-h="imgBanner">?</i></span>
+              <div class="fctl"><div class="adr-img"><div class="adr-bn"><img src="../../assets/img/2d83d126b2b926cdb8f45b4f26008c9b.png" alt="APP 底部活动横幅" data-img="banner"><span id="bnLine">Deposit ₱1,000 · Slot ₱5,000</span></div><span class="adr-cap">第二行文字由前端按领取限制显示</span></div><button type="button" class="bo-btn" data-dev="D63" data-up="banner">上传</button></div></div>
+            <div class="frow" style="align-items:start"><span class="fl ui-nw">全屏下载宣传页<i class="qm" tabindex="0" data-h="imgPage">?</i></span>
+              <div class="fctl"><div class="adr-img"><img src="../../assets/img/3f7fe52f5035094d534919eaa482ffb4.png" alt="全屏下载宣传页" style="width:160px" data-img="page"></div><button type="button" class="bo-btn" data-dev="D63" data-up="page">上传</button></div></div>
+            <p class="ui-reqnote" style="margin-left:160px">上传文件的格式和大小限制由 UI 设计师和前端确定。下载地址不在后台配置，由技术按各下载按钮分别设置下载渠道。</p>
+            <input type="file" id="upFile" data-dev="D63" accept="image/*" hidden>
+          </div>
+
+          <div class="adr-foot" id="cfgFoot">
+            <button class="bo-btn q" type="button" id="btnSave" data-dev="D64">保存配置</button>
+            <button class="bo-btn" type="button" id="btnReset" data-dev="D64">重置配置</button>
+            <small>统一保存四个子标签页的全部配置 · 最近修改：<span id="lastMod">运营账号A · 2026-10-02 22:10:05</span></small>
+          </div>
+        </section>
+
+        <!-- ============ Tab 2 · 领取记录 ============ -->
+        <section id="vRec" hidden>
+          <div class="bo-filter">
+            <select class="bo-inp" id="fKey" data-dev="D65" aria-label="查询字段" style="width:90px"><option>账号</option><option>会员ID</option></select><input class="bo-inp" id="fQ" data-dev="D65" aria-label="查询值" placeholder="请输入" style="width:150px">
+            <span class="ui-nw"><span class="req" style="color:#F56C6C">*</span>日期<i class="qm" tabindex="0" data-h="fDate">?</i></span>
+            <select class="bo-inp" id="fDType" data-dev="D65" aria-label="日期类型" style="width:120px"><option>APP 登录时间</option><option>领取时间</option></select><input class="bo-inp" type="date" id="fD1" data-dev="D65" aria-label="开始日期" style="width:140px"><span>至</span><input class="bo-inp" type="date" id="fD2" data-dev="D65" aria-label="结束日期" style="width:140px"><span class="adr-unit">GMT+8</span>
+            <label>达标状态 <select class="bo-inp" id="fEl" data-dev="D65"><option>全部</option><option>已达标</option><option>未达标</option></select></label>
+            <label>领取状态 <select class="bo-inp" id="fCs" data-dev="D65"><option>全部</option><option>未领取</option><option>已领取</option><option>已领取（回滚异常）</option></select></label>
+            <label>领取端 <select class="bo-inp" id="fCp" data-dev="D65"><option>全部</option><option>Android APP</option><option>iPhone APP</option></select></label>
+            <label class="adr-r" style="margin:0" data-dev="D65"><input type="checkbox" id="fTest" checked>过滤测试用户</label>
+            <button class="bo-btn q" type="button" id="btnSearch" data-dev="D65">搜索</button>
+            <button class="bo-btn" type="button" id="btnClear" data-dev="D65">重置</button>
+            <button class="bo-btn" type="button" id="btnExport" data-dev="D67">导出</button>
+            <div class="adr-ferr" id="fErr" hidden></div>
+          </div>
+          <div class="bo-content">
+            <div class="adr-sum" id="sum" data-dev="D66"></div>
+            <table>
+              <thead><tr><th>会员ID</th><th>会员账号</th><th><span class="ui-nw">APP 登录状态<i class="qm" tabindex="0" data-h="cLs">?</i></span></th><th><span class="ui-nw">APP 登录时间<i class="qm" tabindex="0" data-h="cLt">?</i></span></th><th><span class="ui-nw">APP 累计充值<i class="qm" tabindex="0" data-h="cDep">?</i></span></th><th><span class="ui-nw">APP Slot 有效投注<i class="qm" tabindex="0" data-h="cBet">?</i></span></th><th><span class="ui-nw">达标状态<i class="qm" tabindex="0" data-h="cEl">?</i></span></th><th>奖励金额</th><th><span class="ui-nw">领取状态<i class="qm" tabindex="0" data-h="cCs">?</i></span></th><th>领取时间</th><th><span class="ui-nw">领取端<i class="qm" tabindex="0" data-h="cCp">?</i></span></th><th>操作</th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+            <div class="bo-page" id="pager" data-dev="D69" role="navigation" aria-label="分页">
+              <span>共 <b id="pgTotal">0</b> 条</span>
+              <label>每页 <select id="pgSize" aria-label="每页条数"><option>10</option><option selected>20</option><option>50</option><option>100</option></select> 条</label>
+              <button type="button" id="pgPrev" aria-label="上一页">‹</button>
+              <span id="pgNums"></span>
+              <button type="button" id="pgNext" aria-label="下一页">›</button>
+              <label>前往 <input id="pgGo" inputmode="numeric" aria-label="前往页码" value="1"> 页</label>
+            </div>
+            <p style="font-size:12px;color:#909399;margin:10px 0 0">示例数据均为虚构。</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes adm-notes">
+    <h2>后台APP下载奖励活动</h2>
+    <p class="sub">活动中心 › APP下载奖励活动（本需求新增栏目，菜单项带淡色光晕）。单实例活动，在页面内直接编辑并保存；两个 Tab：活动配置、领取记录。</p>
+    <h3>模拟场景</h3>
+    <div class="sim">
+      <button type="button" data-go="cfg-basic"><span class="simtag">活动配置</span>基本信息</button>
+      <button type="button" data-go="cfg-cond"><span class="simtag">活动配置</span>参与条件</button>
+      <button type="button" data-go="cfg-reward"><span class="simtag">活动配置</span>奖励配置</button>
+      <button type="button" data-go="cfg-show"><span class="simtag">活动配置</span>前台展示</button>
+      <button type="button" id="scLock"><span class="simtag">活动配置</span>活动已开启（配置锁定）</button>
+      <button type="button" id="scErr"><span class="simtag">活动配置</span>保存校验不通过</button>
+      <button type="button" data-go="rec"><span class="simtag">领取记录</span>多页列表</button>
+      <button type="button" id="scEmpty"><span class="simtag">领取记录</span>空列表</button>
+      <button type="button" id="scDetail"><span class="simtag">领取记录</span>详情（回滚异常）</button>
+    </div>
+    <h3>模拟操作</h3>
+    <div class="sim" id="simPanel"></div>
+    <h3>规则批注</h3>
+    <ol>
+<li><b>子标签与保存</b>：四个子标签切换不丢失已填内容；底部「保存配置」一次保存全部，「重置配置」恢复为当前生效配置。保存成功写入【日志管理 › 操作日志】（操作人、时间、修改前后值）。活动状态开关改动后点「保存配置」才生效。<span class="ref">PRD 6.2 活动配置 › 通用规则</span></li>
+      <li><b>保存校验</b>：活动时间必填且结束日期不早于开始日期；开启时结束日期早于当天，提示「活动时间已结束，请修改活动时间」，开始日期晚于当天可保存（原型按当天 2026-10-03 演示）；APP 充值要求、有效投注要求、奖励金额必填，大于 0、最多两位小数；奖金提现流水限制为正整数；活动总预算必填，填金额时大于 0、最多两位小数；防重复领取「账号」固定勾选，KYC、手机号、设备至少勾选一项。不通过时提示出错字段，跳到第一个出错的子标签，并在出错子标签名称旁显示红色「!」。<span class="ref">PRD 6.2 活动配置 › 通用规则 · 6.4 参与条件</span></li>
+      <li><b>编辑锁定</b>：活动状态默认关闭。开启后，除活动状态开关和活动总预算外，全部配置项禁用，顶部显示锁定提示；需修改时先关闭活动状态并保存。<span class="ref">PRD 6.2 活动配置 › 通用规则</span></li>
+      <li><b>活动总预算</b>：填金额或勾选「不限预算」（二选一）。勾选后金额框显示「∞」且不可编辑；取消勾选恢复上一期预算金额（首期为空）。开启状态下只能增加：低于已保存的预算时保存失败；已保存为不限预算时不能改回具体金额。关闭状态下不能低于本期已发放金额（原型按 ₱2,820 演示）。<span class="ref">PRD 6.5 活动配置 › 奖励配置</span></li>
+      <li><b>预算告警与耗尽</b>：剩余预算低于活动总预算的 10% 时，顶部「预算告警」+1，提醒追加预算（原型把预算设为 ₱3,000 并保存即可看到）；剩余不足一份奖励金额时视为预算耗尽，前台对未领取用户隐藏活动入口。<span class="ref">PRD 6.5 活动配置 › 奖励配置 · 3.2 本需求规则（N11）</span></li>
+      <li><b>领取方式 / 发放方式</b>：单选，本期只开放用户手动领取、系统自动发放；其余选项不可选，标「后续版本开放」。<span class="ref">PRD 6.3 活动配置 › 基本信息</span></li>
+      <li><b>只针对 Slot</b>：有效投注要求和奖金提现流水限制只统计 APP 端 Slot 有效投注；领取前用于达标的投注不计入流水，流水从领取成功后开始累计，按平台现行可提现金额规则处理。流水金额 = 奖励金额 × 倍数，实时显示。<span class="ref">PRD 6.5 活动配置 › 奖励配置 · 3.2 本需求规则（N14）</span></li>
+      <li><b>APP 底部活动横幅</b>：底图不含第二行文字，第二行「Deposit ₱… · Slot ₱…」由前端按领取限制显示；原型里改 APP 充值要求或有效投注要求后，示例同步变化。<span class="ref">PRD 6.6 活动配置 › 前台展示</span></li>
+      <li><b>领取记录筛选</b>：日期必填，默认按会员本期首次 APP 登录时间筛选，选「领取时间」时只筛已领取会员（GMT+8），最长 31 天；默认勾选过滤测试用户；搜索后回到第 1 页；列表默认按 APP 登录时间倒序，相同时按会员ID倒序。导出任务在【数据报表 › 报表下载】获取，导出写入操作日志。<span class="ref">PRD 6.7 领取记录 · 6.8 列表分页</span></li>
+      <li><b>汇总区</b>：APP 已登录人数、已达标人数、已领取人数、已发放金额按当前筛选条件全量汇总（不只当前页）；「预算剩余（本期）」为本期整体值，不随筛选变化；已领取（回滚异常）计入已领取人数和已发放金额。<span class="ref">PRD 6.7 领取记录</span></li>
+      <li><b>记录范围</b>：只记录活动状态为开启期间产生的数据；关闭期间的登录、充值、投注不记录、不计入进度（到期结束后 30 分钟内已打开的领取弹窗领取成功的除外）。<span class="ref">PRD 6.7 领取记录</span></li>
+      <li><b>权限</b>：活动配置的查看、编辑，领取记录的查看、导出分别设权限；只有查看权限时配置项只读，不显示保存和重置；没有导出权限时不显示导出按钮。原型用「模拟操作 › 权限」演示。<span class="ref">PRD 6.11 权限与日志</span></li>
+    </ol>
+    <h3>评审待确认</h3>
+    <ol>
+      <li><b>账变码</b>：见 PRD 12. 待确认事项 Q5；详情里的账变类型暂按「活动奖励」显示。<span class="ref">PRD 12. 待确认事项</span></li>
+    </ol>
+    <div class="pager" id="flowPager"></div>
+  </aside>
+</div>
+</div>
+<div class="bo-mask" id="dlgMask" hidden>
+  <div class="bo-dlg adr-dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+    <h4 id="dlgT">领取详情</h4>
+    <table id="dlgTbl"></table>
+    <div class="row2"><button class="bo-btn" type="button" id="dlgClose" data-dev="D68" data-cancel>关闭</button></div>
+  </div>
+</div>
+<script>window.NAV_ROOT = "../../";</script>
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script src="../../assets/proto.js"></script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function qa(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
+
+  /* 「?」帮助文字（精炼版，与后台操作手册字段说明一致） */
+  var HELP = {
+    on: "开启后前台在活动时间内展示活动；关闭后前台立即隐藏全部活动元素，用户已打开的领取弹窗仍可领取。开启期间除活动总预算外不能改其他配置。默认关闭。",
+    time: "按日期设置：开始日期 00:00:00 至结束日期 23:59:59（GMT+8）。结束日期不能早于开始日期；开启时结束日期不能早于当天。活动开始前的充值和投注不计入进度。",
+    claim: "用户在 APP 领取弹窗点击领取。本期只开放「用户手动领取」。",
+    pay: "资格校验通过后奖金自动到账。本期只开放「系统自动发放」。",
+    purpose: "活动费用报表按所选目的归类。默认留存。",
+    kyc: "需要：未完成 KYC 认证的用户不能领取，领取弹窗显示 KYC 认证项；无需：不显示该项。默认需要。",
+    dep: "活动期间 APP 内累计成功充值达到该金额（₱）才可领取；H5 充值不计入。必填，大于 0。",
+    bet: "活动期间 APP 内累计 Slot 有效投注达到该金额（₱）才可领取；其他游戏和 H5 投注不计入。必填，大于 0。",
+    dup: "「账号」固定勾选、不可取消；KYC、手机号、设备至少勾选一项。任一勾选维度已有领取记录即不能再领，跨期有效；风控关联账户同样拦截。默认全部勾选。",
+    budget: "本活动可发放的奖金总额（₱），或勾选「不限预算」。剩余不足一份奖励金额时视为预算耗尽，前台隐藏活动入口。活动开启时只能增加；活动关闭时不能低于本期已发放金额。",
+    amt: "每位用户可领取的奖金（₱）。必填，大于 0，最多两位小数。",
+    mul: "提款前需用 Slot 有效投注完成「奖励金额 × 倍数」的流水，从领取成功后开始累计。必填，正整数。",
+    times: "每位用户终身只能领取 1 次；任意一期领取后，后续各期都不能参加。",
+    sheet: "展示：H5 首页自动弹出底部下载引导；已领取的用户不展示。",
+    imgSheet: "底图不含下载按钮，需为「View Details」按钮和登录用户的「今日不再显示」勾选框留位置。",
+    imgIcon: "H5 与 APP 共用。",
+    imgBanner: "上传不含第二行文字的底图，第二行门槛文字按领取限制自动显示。",
+    imgPage: "点击底部下载引导或侧边栏 App Download 进入。",
+    fDate: "必填，默认按会员本期首次 APP 登录时间筛选，选「领取时间」时按领取时间；最长 31 天（GMT+8）。",
+    cLs: "活动开启期间是否在 APP 登录过。",
+    cLt: "本期活动开启期间首次记录 APP 登录的时间（含保持登录后再次打开 APP）。",
+    cDep: "活动开启期间 APP 内累计成功充值，iPhone 与 Android 合计。",
+    cBet: "活动开启期间 APP 内累计 Slot 有效投注，iPhone 与 Android 合计。",
+    cEl: "APP 充值和 Slot 有效投注都达到领取限制为已达标。",
+    cCs: "已领取（回滚异常）：领取后发生充值或投注回滚，奖金不退回，已交风控处理。",
+    cCp: "领取时使用的 APP：Android APP 或 iPhone APP。",
+    sLogin: "活动开启期间在 APP 登录过的人数。",
+    sEl: "已达标的人数。",
+    sClaim: "领取成功的人数，含已领取（回滚异常）。",
+    sPaid: "领取成功的奖金合计，含已领取（回滚异常）。",
+    sLeft: "活动总预算减已发放金额；不限预算时显示「不限」。"
+  };
+  function helpIcons(root) { qa("[data-h]", root).forEach(function (q) { if (HELP[q.dataset.h]) { q.setAttribute("data-tip", HELP[q.dataset.h]); q.setAttribute("role", "button"); q.setAttribute("aria-label", "查看说明"); } }); }
+  helpIcons();
+
+  /* ---------- 模拟状态：已保存（当前生效）配置、权限 ---------- */
+  var USED = 2820;   /* 演示用本期已发放金额，页面不显示 */
+  var TODAY = "2026-10-03";   /* 演示用当天（GMT+8） */
+  var DEF_CFG = { on: false, start: "2026-10-01", end: "2026-12-31", purpose: "留存", kyc: true, dep: "1000.00", bet: "5000.00", dup: [true, true, true, true], budget: "500000.00", noLimit: false, amt: "188.00", mul: "5", sheet: true };
+  var PREV_BUDGET = "500000.00";   /* 上一期预算金额 */
+  P.init({ defaults: { cfg: DEF_CFG, perm: "all", lastMod: "运营账号A · 2026-10-02 22:10:05" } });
+  function saved() { return JSON.parse(JSON.stringify(P.get("cfg"))); }
+
+  var money = function (n) { return "₱" + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  var isMoney = function (v) { return /^\d+(\.\d{1,2})?$/.test(String(v).trim()) && parseFloat(v) > 0; };
+  function msg(text, kind) { var m = document.createElement("div"); m.className = "bo-msg " + (kind || "ok"); m.textContent = text; m.setAttribute("role", "status"); document.body.appendChild(m); setTimeout(function () { m.remove(); }, 2400); }
+
+  /* ---------- 活动配置：表单读写 ---------- */
+  var DUP = ["dupAcc", "dupKyc", "dupPhone", "dupDev"];
+  function fill(c) {
+    setSw("swOn", c.on, "开启", "关闭"); $("dStart").value = c.start; $("dEnd").value = c.end; $("purpose").value = c.purpose;
+    $("kycY").checked = !!c.kyc; $("kycN").checked = !c.kyc; $("dep").value = c.dep; $("bet").value = c.bet;
+    DUP.forEach(function (id, i) { $(id).checked = !!c.dup[i]; });
+    $("noLimit").checked = !!c.noLimit; budgetVal = c.budget; $("amt").value = c.amt; $("mul").value = c.mul; setSw("swSheet", c.sheet, "展示", "不展示");
+    clearErr(); paintBudget(); paintLock(); paintCalc();
+  }
+  function read() {
+    return { on: sw("swOn"), start: $("dStart").value, end: $("dEnd").value, purpose: $("purpose").value, kyc: $("kycY").checked, dep: $("dep").value.trim(), bet: $("bet").value.trim(),
+      dup: DUP.map(function (id) { return $(id).checked; }), budget: $("noLimit").checked ? budgetVal : $("budget").value.trim(), noLimit: $("noLimit").checked, amt: $("amt").value.trim(), mul: $("mul").value.trim(), sheet: sw("swSheet") };
+  }
+  function sw(id) { return $(id).getAttribute("aria-checked") === "true"; }
+  function setSw(id, v, a, b) { $(id).setAttribute("aria-checked", String(!!v)); $(id + "T").textContent = v ? a : b; }
+
+  var budgetVal = "500000.00";
+  function paintBudget() {
+    var nl = $("noLimit").checked, inp = $("budget");
+    inp.value = nl ? "∞" : budgetVal; inp.disabled = nl || perm() === "view"; inp.style.textAlign = nl ? "center" : "";
+  }
+  $("budget").addEventListener("input", function () { if (!$("noLimit").checked) budgetVal = this.value; });
+  $("noLimit").addEventListener("change", function () {
+    var s = saved();
+    if (!this.checked && sw("swOn") && s.on && s.noLimit) { this.checked = true; msg("活动进行中，已设为不限预算，不能改为具体金额。（示意）", "err"); return; }
+    if (!this.checked) budgetVal = (sw("swOn") && s.on && !s.noLimit) ? s.budget : PREV_BUDGET;
+    paintBudget();
+  });
+  function paintCalc() {
+    var a = parseFloat($("amt").value), m = $("mul").value.trim();
+    $("turnover").textContent = (isMoney($("amt").value) && /^[1-9]\d*$/.test(m)) ? money(a * parseInt(m, 10)) : "-";
+    var f = function (v) { return isMoney(v) ? "₱" + Number(v).toLocaleString("en-US", { maximumFractionDigits: 2 }) : "₱-"; };
+    $("bnLine").textContent = "Deposit " + f($("dep").value) + " · Slot " + f($("bet").value);
+  }
+  ["amt", "mul", "dep", "bet"].forEach(function (id) { $(id).addEventListener("input", paintCalc); });
+
+  function perm() { return P.get("perm"); }
+  function paintLock() {
+    var on = sw("swOn"), view = perm() === "view";
+    $("lockBar").hidden = !on || view; $("permBar").hidden = !view;
+    qa("#vCfg input, #vCfg select, #vCfg .adr-sw, #vCfg [data-up]").forEach(function (el) {
+      if (el.hasAttribute("data-fixed")) { el.disabled = true; return; }
+      if (el.id === "upFile") return;
+      el.disabled = view || (on && !el.hasAttribute("data-keep"));
+    });
+    paintBudget();
+    $("cfgFoot").hidden = view;
+  }
+  $("swOn").onclick = function () { setSw("swOn", !sw("swOn"), "开启", "关闭"); paintLock(); };
+  $("swSheet").onclick = function () { setSw("swSheet", !sw("swSheet"), "展示", "不展示"); };
+
+  /* 上传：选择本地图片后替换示例图（原型演示，不上传到任何地方） */
+  var upKey = null;
+  qa("[data-up]").forEach(function (b) { b.onclick = function () { upKey = b.dataset.up; $("upFile").value = ""; $("upFile").click(); }; });
+  $("upFile").onchange = function () { var f = this.files && this.files[0]; if (!f || !upKey) return; document.querySelector('[data-img="' + upKey + '"]').src = URL.createObjectURL(f); };
+
+  /* 子标签 */
+  var SUBS = { basic: "基本信息", cond: "参与条件", reward: "奖励配置", show: "前台展示" };
+  function showSub(k) {
+    qa("[data-pane]").forEach(function (p) { p.hidden = p.dataset.pane !== k; });
+    qa(".adr-subs button").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.sub === k)); b.tabIndex = b.dataset.sub === k ? 0 : -1; });
+  }
+  qa(".adr-subs button").forEach(function (b) { b.onclick = function () { go("cfg-" + b.dataset.sub); }; });
+
+  /* 校验 */
+  var GRP = { time: "basic", dep: "cond", bet: "cond", dup: "cond", budget: "reward", amt: "reward", mul: "reward" };
+  var FIELD = { time: ["dStart", "dEnd"], dep: ["dep"], bet: ["bet"], dup: [], budget: ["budget"], amt: ["amt"], mul: ["mul"] };
+  function clearErr() {
+    qa("[data-err]").forEach(function (e) { e.hidden = true; e.textContent = ""; });
+    qa("#vCfg .bo-inp.bad").forEach(function (e) { e.classList.remove("bad"); });
+    qa(".adr-subs .adr-err").forEach(function (e) { e.hidden = true; });
+  }
+  function validate(c, s) {
+    var e = {};
+    if (!c.start || !c.end) e.time = "请选择活动开始日期和结束日期";
+    else if (c.end < c.start) e.time = "结束日期不能早于开始日期";
+    else if (c.on && c.end < TODAY) e.time = "活动时间已结束，请修改活动时间。（示意）";
+    if (!c.dup[1] && !c.dup[2] && !c.dup[3]) e.dup = "请至少勾选一项 KYC、手机号或设备。（示意）";
+    if (!c.dep) e.dep = "请输入 APP 充值要求"; else if (!isMoney(c.dep)) e.dep = "请输入大于 0 的金额，最多两位小数";
+    if (!c.bet) e.bet = "请输入有效投注要求"; else if (!isMoney(c.bet)) e.bet = "请输入大于 0 的金额，最多两位小数";
+    if (!c.amt) e.amt = "请输入奖励金额"; else if (!isMoney(c.amt)) e.amt = "请输入大于 0 的金额，最多两位小数";
+    if (!c.mul) e.mul = "请输入奖金提现流水限制"; else if (!/^[1-9]\d*$/.test(c.mul)) e.mul = "请输入正整数";
+    if (!c.noLimit) {
+      if (!isMoney(c.budget)) e.budget = "请输入大于 0 的金额，最多两位小数，或勾选不限预算";
+      else if (!c.on && parseFloat(c.budget) < USED) e.budget = "活动总预算不能低于本期已发放金额 " + money(USED);
+      else if (c.on && s.on && !s.noLimit && parseFloat(c.budget) < parseFloat(s.budget)) e.budget = "活动进行中，活动总预算只能增加，不能低于当前已保存的预算。（示意）";
+      else if (c.on && s.on && s.noLimit) e.budget = "活动进行中，已设为不限预算，不能改为具体金额。（示意）";
+    }
+    return e;
+  }
+  $("btnSave").onclick = function () {
+    var c = read(), s = saved(), e = validate(c, s), keys = Object.keys(e);
+    clearErr();
+    if (keys.length) {
+      var bad = [];
+      keys.forEach(function (k) {
+        var box = document.querySelector('[data-err="' + k + '"]'); box.textContent = e[k]; box.hidden = false;
+        FIELD[k].forEach(function (id) { $(id).classList.add("bad"); });
+        if (bad.indexOf(GRP[k]) < 0) bad.push(GRP[k]);
+      });
+      var order = ["basic", "cond", "reward", "show"]; bad.sort(function (a, b) { return order.indexOf(a) - order.indexOf(b); });
+      bad.forEach(function (g) { document.querySelector('.adr-subs [data-sub="' + g + '"] .adr-err').hidden = false; });
+      go("cfg-" + bad[0]);
+      msg("保存失败：请检查「" + bad.map(function (g) { return SUBS[g]; }).join("、") + "」中标红的字段", "err");
+      return;
+    }
+    if (c.noLimit) c.budget = budgetVal;
+    P.set("cfg", c);
+    var t = "运营账号A · 2026-10-03 05:13:15"; P.set("lastMod", t); $("lastMod").textContent = t;
+    paintAlert(); paintLock();
+    msg(c.on ? "保存成功：活动进行中，除活动总预算（只能增加）外其余配置已锁定" : "保存成功");
+  };
+  $("btnReset").onclick = function () { fill(saved()); msg("已重置为当前生效配置"); };
+
+  /* 预算告警：剩余预算低于活动总预算的 10% 时 +1（PRD 6.5） */
+  function paintAlert() {
+    var s = saved(), n = (!s.noLimit && (parseFloat(s.budget) - USED) < parseFloat(s.budget) * 0.1) ? 1 : 0;
+    $("alertN").textContent = n; $("alertN").className = "bo-n " + (n ? "r" : "g");
+  }
+
+  /* ---------- 领取记录 ---------- */
+  var ROWS = (function () {
+    var out = [], devA = ["Android · 设备指纹 8f3a…", "Android · 设备指纹 2b9e…", "Android · 设备指纹 51c0…"], devI = ["iPhone · 设备指纹 c71d…", "iPhone · 设备指纹 9e42…"];
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    for (var i = 0; i < 28; i++) {
+      var day = 1 + (i % 3), h = (i * 7) % 24, mi = (i * 13) % 60;
+      var claimed = i < 15, eligible = i < 18, rb = i === 4, test = i === 27;
+      var cp = claimed || test ? (i % 3 === 1 ? "iPhone APP" : "Android APP") : "-";
+      var r = {
+        uid: String(10023400 + i * 37), acct: "player" + (1001 + i),
+        ls: "已完成", lt: "2026-10-" + pad(day) + " " + pad(h) + ":" + pad(mi) + ":10",
+        dep: eligible || test ? 1000 + (i % 4) * 150 : 100 + i * 30, bet: eligible || test ? 5000 + (i % 5) * 210.5 : 600 + i * 120,
+        el: eligible || test ? "已达标" : "未达标", amt: 188, cs: test || claimed ? (rb ? "已领取（回滚异常）" : "已领取") : "未领取",
+        ct: claimed || test ? "2026-10-" + pad(day) + " " + pad((h + 2) % 24) + ":" + pad((mi + 9) % 60) + ":45" : "-",
+        cp: cp, test: test, order: claimed || test ? "A0155557893418216" + (2400 + i) : "-",
+        dev: claimed || test ? (test ? "测试设备" : (cp === "iPhone APP" ? devI[i % 2] : devA[i % 3])) : "-", block: []
+      };
+      if (rb) { r.dep = 500; r.block.push(["2026-10-02 15:40:12", "回滚异常", "充值退款 ₱500.00，数据回滚；奖金不退回，已记录异常并交风控处理"]); }
+      if (i === 7) r.block.push(["2026-10-02 02:28:40", "发奖失败", "网络异常，发奖失败；用户再次领取后成功"]);
+      if (i === 16) r.block.push(["2026-10-02 19:02:11", "资格拦截", "命中防重复领取（设备）"]);
+      out.push(r);
+    }
+    return out;
+  })();
+  var DEF_F = { key: "账号", q: "", dt: "APP 登录时间", d1: "2026-10-01", d2: "2026-10-03", el: "全部", cs: "全部", cp: "全部", test: true };
+  var applied = JSON.parse(JSON.stringify(DEF_F));
+  var PG = { size: 20, page: 1 };
+  function fillFilter(f) { $("fKey").value = f.key; $("fQ").value = f.q; $("fDType").value = f.dt || "APP 登录时间"; $("fD1").value = f.d1; $("fD2").value = f.d2; $("fEl").value = f.el; $("fCs").value = f.cs; $("fCp").value = f.cp; $("fTest").checked = f.test; }
+  function readFilter() { return { key: $("fKey").value, q: $("fQ").value.trim(), dt: $("fDType").value, d1: $("fD1").value, d2: $("fD2").value, el: $("fEl").value, cs: $("fCs").value, cp: $("fCp").value, test: $("fTest").checked }; }
+  function checkDate(f) {
+    if (!f.d1 || !f.d2) return "请选择日期";
+    if (f.d2 < f.d1) return "结束日期不能早于开始日期";
+    if ((Date.parse(f.d2) - Date.parse(f.d1)) / 864e5 + 1 > 31) return "查询日期最长 31 天";
+    return "";
+  }
+  function filtered() {
+    var a = applied;
+    return ROWS.filter(function (r) {
+      var byClaim = a.dt === "领取时间";
+      if (byClaim && r.cs.indexOf("已领取") !== 0) return false;
+      var d = (byClaim ? r.ct : r.lt).slice(0, 10);
+      if (d < a.d1 || d > a.d2) return false;
+      if (a.q && (a.key === "账号" ? r.acct !== a.q : r.uid !== a.q)) return false;
+      if (a.el !== "全部" && r.el !== a.el) return false;
+      if (a.cs !== "全部" && r.cs !== a.cs) return false;
+      if (a.cp !== "全部" && r.cp !== a.cp) return false;
+      if (a.test && r.test) return false;
+      return true;
+    });
+  }
+  function td(t) { var c = document.createElement("td"); c.textContent = t; return c; }
+  function drawRec() {
+    var list = filtered(), n = Math.max(1, Math.ceil(list.length / PG.size));
+    PG.page = Math.min(Math.max(1, PG.page), n);
+    var claimed = list.filter(function (r) { return r.cs.indexOf("已领取") === 0; }), s = saved();
+    var paidAll = ROWS.filter(function (r) { return r.cs.indexOf("已领取") === 0 && !r.test; }).length * 188;
+    var items = [["APP 已登录人数", "sLogin", list.filter(function (r) { return r.ls === "已完成"; }).length], ["已达标人数", "sEl", list.filter(function (r) { return r.el === "已达标"; }).length],
+      ["已领取人数", "sClaim", claimed.length], ["已发放金额", "sPaid", money(claimed.length * 188)], ["预算剩余（本期）", "sLeft", s.noLimit ? "不限" : money(Math.max(0, parseFloat(s.budget) - paidAll))]];
+    $("sum").innerHTML = "";
+    items.forEach(function (it) { var sp = document.createElement("span"); sp.className = "ui-nw"; sp.innerHTML = it[0] + '<i class="qm" tabindex="0" data-h="' + it[1] + '">?</i>：<b></b>'; sp.querySelector("b").textContent = it[2]; $("sum").appendChild(sp); });
+    helpIcons($("sum"));
+    var tb = $("rows"); tb.innerHTML = "";
+    if (!list.length) { var tr0 = document.createElement("tr"), c0 = td("暂无数据"); c0.colSpan = 12; c0.style.textAlign = "center"; c0.style.color = "#909399"; tr0.appendChild(c0); tb.appendChild(tr0); }
+    list.slice((PG.page - 1) * PG.size, PG.page * PG.size).forEach(function (r) {
+      var tr = document.createElement("tr");
+      [r.uid, r.acct, r.ls, r.lt, money(r.dep), money(r.bet), r.el, money(r.amt), r.cs, r.ct, r.cp].forEach(function (v, k) { var c = td(v); if (k === 8 && v.indexOf("回滚") > 0) c.style.color = "#E6A23C"; tr.appendChild(c); });
+      var op = document.createElement("td"), b = document.createElement("button"); b.type = "button"; b.className = "bo-btn link"; b.setAttribute("data-dev", "D68"); b.textContent = "详情"; b.onclick = function () { openDetail(r); };
+      op.appendChild(b); tr.appendChild(op); tb.appendChild(tr);
+    });
+    /* 分页条 */
+    $("pgTotal").textContent = list.length;
+    var box = $("pgNums"); box.textContent = "";
+    for (var i = 1; i <= n; i++) {
+      if (n > 7 && i > 2 && i < n - 1 && Math.abs(i - PG.page) > 1) { if (!box.lastChild || box.lastChild.textContent !== "…") box.appendChild(document.createTextNode("…")); continue; }
+      var pb = document.createElement("button"); pb.type = "button"; pb.textContent = i; if (i === PG.page) pb.setAttribute("aria-current", "page");
+      pb.onclick = (function (k) { return function () { PG.page = k; drawRec(); }; })(i); box.appendChild(pb);
+    }
+    $("pgPrev").disabled = PG.page <= 1; $("pgNext").disabled = PG.page >= n; $("pgGo").value = PG.page;
+  }
+  $("pgPrev").onclick = function () { PG.page--; drawRec(); };
+  $("pgNext").onclick = function () { PG.page++; drawRec(); };
+  $("pgSize").onchange = function () { PG.size = +this.value; PG.page = 1; drawRec(); };
+  $("pgGo").onkeydown = function (e) { if (e.key === "Enter") { var v = parseInt(this.value, 10); PG.page = isNaN(v) ? PG.page : v; drawRec(); } };
+  function fErr(t) { $("fErr").textContent = t; $("fErr").hidden = !t; [$("fD1"), $("fD2")].forEach(function (x) { x.classList.toggle("bad", !!t); }); }
+  $("btnSearch").onclick = function () { var f = readFilter(), e = checkDate(f); fErr(e); if (e) { msg(e, "err"); return; } applied = f; PG.page = 1; drawRec(); };
+  $("btnClear").onclick = function () { fillFilter(DEF_F); fErr(""); applied = JSON.parse(JSON.stringify(DEF_F)); PG.page = 1; drawRec(); };
+  $("btnExport").onclick = function () { var f = readFilter(), e = checkDate(f); fErr(e); if (e) { msg(e, "err"); return; } msg("已提交导出任务，请到【数据报表 › 报表下载】获取"); };
+
+  /* 详情弹窗 */
+  function openDetail(r) {
+    var ok = r.cs.indexOf("已领取") === 0, m = parseInt(saved().mul, 10) || 5;
+    $("dlgT").textContent = "领取详情 · 会员ID " + r.uid;
+    var rows = [["账变单号", r.order], ["账变类型", ok ? "活动奖励" : "-"], ["奖金提现流水限制", ok ? money(r.amt * m) + "（" + m + " 倍，仅限 Slot，按可提现金额规则稽核）" : "-"],
+      ["资金记录", ok ? "单号 " + r.order + "，活动奖励 +" + money(r.amt) + "，" + r.ct + "，账变后余额 " + money(r.amt + 1000) + "（示例）" : "-"], ["拦截与发奖失败记录", null], ["领取设备", r.dev]];
+    var t = $("dlgTbl"); t.innerHTML = "";
+    rows.forEach(function (x) {
+      var tr = document.createElement("tr"); tr.appendChild(td(x[0]));
+      var c = document.createElement("td");
+      if (x[1] === null) {
+        if (!r.block.length) c.textContent = "暂无数据";
+        else r.block.forEach(function (b) { var d = document.createElement("div"); d.textContent = b[0] + " · " + b[1] + " · " + b[2]; c.appendChild(d); });
+        var cnt = document.createElement("div"); cnt.style.cssText = "color:#909399;font-size:12px;margin-top:4px"; cnt.textContent = "共 " + r.block.length + " 条"; c.appendChild(cnt);
+      } else c.textContent = x[1];
+      tr.appendChild(c); t.appendChild(tr);
+    });
+    $("dlgMask").hidden = false; $("dlgClose").focus();
+  }
+  function closeDlg() { $("dlgMask").hidden = true; }
+  $("dlgClose").onclick = closeDlg;
+  $("dlgMask").addEventListener("click", function (e) { if (e.target === this || e.target.closest(".x-close")) closeDlg(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("dlgMask").hidden) closeDlg(); });
+
+  function paintPerm() { paintLock(); $("btnExport").hidden = perm() === "noexp" || perm() === "view"; }
+
+  /* ---------- 视图切换：cfg-basic / cfg-cond / cfg-reward / cfg-show / rec ---------- */
+  var FLOW = [["cfg-basic", "活动配置 · 基本信息"], ["cfg-cond", "活动配置 · 参与条件"], ["cfg-reward", "活动配置 · 奖励配置"], ["cfg-show", "活动配置 · 前台展示"], ["rec", "领取记录"]];
+  function go(view) {
+    if (!FLOW.some(function (x) { return x[0] === view; })) view = "cfg-basic";
+    var isRec = view === "rec";
+    $("vCfg").hidden = isRec; $("vRec").hidden = !isRec;
+    $("tabCfg").className = isRec ? "" : "on"; $("tabRec").className = isRec ? "on" : "";
+    $("tabCfg").setAttribute("aria-selected", String(!isRec)); $("tabRec").setAttribute("aria-selected", String(isRec));
+    if (!isRec) showSub(view.slice(4));
+    $("crumb").innerHTML = "位置 › 活动中心 › APP下载奖励活动 › <b>" + (isRec ? "领取记录" : "活动配置") + "</b>";
+    if (location.hash.slice(1) !== view) history.replaceState(null, "", "#" + view);
+    if (window.self !== window.top) window.parent.postMessage({ type: "proto-view", view: view }, "*");
+    var i = FLOW.map(function (x) { return x[0]; }).indexOf(view), pg = $("flowPager");
+    pg.innerHTML = (i > 0 ? '<a href="#' + FLOW[i - 1][0] + '" data-go="' + FLOW[i - 1][0] + '">← 上一页：' + FLOW[i - 1][1] + "</a>" : "<span></span>") +
+      (i < FLOW.length - 1 ? '<a href="#' + FLOW[i + 1][0] + '" data-go="' + FLOW[i + 1][0] + '">下一页：' + FLOW[i + 1][1] + " →</a>" : "<span></span>");
+  }
+  window.addEventListener("hashchange", function () { go(location.hash.slice(1)); });
+  document.addEventListener("click", function (e) { var b = e.target.closest("[data-go]"); if (b) { e.preventDefault(); go(b.dataset.go); } });
+  qa("[data-go][role=tab]").forEach(function (t) { t.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(t.dataset.go); } }; });
+
+  /* 模拟场景 */
+  $("scLock").onclick = function () { var c = saved(); c.on = true; P.set("cfg", c); fill(c); paintAlert(); go("cfg-basic"); };
+  $("scErr").onclick = function () { var c = saved(); c.on = false; P.set("cfg", c); fill(c); go("cfg-basic"); $("dEnd").value = "2026-09-30"; $("dep").value = ""; $("mul").value = "1.5"; paintCalc(); $("btnSave").click(); };
+  $("scEmpty").onclick = function () { go("rec"); fillFilter(DEF_F); $("fKey").value = "会员ID"; $("fQ").value = "99999999"; $("btnSearch").click(); };
+  $("scDetail").onclick = function () { go("rec"); $("btnClear").click(); openDetail(ROWS[4]); };
+
+  P.panel($("simPanel"), [
+    { title: "权限", items: [{ type: "radio", key: "perm", tag: "权限", options: [["all", "全部权限"], ["view", "只能查看"], ["noexp", "无导出权限"]], change: paintPerm }] },
+    { title: "演示值说明", items: [{ type: "note", text: "已使用预算按 ₱2,820 演示（15 人 × ₱188）；示例数据均为虚构。" }] },
+    { items: [{ type: "reset" }] }
+  ]);
+
+  fill(saved()); $("lastMod").textContent = P.get("lastMod"); paintAlert(); paintPerm();
+  fillFilter(DEF_F); drawRec();
+  go(location.hash.slice(1) || "cfg-basic");
+})();
+</script>
+</body>
+</html>

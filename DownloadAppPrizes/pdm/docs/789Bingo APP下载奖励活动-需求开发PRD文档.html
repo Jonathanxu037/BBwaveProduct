@@ -1,0 +1,1098 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>789Bingo APP下载奖励活动-需求开发PRD文档</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="with-nav">
+<div id="fp-banner" class="fp-banner" hidden><span id="fp-text"></span><button type="button" id="fp-clear">清除标注</button></div>
+<div class="desk"><article class="paper" id="doc">
+
+<h1 class="doc-title">789Bingo APP下载奖励活动 · H5 引导下载、APP 内达标领取 ₱188 · 产品开发需求文档（PRD）· v1.1</h1>
+<div class="doc-meta"><span>版本：v1.1</span><span>日期：2026-10-06</span><span>平台：789Bingo（PH）</span><span>端：H5、Android APP、iPhone APP、管理后台</span><span>状态：确认中</span><span>时区：GMT+8</span></div>
+<hr class="doc-rule">
+
+<h2 id="ver">需求版本管理表</h2>
+<div class="tbl"><table id="vtable" data-fit>
+<tr><th>版本号</th><th>时间</th><th>修改人</th><th>概述</th><th>涉及章节</th></tr>
+<tr data-v="v1.1" data-sum="根据运营审核反馈优化"><td>v1.1</td><td>2026-10-06</td><td>Joshua&amp;Claire</td><td class="w">根据运营审核反馈优化：H5 底部下载引导去掉下载按钮、统一经全屏下载宣传页下载；新增活动规则弹窗、KYC 条件、模块跨期唯一性、按类型回滚、提款流水提示；后台改为单选领取 / 发放方式、预算二选一并支持告警与开启后只增不减；接入三张活动报表；补充数据埋点；只保留 789Bingo</td><td><button type="button" class="linkbtn" data-chg="chg-v1-1"></button><ul class="chg" id="chg-v1-1">
+  <li><a href="#c0">0. 本迭代范围<span class="st mod">修改</span></a></li>
+  <li><a href="#c2">2. 整体业务流程<span class="st mod">修改</span></a></li>
+  <li><a href="#c3">3. 业务规则<span class="st mod">修改</span></a></li>
+  <li><a href="#c4">4. 前台页面一：H5 下载引导<span class="st mod">修改</span></a></li>
+  <li><a href="#c5">5. 前台页面二：APP 领取弹窗<span class="st mod">修改</span></a></li>
+  <li><a href="#c6">6. 运营后台需求<span class="st mod">修改</span></a></li>
+  <li><a href="#c7">7. 数据埋点<span class="st add">新增</span></a></li>
+  <li><a href="#c8">8. 接口与异常<span class="st mod">修改</span></a></li>
+  <li><a href="#c9">9. 验收标准<span class="st mod">修改</span></a></li>
+  <li><a href="#c12">12. 待确认事项<span class="st mod">修改</span></a></li>
+</ul></td></tr>
+<tr data-v="v1.0" data-sum="创建789Bingo APP下载奖励活动 v1.0"><td>v1.0</td><td>2026-10-05</td><td>Joshua</td><td class="w">创建789Bingo APP下载奖励活动 v1.0</td><td>全文</td></tr>
+</table></div>
+
+<h2 id="toc">全文目录</h2>
+<nav class="toc-full" aria-label="全文目录"><ol id="toc-list"></ol></nav>
+
+<!-- ======================= 0 ======================= -->
+<h2 id="c0">0. 本迭代范围</h2>
+<p>本迭代上线 APP 下载奖励活动：H5 只做宣传和下载引导，用户在 APP 内完成条件并领取奖励。与本文档其他章节冲突时，以本章为准。</p>
+<div class="tbl"><table data-fit>
+<tr><th>类别</th><th>本迭代包含</th><th>顺延至</th></tr>
+<tr data-fp="F01"><td>H5（浏览器）</td><td class="w">底部下载引导、右侧活动栏 ₱188 图标、侧边栏 App Download 的「Get ₱188」标签、全屏下载宣传页、活动规则弹窗；不显示进度，不提供领取</td><td>-</td></tr>
+<tr data-fp="F02"><td>Android APP / iPhone APP</td><td class="w">首页底部活动横幅、右侧活动栏 ₱188 图标、领取弹窗、领取动效与结果提示、资金记录来源显示、提款流水提示</td><td>-</td></tr>
+<tr data-fp="F04"><td>管理后台</td><td class="w">【活动中心 › APP下载奖励活动】：活动配置、领取记录；接入活动费用报表、活动奖励报表、营销活动数据报表</td><td>-</td></tr>
+<tr data-fp="F04-01"><td>领取方式、发放方式</td><td class="w">只开放「用户手动领取」「系统自动发放」</td><td>「用户自动领取」「人员审核发放」：后续版本</td></tr>
+<tr><td>下载渠道</td><td class="w">活动只判断用户是否使用 APP，不区分下载渠道</td><td>区分下载渠道：后续迭代</td></tr>
+<tr><td>其他</td><td class="w">不包含：789Games（新站）；PWA、PC 的领取；领取成功的推送通知（站内信、Push）；新增注册登录逻辑</td><td>不顺延</td></tr>
+</table></div>
+
+<!-- ======================= 1 ======================= -->
+<h2 id="c1">1. 项目概述</h2>
+<div class="tbl"><table data-fit>
+<tr><th>项目</th><th>说明</th></tr>
+<tr><td>需求描述</td><td class="w">在 789Bingo H5 首页和侧边栏增加 APP 下载引导，在 Android APP、iPhone APP 首页增加活动入口和领取弹窗：用户在 APP 内完成 KYC、累计充值 ≥ ₱1,000、累计 Slot 有效投注 ≥ ₱5,000 后领取 ₱188；管理后台【活动中心】新增「APP下载奖励活动」页面，用于配置活动和查询领取记录。注册、登录、KYC、充值、提款流程沿用现有。</td></tr>
+<tr><td>背景与目标</td><td class="w">引导 H5 用户下载并使用 789Bingo 官方 APP。只有 APP 内的充值和投注计入进度、只有 APP 能领取，以此推动用户安装和使用 APP。</td></tr>
+<tr><td>需求来源</td><td class="w">Claire《789Bingo APP下载奖励活动需求方案》（2026-10-01）、原型评审确认结论、运营审核反馈（2026-10-06）</td></tr>
+<tr><td>名词</td><td class="w"><b>APP 端</b>：789Bingo 官方 Android APP 和 iPhone APP；H5、PWA、PC 都不属于 APP 端。<br>
+<b>本模块</b>：APP下载奖励活动，可按期多次开展；<b>一期</b>指一次活动时间（开始日期至结束日期）内的活动。<b>新一期</b>：上一期活动时间已结束后，运营保存了新的活动时间并开启；活动时间未结束前修改结束日期（延长或缩短）仍属同一期，进度和已发放金额保留。新一期开始时，进度和已发放金额都从 0 起算，活动总预算默认带入上一期的设置值。<br>
+<b>达标</b>：本期全部参与条件（<a href="#c3-2">3.2 本需求规则</a> N3–N6）同时满足。<br>
+<b>本活动账变订单</b>：领取成功时为本活动奖励生成的账变订单，账变类型为活动奖励。</td></tr>
+<tr><td>多端范围</td><td class="w">H5：做（只引导）；Android APP、iPhone APP：做（进度和领取）；管理后台：做；PWA、PC：不做，不提供领取</td></tr>
+<tr><td>数值说明</td><td class="w">₱188（奖励金额）、₱1,000（充值要求）、₱5,000（有效投注要求）、5 倍（奖金提现流水倍数）、₱940（需完成流水 = 奖励金额 × 倍数）都是方案默认值，以后台配置为准。</td></tr>
+<tr><td>文案约定</td><td class="w">C 端文案为英文，后台为简体中文；币种 PHP（₱）。</td></tr>
+<tr><td>视觉依据</td><td class="w">视觉效果以 UI 设计稿为准；原型只说明页面内容、交互流程和业务逻辑。</td></tr>
+<tr><td>时间与时区</td><td class="w">活动时间和统计按 GMT+8；后台顶部时间按现有方式显示 −04:00。上线时间待排期。</td></tr>
+</table></div>
+
+<!-- ======================= 2 ======================= -->
+<h2 id="c2">2. 整体业务流程</h2>
+<h3 id="c2-1">2.1 主流程（用户视角）</h3>
+<p>H5 只负责把用户送进 APP；进度统计和领取都在 APP 内完成。</p>
+<div class="flow">
+  <div class="fs key" data-fp="F01"><div class="no">1</div><div><b>访问 H5</b>：用户访问 H5 首页 → 服务端返回登录和领取状态 → 按身份展示活动元素（<a href="#c2-2">2.2 H5 显示分支</a>）。</div></div>
+  <div class="fa">↓</div>
+  <div class="fs" data-fp="F01-01 F01-03 F01-04"><div class="no">2</div><div><b>下载引导</b>：点击底部下载引导或侧边栏 App Download → 全屏下载宣传页 → 点击下载按钮（<a href="#c2-3">2.3 H5 下载按钮判断</a>）。</div></div>
+  <div class="fa">↓</div>
+  <div class="fs" data-fp="F02-01"><div class="no">3</div><div><b>安装并登录 APP</b>：未安装则下载 APP；已安装则唤起 APP 并显示领取弹窗 → 用户按现有流程登录 APP → 记录 APP 登录。</div></div>
+  <div class="fa">↓</div>
+  <div class="fs" data-fp="F02-02 F03-01"><div class="no">4</div><div><b>完成条件</b>：KYC 认证通过、APP 累计充值 ≥ ₱1,000、APP 累计 Slot 有效投注 ≥ ₱5,000 → 领取弹窗实时显示进度（底部横幅只显示活动规则，<a href="#c2-4">2.4 APP 显示分支</a>）→ 全部满足后按钮变为 Claim ₱188。</div></div>
+  <div class="fa">↓</div>
+  <div class="fs br" data-fp="F02-03"><div class="no">5</div><div><b>领取（分支）</b>：点击 Claim ₱188 → Loading 并做资格校验 → 拦截、发奖失败、发奖成功分别处理（<a href="#c2-5">2.5 领取流程与分支</a>）。</div></div>
+</div>
+
+<h3 id="c2-2">2.2 H5 显示分支（按身份）</h3>
+<p>身份由服务端返回：访客 = 未登录，不读取任何账号数据；已领取 = 本模块任意一期有领取成功记录（以后台领取记录为准，不依赖本地缓存）。</p>
+<div class="brs">
+  <div class="bc" data-fp="F01"><h5>A - 访客（未登录）</h5>
+    <p class="s"><b>访问首页</b></p><div class="d">↓</div>
+    <p class="s"><b>底部下载引导自动弹出</b><small>每次进入首页都弹出；不显示「今日不再显示」勾选框</small></p><div class="d">↓</div>
+    <p class="s"><b>右侧活动栏显示 ₱188 图标</b><small>点击再次打开底部下载引导</small></p><div class="d">↓</div>
+    <p class="s"><b>侧边栏 App Download 显示 Get ₱188</b><small>点击进入全屏下载宣传页</small></p><div class="d">↓</div>
+    <p class="s"><b>点击 Login / Register &amp; Spin Now</b><small>走现有注册登录流程，登录后进入 B 或 C</small></p>
+  </div>
+  <div class="bc" data-fp="F01"><h5>B - 已登录 · 未领取</h5>
+    <p class="s"><b>服务端返回未领取</b></p><div class="d">↓</div>
+    <p class="s"><b>每次进入首页判断</b><small>当前设备今天未勾选 Don't show again today：自动弹出底部下载引导；已勾选：不弹出</small></p><div class="d">↓</div>
+    <p class="s"><b>勾选 Don't show again today 并关闭</b><small>当前设备当天不再自动弹出，次日恢复</small></p><div class="d">↓</div>
+    <p class="s"><b>右侧 ₱188 图标、侧边栏 Get ₱188 始终显示</b><small>H5 不显示进度，没有领取入口</small></p>
+  </div>
+  <div class="bc" data-fp="F01"><h5>C - 已登录 · 已领取</h5>
+    <p class="s"><b>服务端返回已领取</b></p><div class="d">↓</div>
+    <p class="s"><b>不弹底部下载引导，不显示右侧图标</b></p><div class="d">↓</div>
+    <p class="s"><b>侧边栏 App Download 不显示 Get ₱188</b></p><div class="d">↓</div>
+    <p class="s"><b>点击 App Download 进入全屏下载宣传页</b><small>点击下载按钮直接下载，不唤起 APP</small></p>
+  </div>
+</div>
+
+<h3 id="c2-3">2.3 H5 下载按钮判断（按领取状态和安装情况）</h3>
+<p>适用于全屏下载宣传页上的下载按钮（DOWNLOAD NOW、Google Play、App Store）；底部下载引导没有下载按钮。是否已安装 APP 通过尝试唤起 APP 判断，超时未唤起视为未安装（判断方式见 Q2）。</p>
+<div class="brs">
+  <div class="bc" data-fp="F01-04"><h5>A - 已领取</h5>
+    <p class="s"><b>点击下载按钮</b></p><div class="d">↓</div>
+    <p class="s"><b>直接下载 APP</b><small>不唤起 APP，不打断用户在 H5 进入游戏</small></p>
+  </div>
+  <div class="bc" data-fp="F01-04"><h5>B - 未领取或访客 · 未安装</h5>
+    <p class="s"><b>点击下载按钮</b></p><div class="d">↓</div>
+    <p class="s"><b>尝试唤起 APP，超时未唤起</b><small>视为未安装</small></p><div class="d">↓</div>
+    <p class="s"><b>跳转下载</b><small>各按钮沿用系统参数中现有的 APP 下载链接</small></p>
+  </div>
+  <div class="bc" data-fp="F01-04"><h5>C - 未领取或访客 · 已安装</h5>
+    <p class="s"><b>点击下载按钮</b></p><div class="d">↓</div>
+    <p class="s"><b>唤起 APP</b></p><div class="d">↓</div>
+    <p class="s"><b>APP 已登录：显示领取弹窗</b><small>APP 未登录：先进入登录页，登录后进入领取流程；APP 以服务端状态为准，账号已领取时直接进入首页</small></p>
+  </div>
+</div>
+
+<h3 id="c2-4">2.4 APP 显示分支（按身份）</h3>
+<div class="brs">
+  <div class="bc" data-fp="F02-01"><h5>A - 未登录</h5>
+    <p class="s"><b>进入 APP 未登录版首页</b></p><div class="d">↓</div>
+    <p class="s"><b>底部活动横幅</b><small>只显示活动规则「Deposit ₱1,000 · Slot ₱5,000」，不显示个人进度</small></p><div class="d">↓</div>
+    <p class="s"><b>右侧活动栏 ₱188 图标</b></p><div class="d">↓</div>
+    <p class="s"><b>点击横幅或图标</b><small>进入 APP 现有登录 / 注册流程；登录成功记录 APP 登录</small></p>
+  </div>
+  <div class="bc" data-fp="F02-01"><h5>B - 已登录 · 未领取</h5>
+    <p class="s"><b>服务端返回未领取</b></p><div class="d">↓</div>
+    <p class="s"><b>底部活动横幅</b><small>与未登录版相同，只显示活动规则，不显示进度</small></p><div class="d">↓</div>
+    <p class="s"><b>右侧活动栏 ₱188 图标</b></p><div class="d">↓</div>
+    <p class="s"><b>点击横幅或图标打开领取弹窗</b><small>横幅关闭后，下次进入首页重新显示</small></p>
+  </div>
+  <div class="bc" data-fp="F02-01"><h5>C - 已登录 · 已领取</h5>
+    <p class="s"><b>服务端返回已领取</b></p><div class="d">↓</div>
+    <p class="s"><b>不显示底部横幅和右侧图标</b></p><div class="d">↓</div>
+    <p class="s"><b>活动对该用户不再展示</b><small>奖励记录在 Overview、Transaction History 查看</small></p>
+  </div>
+</div>
+
+<h3 id="c2-5">2.5 领取流程与分支</h3>
+<div class="flow">
+  <div class="fs key" data-fp="F02-02"><div class="no">1</div><div><b>打开领取弹窗</b>：显示以下进度行（详见 <a href="#c5-3">5.3 领取弹窗</a>）。
+    <ul class="cond">
+      <li><b>APP Login</b>：在 APP 登录即显示 ✓ Completed</li>
+      <li><b>KYC Verification</b>：KYC 认证通过显示 ✓ Completed；未通过（含审核中、被驳回）显示 Verify Now；后台「是否需要 KYC」为「无需」时不显示此行</li>
+      <li><b>APP Deposit</b>：₱XXX / ₱1,000 进度条；未满足显示 Deposit</li>
+      <li><b>APP Slot Valid Bet</b>：₱XXX / ₱5,000 进度条（只统计 Slot）；未满足显示 Play Slot</li>
+    </ul></div></div>
+  <div class="fa">↓</div>
+  <div class="fs" data-fp="F02-02"><div class="no">2</div><div><b>点击 Claim ₱188</b>：条件未满足时按钮为 In Progress → 全部满足后变为 Claim ₱188 → 用户点击领取。关闭弹窗保持未领取，可从横幅或右侧图标再次打开。</div></div>
+  <div class="fa">↓</div>
+  <div class="fs key" data-fp="F02-03"><div class="no">3</div><div><b>Loading 与资格校验</b>：显示 Claiming 动效 → 服务端校验 KYC、防重复、风控、账号状态、活动预算（N8）。</div></div>
+</div>
+<div class="brs">
+  <div class="bc" data-fp="F02-03"><h5>A - 资格拦截</h5>
+    <p class="s"><b>任一校验不通过</b></p><div class="d">↓</div>
+    <p class="s"><b>显示对应拦截提示</b><small>文案见 <a href="#c5-4">5.4 领取动效与结果</a></small></p><div class="d">↓</div>
+    <p class="s"><b>点击 OK 回到领取弹窗</b><small>KYC 拦截的按钮为 Verify Now，跳转 KYC 认证页；状态保持未领取</small></p>
+  </div>
+  <div class="bc" data-fp="F02-03"><h5>B - 发奖失败</h5>
+    <p class="s"><b>校验通过，发奖失败</b><small>多为网络问题</small></p><div class="d">↓</div>
+    <p class="s"><b>提示 Sorry, network error.</b><small>Your reward is still available. Please try again.</small></p><div class="d">↓</div>
+    <p class="s"><b>点击 Try Again 回到 Claim ₱188</b><small>由用户决定何时再次领取，资格保留</small></p>
+  </div>
+  <div class="bc" data-fp="F02-03 F02-04"><h5>C - 发奖成功</h5>
+    <p class="s"><b>校验通过，奖励即时到账</b></p><div class="d">↓</div>
+    <p class="s"><b>金币飞入顶部余额，余额增加 ₱188</b></p><div class="d">↓</div>
+    <p class="s"><b>回到弹窗，按钮变为 Claimed</b><small>状态为已领取，关闭弹窗后隐藏横幅和右侧图标</small></p><div class="d">↓</div>
+    <p class="s"><b>生成本活动账变订单</b><small>Overview、Transaction History 记录来源 APP Download Reward</small></p><div class="d">↓</div>
+    <p class="s"><b>提款时稽核奖金提现流水</b><small>5 倍（₱940），只计领取成功之后的 Slot 有效投注</small></p>
+  </div>
+</div>
+
+<h3 id="c2-6">2.6 后台业务流程</h3>
+<div class="flow">
+  <div class="fs key" data-fp="F04-01"><div class="no">1</div><div><b>进入配置</b>：运营进入【活动中心 › APP下载奖励活动】→「活动配置」Tab。</div></div>
+  <div class="fa">↓</div>
+  <div class="fs" data-fp="F04-01"><div class="no">2</div><div><b>填写配置</b>：在基本信息、参与条件、奖励配置、前台展示四个子标签页中填写（<a href="#c6-2">6.2 活动配置 › 通用规则</a>）。</div></div>
+  <div class="fa">↓</div>
+  <div class="fs" data-fp="F04-01 F04-04"><div class="no">3</div><div><b>保存配置</b>：点击底部「保存配置」统一保存 → 不通过：提示出错字段并跳到第一个出错的子标签页；通过：配置生效并写入操作日志。</div></div>
+  <div class="fa">↓</div>
+  <div class="fs" data-fp="F04-01 F04-03"><div class="no">4</div><div><b>前台生效</b>：前台按配置控制活动开关、活动时间、奖励金额和门槛 → 用户领取成功时生成领取记录和本活动账变订单，并同步报表。</div></div>
+  <div class="fa">↓</div>
+  <div class="fs" data-fp="F04-02"><div class="no">5</div><div><b>记录查询</b>：切换到「领取记录」Tab → 按条件搜索，查看汇总和详情 → 导出（在【数据报表 › 报表下载】获取文件）。</div></div>
+</div>
+
+<h3 id="c2-7">2.7 系统时序（后端视角）</h3>
+<div class="tbl"><table data-fit>
+<tr><th>触发</th><th>执行方</th><th>动作</th></tr>
+<tr data-fp="F03-01"><td>用户以已登录状态打开 APP（含登录成功和保持登录后再次打开）</td><td>服务端</td><td class="w">本期活动开启期间，记录该账号的 APP 登录（本期首次时间）（N3）</td></tr>
+<tr data-fp="F03-01"><td>APP 端创建的充值订单成功</td><td>服务端</td><td class="w">累计到该账号本期 APP 累计充值（N4）</td></tr>
+<tr data-fp="F03-01"><td>APP 端 Slot 注单产生有效投注</td><td>服务端</td><td class="w">累计到该账号本期 APP Slot 有效投注（N5）</td></tr>
+<tr data-fp="F03-03"><td>充值或注单回滚</td><td>服务端</td><td class="w">未领取：只重算对应一项进度（N18）；已领取：标记「已领取（回滚异常）」并推送风控（N19）</td></tr>
+<tr data-fp="F02-03"><td>用户点击 Claim ₱188</td><td>服务端</td><td class="w">资格校验（N8）→ 发奖 → 生成本活动账变订单和领取记录 → 同步活动费用报表、活动奖励报表、营销活动数据报表 → 新增一笔奖金提现流水要求（N14）</td></tr>
+<tr data-fp="F02-04"><td>用户申请提款</td><td>服务端</td><td class="w">按平台现行可提现金额规则计算（可提现金额 = 余额 − 剩余流水稽核金额）；申请金额超过可提现金额且本活动流水未完成时，提示本活动剩余 Slot 流水金额（N16）</td></tr>
+</table></div>
+
+<!-- ======================= 3 ======================= -->
+<h2 id="c3">3. 业务规则</h2>
+<h3 id="c3-1">3.1 现状（不改动，仅作依据）</h3>
+<div class="tbl"><table data-fit>
+<tr><th>规则</th><th>说明</th><th>依据</th></tr>
+<tr><td>注册与登录</td><td class="w">H5、APP 各自沿用现有注册 / 登录流程，本需求不新增</td><td>原始需求方案</td></tr>
+<tr><td>充值订单终端</td><td class="w">充值订单终端字段只区分 PC / 手机；平台已有「APP 充值达标」统计和【用户终端报表】（区分安卓 APP、iOS APP、H5），可作为 APP 来源识别的参考（以技术确认为准，Q1）</td><td>管理后台知识库（充值订单字段）</td></tr>
+<tr><td>流水稽核</td><td class="w">按单挂账：每笔充值、每个活动奖励各自生成稽核记录；【活动配置 › 流水稽核配置管理】可限定只有指定游戏的投注计入流水</td><td>管理后台知识库 §11.12、活动配置章节</td></tr>
+<tr><td>活动目的</td><td class="w">【活动配置 › 活动目的管理】为活动打标签，现网只有「留存」「拉新」，供活动费用报表归类</td><td>管理后台知识库（活动目的管理）</td></tr>
+<tr><td>活动费用报表</td><td class="w">【数据报表 › 活动费用报表】字段：日期、活动名称、活动状态（进行中 / 已下架）、活动目的、参与人数、活动费用；日期筛选本周 / 上周 / 本月 / 上月</td><td>管理后台知识库（数据报表）</td></tr>
+<tr><td>后台列表查询</td><td class="w">日期查询最长 31 天；「过滤测试用户」；大数据量导出进入【数据报表 › 报表下载】，文件保存 7 天</td><td>管理后台知识库（列表页规范）</td></tr>
+<tr><td>预算告警</td><td class="w">后台顶部实时提醒栏已有「预算告警」</td><td>管理后台知识库（顶部栏）</td></tr>
+<tr><td>资金记录</td><td class="w">C 端交易记录含奖励明细，交易单号支持复制</td><td>789Bingo 平台知识库（个人中心）</td></tr>
+</table></div>
+
+<h3 id="c3-2">3.2 本需求规则</h3>
+<p><span class="warn-2">※ 规则里的金额、倍数都是方案默认值，以后台配置为准（6.3–6.6）。</span></p>
+<div class="tbl"><table data-fit>
+<tr><th>编号</th><th>规则</th><th>起因</th><th>功能点</th></tr>
+<tr id="n1" data-fp="F03-01" data-brief="只累计 Android APP 和 iPhone APP 上的充值和有效投注，两端按账号合并；H5、PWA、PC 都不计入"><td>N1</td><td class="w"><b>统计端口径</b>：所有参与条件只累计用户在 APP 端（Android APP、iPhone APP）的充值金额和有效投注金额；H5、PWA、PC 的充值和投注都不计入。同一账号在 iPhone APP 和 Android APP 的数据按账号合并累计（例：iPhone APP 充值 ₱600 + Android APP 充值 ₱400 = APP 累计充值 ₱1,000，达标）。</td><td class="w">活动目的是推动用户安装和使用 APP</td><td><span class="fp">F03-01</span> 资格条件与统计口径</td></tr>
+<tr id="n2" data-fp="F03-01" data-brief="进度从活动开始时间起累计；关闭期间不计入；手动关闭后重开保留进度；到期结束后不保留"><td>N2</td><td class="w"><b>进度起算</b>：进度从本期活动开始时间起累计，活动开始前的充值和投注不计入。活动状态为「关闭」期间的 APP 登录、充值和 Slot 有效投注不计入进度，领取记录不记录（N20 的情况除外）。手动关闭后重新开启：关闭前的进度按账号保留，从重新开启时刻继续累计。活动到期结束：进度不保留，下一期重新累计。</td><td class="w">避免老用户直接达标、预算超支</td><td><span class="fp">F03-01</span> 资格条件与统计口径</td></tr>
+<tr id="n3" data-fp="F03-01" data-brief="APP 登录条件：本期开启期间以已登录状态打开官方 APP 即记录（含保持登录后再次打开），只下载不登录不算"><td>N3</td><td class="w"><b>APP 登录</b>：本期活动开启期间，用户以已登录状态打开 789Bingo 官方 APP（含登录成功和保持登录后再次打开 APP）即记录 APP 登录；只下载未登录不算完成。领取记录的「APP 登录时间」为本期首次记录时间。</td><td class="w">原始需求</td><td><span class="fp">F03-01</span> 资格条件与统计口径</td></tr>
+<tr id="n4" data-fp="F03-01" data-brief="APP 累计成功充值 ≥ ₱1,000；以创建充值订单的终端为准，跳转第三方支付完成也计入；失败、退款、撤销、拒付不计入"><td>N4</td><td class="w"><b>APP 充值</b>：APP 累计充值 ≥ ₱1,000，只统计成功充值。充值归属以发起充值、创建充值订单时所在的终端为准：在 APP 内创建的订单，跳转到第三方 APP 或浏览器（包括 GCash、Maya、QRPH）完成支付，也计入 APP Deposit。失败、退款、撤销、拒付的金额不计入。</td><td class="w">避免跳转外部支付被误判为非 APP 充值</td><td><span class="fp">F03-01</span> 资格条件与统计口径</td></tr>
+<tr id="n5" data-fp="F03-01" data-brief="APP 累计 Slot 有效投注 ≥ ₱5,000，只统计 Slot；取消、退款、无效、免费、异常、风控判定无效的投注不计入"><td>N5</td><td class="w"><b>APP Slot 有效投注</b>：本活动只针对 Slot 游戏，APP 累计 Slot 有效投注 ≥ ₱5,000。非 Slot 游戏的投注，以及取消、退款、无效、免费、异常、风控判定无效的投注，都不计入。</td><td class="w">原始需求；后台不提供游戏类别勾选</td><td><span class="fp">F03-01</span> 资格条件与统计口径</td></tr>
+<tr id="n6" data-fp="F03-01" data-brief="后台「是否需要 KYC」为需要时，KYC 认证通过才满足；审核中、被驳回视为未完成，可重新提交"><td>N6</td><td class="w"><span class="vmark" data-v="v1.1"><b>KYC 认证</b></span><span class="vtag" data-v="v1.1">v1.1</span>：后台「是否需要 KYC」为「需要」时，KYC 认证通过才满足该条件；审核中、被驳回都视为未完成，被驳回的用户可点击 Verify Now 重新提交。为「无需」时没有此条件。</td><td class="w">运营审核反馈</td><td><span class="fp">F03-01</span> 资格条件与统计口径</td></tr>
+<tr id="n7" data-fp="F02-02" data-brief="全部条件满足后开放 Claim；只有 Android APP 和 iPhone APP 可以领取，H5、PWA 不提供领取"><td>N7</td><td class="w"><span class="vmark" data-v="v1.1"><b>开放领取</b></span><span class="vtag" data-v="v1.1">v1.1</span>：N3–N6 全部满足后开放 Claim。只有 Android APP、iPhone APP 可以领取；H5、PWA 不提供领取。这是固定规则，后台不提供领取端配置。</td><td class="w">活动目的是推动安装 APP，H5 不提供领取</td><td><span class="fp">F02-02</span> 领取弹窗与进度</td></tr>
+<tr id="n8" data-fp="F02-03" data-brief="点击 Claim 后服务端校验 KYC、防重复、风控、账号状态、活动预算，任一不通过则拦截，状态保持未领取"><td>N8</td><td class="w"><b>资格校验</b>：点击 Claim 后服务端依次校验 KYC 要求、防重复（N10）、风控、账号状态、活动预算（N11）；任一不通过则拦截并提示（5.4），状态保持未领取。账号状态受限指：冻结、停用、禁止投注、临时冻结、处于 Responsible Gaming 自我限制暂停期（冷静期）；只设置了充值或投注限额的用户不拦截。受限用户正常显示活动入口和进度，点击 Claim 时才拦截。</td><td class="w">复用现有风控 / 账号状态拦截文案，改动最小，并满足责任博彩要求</td><td><span class="fp">F02-03</span> 领取校验与结果</td></tr>
+<tr id="n9" data-fp="F03-02" data-brief="本模块各期对每位用户只能参加一次：任意一期领取过，后续各期都不能参加，各端入口都不显示"><td>N9</td><td class="w"><span class="vmark" data-v="v1.1"><b>模块唯一性</b></span><span class="vtag" data-v="v1.1">v1.1</span>：本模块各期活动对每位用户只能参加一次，以是否领取过奖励为准：在任意一期领取过，后续各期都不能参加，H5 和 APP 的全部活动入口（底部下载引导、右侧图标、侧边栏 Get ₱188、APP 底部横幅、领取弹窗）都不显示。往期未领取的用户可以参加新一期，进度从新一期开始时间重新累计。</td><td class="w">已确认决策：领取后活动对该用户已无价值</td><td><span class="fp">F03-02</span> 唯一性与防重复</td></tr>
+<tr id="n10" data-fp="F03-02" data-brief="同一账号、KYC、手机号、设备及风控关联账户只能领 1 次（按后台勾选的维度），跨期有效，不加 IP 维度"><td>N10</td><td class="w"><b>防重复领取</b>：「账号」维度固定勾选、不可取消（对应终身 1 次）；KYC、手机号、设备可多选，至少勾选一项。命中已勾选的任一维度已有领取记录即拦截；风控关联账户同样拦截。跨期有效。不使用 IP 维度，多账号风险依赖现有风控评分。</td><td class="w">避免共享 IP 误伤</td><td><span class="fp">F03-02</span> 唯一性与防重复</td></tr>
+<tr id="n11" data-fp="F02-03 F04-01" data-brief="剩余预算不足一笔奖励金额即视为耗尽：未领取用户的全部入口不再显示，已打开的弹窗领取时提示活动已结束；不限预算时不校验"><td>N11</td><td class="w"><b>活动预算</b>：剩余预算（活动总预算 − 已发放金额）小于一笔奖励金额（默认 ₱188）时视为耗尽，含剩余大于 0 的情况。预算耗尽后，H5 和 APP 的全部活动入口（底部下载引导、右侧图标、Get ₱188、APP 横幅）对未领取用户不再显示；已打开的领取弹窗点 Claim 时提示「Sorry, the promotion has ended. We look forward to your participation next time.」。运营调高预算后入口恢复显示。多个用户同时领取时，按预算扣减成功的先后发放，剩余不足一笔后到的请求提示预算耗尽，不超发。设置「不限预算」时不做预算拦截。</td><td class="w">控制活动成本</td><td><span class="fp">F02-03</span> 领取校验与结果</td></tr>
+<tr id="n12" data-fp="F02-03" data-brief="连续点击、两端同时点击 Claim 只发放一次，后到的请求返回已领取；发奖超时但已到账时显示 Claimed，不重复发放"><td>N12</td><td class="w"><b>并发与重复领取</b>：连续点击、iPhone APP 和 Android APP 同时点击，同一账号只发放一次，后到的请求直接返回已领取。发奖超时但实际已到账：用户点 Try Again 或重新打开弹窗时先查询领取状态，已到账直接显示 Claimed，不重复发放。</td><td class="w">防止重复发奖</td><td><span class="fp">F02-03</span> 领取校验与结果</td></tr>
+<tr id="n13" data-fp="F02-03 F04-03" data-brief="领取成功即时到账，生成本活动账变订单（账变类型为活动奖励）"><td>N13</td><td class="w"><b>发奖到账</b>：校验通过后系统自动发放，奖励即时到账，生成本活动账变订单，账变类型为活动奖励（是否新增专用账变码见 Q5）。</td><td class="w">本期只开放系统自动发放</td><td><span class="fp">F04-03</span> 报表与账变同步</td></tr>
+<tr id="n14" data-fp="F03-04" data-brief="领取成功后新增一笔「奖励金额 × 5 倍、只限 Slot」的流水稽核记录，按平台现行可提现金额规则处理，不单独整笔拦截提款"><td>N14</td><td class="w"><b>奖金提现流水</b>：领取成功后新增一笔「奖励金额 × 倍数、只限 Slot」的流水稽核记录（默认 ₱188 × 5 = ₱940）。只计领取成功之后的 Slot 有效投注；领取前用于达标的有效投注（默认 ₱5,000）不计入。按平台现行可提现金额规则处理（可提现金额 = 余额 − 剩余流水稽核金额），不单独整笔拦截提款；与用户已有流水要求的叠加方式见 Q6。前台活动规则不展示此流水要求。</td><td class="w">原始需求</td><td><span class="fp">F03-04</span> 奖金与提现流水</td></tr>
+<tr id="n15" data-fp="F03-04" data-brief="奖金不设有效期，未完成流水时不回收"><td>N15</td><td class="w"><b>奖金有效期</b>：不设有效期，到账后长期有效；未完成流水时奖金不回收，完成后即可提款。</td><td class="w">已确认决策</td><td><span class="fp">F03-04</span> 奖金与提现流水</td></tr>
+<tr id="n16" data-fp="F02-04" data-brief="申请提款金额超过可提现金额且本活动流水未完成时，在现有提示之外提示本活动剩余 Slot 流水金额"><td>N16</td><td class="w"><span class="vmark" data-v="v1.1"><b>提款流水提示</b></span><span class="vtag" data-v="v1.1">v1.1</span>：用户申请提款的金额超过可提现金额、且本活动流水未完成时，在现有提示之外显示「Your APP Download Reward still requires ₱XXX in Slot turnover before you can withdraw.」，₱XXX 为本活动剩余未完成的 Slot 流水金额。</td><td class="w">前台规则不展示流水，需在提款时说明</td><td><span class="fp">F02-04</span> 资金记录与提款流水提示</td></tr>
+<tr id="n17" data-fp="F02-04" data-brief="Overview 和 Transaction History 显示 +₱188.00，Detail 来源显示 APP Download Reward"><td>N17</td><td class="w"><b>资金记录</b>：Overview、Transaction History（奖励明细）中该笔记录显示 +₱188.00；点击进入 Detail 弹框，来源（Source）显示「APP Download Reward」，不能只显示通用的活动奖励类型；同时显示金额、时间和本活动账变订单号（支持复制）；其余字段沿用现有 Detail 弹框。</td><td class="w">便于用户和客服识别本活动奖金</td><td><span class="fp">F02-04</span> 资金记录与提款流水提示</td></tr>
+<tr id="n18" data-fp="F03-03" data-brief="未领取时按回滚类型只重算对应一项进度，不再满足时按钮退回 In Progress"><td>N18</td><td class="w"><span class="vmark" data-v="v1.1"><b>未领取时回滚</b></span><span class="vtag" data-v="v1.1">v1.1</span>：按回滚类型只重算对应的一项，另一项不变。充值回滚（包括充值退款、撤销、拒付）：按回滚后的充值订单重算 APP Deposit；有效投注回滚（包括注单回滚、取消、改判为无效）：按回滚后的注单重算 APP Slot Valid Bet。领取弹窗和后台领取记录同步更新；不再满足条件时状态退回未达标，按钮回到 In Progress。</td><td class="w">已确认决策</td><td><span class="fp">F03-03</span> 数据回滚</td></tr>
+<tr id="n19" data-fp="F03-03" data-brief="领取后回滚：奖金不扣回，状态不变，领取记录标记「已领取（回滚异常）」并推送风控"><td>N19</td><td class="w"><span class="vmark" data-v="v1.1"><b>领取后回滚</b></span><span class="vtag" data-v="v1.1">v1.1</span>：已领取的奖金不退回、不扣回；条件状态和领取状态都不变；领取记录标记为「已领取（回滚异常）」，记录异常原因和时间，自动推送风控处理。</td><td class="w">已确认决策</td><td><span class="fp">F03-03</span> 数据回滚</td></tr>
+<tr id="n20" data-fp="F02-03" data-brief="活动到期自然结束后 30 分钟内，结束前已打开的弹窗仍可领取；运营手动关闭时立即停止领取"><td>N20</td><td class="w"><b>活动关闭或到期时已打开的弹窗</b>：活动到期自然结束时，结束前已打开的领取弹窗在结束后 30 分钟内仍可点击 Claim 领取（仍做资格校验），领取成功照常记录；超过 30 分钟点 Claim 提示预算耗尽同一句文案。运营手动关闭活动状态时立即停止领取，已打开的弹窗点 Claim 提示「Sorry, the promotion has ended. We look forward to your participation next time.」。用户未领取就关闭弹窗，则没有入口再次打开。</td><td class="w">已确认决策</td><td><span class="fp">F02-03</span> 领取校验与结果</td></tr>
+<tr id="n21" data-fp="F04-01" data-brief="活动期间改配置：预算可直接调高，其他须先关闭；重新开启后未领取用户按新配置判定，已领取用户不受影响"><td>N21</td><td class="w"><b>配置修改后判定</b>：活动开启时只能调高活动总预算，其他配置须先关闭活动再修改（6.2）。重新开启后，未领取用户按新配置重新判定是否达标；已领取用户不受影响。</td><td class="w">已确认决策</td><td><span class="fp">F04-01</span> 活动配置</td></tr>
+<tr id="n22" data-fp="F01 F02-01" data-brief="领取后 APP 立即隐藏横幅和图标；H5 每次进入首页或刷新页面时按服务端领取状态显示，已打开的页面不实时刷新"><td>N22</td><td class="w"><b>领取后入口隐藏</b>：APP 在领取成功后立即隐藏底部横幅和右侧图标。H5 每次进入首页或刷新页面时，按服务端返回的领取状态显示活动元素，已领取时不显示底部下载引导、右侧图标和 Get ₱188；已打开的页面不实时刷新。</td><td class="w">领取后活动对该用户已无价值</td><td><span class="fp">F02-01</span> APP 首页入口</td></tr>
+<tr id="n23" data-fp="F01-05" data-brief="活动规则弹窗共 8 条，按后台配置动态生成：KYC 无需时隐藏第 2 条，第 7 条只列已勾选的防重复维度"><td>N23</td><td class="w"><span class="vmark" data-v="v1.1"><b>活动规则文案</b></span><span class="vtag" data-v="v1.1">v1.1</span>：底部下载引导、全屏下载宣传页、领取弹窗的「Activity Rules ›」打开同一个活动规则弹窗，文案见 3.5，按后台配置动态生成。</td><td class="w">合规要求，确保用户随时能查看完整规则</td><td><span class="fp">F01-05</span> 活动规则弹窗</td></tr>
+<tr id="n24" data-fp="F02-03" data-brief="领取成功后不发站内信和 Push；账变短信按现有规则发送"><td>N24</td><td class="w"><b>通知</b>：领取成功后不发站内信和 Push（与平台活动奖励默认联动不同，见 3.3）；账变短信按现有规则发送，不发送短信的金额区间以【公告管理 › 消息通知配置】为准（默认 ₱0.01–₱0.99）。</td><td class="w">已确认决策</td><td><span class="fp">F02-03</span> 领取校验与结果</td></tr>
+<tr id="n25" data-fp="F04-03" data-brief="每笔领取成功同步计入活动费用报表「下载奖励活动」，并接入活动奖励报表和营销活动数据报表"><td>N25</td><td class="w"><b>报表同步</b>：每笔领取成功同步计入【数据报表 › 活动费用报表】的「下载奖励活动」，并接入活动奖励报表、营销活动数据报表（6.9）。</td><td class="w">便于按活动目的统计成本，并与其他活动对比 ROI</td><td><span class="fp">F04-03</span> 报表与账变同步</td></tr>
+</table></div>
+
+<h3 id="c3-3">3.3 与知识库的冲突与取舍</h3>
+<p>已比对 <code>789Bingo平台知识库.md</code>、<code>789Bingo管理后台知识库.md</code>（按要求暂不比对两份 Jira 知识库）。</p>
+<div class="tbl"><table data-fit>
+<tr><th>冲突点</th><th>说法 A（出处）</th><th>说法 B（出处）</th><th>以哪个为准</th></tr>
+<tr><td class="w">活动目的选项</td><td class="w">下拉提供拉新、留存、激活、转化、复充、召回、裂变、品牌 8 项（本需求 6.3）</td><td class="w">【活动目的管理】现网只有留存、拉新（管理后台知识库）</td><td class="w">以本需求为准，其余 6 项在【活动目的管理】新增；本期来不及时先只保留留存、拉新</td></tr>
+<tr><td class="w">营销活动数据报表</td><td class="w">本活动接入【数据报表 › 营销活动数据报表】（本需求 6.9）</td><td class="w">现网数据报表为活动费用报表 + 活动报表，未见营销活动数据报表（管理后台知识库「方案与现网差异」第 10 条）</td><td class="w">待确认报表现状（Q9）</td></tr>
+<tr><td class="w">APP 端识别</td><td class="w">充值和 Slot 注单须能识别来自 APP 端（N1）</td><td class="w">充值订单终端标识只区分 PC / 手机（管理后台知识库）</td><td class="w">以本需求为准，需技术扩展（Q1）</td></tr>
+<tr><td class="w">提款流水处理</td><td class="w">领取后新增一笔只限 Slot 的流水稽核记录，提款时提示本活动剩余流水（N14、N16）</td><td class="w">可提现金额 = 余额 − 剩余流水稽核金额，流水未完成只减少可提金额、不整笔拦截（789Bingo平台知识库 第 7 章）</td><td class="w">以平台现行机制为准，本活动只新增流水稽核记录和剩余流水提示</td></tr>
+<tr><td class="w">预算耗尽后的露出</td><td class="w">预算耗尽后隐藏全部活动入口（N11）</td><td class="w">剩余预算不足时活动停止，不再对用户露出（789Bingo平台知识库 9.1「预算」）</td><td class="w">沿用平台露出规则</td></tr>
+<tr><td class="w">领取成功后的通知</td><td class="w">不发站内信和 Push；账变短信按现有规则发送（N24）</td><td class="w">活动奖励发放后默认发站内信 Reward Received、APP 推送奖励到账模板（789Bingo平台知识库 9.1「发放后的联动」）</td><td class="w">以本需求为准：不发站内信和 Push；短信沿用现有规则</td></tr>
+<tr><td class="w">H5 PWA 底部引导栏</td><td class="w">活动进行中且用户未领取时，H5 首页以本活动底部下载引导替代 PWA 底部引导栏（4.2）</td><td class="w">H5 登录前后都显示 PWA 底部引导栏，首页登录后 5 秒弹 PWA 引导窗（789Bingo平台知识库 第 4 章「PWA 引导」）</td><td class="w">以本需求为准；已领取或活动未进行时恢复现有 PWA 引导</td></tr>
+<tr><td class="w">测试用户识别</td><td class="w">会员账号以 Test 开头为测试用户、Player 开头为真实用户（原方案埋点与测试说明）</td><td class="w">测试标识随代理线继承，变更代理会改变测试标识（管理后台知识库 §11.12）</td><td class="w">「过滤测试用户」沿用后台现有的测试标识口径</td></tr>
+</table></div>
+
+<h3 id="c3-4">3.4 依赖的现有后台配置</h3>
+<div class="tbl"><table data-fit>
+<tr><th>配置项</th><th>菜单位置</th><th>测试环境值</th><th>关联功能点</th></tr>
+<tr><td>活动目的</td><td class="w">【活动配置 › 活动目的管理】</td><td>留存、拉新</td><td><span class="fp">F04-01</span> 活动配置</td></tr>
+<tr><td>流水稽核</td><td class="w">【活动配置 › 流水稽核配置管理】</td><td>资料未覆盖</td><td><span class="fp">F03-04</span> 奖金与提现流水</td></tr>
+<tr><td>活动费用报表</td><td class="w">【数据报表 › 活动费用报表】</td><td>资料未覆盖</td><td><span class="fp">F04-03</span> 报表与账变同步</td></tr>
+</table></div>
+<p><span class="warn-2">※ 测试环境值只用于测试和原型演示，和生产环境不一定相同；上线前由运营按生产配置核对。</span></p>
+
+<h3 id="c3-5">3.5 活动规则文案（C 端）</h3>
+<p>底部下载引导、全屏下载宣传页、领取弹窗的「Activity Rules ›」打开同一个规则弹窗，展示以下 8 条，点击 OK 关闭（N23）。</p>
+<div class="tbl"><table data-fit>
+<tr><th>序号</th><th>文案（默认配置）</th><th>随配置变化</th></tr>
+<tr data-fp="F01-05"><td>1</td><td class="w">Log in to the official 789Bingo APP (Android / iPhone) during the promotion period.</td><td class="w">-</td></tr>
+<tr data-fp="F01-05"><td>2</td><td class="w">Complete KYC verification.</td><td class="w">「是否需要 KYC」为「无需」时隐藏本条，后面各条重新编号</td></tr>
+<tr data-fp="F01-05"><td>3</td><td class="w">Deposit a total of at least ₱1,000 in the APP.</td><td class="w">金额随「APP 充值要求」</td></tr>
+<tr data-fp="F01-05"><td>4</td><td class="w">Place a total of at least ₱5,000 in valid bets on Slot games in the APP.</td><td class="w">金额随「有效投注要求」</td></tr>
+<tr data-fp="F01-05"><td>5</td><td class="w">When all conditions are met, claim ₱188 in the APP reward pop-up.</td><td class="w">金额随「奖励金额」</td></tr>
+<tr data-fp="F01-05"><td>6</td><td class="w">Only deposits and bets made in the APP count. Deposits and bets on the website, PWA or PC do not count.</td><td class="w">-</td></tr>
+<tr data-fp="F01-05"><td>7</td><td class="w">Each user can claim this reward only once. Accounts linked by KYC, phone number or device are treated as the same user.</td><td class="w">「账号」固定，句末只列出已勾选的 KYC、手机号、设备维度，例：只勾选账号和 KYC 时为「Each user can claim this reward only once. Accounts linked by KYC are treated as the same user.」</td></tr>
+<tr data-fp="F01-05"><td>8</td><td class="w">789Bingo reserves the right of final interpretation of this promotion.</td><td class="w">-</td></tr>
+</table></div>
+<ul>
+<li>规则弹窗不展示奖金提现流水（5 倍、₱940），该流水要求照常生效，在提款时稽核（N14、N16）。</li>
+<li>原型按默认配置展示。</li>
+</ul>
+
+<!-- ======================= 4 ======================= -->
+<h2 id="c4">4. 前台页面一：H5 下载引导</h2>
+<p>原型：<a href="../prototype/front/789Bingo APP下载奖励活动-H5下载引导.html">H5下载引导</a>（H5 首页底部下载引导、右侧 ₱188 图标、侧边栏 App Download、全屏下载宣传页、活动规则弹窗）</p>
+
+<h3 id="c4-1">4.1 元素显示规则（按身份）</h3>
+<p>「已领取」以服务端领取记录为准：H5 每次进入首页或刷新页面时，按服务端返回的领取状态显示活动元素；已打开的页面不实时刷新（N22）。预算耗尽或活动未进行时，未领取用户也不显示活动元素（N11）。</p>
+<div class="tbl"><table data-fit>
+<tr><th>元素</th><th>访客</th><th>已登录 · 未领取</th><th>已登录 · 已领取</th></tr>
+<tr data-fp="F01-01"><td>底部下载引导（自动弹出）</td><td class="w">每次进入首页都弹出；不显示「今日不再显示」勾选框</td><td class="w">当前设备今天未勾选「今日不再显示」时，每次进入首页都弹出；显示勾选框</td><td>不显示</td></tr>
+<tr data-fp="F01-01"><td>底部下载引导（点击）</td><td class="w">进入全屏下载宣传页</td><td class="w">进入全屏下载宣传页</td><td>-</td></tr>
+<tr data-fp="F01-02"><td>右侧活动栏 ₱188 图标</td><td class="w">显示，点击打开底部下载引导</td><td class="w">显示，点击打开底部下载引导</td><td>不显示</td></tr>
+<tr data-fp="F01-03"><td>侧边栏 App Download</td><td class="w">显示 Get ₱188，点击进入宣传页</td><td class="w">显示 Get ₱188，点击进入宣传页</td><td class="w">不显示 Get ₱188，点击进入宣传页</td></tr>
+<tr data-fp="F01-04"><td>宣传页下载按钮</td><td class="w">已安装唤起 APP，未安装下载</td><td class="w">已安装唤起 APP 并显示领取弹窗，未安装下载</td><td class="w">直接下载，不唤起 APP</td></tr>
+</table></div>
+
+<h3 id="c4-2">4.2 页面与元素</h3>
+<div class="tbl"><table data-fit>
+<tr><th>模块</th><th>功能与交互要求</th></tr>
+<tr data-fp="F01-01"><td>H5-0 首页（访客）</td><td class="w">沿用现有访客首页：顶部 Login、Register &amp; Spin Now 按钮，走现有注册 / 登录流程。活动元素按 4.1 显示。</td></tr>
+<tr data-fp="F01-01"><td><span class="fp">F01-01</span> H5-1 底部下载引导</td><td class="w">
+<ul>
+<li>从底部上拉出现；不遮罩平台页面，用户可以继续浏览和操作页面；右上角可关闭。</li>
+<li>主视觉：「Download the APP, Get ₱188」。</li>
+<li>主视觉下方为说明区：一句说明「Deposits, bets and reward claims must all be completed in the 789Bingo APP.」，句末带「Activity Rules ›」链接，点击打开活动规则弹窗（不进入宣传页）。</li>
+<li>说明下方为「View Details ›」按钮；<span class="vmark" data-v="v1.1">点击引导任意处或该按钮进入全屏下载宣传页。引导内没有下载按钮。</span><span class="vtag" data-v="v1.1">v1.1</span></li>
+<li>「Don't show again today」勾选框：只对登录用户显示，位于 View Details 下方；访客不显示。勾选并关闭后，当前设备当天不再自动弹出；「当天」按 GMT+8 自然日，次日 00:00 起恢复。取消勾选后关闭，当天恢复每次进入首页自动弹出。</li>
+<li>点击引导进入宣传页后返回首页：本次已展示过，不再自动弹出；下次进入首页再按 4.1 判断。</li>
+<li>访客登录成功回到首页时，按已登录未领取规则判断是否弹出。</li>
+<li>后台「H5 底部下载引导」为不展示时，只是不自动弹出，点右侧 ₱188 图标仍可打开引导。</li>
+<li>与 PWA 引导的关系：活动进行中且用户未领取时，H5 首页不显示现有 PWA 底部引导栏，由本活动底部下载引导替代；首页登录后 5 秒的 PWA 引导窗当天与本引导只出现一个，优先显示本引导；已领取或活动未进行时恢复现有 PWA 引导。</li>
+</ul></td></tr>
+<tr data-fp="F01-02"><td><span class="fp">F01-02</span> H5-2 右侧活动栏 ₱188 图标</td><td class="w">位于首页右侧现有活动栏，使用「789BINGO ₱188 DOWNLOAD」图标（H5 和 APP 共用）；点击打开底部下载引导。</td></tr>
+<tr data-fp="F01-03"><td><span class="fp">F01-03</span> H5-3 侧边栏 App Download</td><td class="w">Others 分组的现有入口。未领取（含访客）时显示「Get ₱188」标签，已领取不显示；点击进入全屏下载宣传页。</td></tr>
+<tr data-fp="F01-04"><td><span class="fp">F01-04</span> H5-4 全屏下载宣传页</td><td class="w">
+<ul>
+<li>自上而下：主视觉「DOWNLOAD THE APP GET ₱188」和 DOWNLOAD NOW 按钮 → Google Play、App Store 按钮 → 提示条 → PAGCOR 和责任博彩信息；各区块互不重叠。</li>
+<li>提示条：「Deposits, bets and reward claims must all be completed in the 789Bingo APP.」，句末带「Activity Rules ›」链接，点击打开活动规则弹窗。</li>
+<li>页面不展示规则全文，规则只通过「Activity Rules ›」查看。</li>
+<li>有返回入口；各下载按钮沿用系统参数中现有的 APP 下载链接（6.6）；点击后按 2.3 判断。</li>
+</ul></td></tr>
+<tr data-fp="F01-05"><td><span class="fp">F01-05</span> 活动规则弹窗</td><td class="w">展示 3.5 的完整规则，按钮 OK 关闭弹窗、回到原页面。</td></tr>
+</table></div>
+
+<!-- ======================= 5 ======================= -->
+<h2 id="c5">5. 前台页面二：APP 领取弹窗</h2>
+<p>原型：<a href="../prototype/front/789Bingo APP下载奖励活动-APP领取弹窗.html">APP领取弹窗</a>（APP 首页底部横幅和右侧图标、领取弹窗 In Progress / Claim / Claimed、Loading、领取成功、发奖失败、资格拦截）</p>
+
+<h3 id="c5-1">5.1 元素显示规则（按身份）</h3>
+<div class="tbl"><table data-fit>
+<tr><th>元素</th><th>未登录</th><th>已登录 · 未领取</th><th>已登录 · 已领取</th></tr>
+<tr data-fp="F02-01"><td>底部活动横幅</td><td class="w">显示活动规则「Deposit ₱1,000 · Slot ₱5,000」，不显示个人进度；点击进入登录</td><td class="w">与未登录相同；点击打开领取弹窗；关闭后下次进入首页重新显示</td><td>不显示</td></tr>
+<tr data-fp="F02-01"><td>右侧活动栏 ₱188 图标</td><td class="w">显示，点击进入登录</td><td class="w">显示，点击打开领取弹窗</td><td>不显示</td></tr>
+<tr data-fp="F02-01"><td>侧边栏 App Download</td><td>不提供</td><td>不提供</td><td>不提供</td></tr>
+</table></div>
+
+<h3 id="c5-2">5.2 首页入口</h3>
+<div class="tbl"><table data-fit>
+<tr><th>模块</th><th>功能与交互要求</th></tr>
+<tr data-fp="F02-01"><td>APP-0 未登录版首页</td><td class="w">沿用现有访客首页：顶部 Login、Register &amp; Spin Now 按钮，点击进入 APP 现有登录 / 注册流程。底部活动横幅和右侧 ₱188 图标按 5.1 显示，点击任一项进入登录。</td></tr>
+<tr data-fp="F02-01"><td><span class="fp">F02-01</span> APP-1 底部活动横幅</td><td class="w">紧贴底部导航上方；层级：弹窗 &gt; 底部导航 &gt; 横幅 &gt; 首页内容。未登录和已登录使用同一版横幅：标题下方第二行只显示活动规则「Deposit ₱1,000 · Slot ₱5,000」（金额随后台门槛配置），不显示个人进度，进度在领取弹窗查看。可关闭，下次进入首页重新显示。横幅动效以 UI 设计稿为准，系统开启「减少动态效果」时关闭。</td></tr>
+<tr data-fp="F02-01"><td><span class="fp">F02-01</span> APP-2 右侧活动栏 ₱188 图标</td><td class="w">与 H5 同款图标，点击行为按 5.1。</td></tr>
+<tr data-fp="F02-01"><td>APP-5 侧边栏</td><td class="w">APP 侧边栏不提供 App Download；APP 的活动入口只有底部横幅和右侧图标。</td></tr>
+</table></div>
+
+<h3 id="c5-3">5.3 领取弹窗</h3>
+<div class="tbl"><table data-fit>
+<tr><th>行</th><th>显示</th><th>未满足时</th><th>满足时</th></tr>
+<tr data-fp="F02-02"><td>APP Login</td><td class="w">-</td><td class="w">-（能打开弹窗即已在 APP 登录）</td><td>✓ Completed</td></tr>
+<tr data-fp="F02-02"><td>KYC Verification</td><td class="w">位于 APP Login 下方；「是否需要 KYC」为「无需」时不显示此行</td><td class="w">Verify Now 按钮，跳转 KYC 认证页（含审核中、被驳回）</td><td>✓ Completed</td></tr>
+<tr data-fp="F02-02"><td>APP Deposit</td><td class="w">₱XXX / ₱1,000 和进度条</td><td class="w">Deposit 按钮，跳转钱包充值页</td><td>✓ Completed</td></tr>
+<tr data-fp="F02-02"><td>APP Slot Valid Bet</td><td class="w">₱XXX / ₱5,000 和进度条，只统计 Slot</td><td class="w">Play Slot 按钮，跳转 Slot 游戏列表</td><td>✓ Completed</td></tr>
+</table></div>
+<ul>
+<li data-fp="F02-02">进度超过目标值时按目标值显示（例：充值 ₱1,500 显示 ₱1,000 / ₱1,000）。</li>
+<li data-fp="F02-02">显示奖励「Reward ₱188」。</li>
+<li data-fp="F02-02">主按钮：条件未全部满足为 In Progress（不可点）；全部满足为 Claim ₱188；领取成功为 Claimed。</li>
+<li data-fp="F02-02 F01-05">进度行下方始终显示「Deposits, bets and reward claims must all be completed in the 789Bingo APP.」，句末带「Activity Rules ›」链接，点击打开活动规则弹窗。</li>
+<li data-fp="F02-02">主按钮下方显示「789Bingo reserves the right of final interpretation of this promotion.」。</li>
+<li data-fp="F02-02">In Progress 时关闭弹窗、前往充值或投注：不做特殊处理；本需求只判断条件是否满足。</li>
+<li data-fp="F02-02">弹窗、按钮、成功动效、资金记录里的奖励金额都按后台「奖励金额」显示，₱188 为默认值。</li>
+</ul>
+
+<h3 id="c5-4">5.4 领取动效与结果</h3>
+<div class="tbl"><table data-fit>
+<tr><th>状态</th><th>文案</th><th>交互</th></tr>
+<tr data-fp="F02-03"><td>Loading</td><td class="w">Claiming... / Rewards are on the way to your wallet!</td><td class="w">点击 Claim 后显示，带真实进度条</td></tr>
+<tr data-fp="F02-03"><td>成功</td><td class="w">+₱188 / APP Reward Claimed ₱188 / Congratulations! Your reward has been credited.</td><td class="w">金币飞入顶部余额，余额数字递增 ₱188；约 3.5 秒后自动回到弹窗，按钮变为 Claimed；点击任意处可提前跳过</td></tr>
+<tr data-fp="F02-03"><td>发奖失败</td><td class="w">Sorry, network error. / Your reward is still available. Please try again.</td><td class="w">Try Again 回到弹窗 Claim ₱188 状态；点击关闭不做特殊处理，用户可从横幅或右侧图标再次进入</td></tr>
+<tr data-fp="F02-03"><td>拦截：KYC 不满足</td><td class="w">Please complete KYC verification to claim this reward.</td><td class="w">按钮 Verify Now，跳转 KYC 认证页</td></tr>
+<tr data-fp="F02-03"><td>拦截：防重复</td><td class="w">This reward has already been claimed by a linked account.</td><td class="w">按钮 OK，回到弹窗</td></tr>
+<tr data-fp="F02-03"><td>拦截：风控 / 账号状态</td><td class="w">Unable to claim at this time. Please contact Customer Service.</td><td class="w">按钮 OK，回到弹窗</td></tr>
+<tr data-fp="F02-03"><td>拦截：预算耗尽 / 活动已结束</td><td class="w">Sorry, the promotion has ended. We look forward to your participation next time.</td><td class="w">按钮 OK，回到弹窗</td></tr>
+</table></div>
+<ul>
+<li>动效形式和视觉以 UI 设计稿为准；系统开启「减少动态效果」时关闭非必要动效。</li>
+<li>拦截后状态保持未领取（N8）。</li>
+</ul>
+
+<h3 id="c5-5">5.5 资金记录与提款提示</h3>
+<div class="tbl"><table data-fit>
+<tr><th>模块</th><th>功能与交互要求</th></tr>
+<tr data-fp="F02-04"><td><span class="fp">F02-04</span> APP-6 Overview / Transaction History</td><td class="w">奖励明细显示该笔 +₱188.00；Detail 弹框来源（Source）显示「APP Download Reward」，同时显示金额、时间和订单号（支持复制），其余字段沿用现有（N17）。</td></tr>
+<tr data-fp="F02-04"><td>提款流水提示</td><td class="w">可提现金额按平台现行规则扣除剩余流水；申请金额超过可提现金额且本活动流水未完成时，在现有提示之外提示本活动剩余 Slot 流水金额（N16）。</td></tr>
+</table></div>
+
+<!-- ======================= 6 ======================= -->
+<h2 id="c6">6. 运营后台需求</h2>
+<p>原型：<a href="../prototype/admin/789Bingo APP下载奖励活动-后台APP下载奖励活动.html">后台APP下载奖励活动</a>（活动配置 4 个子标签页 + 领取记录）</p>
+
+<h3 id="c6-1">6.1 菜单与页面</h3>
+<div class="tbl"><table data-fit>
+<tr><th>功能</th><th>说明</th></tr>
+<tr data-fp="F04-01"><td>菜单路径</td><td class="w">【活动中心 › APP下载奖励活动】（新增），具体实现由技术确定。单实例活动，在页面内直接编辑并保存；页面结构和组件沿用现有后台。</td></tr>
+<tr data-fp="F04-01"><td>Tab 1 活动配置</td><td class="w">四个子标签页：基本信息、参与条件、奖励配置、前台展示；底部「保存配置」「重置配置」作用于全部子标签页（6.2）。</td></tr>
+<tr data-fp="F04-02"><td>Tab 2 领取记录</td><td class="w">筛选、汇总、明细列表、详情、导出（6.7）。</td></tr>
+<tr data-fp="F04-03"><td>关联模块</td><td class="w">【活动配置 › 活动目的管理】；【数据报表 › 活动费用报表】；【活动配置 › 流水稽核配置管理】（只限 Slot）；【财务管理 › 资金明细】（本活动账变订单）；顶部「预算告警」；【日志管理 › 操作日志】</td></tr>
+</table></div>
+
+<h3 id="c6-2">6.2 活动配置 › 通用规则（保存、校验、编辑锁定）</h3>
+<div class="tbl"><table data-fit>
+<tr><th>功能</th><th>说明</th></tr>
+<tr data-fp="F04-01"><td>切换子标签页</td><td class="w">切换不丢失已填写内容。</td></tr>
+<tr data-fp="F04-01"><td>保存配置</td><td class="w">一次保存全部子标签页。校验必填项和数值格式：不通过时提示出错字段，自动切换到第一个出错的子标签页，并在出错的子标签页名称旁显示出错标记；通过时配置生效，写入【日志管理 › 操作日志】（操作人、时间、修改前后的值）。</td></tr>
+<tr data-fp="F04-01"><td>活动状态生效</td><td class="w">活动状态开关改动后点「保存配置」生效，生效时刻起前台按新状态显示。开启时活动结束日期早于当天，保存失败并提示「活动时间已结束，请修改活动时间。」（示意）；开始日期晚于当天可保存，到开始日期 00:00 起前台显示。</td></tr>
+<tr data-fp="F04-01"><td>重置配置</td><td class="w">恢复为当前生效的配置。</td></tr>
+<tr data-fp="F04-01"><td>编辑锁定</td><td class="w">活动状态为「开启」时，除「活动状态」开关和「活动总预算」外，其余配置项都不可修改（输入框、下拉框、勾选项、开关、素材上传禁用），页面顶部显示锁定提示「活动进行中，仅可修改活动状态和活动总预算；如需修改其他配置，请先关闭活动。」（示意）；活动总预算只能增加（6.5）。需要修改时先关闭活动状态，修改保存后再开启。新建时活动状态默认关闭，可以直接编辑全部配置。</td></tr>
+<tr data-fp="F04-01"><td>字段命名</td><td class="w">沿用活动中心现有活动的写法。</td></tr>
+</table></div>
+
+<h3 id="c6-3">6.3 活动配置 › 基本信息</h3>
+<div class="tbl"><table data-fit>
+<tr><th>字段</th><th>控件</th><th>默认值</th><th>规则与校验</th></tr>
+<tr data-fp="F04-01"><td>活动状态</td><td>开关</td><td>关闭</td><td class="w">改动后点「保存配置」生效（6.2）。关闭后前台立即隐藏全部活动元素，并立即停止领取，已打开的领取弹窗点 Claim 提示活动已结束（N20）；关闭期间的数据不计入进度、不记录（N2）；手动关闭后重新开启，进度按账号保留；已领取记录不受影响；同步活动费用报表的活动状态（6.9）。</td></tr>
+<tr data-fp="F04-01"><td>活动时间</td><td>起止日期</td><td>-</td><td class="w">必填；只选日期（YYYY-MM-DD），从开始日期 00:00:00 到结束日期 23:59:59（GMT+8，控件旁标注时区，最终以平台当前时区方案为准）；结束日期不能早于开始日期。活动时间外前台不展示活动元素（到期结束后 30 分钟内已打开的领取弹窗除外，N20）；到期结束后进度不保留，新一期（名词见 1. 项目概述）重新累计，往期已领取的用户不能参加。</td></tr>
+<tr data-fp="F04-01"><td><span class="vmark" data-v="v1.1">领取方式</span><span class="vtag" data-v="v1.1">v1.1</span></td><td>单选</td><td>用户手动领取</td><td class="w">选项：用户手动领取、用户自动领取。本期只开放「用户手动领取」（用户在 APP 领取弹窗点击 Claim 领取）；「用户自动领取」不可选，标注「后续版本开放」。</td></tr>
+<tr data-fp="F04-01"><td><span class="vmark" data-v="v1.1">发放方式</span><span class="vtag" data-v="v1.1">v1.1</span></td><td>单选</td><td>系统自动发放</td><td class="w">选项：系统自动发放、人员审核发放。本期只开放「系统自动发放」（资格校验通过后自动到账，生成本活动账变订单）；「人员审核发放」不可选，标注「后续版本开放」，对应前台交互在后续版本设计。</td></tr>
+<tr data-fp="F04-01"><td>活动目的</td><td>下拉单选</td><td>留存</td><td class="w">选项：拉新、留存、激活、转化、复充、召回、裂变、品牌，与【活动目的管理】保持一致（3.3）；活动费用报表按所选活动目的归类。</td></tr>
+</table></div>
+
+<h3 id="c6-4">6.4 活动配置 › 参与条件</h3>
+<div class="tbl"><table data-fit>
+<tr><th>分组 · 字段</th><th>控件</th><th>默认值</th><th>规则与校验</th></tr>
+<tr data-fp="F04-01"><td><span class="vmark" data-v="v1.1">参与限制 · 是否需要 KYC</span><span class="vtag" data-v="v1.1">v1.1</span></td><td>单选</td><td>需要</td><td class="w">选项：需要、无需。「需要」：领取弹窗显示 KYC Verification 行，未认证时显示 Verify Now，按钮保持 In Progress；领取时服务端仍校验 KYC，状态失效则拦截（5.4）。「无需」：不显示该行，规则隐藏第 2 条（3.5）。</td></tr>
+<tr data-fp="F04-01"><td>领取限制 · APP 充值要求</td><td>金额</td><td>₱1,000</td><td class="w">必填；大于 0，最多两位小数；只统计 APP 端成功充值（N4）。</td></tr>
+<tr data-fp="F04-01"><td>领取限制 · 有效投注要求</td><td>金额</td><td>₱5,000</td><td class="w">必填；大于 0，最多两位小数；只针对 Slot，不提供游戏类别勾选；只统计 APP 端 Slot 有效投注（N5）。</td></tr>
+<tr data-fp="F04-01"><td>领取限制 · 防重复领取</td><td>多选</td><td>账号、KYC、手机号、设备</td><td class="w">「账号」固定勾选、不可取消（对应终身 1 次）；KYC、手机号、设备可多选，至少勾选一项，否则保存失败并提示「请至少勾选一项 KYC、手机号或设备。」（示意）。命中任一已勾选维度的已有领取记录即拦截，跨期有效；风控关联账户同样拦截；不提供 IP 维度（N10）。</td></tr>
+</table></div>
+<p>参与条件不提供「参与会员」「领取端」配置项。</p>
+
+<h3 id="c6-5">6.5 活动配置 › 奖励配置</h3>
+<div class="tbl"><table data-fit>
+<tr><th>字段</th><th>控件</th><th>默认值</th><th>规则与校验</th></tr>
+<tr data-fp="F04-01"><td><span class="vmark" data-v="v1.1">活动总预算</span><span class="vtag" data-v="v1.1">v1.1</span></td><td>金额 / 不限预算（二选一）</td><td>首期为空；新一期带入上一期的设置值（原型示例 ₱500,000）</td><td class="w">必填；设置预算金额（大于 0，最多两位小数）或勾选「不限预算」，二选一。勾选「不限预算」后金额框显示「∞」且不可编辑；取消勾选后恢复为上一期预算金额，首期为空，可修改。活动开启时只能增加：低于当前已保存的预算时保存失败并提示「活动进行中，活动总预算只能增加，不能低于当前已保存的预算。」（示意）；已保存为「不限预算」时不能改回具体金额，提示「活动进行中，已设为不限预算，不能改为具体金额。」（示意）。活动关闭时活动总预算不能低于本期已发放金额，低于时保存失败并提示。剩余预算不足一笔奖励金额视为耗尽（N11）。</td></tr>
+<tr data-fp="F04-01"><td><span class="vmark" data-v="v1.1">预算告警</span><span class="vtag" data-v="v1.1">v1.1</span></td><td>-</td><td>-</td><td class="w">剩余预算低于活动总预算的 10% 时，页面顶部实时提醒栏的「预算告警」+1，提醒追加预算；「不限预算」时不告警。</td></tr>
+<tr data-fp="F04-01"><td>奖励金额</td><td>金额</td><td>₱188</td><td class="w">必填；大于 0，最多两位小数。</td></tr>
+<tr data-fp="F04-01"><td>奖金提现流水限制</td><td>正整数（倍）</td><td>5</td><td class="w">必填；只限 Slot；旁边实时显示需完成金额（奖励金额 × 倍数，默认 ₱940）；规则见 N14。</td></tr>
+<tr data-fp="F04-01"><td>领取次数</td><td>只读</td><td>每位用户在本模块终身 1 次</td><td class="w">固定规则，跨期有效（N9）。</td></tr>
+</table></div>
+
+<h3 id="c6-6">6.6 活动配置 › 前台展示</h3>
+<div class="tbl"><table data-fit>
+<tr><th>字段</th><th>控件</th><th>默认值</th><th>规则与校验</th></tr>
+<tr data-fp="F04-01"><td>H5 底部下载引导</td><td>开关</td><td>展示</td><td class="w">弹出规则见 4.1；「今日不再显示」勾选框只对登录用户显示。</td></tr>
+<tr data-fp="F04-01"><td>底部下载引导图</td><td>图片上传</td><td>-</td><td class="w">图中不含下载按钮，为「View Details」按钮和登录用户的「今日不再显示」勾选框预留位置；说明区（提示文案和勾选框）由前端渲染；点击引导进入全屏下载宣传页。</td></tr>
+<tr data-fp="F04-01"><td>右侧活动栏图标</td><td>图片上传</td><td>-</td><td class="w">H5 和 APP 共用。</td></tr>
+<tr data-fp="F04-01"><td>APP 底部活动横幅</td><td>图片上传</td><td>-</td><td class="w">上传不含第二行文字的底图；第二行活动规则「Deposit ₱1,000 · Slot ₱5,000」由前端按门槛配置显示；后台示例图与前台展示一致。</td></tr>
+<tr data-fp="F04-01"><td>全屏下载宣传页</td><td>图片上传</td><td>-</td><td class="w">-</td></tr>
+</table></div>
+<ul>
+<li>图片上传的文件格式和大小限制由 UI 设计师和前端确定，本文档不规定。</li>
+<li>下载地址：各下载按钮沿用系统参数中现有的 APP 下载链接；DOWNLOAD NOW 按设备识别，华为及无法打开 Google Play 的安卓机沿用平台现有强制下载规则下载安装包。本活动只判断用户是否使用 APP（有无 APP 登录记录、充值和投注是否发生在 APP 端），不区分下载渠道。</li>
+</ul>
+
+<h3 id="c6-7">6.7 领取记录</h3>
+<p><b>记录范围</b>：只记录活动状态为「开启」期间产生的数据；关闭期间的 APP 登录、充值和 Slot 有效投注不记录，也不计入进度。手动关闭后重新开启，关闭前已累计的进度按账号保留并继续累计。唯一例外：活动关闭时用户端仍打开的领取弹窗，领取成功的记录照常记录（N20）。</p>
+<div class="tbl"><table data-fit>
+<tr><th>区域</th><th>说明</th></tr>
+<tr data-fp="F04-02"><td>筛选区</td><td class="w">账号 / 会员ID（下拉切换后输入）；日期类型（APP 登录时间 / 领取时间，默认 APP 登录时间：按会员本期首次 APP 登录时间筛选；选领取时间时只筛出已领取的会员）；日期（必填，只选日期，GMT+8，跨度最长 31 天，沿用平台现有限制；技术评估可支撑后放宽为本期活动时间范围内，活动时间外的日期不可选）；达标状态（全部 / 已达标 / 未达标）；领取状态（全部 / 未领取 / 已领取 / 已领取（回滚异常））；领取端（全部 / Android APP / iPhone APP）；过滤测试用户（默认勾选）。按钮：搜索、重置、导出（导出任务在【数据报表 › 报表下载】获取）。</td></tr>
+<tr data-fp="F04-02"><td>汇总区</td><td class="w">APP 已登录人数、已达标人数、已领取人数、已发放金额为当前筛选条件下的全量汇总；「预算剩余（本期）」为本期整体值，不随筛选变化。已达标人数按当前状态统计，随回滚同步更新，不是曾经达标的人数。</td></tr>
+<tr data-fp="F04-02"><td>详情</td><td class="w">本活动账变单号、账变类型、奖金提现流水限制、资金记录（本活动账变的单号、金额、时间和账变后余额）、拦截和发奖失败记录、领取设备。</td></tr>
+</table></div>
+<div class="tbl"><table data-fit>
+<tr><th>列表字段</th><th>说明</th></tr>
+<tr data-fp="F04-02"><td>会员ID</td><td class="w">用户 ID</td></tr>
+<tr data-fp="F04-02"><td>会员账号</td><td class="w">会员登录账号</td></tr>
+<tr data-fp="F04-02"><td>APP 登录状态</td><td class="w">已完成 / 未完成</td></tr>
+<tr data-fp="F04-02"><td>APP 登录时间</td><td class="w">本期首次 APP 登录时间（N3）</td></tr>
+<tr data-fp="F04-02"><td>APP 累计充值</td><td class="w">APP 累计有效充值（N4）</td></tr>
+<tr data-fp="F04-02"><td>APP Slot 有效投注</td><td class="w">APP 累计 Slot 有效投注（N5）</td></tr>
+<tr data-fp="F04-02"><td>达标状态</td><td class="w">已达标 / 未达标</td></tr>
+<tr data-fp="F04-02"><td>奖励金额</td><td class="w">奖励金额</td></tr>
+<tr data-fp="F04-02"><td>领取状态</td><td class="w">未领取 / 已领取 / 已领取（回滚异常）</td></tr>
+<tr data-fp="F04-02"><td>领取时间</td><td class="w">领取成功时间</td></tr>
+<tr data-fp="F04-02"><td>领取端</td><td class="w">Android APP / iPhone APP</td></tr>
+<tr data-fp="F04-02"><td>操作</td><td class="w">详情</td></tr>
+</table></div>
+
+<h3 id="c6-8">6.8 列表分页</h3>
+<div class="tbl"><table data-fit>
+<tr><th>列表（所在页面）</th><th>分页方式</th><th>每页条数（默认 / 可选）</th><th>默认排序</th><th>筛选、搜索、操作后停在哪一页</th><th>空列表 / 加载失败</th><th>导出</th></tr>
+<tr data-fp="F04-02"><td class="w">领取记录（后台 APP下载奖励活动）</td><td>页码分页，显示「共 N 条」</td><td>20 / 10、20、50、100（建议值，Q8）</td><td class="w">按 APP 登录时间倒序，时间相同按会员ID倒序</td><td class="w">改筛选或搜索回到第 1 页</td><td class="w">空列表显示「暂无数据」；加载失败沿用后台现有提示</td><td class="w">导出全部符合筛选条件的数据，不受分页限制，异步生成后在【报表下载】获取</td></tr>
+</table></div>
+
+<h3 id="c6-9">6.9 报表同步</h3>
+<p><span class="warn-2">※ 本活动费用必须同步到【数据报表 › 活动费用报表】。</span>在活动费用报表中创建活动「下载奖励活动」，每笔领取成功产生的本活动账变订单都计入该活动的费用。</p>
+<div class="tbl"><table data-fit>
+<tr><th>报表字段</th><th>同步规则</th></tr>
+<tr data-fp="F04-03"><td>活动名称</td><td class="w">下载奖励活动</td></tr>
+<tr data-fp="F04-03"><td>活动状态</td><td class="w">跟随后台活动状态开关：开启 → 进行中；关闭 → 已下架</td></tr>
+<tr data-fp="F04-03"><td>活动目的</td><td class="w">跟随后台「活动目的」配置（默认留存）</td></tr>
+<tr data-fp="F04-03"><td>参与人数</td><td class="w">领取成功的用户数（按用户去重）的累计值；「已领取（回滚异常）」照常计入；发奖失败、被拦截的不计入</td></tr>
+<tr data-fp="F04-03"><td>活动费用</td><td class="w">领取成功的奖励金额合计；「已领取（回滚异常）」照常计入（例：100 人 × ₱188 = ₱18,800）</td></tr>
+<tr data-fp="F04-03"><td>数据来源</td><td class="w">领取成功时生成的本活动账变订单（账变码见 Q5）</td></tr>
+<tr data-fp="F04-03"><td>日期口径</td><td class="w">按领取成功时间归入对应日期；选择本周 / 上周 / 本月 / 上月时，参与人数和活动费用按所选范围汇总；报表时区沿用活动费用报表现有的统计时区</td></tr>
+</table></div>
+<ul>
+<li>该笔费用沿用现有活动奖励的账变链路，同时计入平台报表「活动费用」「活动费用 / 平台流水%」和财务数据「活动总额」。</li>
+<li><span class="vmark" data-v="v1.1">同时接入【数据报表 › 活动报表 › 活动奖励报表】和【数据报表 › 营销活动数据报表】</span><span class="vtag" data-v="v1.1">v1.1</span>（用于 ROI 和成本统计）：活动名称「下载奖励活动」，派发方式为系统自动派发，审核人显示 System。</li>
+</ul>
+
+<h3 id="c6-10">6.10 账变与资金记录</h3>
+<div class="tbl"><table data-fit>
+<tr><th>功能</th><th>说明</th></tr>
+<tr data-fp="F04-03"><td>账变</td><td class="w">发奖成功生成本活动账变订单，账变类型为活动奖励；是否新增专用账变码见 Q5；在【财务管理 › 资金明细】可查。</td></tr>
+<tr data-fp="F02-04"><td>前台资金记录</td><td class="w">见 N17。</td></tr>
+<tr data-fp="F03-04"><td>流水稽核</td><td class="w">领取成功后新增一笔该奖励 5 倍、只限 Slot 的流水稽核记录，按平台现行可提现金额规则扣减可提现金额，只统计领取成功之后的 Slot 有效投注（N14）。</td></tr>
+</table></div>
+
+<h3 id="c6-11">6.11 权限与日志</h3>
+<p><span class="fp">F04-04</span> 权限与日志</p>
+<ul>
+<li data-fp="F04-04">活动配置的查看、编辑，领取记录的查看、导出，分别设置权限。</li>
+<li data-fp="F04-04">只有查看权限时配置项只读，不显示保存和重置；没有导出权限时不显示导出按钮。</li>
+<li data-fp="F04-04">配置保存、开关变更、导出写入【日志管理 › 操作日志】。</li>
+</ul>
+
+<h3 id="c6-12">6.12 帮助提示内容</h3>
+<p>后台原型里「?」图标的说明文字取自本表。</p>
+<div class="tbl"><table id="help" data-fit>
+<tr><th>数据项 / 操作</th><th>说明内容</th></tr>
+<tr data-fp="F04-01"><td>活动状态</td><td class="w" data-help="status">开启后前台按活动时间展示活动；开启期间除活动总预算（只能调高）外其他配置不可修改。关闭后前台立即隐藏活动，关闭期间的充值和投注不计入进度。</td></tr>
+<tr data-fp="F04-01"><td>活动时间</td><td class="w" data-help="time">只选日期，按 GMT+8 从开始日期 00:00:00 到结束日期 23:59:59。到期结束后进度清零，下一期重新累计。</td></tr>
+<tr data-fp="F04-01"><td>活动目的</td><td class="w" data-help="purpose">用于【活动费用报表】按活动目的归类统计成本，默认留存。</td></tr>
+<tr data-fp="F04-01"><td>是否需要 KYC</td><td class="w" data-help="kyc">选「需要」时，用户 KYC 认证通过才能领取，领取弹窗显示 KYC Verification 行；选「无需」时不显示该行，活动规则隐藏 KYC 条款。</td></tr>
+<tr data-fp="F04-01"><td>APP 充值要求</td><td class="w" data-help="deposit">用户在 Android APP、iPhone APP 创建的成功充值累计达到此金额才满足条件；H5、PWA、PC 的充值不计入。</td></tr>
+<tr data-fp="F04-01"><td>有效投注要求</td><td class="w" data-help="bet">用户在 APP 内的 Slot 有效投注累计达到此金额才满足条件；其他游戏和 APP 外的投注不计入。</td></tr>
+<tr data-fp="F04-01"><td>防重复领取</td><td class="w" data-help="dedupe">已勾选的任一维度（账号、KYC、手机号、设备）已有领取记录即不能再领，跨期有效；风控关联账户同样拦截。</td></tr>
+<tr data-fp="F04-01"><td>活动总预算</td><td class="w" data-help="budget">本期可发放的奖金总额，或勾选「不限预算」。剩余不足一笔奖励金额时用户无法领取；活动开启时只能调高。</td></tr>
+<tr data-fp="F04-01"><td>奖金提现流水限制</td><td class="w" data-help="turnover">奖金需完成「奖励金额 × 倍数」的 Slot 有效投注才能提款，只计领取之后的投注，提款时稽核。</td></tr>
+<tr data-fp="F04-02"><td>已领取（回滚异常）</td><td class="w" data-help="rollback">用户领取后，用于达标的充值或投注发生回滚。奖金不扣回，记录已推送风控处理。</td></tr>
+</table></div>
+
+<!-- ======================= 7 ======================= -->
+<h2 id="c7"><span class="vmark" data-v="v1.1">7. 数据埋点</span><span class="vtag" data-v="v1.1">v1.1</span></h2>
+<h3 id="c7-1">7.1 分析目标</h3>
+<p>评估「H5 引导 → 下载 → APP 登录 → 达标 → 领取」整条链路的转化，以及领取后的留存和成本。事件名称以数据团队埋点规范为准（Q7）。</p>
+<h3 id="c7-2">7.2 分析维度</h3>
+<div class="tbl"><table data-fit>
+<tr><th>维度</th><th>业务含义</th></tr>
+<tr><td>会员</td><td class="w">会员 ID，访客为空</td></tr>
+<tr><td>设备</td><td class="w">设备标识</td></tr>
+<tr><td>端</td><td class="w">H5 / Android APP / iPhone APP</td></tr>
+<tr><td>APP 版本</td><td class="w">APP 版本号（只限 APP 端）</td></tr>
+<tr><td>活动期次</td><td class="w">区分各期活动</td></tr>
+<tr><td>用户身份</td><td class="w">访客 / 已登录 · 未领取 / 已登录 · 已领取</td></tr>
+<tr><td>事件时间</td><td class="w">统计按 GMT+8</td></tr>
+</table></div>
+<h3 id="c7-3">7.3 事件清单</h3>
+<div class="tbl"><table data-fit>
+<tr><th>事件</th><th>触发时机</th><th>业务口径</th><th>端</th><th>功能点</th></tr>
+<tr data-fp="F01-01"><td>底部下载引导展示</td><td class="w">引导出现</td><td class="w">触发方式：自动弹出 / 点击右侧图标打开</td><td>H5</td><td><span class="fp">F01-01</span></td></tr>
+<tr data-fp="F01-01"><td>底部下载引导点击</td><td class="w">点击引导内元素</td><td class="w">点击位置：主视觉 / View Details / Activity Rules / 关闭 / 勾选今日不再显示</td><td>H5</td><td><span class="fp">F01-01</span></td></tr>
+<tr data-fp="F01-02"><td>右侧 ₱188 图标点击</td><td class="w">点击图标</td><td class="w">-</td><td>H5</td><td><span class="fp">F01-02</span></td></tr>
+<tr data-fp="F01-04"><td>宣传页访问</td><td class="w">进入全屏下载宣传页</td><td class="w">来源：底部引导 / 侧边栏 App Download</td><td>H5</td><td><span class="fp">F01-04</span></td></tr>
+<tr data-fp="F01-04"><td>宣传页下载点击</td><td class="w">点击下载按钮</td><td class="w">按钮：DOWNLOAD NOW / Google Play / App Store；是否已安装；结果：唤起 APP / 跳转下载 / 直接下载</td><td>H5</td><td><span class="fp">F01-04</span></td></tr>
+<tr data-fp="F01-05"><td>活动规则查看</td><td class="w">打开活动规则弹窗</td><td class="w">来源：底部引导 / 宣传页 / 领取弹窗</td><td>H5、APP</td><td><span class="fp">F01-05</span></td></tr>
+<tr data-fp="F02-01"><td>APP 首次登录</td><td class="w">活动期内首次在 APP 登录成功</td><td class="w">是否由 H5 唤起</td><td>APP</td><td><span class="fp">F02-01</span></td></tr>
+<tr data-fp="F02-01"><td>底部横幅展示 / 点击 / 关闭</td><td class="w">横幅出现、被点击、被关闭</td><td class="w">用户身份</td><td>APP</td><td><span class="fp">F02-01</span></td></tr>
+<tr data-fp="F02-01"><td>右侧 ₱188 图标点击</td><td class="w">点击图标</td><td class="w">用户身份</td><td>APP</td><td><span class="fp">F02-01</span></td></tr>
+<tr data-fp="F02-02"><td>领取弹窗打开</td><td class="w">弹窗出现</td><td class="w">按钮状态：In Progress / Claim / Claimed；各条件完成情况</td><td>APP</td><td><span class="fp">F02-02</span></td></tr>
+<tr data-fp="F02-02"><td>领取弹窗按钮点击</td><td class="w">点击弹窗内按钮</td><td class="w">按钮：Verify Now / Deposit / Play Slot / Activity Rules / 关闭</td><td>APP</td><td><span class="fp">F02-02</span></td></tr>
+<tr data-fp="F02-03"><td>点击领取</td><td class="w">点击 Claim ₱188</td><td class="w">-</td><td>APP</td><td><span class="fp">F02-03</span></td></tr>
+<tr data-fp="F02-03"><td>领取结果</td><td class="w">领取结果返回</td><td class="w">结果：成功 / 发奖失败 / 拦截；拦截原因：KYC / 防重复 / 风控 / 账号状态 / 预算耗尽</td><td>APP</td><td><span class="fp">F02-03</span></td></tr>
+</table></div>
+<h3 id="c7-4">7.4 运营看板指标</h3>
+<div class="tbl"><table data-fit>
+<tr><th>指标</th><th>口径</th><th>阈值</th></tr>
+<tr><td>转化漏斗</td><td class="w">引导曝光人数 → 引导点击人数 → 宣传页访问人数 → 下载点击人数 → APP 首次登录人数 → 达标人数 → 领取成功人数，以及每一步的转化率</td><td>-</td></tr>
+<tr><td>领取情况</td><td class="w">领取成功人数、发奖失败次数和失败率、各拦截原因的人数分布</td><td>-</td></tr>
+<tr><td>达标效率</td><td class="w">从首次 APP 登录到达标的平均时长；KYC、充值、投注各条件的完成率</td><td>-</td></tr>
+<tr><td>成本</td><td class="w">奖金发放总额、人均成本（发放总额 ÷ 领取人数），与活动费用报表一致</td><td>-</td></tr>
+<tr><td>活动效果（留存）</td><td class="w">领取后 7 日 / 30 日的 APP 登录留存、复充率、Slot 有效投注额</td><td>-</td></tr>
+<tr><td>异常监控</td><td class="w">「已领取（回滚异常）」记录数、推送风控的数量</td><td>-</td></tr>
+</table></div>
+<h3 id="c7-5">7.5 实施要求</h3>
+<ul>
+<li>统计口径：按 GMT+8 自然日；过滤测试用户（沿用后台现有测试标识，3.3）；人数按会员 ID 去重；金额保留 2 位小数。</li>
+<li>成本类指标和活动费用报表对得上；看板形式（营销活动数据报表扩展或 BI 看板）由数据团队确认（Q7）；上报方式和参数由技术确定。</li>
+</ul>
+
+<!-- ======================= 8 ======================= -->
+<h2 id="c8">8. 接口与异常</h2>
+<h3 id="c8-1">8.1 统计口径</h3>
+<div class="tbl"><table data-fit>
+<tr><th>场景</th><th>处理方式</th><th>用户提示</th></tr>
+<tr data-fp="F03-01"><td class="w">取消、退款、无效、免费、异常、风控判定无效的投注</td><td class="w">不计入 APP Slot 有效投注，也不计入奖金提现流水</td><td>-</td></tr>
+<tr data-fp="F03-01"><td class="w">充值失败、退款、撤销、拒付</td><td class="w">对应金额不计入 APP 累计充值</td><td>-</td></tr>
+<tr data-fp="F03-01"><td class="w">H5、PWA、PC 的充值和投注</td><td class="w">不计入活动进度（N1）</td><td class="w">三处提示：Deposits, bets and reward claims must all be completed in the 789Bingo APP.</td></tr>
+<tr data-fp="F03-01"><td class="w">活动开始前的充值和投注</td><td class="w">不计入（N2）</td><td>-</td></tr>
+</table></div>
+<h3 id="c8-2">8.2 数据回滚</h3>
+<div class="tbl"><table data-fit>
+<tr><th>场景</th><th>处理方式</th><th>用户提示</th></tr>
+<tr data-fp="F03-03"><td class="w">未领取 · 充值回滚</td><td class="w">只按回滚后的充值订单重算 APP 累计充值，Slot 有效投注不变（N18）</td><td class="w">领取弹窗进度同步更新；不再满足时按钮回到 In Progress</td></tr>
+<tr data-fp="F03-03"><td class="w">未领取 · 有效投注回滚</td><td class="w">只按回滚后的注单重算 APP Slot 有效投注，累计充值不变（N18）</td><td class="w">同上</td></tr>
+<tr data-fp="F03-03"><td class="w">已领取后回滚</td><td class="w">奖金不扣回，状态不变，标记「已领取（回滚异常）」并推送风控（N19）</td><td>-</td></tr>
+</table></div>
+<h3 id="c8-3">8.3 领取与发奖</h3>
+<div class="tbl"><table data-fit>
+<tr><th>场景</th><th>处理方式</th><th>用户提示</th></tr>
+<tr data-fp="F02-03"><td class="w">连续点击、两端同时点击 Claim</td><td class="w">只发放一次，后到的请求返回已领取（N12）</td><td class="w">按钮显示 Claimed</td></tr>
+<tr data-fp="F02-03"><td class="w">发奖失败（多为网络问题）</td><td class="w">资格保留，状态保持未领取</td><td class="w">Sorry, network error. / Your reward is still available. Please try again.（Try Again 回到 Claim）</td></tr>
+<tr data-fp="F02-03"><td class="w">发奖超时但实际已到账</td><td class="w">Try Again 或重新打开弹窗时先查询领取状态，不重复发放（N12）</td><td class="w">直接显示 Claimed</td></tr>
+<tr data-fp="F02-03"><td class="w">发奖失败弹窗点击关闭</td><td class="w">不做特殊处理</td><td class="w">可从横幅或右侧图标再次进入领取</td></tr>
+<tr data-fp="F02-04"><td class="w">提款时本活动奖金流水未完成，且申请金额超过可提现金额</td><td class="w">按平台现行可提现金额规则处理，不整笔拦截；在现有提示之外提示本活动剩余 Slot 流水（N14、N16）</td><td class="w">Your APP Download Reward still requires ₱XXX in Slot turnover before you can withdraw.</td></tr>
+</table></div>
+<h3 id="c8-4">8.4 资格与账号</h3>
+<div class="tbl"><table data-fit>
+<tr><th>场景</th><th>处理方式</th><th>用户提示</th></tr>
+<tr data-fp="F02-03"><td class="w">资格校验不通过</td><td class="w">拦截，状态保持未领取（N8）</td><td class="w">按原因显示 5.4 的拦截文案</td></tr>
+<tr data-fp="F02-03"><td class="w">预算剩余大于 0 但不足一笔奖励金额</td><td class="w">视为预算耗尽：未领取用户的全部活动入口不再显示；已打开的弹窗点 Claim 时拦截（N11）</td><td class="w">Sorry, the promotion has ended. We look forward to your participation next time.</td></tr>
+<tr data-fp="F02-03"><td class="w">多个用户同时领取最后一笔预算</td><td class="w">按预算扣减成功的先后发放，剩余不足一笔后到的请求视为预算耗尽，不超发（N11）</td><td class="w">Sorry, the promotion has ended. We look forward to your participation next time.</td></tr>
+<tr data-fp="F02-03"><td class="w">账号状态受限（冻结、停用、禁止投注、临时冻结、处于 Responsible Gaming 自我限制暂停期）；只设置充值或投注限额的用户不拦截</td><td class="w">正常显示入口和进度，点击 Claim 时拦截</td><td class="w">Unable to claim at this time. Please contact Customer Service.</td></tr>
+<tr data-fp="F02-02"><td class="w">KYC 审核中或被驳回</td><td class="w">视为未完成：KYC Verification 行显示 Verify Now，按钮保持 In Progress；被驳回可重新提交</td><td class="w">点击 Verify Now 跳转 KYC 认证页</td></tr>
+<tr data-fp="F02-01"><td class="w">H5 账号与 APP 账号不一致</td><td class="w">以 APP 当前登录账号为准，显示该账号的进度和领取状态</td><td>-</td></tr>
+<tr data-fp="F03-01"><td class="w">卸载重装、换设备、换手机系统</td><td class="w">进度和领取状态按账号保存在服务端，不受影响</td><td>-</td></tr>
+<tr data-fp="F02-01"><td class="w">APP 版本低于最低版本</td><td class="w">不显示本活动入口；通过现有【系统管理 › App更新配置】提示或强制更新到最低版本（Q3）。旧版本 APP 内产生的充值和 Slot 有效投注照常计入 APP 端进度，更新后在领取弹窗显示</td><td class="w">沿用 App更新配置现有提示</td></tr>
+</table></div>
+<h3 id="c8-5">8.5 活动状态</h3>
+<div class="tbl"><table data-fit>
+<tr><th>场景</th><th>处理方式</th><th>用户提示</th></tr>
+<tr data-fp="F04-01"><td class="w">活动期间修改配置</td><td class="w">活动总预算可直接调高，其他配置须先关闭活动；重新开启后未领取用户按新配置判定，已领取用户不受影响（N21）</td><td>-</td></tr>
+<tr data-fp="F03-01"><td class="w">手动关闭后重新开启</td><td class="w">进度按账号保留，从开启时刻继续累计；关闭期间的数据不计入、不记录（N2）</td><td>-</td></tr>
+<tr data-fp="F03-01"><td class="w">活动到期结束</td><td class="w">进度不保留，新一期从 0 起算；往期已领取的用户不能参加，新一期入口对其不显示（N9）</td><td>-</td></tr>
+<tr data-fp="F03-01"><td class="w">活动时间未结束前修改结束日期（延长或缩短）</td><td class="w">仍属同一期，进度和已发放金额保留（名词「新一期」）</td><td>-</td></tr>
+<tr data-fp="F03-01"><td class="w">活动到期后运营修改活动时间再开启</td><td class="w">属于新一期：进度和已发放金额从 0 起算，活动总预算默认带入上一期的设置值</td><td>-</td></tr>
+<tr data-fp="F02-03"><td class="w">活动关闭或到期时用户端仍打开领取弹窗</td><td class="w">到期自然结束：结束后 30 分钟内可点击 Claim 领取，超过后拦截；运营手动关闭：立即停止领取；未领取就关闭弹窗则没有入口再次打开（N20）</td><td class="w">拦截时：Sorry, the promotion has ended. We look forward to your participation next time.</td></tr>
+</table></div>
+<h3 id="c8-6">8.6 入口与显示</h3>
+<div class="tbl"><table data-fit>
+<tr><th>场景</th><th>处理方式</th><th>用户提示</th></tr>
+<tr data-fp="F01-04"><td class="w">未领取或访客、已安装 APP，在 H5 点击下载按钮</td><td class="w">唤起 APP 并显示领取弹窗；APP 未登录时进入登录页</td><td>-</td></tr>
+<tr data-fp="F01-04"><td class="w">已领取用户在 H5 点击 App Download</td><td class="w">进入全屏下载宣传页，点击下载按钮直接下载，不唤起 APP</td><td>-</td></tr>
+<tr data-fp="F01"><td class="w">在 APP 领取后，H5 已打开的页面</td><td class="w">不实时刷新；再次进入首页或刷新页面时按服务端领取状态隐藏（N22）</td><td>-</td></tr>
+<tr data-fp="F01-04"><td class="w">H5 状态未刷新时点击下载唤起 APP</td><td class="w">APP 以服务端状态为准：已领取则直接进入首页，不弹领取弹窗</td><td>-</td></tr>
+<tr data-fp="F02-01"><td class="w">APP 底部横幅被关闭</td><td class="w">下次进入首页重新显示</td><td>-</td></tr>
+<tr data-fp="F01-01"><td class="w">点击底部下载引导进入宣传页后返回首页</td><td class="w">本次不再自动弹出；下次进入首页再按弹出规则判断</td><td>-</td></tr>
+</table></div>
+
+<!-- ======================= 9 ======================= -->
+<h2 id="c9">9. 验收标准</h2>
+<h3 id="c9-1">9.1 验收条目</h3>
+<ol>
+<li data-fp="F01-01"><span class="fp">F01-01</span> A1 H5 访客每次进入首页都自动弹出底部下载引导，不显示「Don't show again today」勾选框；登录后再打开底部下载引导，勾选框出现。</li>
+<li data-fp="F01-01"><span class="fp">F01-01</span> A2 H5 已登录未领取：未勾选「Don't show again today」时每次进入首页都自动弹出；勾选并关闭后，当前设备当天不再自动弹出（含刷新、重新进入首页）；次日重新弹出。</li>
+<li data-fp="F01-01"><span class="fp">F01-01</span> A3 底部下载引导没有下载按钮，出现时不遮罩平台页面；说明区显示「Deposits, bets and reward claims must all be completed in the 789Bingo APP.」；点击引导任意处或 View Details 进入全屏下载宣传页，返回首页时不再自动弹出。</li>
+<li data-fp="F01-02 F01-03"><span class="fp">F01-02</span> A4 H5 未领取（含访客）显示右侧 ₱188 图标和 Get ₱188；H5 不显示任何进度，没有领取入口。</li>
+<li data-fp="F01-04"><span class="fp">F01-04</span> A5 全屏下载宣传页不展示规则全文；未领取或访客：未安装 APP 时下载按钮跳转下载，已安装时唤起 APP 并显示领取弹窗（APP 未登录进入登录页）；已领取用户直接下载。</li>
+<li data-fp="F01"><span class="fp">F01-03</span> A6 H5 已领取用户进入首页或刷新页面后：不弹底部下载引导，不显示右侧图标，App Download 不显示 Get ₱188。</li>
+<li data-fp="F01-05"><span class="fp">F01-05</span> A7 底部下载引导、全屏下载宣传页、领取弹窗的提示文案末尾都有「Activity Rules ›」，点击弹出同一规则弹窗，默认配置下显示 8 条；后台「是否需要 KYC」设为「无需」时隐藏第 2 条并重新编号；「账号」维度不可取消，取消勾选 KYC、手机号、设备中的某个维度后第 7 条同步变化（只勾选账号和 KYC 时第 7 条为「Each user can claim this reward only once. Accounts linked by KYC are treated as the same user.」）；KYC、手机号、设备都不勾选时保存失败；修改金额后规则中的金额同步变化；规则不出现流水内容。</li>
+<li data-fp="F02-01"><span class="fp">F02-01</span> A8 APP 未登录与已登录的底部横幅一致，只显示「Deposit ₱1,000 · Slot ₱5,000」，不显示进度；未登录点击横幅或图标进入登录；已登录未领取点击打开领取弹窗；横幅关闭后下次进入首页重新显示；APP 侧边栏不出现 App Download。</li>
+<li data-fp="F02-02"><span class="fp">F02-02</span> A9 领取弹窗：APP Login 下方显示 KYC Verification 行（未认证显示 Verify Now，KYC 被驳回后仍可点击 Verify Now 重新提交）；未满足行显示 Deposit / Play Slot，满足行显示 ✓ Completed；按钮依次为 In Progress / Claim ₱188 / Claimed；按钮下方显示最终解释权提示。</li>
+<li data-fp="F03-01"><span class="fp">F03-01</span> A10 APP 累计充值 ₱999.99 时 APP Deposit 未完成，₱1,000.00 时完成；APP 累计 Slot 有效投注 ₱4,999.99 时未完成，₱5,000.00 时完成。</li>
+<li data-fp="F03-01"><span class="fp">F03-01</span> A11 在 H5 充值或投注后活动进度不变；在 APP 内创建充值订单后跳转第三方支付完成，该笔计入 APP Deposit；活动开始前的充值和投注不计入。</li>
+<li data-fp="F03-01"><span class="fp">F03-01</span> A12 同一账号分别在 iPhone APP 和 Android APP 充值、投注后，领取弹窗和后台领取记录显示两端合计，并按合计判断是否达标。</li>
+<li data-fp="F03-03"><span class="fp">F03-03</span> A13 未领取时：充值回滚只回退 APP Deposit，有效投注回滚只回退 APP Slot Valid Bet，另一项不变；不再满足时状态退回未达标、按钮回到 In Progress。已领取后回滚：奖金不扣回，领取记录显示「已领取（回滚异常）」。</li>
+<li data-fp="F02-03"><span class="fp">F02-03</span> A14 资格校验不通过时显示对应英文拦截文案（KYC 拦截提供 Verify Now），状态保持未领取；冻结、停用、禁止投注、临时冻结或处于自我限制暂停期的用户点击 Claim 被拦截，只设置充值或投注限额的用户不拦截；绕过前端直接请求领取同样拦截。</li>
+<li data-fp="F02-03"><span class="fp">F02-03</span> A15 剩余预算 ₱187.99 时未领取用户不显示全部活动入口，已打开的弹窗点击 Claim 提示「Sorry, the promotion has ended. We look forward to your participation next time.」；剩余 ₱188.00 时可以领取（默认奖励金额）；剩余 ₱188.00 时两个用户同时领取，只成功一个，另一个提示预算耗尽；运营调高预算后入口恢复显示。</li>
+<li data-fp="F02-03"><span class="fp">F02-03</span> A16 发奖失败时 Try Again 回到 Claim 状态；连续点击或两端同时点击只发放一次；发奖超时但已到账时，重新打开弹窗显示 Claimed。</li>
+<li data-fp="F02-03"><span class="fp">F02-03</span> A17 发奖成功：金币飞入、余额增加 ₱188，约 3.5 秒后（或点击跳过）按钮变为 Claimed；关闭弹窗后 APP 隐藏横幅和图标；默认配置下收到账变短信，没有站内信和 Push。</li>
+<li data-fp="F02-04"><span class="fp">F02-04</span> A18 Overview 和 Transaction History 有该笔 +₱188.00 记录；Detail 弹框来源显示「APP Download Reward」，订单号可复制。</li>
+<li data-fp="F03-04"><span class="fp">F03-04</span> A19 领取成功后奖金提现流水从 0 开始累计，只计领取后的 Slot 有效投注；剩余流水 ₱940 时，可提现金额 = 余额 − ₱940，申请金额超过可提现金额时提示本活动剩余 Slot 流水金额；完成后本活动流水不再扣减可提现金额。</li>
+<li data-fp="F03-02"><span class="fp">F03-02</span> A20 同账号、同 KYC、同手机号、同设备或风控关联账户终身只能领取 1 次；在任意一期已领取的用户，后续各期开启后 H5 和 APP 的全部活动入口都不显示且无法领取；往期未领取的用户在新一期从 0 开始累计。</li>
+<li data-fp="F04-01"><span class="fp">F04-01</span> A21 活动配置四个子标签页切换不丢失已填写内容；「保存配置」「重置配置」作用于全部子标签页；保存校验不通过时提示出错字段、跳到第一个出错的子标签页并显示出错标记；保存成功写入操作日志。</li>
+<li data-fp="F04-01"><span class="fp">F04-01</span> A22 活动状态默认关闭，可直接编辑全部配置；开启后除活动状态和活动总预算外的配置项都不可修改并显示锁定提示；开启状态下预算调低保存失败、调高保存成功；已保存「不限预算」时不能改回金额。</li>
+<li data-fp="F04-01"><span class="fp">F04-01</span> A23 勾选「不限预算」后金额框显示「∞」且不可编辑；取消勾选恢复上一期预算金额（首期为空）；剩余预算低于活动总预算的 10% 时顶部「预算告警」+1；活动关闭时预算低于本期已发放金额保存失败。</li>
+<li data-fp="F04-01"><span class="fp">F04-01</span> A24 领取方式、发放方式为单选，默认分别为用户手动领取、系统自动发放，「用户自动领取」「人员审核发放」不可选并标注「后续版本开放」；活动目的提供 8 个选项，默认留存；是否需要 KYC 默认「需要」；参与条件中没有「参与会员」「领取端」；有效投注要求只针对 Slot。</li>
+<li data-fp="F04-01"><span class="fp">F04-01</span> A25 活动时间只选日期；开始日期 00:00:00（GMT+8）起前台显示活动元素，前一秒不显示；结束日期 23:59:59 后前台隐藏；结束日期早于开始日期时保存失败；开启时结束日期早于当天保存失败；活动状态改动后点「保存配置」才生效。</li>
+<li data-fp="F04-01"><span class="fp">F04-01</span> A26 修改奖励金额、门槛、流水倍数并重新开启后，前台和领取校验按新配置生效；流水倍数旁实时显示需完成金额。</li>
+<li data-fp="F04-01"><span class="fp">F04-01</span> A27 关闭活动开关或超出活动时间后，前台隐藏全部活动元素；手动关闭后已打开的领取弹窗点击 Claim 提示活动已结束；到期结束后 30 分钟内已打开的弹窗仍可领取，超过后提示活动已结束；关闭弹窗后没有入口再次领取；到期后修改日期再开启时进度从 0 起算，到期前延长结束日期时进度保留；关闭期间的登录、充值、投注不记录、不计入进度。</li>
+<li data-fp="F04-02"><span class="fp">F04-02</span> A28 领取记录支持全部筛选条件（领取状态含「已领取（回滚异常）」）、默认过滤测试用户；日期跨度 31 天可查、32 天不可选；导出任务出现在【报表下载】；汇总与列表数据一致；可按 APP 登录时间或领取时间筛选；11 个列表字段（含会员账号）与前台数据一致；默认按 APP 登录时间倒序；「预算剩余（本期）」不随筛选变化；详情可查看账变单号、流水要求和资金记录；只有查看权限时配置只读、不显示保存和重置，没有导出权限时不显示导出按钮。</li>
+<li data-fp="F04-03"><span class="fp">F04-03</span> A29 活动费用报表中有「下载奖励活动」：活动目的跟随后台设置（默认留存），参与人数等于领取成功的去重用户数，活动费用等于奖金发放总额并随每笔领取累计；后台关闭活动后显示「已下架」，重新开启后显示「进行中」；活动奖励报表、营销活动数据报表可查到发放记录，派发方式为系统自动派发，审核人 System。</li>
+<li data-fp="F02-01"><span class="fp">F02-01</span> A30 低于最低版本的 APP 不显示本活动入口，由【系统管理 › App更新配置】提示或强制更新；旧版本 APP 内的充值和 Slot 有效投注计入进度，更新后在领取弹窗显示（最低版本见 Q3）。</li>
+</ol>
+
+<h3 id="c9-2">9.2 跨端验收矩阵</h3>
+<p>✓ 需要验证；- 不涉及。PC 不涉及，整列不列。</p>
+<div class="tbl"><table data-fit>
+<tr><th>验收点</th><th>功能点编号</th><th>H5</th><th>Android APP</th><th>iPhone APP</th><th>后台</th></tr>
+<tr data-fp="F01-01"><td class="w">A1–A3 底部下载引导弹出规则和内容</td><td><span class="fp">F01-01</span></td><td>✓</td><td>-</td><td>-</td><td>-</td></tr>
+<tr data-fp="F01-02"><td class="w">A4、A6 右侧图标和 Get ₱188 按身份显示</td><td><span class="fp">F01-02</span></td><td>✓</td><td>-</td><td>-</td><td>-</td></tr>
+<tr data-fp="F01-04"><td class="w">A5 宣传页下载按钮判断（唤起 / 下载）</td><td><span class="fp">F01-04</span></td><td>✓</td><td>✓</td><td>✓</td><td>-</td></tr>
+<tr data-fp="F01-05"><td class="w">A7 活动规则弹窗和随配置变化</td><td><span class="fp">F01-05</span></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr data-fp="F02-01"><td class="w">A8 底部横幅和右侧图标</td><td><span class="fp">F02-01</span></td><td>-</td><td>✓</td><td>✓</td><td>-</td></tr>
+<tr data-fp="F02-02"><td class="w">A9、A10 领取弹窗进度和按钮</td><td><span class="fp">F02-02</span></td><td>-</td><td>✓</td><td>✓</td><td>-</td></tr>
+<tr data-fp="F03-01"><td class="w">A11、A12 统计端口径和两端合并</td><td><span class="fp">F03-01</span></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr data-fp="F03-03"><td class="w">A13 回滚</td><td><span class="fp">F03-03</span></td><td>-</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr data-fp="F02-03"><td class="w">A14–A17 资格校验、预算、并发、领取结果</td><td><span class="fp">F02-03</span></td><td>-</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr data-fp="F02-04"><td class="w">A18、A19 资金记录和提款流水</td><td><span class="fp">F02-04</span></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr data-fp="F03-02"><td class="w">A20 唯一性和防重复</td><td><span class="fp">F03-02</span></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr data-fp="F04-01"><td class="w">A21–A27 活动配置</td><td><span class="fp">F04-01</span></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr data-fp="F04-02"><td class="w">A28 领取记录</td><td><span class="fp">F04-02</span></td><td>-</td><td>-</td><td>-</td><td>✓</td></tr>
+<tr data-fp="F04-03"><td class="w">A29 报表同步</td><td><span class="fp">F04-03</span></td><td>-</td><td>-</td><td>-</td><td>✓</td></tr>
+<tr data-fp="F02-01"><td class="w">A30 APP 最低版本</td><td><span class="fp">F02-01</span></td><td>-</td><td>✓</td><td>✓</td><td>-</td></tr>
+</table></div>
+<p>H5 需在系统浏览器和 Facebook、Messenger 内置浏览器中验证唤起和下载（Q2）。</p>
+
+<!-- ======================= 10 ======================= -->
+<h2 id="c10">10. 上线方式</h2>
+<ul>
+<li><b>开关</b>：活动状态默认关闭，配置完成后由运营开启；APP 新版本先于活动开启发布（最低版本见 Q3）。</li>
+<li><b>上线前准备</b>：在活动费用报表创建「下载奖励活动」；在【活动目的管理】补齐活动目的选项；确认账变码（Q5）；上传前台素材；核对系统参数中现有的 APP 下载链接。</li>
+<li><b>上线后验证</b>：首批领取后核对领取记录、资金明细、活动费用报表、活动奖励报表、营销活动数据报表的金额和人数一致。</li>
+<li><b>回滚</b>：关闭活动状态并保存，前台立即隐藏全部活动元素并停止领取（N20）；已发放奖金不回收。</li>
+</ul>
+
+<!-- ======================= 11 ======================= -->
+<h2 id="c11">11. 风险与依赖</h2>
+<div class="tbl"><table data-fit>
+<tr><th>风险</th><th>等级</th><th>应对</th></tr>
+<tr><td class="w">服务端不能识别充值订单和 Slot 注单来自 APP 端，或标识可被伪造，导致 H5 数据计入、刷奖</td><td>高</td><td class="w">上线前由技术确认方案（Q1），未解决不上线</td></tr>
+<tr><td class="w">多账号刷奖（不使用 IP 维度）</td><td>中</td><td class="w">账号维度固定、KYC / 手机号 / 设备至少勾选一项防重复，加上现有风控评分和关联账户拦截（N10）</td></tr>
+<tr><td class="w">预算超支</td><td>中</td><td class="w">剩余不足一笔奖励即隐藏入口并拦截，并发时不超发（N11）；剩余低于 10% 时顶部预算告警；进度从活动开始时间起累计（N2）</td></tr>
+<tr><td class="w">内置浏览器无法唤起 APP 或下载</td><td>中</td><td class="w">按 Q2 确认判断方式和内置浏览器提示</td></tr>
+<tr><td class="w">奖金流水与已有流水叠加方式不明，影响提款稽核</td><td>中</td><td class="w">技术、风控确认（Q6）</td></tr>
+<tr><td class="w">营销活动数据报表、活动目的选项在现网不存在</td><td>低</td><td class="w">确认报表现状（Q9）；活动目的本期来不及时只保留留存、拉新（3.3）</td></tr>
+</table></div>
+
+<!-- ======================= 12 ======================= -->
+<h2 id="c12">12. 待确认事项</h2>
+<p>以下事项附建议方案，确认后更新正文。</p>
+<div class="tbl"><table data-fit>
+<tr><th>编号</th><th>事项</th><th>负责人</th><th>预计确认时间</th><th>状态</th></tr>
+<tr id="q1" data-brief="服务端能否识别充值订单和 Slot 注单来自 Android APP / iPhone APP，且不能被客户端伪造"><td>Q1</td><td class="w">服务端能否识别充值订单和 Slot 注单来自 Android APP / iPhone APP，且标识不能被客户端伪造。建议：由服务端写入来源，不采用客户端上报的值；现有终端标识只区分 PC / 手机；可参考平台已有「APP 充值达标」统计和【用户终端报表】的口径。具体实现由技术确定。<b>上线阻塞项</b>，须在开发启动前确认。</td><td>技术</td><td>2026-12-07</td><td>待确认</td></tr>
+<tr id="q2" data-brief="H5 判断是否已安装 APP 的方式，以及在内置浏览器中的处理"><td>Q2</td><td class="w">H5 判断是否已安装 APP 的方式。建议：尝试唤起 APP，约 2–3 秒未唤起即跳转下载；在 Facebook、Messenger 等内置浏览器中提示用户用系统浏览器打开。</td><td>前端、客户端</td><td>2026-12-11</td><td>待确认</td></tr>
+<tr id="q3" data-brief="APP 最低版本和低版本的更新提示"><td>Q3</td><td class="w">APP 最低版本。建议：以本活动上线所在的 APP 版本为最低版本；低于该版本的 APP 不显示本活动入口，通过现有【系统管理 › App更新配置】提示或强制更新。</td><td>客户端</td><td>2026-12-11</td><td>待确认</td></tr>
+<tr id="q5" data-brief="是否为本活动新增专用账变码"><td>Q5</td><td class="w">账变码。建议新增本活动专用账变码，资金明细可单独筛选，活动费用统计更准确。</td><td>技术、财务</td><td>2026-12-11</td><td>待确认</td></tr>
+<tr id="q6" data-brief="本活动奖金流水与用户已有流水要求是叠加还是单独计算"><td>Q6</td><td class="w">奖金提现流水与用户已有流水要求的叠加方式：叠加到总流水要求，还是单独计算。沿用平台现有流水稽核规则，本活动只新增一笔「₱940、只限 Slot」的流水稽核记录，按平台现行可提现金额规则处理。</td><td>技术、风控</td><td>2026-12-11</td><td>待确认</td></tr>
+<tr id="q7" data-brief="埋点是否沿用现有规范，以及看板形式"><td>Q7</td><td class="w">埋点规范和数据看板：是否沿用现有埋点规范；看板用营销活动数据报表扩展还是 BI 看板。</td><td>数据</td><td>2026-12-11</td><td>待确认</td></tr>
+<tr id="q8" data-brief="领取记录列表的默认排序和每页条数"><td>Q8</td><td class="w">领取记录列表的每页条数（默认排序已定，见 6.8）。建议：每页默认 20 条，可选 10 / 20 / 50 / 100，与后台现有列表一致。</td><td>产品、技术</td><td>2026-12-11</td><td>待确认</td></tr>
+<tr id="q9" data-brief="营销活动数据报表在现网是否存在、本活动如何接入"><td>Q9</td><td class="w">【数据报表 › 营销活动数据报表】在现网是否存在；不存在时本活动的 ROI 和成本统计由哪张报表承接。</td><td>产品、数据</td><td>2026-12-11</td><td>待确认</td></tr>
+<tr id="q10" data-brief="送审版本号的 APP 是否隐藏本活动全部入口"><td>Q10</td><td class="w">送审版本号的 APP 是否隐藏本活动全部入口。建议：隐藏，沿用现有送审版本隐藏机制。</td><td>客户端、运营</td><td>2026-12-11</td><td>待确认</td></tr>
+</table></div>
+
+<h3 id="c12-1">12.1 未定文案清单</h3>
+<div class="tbl"><table data-fit>
+<tr><th>文案位置</th><th>示意文案</th><th>负责人</th><th>状态</th></tr>
+<tr><td>内置浏览器下载提示（H5 全屏下载宣传页，Q2）</td><td class="w">Please open this page in your phone's browser to download the APP.（示意）</td><td>产品、运营</td><td>待确认</td></tr>
+<tr><td>活动规则第 7 条（只勾选部分防重复维度，3.5）</td><td class="w">Each user can claim this reward only once. Accounts linked by {selected dimensions} are treated as the same user.（示意）</td><td>产品、运营</td><td>待确认</td></tr>
+<tr><td>后台锁定提示（6.2）</td><td class="w">活动进行中，仅可修改活动状态和活动总预算；如需修改其他配置，请先关闭活动。（示意）</td><td>产品、运营</td><td>待确认</td></tr>
+<tr><td>开启时调低预算失败提示（6.5）</td><td class="w">活动进行中，活动总预算只能增加，不能低于当前已保存的预算。（示意）</td><td>产品、运营</td><td>待确认</td></tr>
+<tr><td>不限预算改回金额失败提示（6.5）</td><td class="w">活动进行中，已设为不限预算，不能改为具体金额。（示意）</td><td>产品、运营</td><td>待确认</td></tr>
+<tr><td>防重复维度未勾选提示（6.4）</td><td class="w">请至少勾选一项 KYC、手机号或设备。（示意）</td><td>产品、运营</td><td>待确认</td></tr>
+<tr><td>活动时间已结束提示（6.2）</td><td class="w">活动时间已结束，请修改活动时间。（示意）</td><td>产品、运营</td><td>待确认</td></tr>
+</table></div>
+
+<!-- ======================= 13 ======================= -->
+<h2 id="c13">13. 各角色协作 Tips</h2>
+<div class="roles-cards">
+  <div class="rc" style="--c:#C89A3C"><h4>设计</h4><ul>
+    <li>交付去掉下载按钮的底部下载引导图，为 View Details 和「今日不再显示」勾选框留位置。</li>
+    <li>交付不含第二行规则文字的 APP 底部横幅底图。</li>
+    <li>交付无进度条的 Loading 底图、3 种角度的透明底金币切图或 Lottie、宣传页返回按钮。</li>
+    <li>动效都提供「减少动态效果」下的静态版本。</li>
+  </ul></div>
+  <div class="rc" style="--c:#6A2BB8"><h4>前端</h4><ul>
+    <li>横幅第二行和活动规则弹窗的金额、条目按后台配置渲染，不写死。</li>
+    <li>「今日不再显示」按设备记录，按 GMT+8 次日 00:00 自动失效；取消勾选后当天恢复每次弹出。</li>
+    <li>进度超过目标值时按目标值显示。</li>
+    <li>原型右侧的「演示控制台」「演示日志」只用于模拟，不开发。</li>
+  </ul></div>
+  <div class="rc" style="--c:#1560A8"><h4>后端</h4><ul>
+    <li>先确认 APP 端来源识别方案（Q1），这是整个活动的前提。</li>
+    <li>领取按账号只成功一次，超时重试先查询领取状态。</li>
+    <li>回滚按充值、投注分别重算；已领取的只打标记、推送风控，不扣回。</li>
+    <li>领取成功后同步三张报表和流水要求。</li>
+  </ul></div>
+  <div class="rc" style="--c:#1B7A4C"><h4>测试</h4><ul>
+    <li>按 8. 接口与异常逐条验证，重点是两端同时领取、发奖超时已到账、预算剩余不足一笔、领取前后回滚。</li>
+    <li>跨期场景需要两期活动：往期已领取的不显示入口，往期未领取的从 0 累计。</li>
+    <li>注意后台顶部时间为 −04:00，活动时间按 GMT+8，两者相差 12 小时。</li>
+  </ul></div>
+  <div class="rc" style="--c:#B5601A"><h4>运营</h4><ul>
+    <li>开启前确认全部配置，开启后只能调高预算，其他配置要先关闭活动。</li>
+    <li>中途关闭期间用户的充值和投注不计入进度，尽量避免中途关闭。</li>
+    <li>每期结束后进度清零，下一期重新累计。</li>
+  </ul></div>
+  <div class="rc" style="--c:#8A1020"><h4>客服</h4><ul>
+    <li>用户问进度不涨时，先确认是否在 APP 内充值、是否为 Slot 有效投注，可在领取记录查看该会员的 APP 累计数据。</li>
+    <li>领取被拦截的原因可在领取记录详情查看。</li>
+    <li>对玩家的回复口径见客服 QA。</li>
+  </ul></div>
+</div>
+
+<!-- ======================= 附录 ======================= -->
+<h2 id="appA">附录 A 评审清单核对</h2>
+<h3 id="appA-1">A.1 通用评审清单（知识库「四、通用需求评审清单」12 项）</h3>
+<div class="tbl"><table data-fit>
+<tr><th>项</th><th>结论</th><th>位置</th></tr>
+<tr><td>1. 合规</td><td class="w">涉及：KYC 条件、账号受限和自我限制拦截、PAGCOR 和责任博彩信息、活动规则可随时查看、最终解释权提示</td><td>N6、N8、N23、4.2、5.3</td></tr>
+<tr><td>2. 资金</td><td class="w">涉及：奖金发放、预算、提现流水、回滚不扣回、并发只发一次</td><td>N11–N19</td></tr>
+<tr><td>3. 口径</td><td class="w">涉及：只计 APP 端、两端合并、充值以订单创建终端为准、活动开始起算、报表口径</td><td>N1–N5、6.7、6.9、7.5</td></tr>
+<tr><td>4. 防刷与风控</td><td class="w">涉及：四维度防重复、风控关联账户、不使用 IP、领取后回滚推送风控</td><td>N10、N19</td></tr>
+<tr><td>5. 多端范围</td><td class="w">涉及：H5 只引导，Android APP、iPhone APP 领取，PWA、PC 不提供领取</td><td>0、1、9.2</td></tr>
+<tr><td>6. 后台配套</td><td class="w">涉及：活动配置、领取记录、帮助提示、权限日志</td><td>6</td></tr>
+<tr><td>7. 系统约束</td><td class="w">涉及：现有终端标识不能区分 APP；活动目的、营销活动数据报表现网缺失</td><td>3.3、Q1、Q9</td></tr>
+<tr><td>8. 性能</td><td class="w">涉及：领取记录日期跨度最长 31 天，导出走异步</td><td>6.7、6.8</td></tr>
+<tr><td>9. 安全</td><td class="w">涉及：APP 来源标识不能被客户端伪造</td><td>Q1</td></tr>
+<tr><td>10. 上线方式</td><td class="w">涉及：开关、APP 最低版本、上线前准备</td><td>10、Q3</td></tr>
+<tr><td>11. 验收</td><td class="w">涉及：30 条验收和跨端矩阵</td><td>9</td></tr>
+<tr><td>12. 工单规范</td><td class="w">建单时标题标【B】（789Bingo）</td><td>-</td></tr>
+</table></div>
+<h3 id="appA-2">A.2 异常边界覆盖（规范第五章第 0 节 8 类）</h3>
+<div class="tbl"><table data-fit>
+<tr><th>类别</th><th>本需求处理位置</th></tr>
+<tr><td>边界值</td><td class="w">门槛刚好达到（A10）、预算剩余不足一笔奖励（N11、A15）、进度超过目标值按目标值显示（5.3）、金额最多两位小数（6.5）</td></tr>
+<tr><td>时间</td><td class="w">活动起止日期边界（6.3、A25）、今日不再显示次日恢复（4.2）、关闭期间不计入（N2）、日期查询 31 天（6.7）</td></tr>
+<tr><td>异常</td><td class="w">发奖失败、超时已到账、APP 版本过旧（8.3、8.4）</td></tr>
+<tr><td>并发与重复</td><td class="w">连续点击、两端同时领取（N12）、跨期唯一性（N9）、防重复（N10）</td></tr>
+<tr><td>状态</td><td class="w">活动关闭或到期时已打开的弹窗（N20）、配置修改后判定（N21）、领取后入口隐藏（N22）、H5 状态未刷新（8.6）</td></tr>
+<tr><td>用户与权限</td><td class="w">访客、未 KYC、KYC 被驳回、账号受限（8.4）；后台权限（6.11）</td></tr>
+<tr><td>端与版本</td><td class="w">H5 / APP 职能、两端合并、H5 与 APP 账号不一致、换设备（N1、8.4）；最低版本（Q3）</td></tr>
+<tr><td>数据</td><td class="w">历史数据不计入（N2）、按类型回滚（N18、N19）、报表口径（6.9）</td></tr>
+</table></div>
+
+<h2 id="appB">附录 B 原型对照表</h2>
+<p>原型右侧的「演示控制台」「演示日志」只用于模拟用户行为（登录、安装 APP、KYC、充值、投注、回滚、拦截、发奖失败）并记录操作，不属于产品功能，不开发。页面中的金额、会员数据、领取记录、已使用预算（₱2,820）都是示例数据。Transaction History 的 Detail 弹框、活动结束时弹窗仍可领取、KYC 审核中状态、提款流水提示未在原型中演示，以 PRD 为准。</p>
+<div class="tbl"><table data-fit>
+<tr><th>原型页面</th><th>功能点</th><th>可演示的交互</th><th>是否模拟</th></tr>
+<tr data-fp="F01-01"><td><a href="../prototype/front/789Bingo APP下载奖励活动-H5下载引导.html">H5下载引导</a></td><td><span class="fp">F01-01</span> 底部下载引导</td><td class="w">访客 / 已登录未领取 / 已领取三种身份下的弹出；今日不再显示；点击引导或 View Details 进入宣传页，返回不再弹出</td><td>模拟操作面板切换身份</td></tr>
+<tr data-fp="F01-02 F01-03"><td><a href="../prototype/front/789Bingo APP下载奖励活动-H5下载引导.html">H5下载引导</a></td><td><span class="fp">F01-03</span> 右侧图标、侧边栏 App Download</td><td class="w">右侧图标打开引导；侧边栏 Get ₱188 三态</td><td>真实交互</td></tr>
+<tr data-fp="F01-04"><td><a href="../prototype/front/789Bingo APP下载奖励活动-H5下载引导.html">H5下载引导</a></td><td><span class="fp">F01-04</span> 全屏下载宣传页</td><td class="w">下载按钮按已领取 / 未安装 / 已安装分支跳转</td><td>模拟操作面板切换安装状态</td></tr>
+<tr data-fp="F01-05"><td><a href="../prototype/front/789Bingo APP下载奖励活动-H5下载引导.html">H5下载引导</a></td><td><span class="fp">F01-05</span> 活动规则弹窗</td><td class="w">从引导和宣传页打开规则弹窗，OK 关闭</td><td>真实交互</td></tr>
+<tr data-fp="F02-01"><td><a href="../prototype/front/789Bingo APP下载奖励活动-APP领取弹窗.html">APP领取弹窗</a></td><td><span class="fp">F02-01</span> 首页入口</td><td class="w">未登录 / 已登录底部横幅和右侧图标，关闭横幅</td><td>模拟操作面板切换登录状态</td></tr>
+<tr data-fp="F02-02"><td><a href="../prototype/front/789Bingo APP下载奖励活动-APP领取弹窗.html">APP领取弹窗</a></td><td><span class="fp">F02-02</span> 领取弹窗与进度</td><td class="w">In Progress / Claim / Claimed；KYC、充值、投注进度和按钮</td><td>模拟操作面板模拟 KYC、充值、投注、回滚</td></tr>
+<tr data-fp="F02-03"><td><a href="../prototype/front/789Bingo APP下载奖励活动-APP领取弹窗.html">APP领取弹窗</a></td><td><span class="fp">F02-03</span> 领取校验与结果</td><td class="w">Loading、领取成功（约 3.5 秒、可跳过）、发奖失败（Try Again）、四类拦截</td><td>模拟操作面板模拟拦截和发奖失败</td></tr>
+<tr data-fp="F04-01"><td><a href="../prototype/admin/789Bingo APP下载奖励活动-后台APP下载奖励活动.html">后台APP下载奖励活动</a></td><td><span class="fp">F04-01</span> 活动配置</td><td class="w">四个子标签页切换；保存校验和出错跳转；开启后锁定；预算二选一、∞、取消恢复上一期金额；预算设为低于 ₱2,820 并保存后顶部预算告警 +1</td><td>真实交互（已使用预算为示例值）</td></tr>
+<tr data-fp="F04-02"><td><a href="../prototype/admin/789Bingo APP下载奖励活动-后台APP下载奖励活动.html">后台APP下载奖励活动</a></td><td><span class="fp">F04-02</span> 领取记录</td><td class="w">筛选、汇总、列表、详情</td><td>示例数据</td></tr>
+</table></div>
+
+<h2 id="appC">附录 C 前台文案中英对照</h2>
+<p>制作需求时前台原型画面用中文；打包前把画面里的每一条中文和英文写进 <code>assets/proto-en.js</code>，发布站点的前台原型按此表显示英文（需求包框架规范第 4 节「原型语言」）。本表由页面自动读取对照表生成，不手写；开发按英文列实现界面文案。</p>
+<div class="tbl"><table id="enTable"><tr><th>序号</th><th>中文（原型制作用）</th><th>英文（界面实际文案）</th></tr></table></div>
+
+<h2 id="appD">附录 D 页面控件说明</h2>
+<p>原型上每个控件的作用、场景与状态、交互结果、限制和计算公式。本表由页面自动读取 <code>assets/dev-notes.js</code> 生成，不手写；开发和产品角色查看原型时，控件右上角的「研发说明」标签显示同一份内容（需求包框架规范第 4 节「研发说明标签」）。</p>
+<div class="tbl"><table id="devTable" class="dev-tbl" data-fit data-iter=""><tr><th>编号</th><th>控件</th><th>说明</th><th>计算公式与规则</th></tr></table></div>
+
+</article></div>
+</div>
+<script>window.NAV_ROOT = "../";</script>
+<script src="../assets/nav-data.js"></script>
+<script src="../assets/nav.js"></script>
+<script src="../assets/proto-en.js"></script>
+<script src="../assets/dev-notes.js"></script>
+<script>
+(function () {
+  /* 功能点名称（与开发自查清单保持一致） */
+  var FP = {
+    F01: "H5 下载引导", "F01-01": "底部下载引导", "F01-02": "右侧活动栏 ₱188 图标", "F01-03": "侧边栏 App Download", "F01-04": "全屏下载宣传页与下载按钮", "F01-05": "活动规则弹窗",
+    F02: "APP 领取", "F02-01": "APP 首页入口", "F02-02": "领取弹窗与进度", "F02-03": "领取校验与结果", "F02-04": "资金记录与提款流水提示",
+    F03: "活动统计与发奖规则", "F03-01": "资格条件与统计口径", "F03-02": "唯一性与防重复", "F03-03": "数据回滚", "F03-04": "奖金与提现流水",
+    F04: "后台 APP下载奖励活动", "F04-01": "活动配置", "F04-02": "领取记录", "F04-03": "报表与账变同步", "F04-04": "权限与日志"
+  };
+  var doc = document.getElementById("doc");
+
+  /* 子功能点锚点：第一处相关内容 */
+  Object.keys(FP).forEach(function (code) {
+    if (code.length === 3 || document.getElementById(code)) return;
+    var el = [].filter.call(doc.querySelectorAll('[data-fp~="' + code + '"]'), function (e) { var f = e.querySelector(".fp"); return f && f.textContent === code; })[0] ||
+      doc.querySelector('[data-fp~="' + code + '"]');
+    if (!el) return;
+    if (!el.id) { el.id = code; return; }
+    var a = document.createElement("span"); a.id = code;
+    (el.tagName === "TR" ? el.cells[0] : el).prepend(a);
+  });
+  /* 大功能点（如 F01）没有单独位置时，锚到它第一处相关内容 */
+  Object.keys(FP).forEach(function (code) {
+    if (code.length !== 3 || document.getElementById(code)) return;
+    var el = doc.querySelector('[data-fp~="' + code + '"]') || doc.querySelector('[data-fp^="' + code + '-"]');
+    if (!el) return;
+    var s = document.createElement("span"); s.id = code; (el.tagName === "TR" ? el.cells[0] : el).prepend(s);
+  });
+
+  /* 全文目录：按正文 h2 / h3 自动生成 */
+  var list = document.getElementById("toc-list"), sub = null;
+  doc.querySelectorAll("h2, h3").forEach(function (h) {
+    if (h.id === "toc" || !h.id) return;
+    var li = document.createElement("li"), a = document.createElement("a");
+    a.href = "#" + h.id; a.textContent = h.textContent; li.appendChild(a);
+    if (h.tagName === "H2") { list.appendChild(li); sub = document.createElement("ol"); li.appendChild(sub); }
+    else if (sub) sub.appendChild(li);
+  });
+  list.querySelectorAll("ol").forEach(function (o) { if (!o.children.length) o.remove(); });
+
+  /* 版本标注（v1.0 首版没有标注；以后的版本沿用这段逻辑） */
+  var rows = [].slice.call(document.querySelectorAll("#vtable tr[data-v]"));
+  /* 最新版本按版本号判断（不依赖表格的排列顺序） */
+  function vnum(v) { var m = /(\d+)\.(\d+)/.exec(v || ""); return m ? (+m[1]) * 1000 + (+m[2]) : -1; }
+  var latest = rows.reduce(function (a, r) { return vnum(r.dataset.v) > vnum(a) ? r.dataset.v : a; }, rows[0].dataset.v), sum = {};
+  rows.forEach(function (r) { sum[r.dataset.v] = r.dataset.sum; });
+  doc.querySelectorAll(".vmark").forEach(function (m) { if (m.dataset.v !== latest) m.classList.add("old"); });
+  var tip = null;
+  function hideTip() { if (tip) { tip.remove(); tip = null; } }
+  doc.querySelectorAll(".vtag").forEach(function (t) {
+    if (t.dataset.v !== latest) t.classList.add("old");
+    t.tabIndex = 0;
+    function show(e) {
+      if (e) e.stopPropagation();
+      hideTip();
+      tip = document.createElement("div"); tip.className = "vtip"; tip.textContent = t.dataset.v + "：" + (sum[t.dataset.v] || "");
+      document.body.appendChild(tip);
+      var r = t.getBoundingClientRect();
+      tip.style.left = Math.max(8, Math.min(r.left + scrollX, innerWidth - 370)) + "px"; tip.style.top = (r.bottom + scrollY + 6) + "px";
+    }
+    t.addEventListener("mouseenter", show); t.addEventListener("click", show); t.addEventListener("focus", show);
+    t.addEventListener("mouseleave", hideTip);
+  });
+  document.addEventListener("click", hideTip);
+  /* 涉及章节（生成内容规范第五章第 3 节）：按项数折叠，不分新旧版本——3 项以内直接列出；超过 3 项只显示「查看详细（共 N 项）」，点开后清单末尾有「收起」 */
+  document.querySelectorAll("[data-chg]").forEach(function (b) {
+    var ul = document.getElementById(b.dataset.chg); if (!ul) return;
+    var n = ul.querySelectorAll("li:not(.chg-fold)").length;
+    if (n <= 3) { ul.hidden = false; b.hidden = true; return; }
+    b.textContent = "查看详细（共 " + n + " 项）"; ul.hidden = true;
+    var fold = document.createElement("li"); fold.className = "chg-fold";
+    var fb = document.createElement("button"); fb.type = "button"; fb.className = "linkbtn"; fb.textContent = "收起";
+    fb.onclick = function () { ul.hidden = true; b.hidden = false; b.focus(); };
+    fold.appendChild(fb); ul.appendChild(fold);
+    b.onclick = function () { ul.hidden = false; b.hidden = true; };
+  });
+
+  /* 附录 C 前台文案中英对照：读取 assets/proto-en.js（window.PROTO_EN）自动生成 */
+  (function () {
+    var t = document.getElementById("enTable"), D = window.PROTO_EN || {}, keys = Object.keys(D); if (!t) return;
+    if (!keys.length) { var r0 = t.insertRow(); var c0 = r0.insertCell(); c0.colSpan = 3; c0.className = "w"; c0.textContent = "还没有填写英文对照（打包前在 assets/proto-en.js 填写）。"; return; }
+    keys.forEach(function (k, i) { var r = t.insertRow(); r.insertCell().textContent = i + 1; var a = r.insertCell(); a.className = "w"; a.textContent = k; var b = r.insertCell(); b.className = "w"; b.textContent = D[k]; });
+  })();
+
+  /* 附录 D 页面控件说明：读取 assets/dev-notes.js（window.DEV_NOTES）自动生成，按所在页面分组；多迭代 PRD 在表格上写 data-iter="v1.1"，只列这个迭代的控件 */
+  (function () {
+    var t = document.getElementById("devTable"), D = window.DEV_NOTES || {}, it = t ? t.getAttribute("data-iter") || "" : "";
+    if (!t) return;
+    var ids = Object.keys(D).filter(function (k) { var x = D[k].iter; return !it || !x || [].concat(x).indexOf(it) >= 0; });
+    if (!ids.length) { var r0 = t.insertRow(); var c0 = r0.insertCell(); c0.colSpan = 4; c0.className = "w"; c0.textContent = "还没有填写控件说明（在 assets/dev-notes.js 填写，原型控件加 data-dev 编号）。"; return; }
+    function line(box, k, v, cls) { if (!v) return; var p = document.createElement("div"); var b = document.createElement("span"); b.className = "dev-k"; b.textContent = k + "："; p.appendChild(b); var s = document.createElement("span"); if (cls) s.className = cls; s.textContent = v; p.appendChild(s); box.appendChild(p); }
+    var page = null;
+    ids.forEach(function (k) {
+      var d = D[k];
+      if (d.page !== page) { page = d.page; var g = t.insertRow(); var gc = g.insertCell(); gc.colSpan = 4; gc.className = "w"; gc.innerHTML = "<b></b>"; gc.firstChild.textContent = page || "（未写所在页面）"; }
+      var r = t.insertRow(); r.id = "dev-" + k; r.setAttribute("data-brief", (d.name || k) + "：" + (d.what || ""));
+      var c1 = r.insertCell(); c1.className = "dev-id"; c1.textContent = k;
+      r.insertCell().textContent = d.name || "";
+      var c3 = r.insertCell(); c3.className = "w"; line(c3, "作用", d.what); line(c3, "场景与状态", d.scene); line(c3, "交互结果", d.result); line(c3, "限制", d.limit);
+      var c4 = r.insertCell(); c4.className = "w"; line(c4, "公式", d.formula, "dev-f"); line(c4, "规则", d.rules);
+    });
+    /* 从原型「在 PRD 中查看」跳来（#dev-D01）时，行是刚生成的，浏览器打开页面时还找不到它：生成后定位一次，
+       表格自动列宽和字体加载会改变行的位置，load 后和稍后各再定位一次；用户自己滚动过就不再拉回 */
+    function goDev() {
+      var h = decodeURIComponent(location.hash.slice(1)); if (!/^dev-/.test(h)) return;
+      var row = document.getElementById(h); if (!row) return;
+      doc.querySelectorAll("tr.dev-hit").forEach(function (x) { x.classList.remove("dev-hit"); });
+      row.classList.add("dev-hit"); row.scrollIntoView({ block: "center", behavior: "instant" });   /* 不用平滑滚动：多次定位时平滑滚动会互相打断，后台标签页里也不执行 */
+    }
+    var moved = false;
+    ["wheel", "touchmove", "keydown"].forEach(function (ev) { window.addEventListener(ev, function () { moved = true; }, { once: true, passive: true }); });
+    function again() { if (!moved) goDev(); }
+    goDev();
+    window.addEventListener("load", function () { again(); setTimeout(again, 400); setTimeout(again, 1200); });
+    window.addEventListener("hashchange", function () { moved = false; goDev(); });
+  })();
+
+  /* 引用编号（规则 N、待确认 Q、功能点 F、控件说明 D）换成可点击的编号按钮（点击打开 PRD 并标出相关位置）由公共 assets/nav.js 统一处理（生成内容规范第五章第 2 节「引用编号」），本页不再自带脚本 */
+  /* 表格自动列宽（生成内容规范第五章第 2 节「表格排版」，参考「用户提款风控规则升级」需求包）：带 data-fit 的表，
+     表格宽度等于正文宽度、不出现水平滚动；从有富余的列把宽度挪给撑高行的列，直到整张表的高度不能再降低。单元格允许换行，不会溢出或重叠。
+     没写 <colgroup> 时自动补上。打开页面、窗口大小变化、目录栏展开收起、字体加载完成后各算一次 */
+  (function () {
+    function cols(tbl) {
+      var cs = tbl.querySelectorAll("col"); if (cs.length) return cs;
+      var first = tbl.rows[0]; if (!first) return cs;
+      var n = 0; [].forEach.call(first.cells, function (c) { n += c.colSpan || 1; });
+      var g = document.createElement("colgroup"); for (var i = 0; i < n; i++) g.appendChild(document.createElement("col"));
+      tbl.insertBefore(g, tbl.firstChild); return tbl.querySelectorAll("col");
+    }
+    function fit(tbl, force) {
+      var cl = cols(tbl); if (!cl.length) return;
+      var n = cl.length, W = tbl.parentNode.clientWidth; if (!W) return;
+      /* 宽度和上次计算时一样就不重算（列宽已经设好），避免窗口事件、切换标签时卡顿（2026-10-26，来源「客服系统待回复列表优化」实测） */
+      if (!force && tbl._fitW === W) return;
+      tbl._fitW = W;
+      var MIN = 44, STEP = Math.max(4, Math.round(W / 120));
+      var rows = [].slice.call(tbl.rows), len = [];
+      for (var c = 0; c < n; c++) { var m = 1; rows.forEach(function (r) { var cell = r.cells[c]; if (cell && cell.colSpan === 1) m = Math.max(m, cell.textContent.trim().length); }); len.push(Math.sqrt(m)); }
+      /* 每列下限：不会折行的元素（功能点标签 .fp、.nw、code、nobr）不能被挤出单元格（2026-10-26，来源「实体奖品管理」） */
+      var mn = []; for (var k = 0; k < n; k++) mn.push(MIN);
+      rows.forEach(function (r) { for (var k = 0; k < r.cells.length && k < n; k++) { var cell = r.cells[k]; if (cell.colSpan !== 1) continue; [].forEach.call(cell.querySelectorAll(".fp,.nw,.ui-nw,code,nobr"), function (e) { mn[k] = Math.max(mn[k], e.offsetWidth + 18); }); } });
+      var sum = len.reduce(function (a, b) { return a + b; }, 0), w = len.map(function (l, i) { return Math.max(mn[i], Math.floor(W * l / sum)); });
+      var cells = [].slice.call(tbl.querySelectorAll("th,td")), rg = document.createRange();
+      /* 评分 = 表格总高度为主，各单元格文字高度之和为辅：先压最高的行，同高时也让其他格子少折行 */
+      function apply() { var s = w.reduce(function (a, b) { return a + b; }, 0); for (var i = 0; i < n; i++) cl[i].style.width = (w[i] / s * 100).toFixed(3) + "%"; var t = 0; cells.forEach(function (x) { rg.selectNodeContents(x); t += rg.getBoundingClientRect().height; }); return tbl.offsetHeight * 1000 + t; }
+      var best = apply(), guard = 0, improved = true;
+      while (improved && guard++ < 150) {
+        improved = false; var move = null;
+        /* 每轮同时试 1、2、4、8 倍步长，取评分下降最多的一次：一格要少折一行常要挪 20px 以上，只试单步会停在原处（2026-10-26，来源「用户提款风控规则升级」） */
+        [1, 2, 4, 8].forEach(function (k) {
+          var d = STEP * k;
+          for (var to = 0; to < n; to++) for (var from = 0; from < n; from++) {
+            if (to === from || w[from] - d < mn[from]) continue;
+            w[from] -= d; w[to] += d; var h = apply();
+            if (h < best - 0.5) { best = h; move = [from, to, d]; }
+            w[from] += d; w[to] -= d;
+          }
+        });
+        if (move) { w[move[0]] -= move[2]; w[move[1]] += move[2]; improved = true; }
+        apply();
+      }
+    }
+    function fitAll(force) { doc.querySelectorAll("table[data-fit]").forEach(function (t) { fit(t, force === true); }); }
+    var tm = 0; function later() { clearTimeout(tm); tm = setTimeout(fitAll, 150); }
+    window.addEventListener("resize", later); window.addEventListener("navtoggle", later);
+    /* 打开页面只算一次：等页面和字体都加载完（字体会改变文字宽度），不在脚本执行、字体就绪、load 时各算一遍 */
+    var loaded = document.readyState === "complete" ? Promise.resolve() : new Promise(function (r) { window.addEventListener("load", r); });
+    Promise.all([loaded, document.fonts && document.fonts.ready ? document.fonts.ready : null]).then(function () { fitAll(true); });
+  })();
+  /* 荧光蓝标注：网址以 #编号 结尾时出现（来自原型、开发自查清单等页面的编号标签和「在 PRD 中查看」） */
+  var banner = document.getElementById("fp-banner"), hits = [], pos = -1;
+  function report() { try { if (parent !== window) parent.postMessage({ type: "prd-hits", total: hits.length, pos: pos }, "*"); } catch (e) {} }
+  function clearHit() { doc.querySelectorAll(".fp-hit,.fp-cur").forEach(function (e) { e.classList.remove("fp-hit", "fp-cur"); }); hits = []; pos = -1; banner.hidden = true; }
+  function go(i) {
+    if (!hits.length) return;
+    pos = (i + hits.length) % hits.length;
+    hits.forEach(function (h) { h.classList.remove("fp-cur"); });
+    hits[pos].classList.add("fp-cur");
+    hits[pos].scrollIntoView({ block: "center", behavior: "instant" });   /* 不用平滑滚动：多次定位时会互相打断，后台标签页里也不执行 */
+    report();
+  }
+  /* 编号定位（所有需求通用，用户 2026-11-02）：原型和文档里点编号标签（规则 N、待确认 Q、功能点 F、研发说明 D）或研发说明弹窗「在 PRD 中查看」，
+     打开 PRD 并带 #编号；本页标出所有相关位置（荧光蓝底色，优先级最高），跳到文档中最前面的一处。
+     - F：data-fp 含该功能点的块；N / Q：定义行 + 正文里引用它的段落、表格行、列表项；
+     - D：研发说明关联的规则行（dev-notes 的 rules）+ 附录 D 行 + 正文里引用它的位置。 */
+  window.PRD_CODE_HL = true;
+  function mentions(code, add) {
+    var re = new RegExp("\\b" + code + "\\b"), w = document.createTreeWalker(doc, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) {
+      if (!re.test(n.nodeValue) || !n.parentNode.closest || n.parentNode.closest("h1,h2,h3,.toc-full,#fp-banner,script,style")) continue;
+      var p = n.parentNode.closest("button") ? n.parentNode.closest("button").parentNode : n.parentNode;   /* 编号按钮里的文字：标它所在的整段，不只标按钮 */
+      add(p.closest("tr,li,p,dd,blockquote,h4") || p.closest(".vmark") || p);
+    }
+  }
+  function applyHit() {
+    var code = decodeURIComponent(location.hash.slice(1)), set = [];
+    clearHit();
+    function add(e) { if (e && set.indexOf(e) < 0 && !set.some(function (s) { return s.contains(e); })) { set = set.filter(function (s) { return !e.contains(s); }); set.push(e); } }
+    var title = "";
+    if (/^F\d{2}(-\d{2})?$/.test(code) && FP[code]) {
+      doc.querySelectorAll("[data-fp]").forEach(function (e) {
+        if (e.dataset.fp.split(/\s+/).some(function (c) { return c === code || c.indexOf(code + "-") === 0; })) add(e);
+      });
+      var big = code.slice(0, 3);
+      title = code.length > 3 ? big + " " + FP[big] + " › " + code + " " + FP[code] : code + " " + FP[code];
+    } else if (/^[NQ]\d{1,3}$/.test(code)) {
+      var row = document.getElementById(code.toLowerCase()); if (!row) { report(); return; }
+      add(row); mentions(code, add);
+      title = code + " " + (row.getAttribute("data-brief") || (row.cells[1] ? row.cells[1].textContent.trim().slice(0, 40) : ""));
+    } else if (/^D\d{2,3}$/.test(code)) {
+      var d = (window.DEV_NOTES || {})[code]; if (!d) { report(); return; }
+      String(d.rules || "").split(/[、,，\s]+/).forEach(function (r) { var m = /^[NQ]\d{1,3}/.exec(r); var e = m && document.getElementById(m[0].toLowerCase()); if (e) add(e); });
+      add(document.getElementById("dev-" + code)); mentions(code, add);
+      title = code + " " + (d.name || "");
+    } else { report(); return; }
+    hits = set.filter(Boolean).sort(function (a, b) { return a.compareDocumentPosition(b) & 4 ? -1 : 1; });
+    hits.forEach(function (e) { e.classList.add("fp-hit"); });
+    if (!hits.length) { report(); return; }
+    if (title.length > 60) title = title.slice(0, 60) + "…";
+    document.getElementById("fp-text").textContent = "正在查看：" + title + "（共标出 " + hits.length + " 处，已跳到最前面一处）";
+    banner.hidden = false;
+    go(0);
+    /* 表格自动列宽、字体加载、编号按钮替换会改变上方高度：用户没动之前再定位几次 */
+    var moved = false, stop = function () { moved = true; };
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (ev) { window.addEventListener(ev, stop, { once: true, passive: true, capture: true }); });
+    [300, 900, 2000].forEach(function (ms) { setTimeout(function () { if (!moved && hits.length) go(pos); }, ms); });
+  }
+  document.getElementById("fp-clear").onclick = function () { clearHit(); history.replaceState(null, "", location.pathname); report(); };
+  window.addEventListener("message", function (e) {
+    var d = e.data || {};
+    if (d.type === "prd-step") go(pos + d.dir);
+    if (d.type === "prd-show") { if (location.hash === "#" + d.code) applyHit(); else location.hash = d.code; }
+  });
+  window.addEventListener("hashchange", applyHit);
+  applyHit();
+})();
+</script>
+</body>
+</html>

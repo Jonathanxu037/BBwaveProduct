@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>789Bingo APP下载奖励活动-需求要点</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="with-nav">
+<div class="desk"><article class="paper">
+
+<h1 class="doc-title">789Bingo APP下载奖励活动 · 需求要点 · v1.1</h1>
+<div class="doc-meta"><span>版本：v1.1</span><span>端：H5、Android APP、iPhone APP、管理后台（后台前端 + 后端）</span><span>依据：<a href="789Bingo APP下载奖励活动-需求开发PRD文档.html">需求开发 PRD 文档</a></span></div>
+<hr class="doc-rule">
+
+<h2 id="k1">一句话需求</h2>
+<div class="oneline">在 789Bingo H5 首页和侧边栏增加 APP 下载引导，在 Android APP、iPhone APP 首页增加活动入口和领取弹窗：用户在 APP 内完成 KYC、累计充值 ≥ ₱1,000、累计 Slot 有效投注 ≥ ₱5,000 后领取 ₱188；管理后台【活动中心】新增「APP下载奖励活动」页面，用于配置活动和查询领取记录。注册、登录、KYC、充值、提款流程沿用现有。</div>
+
+<h2 id="k2">业务流程</h2>
+<div class="flow">
+  <div class="fs"><div class="no">1</div><div><b>H5 引导</b>：进入 H5 首页 → 按身份显示底部下载引导、右侧 ₱188 图标、侧边栏 Get ₱188</div></div>
+  <div class="fa">↓</div>
+  <div class="fs"><div class="no">2</div><div><b>宣传页下载</b>：点引导或 App Download → 全屏下载宣传页 → 点下载按钮：已安装唤起 APP，未安装去商店</div></div>
+  <div class="fa">↓</div>
+  <div class="fs key"><div class="no">3</div><div><b>APP 登录</b>：本期开启期间以已登录状态打开 APP（含保持登录后再次打开）→ 记录 APP Login</div></div>
+  <div class="fa">↓</div>
+  <div class="fs key"><div class="no">4</div><div><b>完成条件</b>：KYC 通过 + APP 累计充值 ≥ ₱1,000 + APP 累计 Slot 有效投注 ≥ ₱5,000 → 按钮变为 Claim ₱188</div></div>
+  <div class="fa">↓</div>
+  <div class="fs key"><div class="no">5</div><div><b>领取</b>：点 Claim ₱188 → Loading → 服务端资格校验</div></div>
+</div>
+<div class="brs">
+  <div class="bc br"><h5>A - 资格校验不通过</h5>
+    <p class="s"><b>显示对应拦截提示</b><small>KYC / 防重复 / 风控或账号状态 / 预算耗尽</small></p><div class="d">↓</div>
+    <p class="s"><b>保持未领取</b><small>KYC 拦截点 Verify Now 去认证，其余点 OK 回弹窗</small></p></div>
+  <div class="bc br"><h5>B - 校验通过，发奖失败</h5>
+    <p class="s"><b>提示网络错误</b><small>资格保留</small></p><div class="d">↓</div>
+    <p class="s"><b>Try Again 回到 Claim ₱188</b><small>用户自行再次领取</small></p></div>
+  <div class="bc"><h5>C - 校验通过，发奖成功</h5>
+    <p class="s"><b>₱188 即时到账</b><small>按钮变为 Claimed，各端入口隐藏</small></p><div class="d">↓</div>
+    <p class="s"><b>生成 5 倍 Slot 提现流水</b><small>提款时稽核，领取前的投注不计入</small></p></div>
+</div>
+
+<h2 id="k3">开发功能点</h2>
+
+<div class="fpcard" id="F01-01">
+  <h3><span class="code">F01-01</span>底部下载引导<a href="789Bingo APP下载奖励活动-需求开发PRD文档.html#F01-01">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul>
+      <li>访客：每次进入首页自动弹出，不显示「Don't show again today」</li>
+      <li>已登录未领取：当前设备当天未勾选「Don't show again today」时每次进入首页弹出；勾选并关闭后当天（GMT+8 自然日）不再自动弹出，次日 00:00 起恢复；取消勾选后关闭，当天恢复每次弹出</li>
+<li>访客登录成功回到首页时，按已登录未领取规则判断是否弹出；后台「H5 底部下载引导」为不展示时只是不自动弹出，点右侧图标仍可打开</li>
+<li>活动进行中且未领取时，首页以本引导替代现有 PWA 底部引导栏；登录后 5 秒的 PWA 引导窗当天与本引导只出现一个，优先本引导</li>
+      <li>已领取：不弹出</li>
+      <li>不遮罩页面；不提供下载按钮；点引导任意处或 View Details 进入全屏下载宣传页</li>
+      <li>从宣传页返回首页不再自动弹出，下次进入首页重新判断</li>
+      <li>埋点：记录引导展示（自动弹出 / 点图标打开）和点击目标，以及宣传页访问、下载点击、规则弹窗打开</li>
+    </ul>
+    <b>判定条件</b>
+    <div class="formula">自动弹出 ＝ 活动进行中 且 后台「H5 底部下载引导」为展示<br>　　　　 且（访客 或（未领取 且 当前设备当天未勾选不再显示））<br>　　　　 且 不是从宣传页返回首页</div>
+    <b>涉及端</b>
+    <div class="ends"><span>H5</span><span>后端</span></div>
+  </div>
+</div>
+
+<div class="fpcard" id="F01-02">
+  <h3><span class="code">F01-02</span>右侧活动栏 ₱188 图标<a href="789Bingo APP下载奖励活动-需求开发PRD文档.html#F01-02">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul>
+      <li>访客和未领取用户在首页右侧活动栏显示 ₱188 图标，点击打开底部下载引导</li>
+      <li>已领取用户不显示</li>
+    </ul>
+    <b>判定条件</b>
+    <div class="formula">显示 ＝ 活动进行中 且 预算未耗尽 且（访客 或 未领取）；H5 每次进入首页或刷新页面时按服务端领取状态显示，已打开的页面不实时刷新</div>
+    <b>涉及端</b>
+    <div class="ends"><span>H5</span><span>后端</span></div>
+  </div>
+</div>
+
+<div class="fpcard" id="F01-03">
+  <h3><span class="code">F01-03</span>侧边栏 App Download<a href="789Bingo APP下载奖励活动-需求开发PRD文档.html#F01-03">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul>
+      <li>沿用 Others 分组现有入口，所有身份点击都进入全屏下载宣传页</li>
+      <li>访客和未领取用户显示「Get ₱188」标签；已领取用户不显示</li>
+      <li>H5 不显示进度，没有领取入口</li>
+    </ul>
+    <b>判定条件</b>
+    <div class="formula">显示 Get ₱188 ＝ 活动进行中 且（访客 或 未领取）</div>
+    <b>涉及端</b>
+    <div class="ends"><span>H5</span><span>后端</span></div>
+  </div>
+</div>
+
+<div class="fpcard" id="F01-04">
+  <h3><span class="code">F01-04</span>全屏下载宣传页与下载按钮<a href="789Bingo APP下载奖励活动-需求开发PRD文档.html#F01-04">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul>
+      <li>页面自上而下：主视觉和 DOWNLOAD NOW → Google Play / App Store → 提示条（带 Activity Rules ›）→ PAGCOR 与责任博彩信息；有返回入口</li>
+      <li>不展示规则全文</li>
+      <li>各下载按钮沿用系统参数中现有的 APP 下载链接；华为及无法打开 Google Play 的安卓机沿用平台现有强制下载规则下载安装包</li>
+    </ul>
+    <b>判定条件</b>
+    <div class="formula">已领取 → 直接下载，不唤起 APP<br>未领取或访客 且 唤起 APP 成功 → APP 已登录显示领取弹窗；APP 未登录先进登录页<br>未领取或访客 且 唤起超时 → 视为未安装，跳转商店下载</div>
+    <b>涉及端</b>
+    <div class="ends"><span>H5</span><span>APP</span></div>
+  </div>
+</div>
+
+<div class="fpcard" id="F01-05">
+  <h3><span class="code">F01-05</span>活动规则弹窗<a href="789Bingo APP下载奖励活动-需求开发PRD文档.html#F01-05">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul>
+      <li>底部下载引导、全屏下载宣传页、领取弹窗的提示文案末尾都有「Activity Rules ›」，点击打开同一个规则弹窗（共 8 条，OK 关闭）</li>
+      <li>规则里的金额随后台配置变化；「是否需要 KYC」为无需时隐藏第 2 条并重新编号；第 7 条「账号」固定，句末只列已勾选的 KYC、手机号、设备维度；第 6 条对玩家写「website」，不写 H5</li>
+      <li>不展示奖金提现流水规则</li>
+    </ul>
+    <b>公式</b>
+    <div class="formula">无</div>
+    <b>涉及端</b>
+    <div class="ends"><span>H5</span><span>APP</span></div>
+  </div>
+</div>
+
+<div class="fpcard" id="F02-01">
+  <h3><span class="code">F02-01</span>APP 首页入口<a href="789Bingo APP下载奖励活动-需求开发PRD文档.html#F02-01">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul>
+      <li>未登录和已登录未领取显示同一版横幅：第二行只显示活动规则「Deposit ₱1,000 · Slot ₱5,000」（按后台门槛渲染），不显示个人进度</li>
+      <li>未登录点横幅或图标进入登录；已登录未领取点击打开领取弹窗</li>
+      <li>横幅可关闭，再次进入首页重新显示；已领取不显示横幅和图标</li>
+      <li>APP 侧边栏不提供 App Download</li>
+    </ul>
+    <b>公式</b>
+    <div class="formula">显示 ＝ 活动进行中 且（未登录 或 未领取）</div>
+    <b>涉及端</b>
+    <div class="ends"><span>APP</span><span>后端</span></div>
+  </div>
+</div>
+
+<div class="fpcard" id="F02-02">
+  <h3><span class="code">F02-02</span>领取弹窗与进度<a href="789Bingo APP下载奖励活动-需求开发PRD文档.html#F02-02">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul>
+      <li>四行进度：APP Login、KYC Verification（后台设为无需时不显示）、APP Deposit、APP Slot Valid Bet</li>
+      <li>未完成行显示操作按钮：Verify Now 去 KYC 认证页、Deposit 去钱包充值页、Play Slot 去 Slot 游戏列表；完成行显示 ✓ Completed</li>
+      <li>进度超过目标值时按目标值显示</li>
+      <li>进度行下方显示「Deposits, bets and reward claims must all be completed in the 789Bingo APP.」和 Activity Rules ›；按钮下方显示平台最终解释权提示</li>
+    </ul>
+    <b>示意</b>
+    <div><div class="dd-demo"><div class="cap">领取弹窗（默认配置）</div><div>APP Login　✓ Completed</div><div>KYC Verification　Verify Now / ✓ Completed</div><div>APP Deposit　₱XXX / ₱1,000　Deposit / ✓ Completed</div><div>APP Slot Valid Bet　₱XXX / ₱5,000　Play Slot / ✓ Completed</div><div>Reward ₱188　In Progress → Claim ₱188 → Claimed</div></div></div>
+    <b>判定条件</b>
+    <div class="formula">按钮 ＝ Claim ₱188，当 APP Login 完成 且 KYC 通过（需要 KYC 时）且 APP 累计充值 ≥ 充值要求 且 APP 累计 Slot 有效投注 ≥ 有效投注要求<br>否则 ＝ In Progress；领取成功后 ＝ Claimed</div>
+    <b>涉及端</b>
+    <div class="ends"><span>APP</span><span>后端</span></div>
+  </div>
+</div>
+
+<div class="fpcard" id="F02-03">
+  <h3><span class="code">F02-03</span>领取校验与结果<a href="789Bingo APP下载奖励活动-需求开发PRD文档.html#F02-03">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul>
+      <li>点 Claim ₱188 后显示 Loading，服务端依次校验 KYC、防重复、风控、账号状态、活动预算</li>
+      <li>拦截：显示对应英文提示，KYC 拦截按钮为 Verify Now，其余为 OK；保持未领取</li>
+      <li>发奖失败：提示网络错误，Try Again 回到 Claim ₱188</li>
+      <li>发奖成功：成功动效，余额增加 ₱188，约 3.5 秒后（或点击跳过）回到弹窗显示 Claimed；关闭后隐藏横幅和图标</li>
+      <li>重复点击、两端同时领取只发放一次；发奖超时但已到账时，再次点击或重新打开弹窗直接显示 Claimed</li>
+      <li>活动到期自然结束后 30 分钟内，结束前已打开的领取弹窗仍可领取；运营手动关闭活动时立即停止领取，点 Claim 提示活动已结束；关闭弹窗后没有入口</li>
+      <li>预算耗尽后，未领取用户的全部活动入口不再显示；已打开的弹窗点 Claim 提示「Sorry, the promotion has ended. We look forward to your participation next time.」；多人同时领取最后一笔预算时不超发</li>
+      <li>领取成功不发站内信和 Push；账变短信按现有规则发送（不发送短信的金额区间以【公告管理 › 消息通知配置】为准）</li>
+      <li>弹窗、按钮、成功动效、资金记录里的奖励金额都按后台「奖励金额」显示，₱188 为默认值</li>
+      <li>账号状态受限指冻结、停用、禁止投注、临时冻结、处于自我限制暂停期；只设置充值或投注限额的用户不拦截</li>
+      <li>低于最低版本的 APP 不显示本活动入口，由现有【系统管理 › App更新配置】提示更新；旧版本内的充值和 Slot 有效投注照常计入</li>
+      <li>埋点：记录领取弹窗展示和按钮点击、Claim 点击、领取结果（成功 / 发奖失败 / 拦截及原因），用于转化漏斗；事件命名和上报方式由数据团队和技术确定</li>
+    </ul>
+    <b>判定条件</b>
+    <div class="formula">可发奖 ＝ KYC 通过（需要 KYC 时）且 账号及风控关联账户未领过 且 风控通过<br>　　　 且 账号状态正常 且 剩余预算 ≥ 奖励金额（或不限预算）</div>
+    <b>涉及端</b>
+    <div class="ends"><span>APP</span><span>后端</span></div>
+  </div>
+</div>
+
+<div class="fpcard" id="F02-04">
+  <h3><span class="code">F02-04</span>资金记录与提款流水提示<a href="789Bingo APP下载奖励活动-需求开发PRD文档.html#F02-04">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul>
+      <li>奖励即时到账，余额增加</li>
+      <li>Overview 和 Transaction History 显示该笔奖励金额；Detail 弹框来源（Source）显示「APP Download Reward」，并显示金额、时间和可复制的订单号，其余字段沿用现有</li>
+      <li>领取后新增一笔只限 Slot 的流水稽核记录，按平台现行可提现金额规则处理（可提现金额 ＝ 余额 − 剩余流水稽核金额），不整笔拦截提款</li>
+<li>申请提款金额超过可提现金额且本活动流水未完成时，在现有提示之外提示「Your APP Download Reward still requires ₱XXX in Slot turnover before you can withdraw.」（₱XXX 为本活动剩余 Slot 流水金额）</li>
+    </ul>
+    <b>公式</b>
+    <div class="formula">₱XXX ＝ 需完成流水 − 领取成功后的 Slot 有效投注</div>
+    <b>涉及端</b>
+    <div class="ends"><span>后端</span><span>APP</span><span>H5</span></div>
+  </div>
+</div>
+
+<div class="fpcard" id="F03-01">
+  <h3><span class="code">F03-01</span>资格条件与统计口径<a href="789Bingo APP下载奖励活动-需求开发PRD文档.html#F03-01">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul>
+      <li>只累计 Android APP、iPhone APP 上的成功充值和 Slot 有效投注；同一账号两端合并</li>
+      <li>充值按创建订单时的终端归属：在 APP 内创建、跳到第三方完成支付的计入</li>
+      <li>不计入：H5 / PWA / PC 数据、非 Slot 游戏、失败 / 退款 / 撤销 / 拒付的充值、取消 / 退款 / 无效 / 免费 / 异常 / 风控无效的投注、活动开始前和活动关闭期间的数据</li>
+      <li>服务端要能可靠识别订单和注单来自 APP 端，具体实现由技术确定</li>
+    </ul>
+    <b>公式</b>
+    <div class="formula">APP 累计充值 ＝ Σ 活动开启期间在 APP 内创建且成功的充值金额（扣除已回滚的）<br>APP 累计 Slot 有效投注 ＝ Σ 活动开启期间在 APP 内产生的 Slot 有效投注（扣除已回滚的）</div>
+    <b>涉及端</b>
+    <div class="ends"><span>后端</span></div>
+  </div>
+</div>
+
+<div class="fpcard" id="F03-02">
+  <h3><span class="code">F03-02</span>唯一性与防重复<a href="789Bingo APP下载奖励活动-需求开发PRD文档.html#F03-02">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul>
+      <li>每位用户在本模块终身限领 1 次，跨期有效：任意一期领过，后续各期 H5 和 APP 的全部入口都不显示</li>
+      <li>防重复：「账号」固定勾选、不可取消；KYC、手机号、设备至少勾选一项；按勾选维度和风控关联账户判断，跨期生效；不加 IP 维度</li>
+      <li>往期未领取的用户可参加新一期，进度从新一期开始时间重新累计。新一期 ＝ 上一期活动时间结束后，运营保存新的活动时间并开启；结束前修改结束日期仍属同一期</li>
+    </ul>
+    <b>判定条件</b>
+    <div class="formula">可参加 ＝ 本账号任意一期未领过 且 勾选维度命中的其他账号及风控关联账户未领过</div>
+    <b>涉及端</b>
+    <div class="ends"><span>后端</span><span>H5</span><span>APP</span></div>
+  </div>
+</div>
+
+<div class="fpcard" id="F03-03">
+  <h3><span class="code">F03-03</span>数据回滚<a href="789Bingo APP下载奖励活动-需求开发PRD文档.html#F03-03">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul>
+      <li>未领取时：充值回滚只重算 APP 累计充值，投注回滚只重算 APP 累计 Slot 有效投注；不再达标时按钮回到 In Progress，领取记录同步</li>
+      <li>已领取后：奖金不退回不扣回，条件和领取状态不变；领取记录标记「已领取（回滚异常）」，记录原因和时间并自动推送风控</li>
+    </ul>
+    <b>公式</b>
+    <div class="formula">无</div>
+    <b>涉及端</b>
+    <div class="ends"><span>后端</span><span>APP</span></div>
+  </div>
+</div>
+
+<div class="fpcard" id="F03-04">
+  <h3><span class="code">F03-04</span>奖金与提现流水<a href="789Bingo APP下载奖励活动-需求开发PRD文档.html#F03-04">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul>
+      <li>领取成功后新增一笔只限 Slot 的提现流水要求，提款时稽核；沿用平台现有流水稽核规则</li>
+      <li>领取前用于达标的投注不计入，从领取成功后开始累计</li>
+      <li>奖金不设有效期，未完成流水时不回收</li>
+    </ul>
+    <b>公式</b>
+    <div class="formula">需完成流水 ＝ 奖励金额 × 流水倍数（默认 ₱188 × 5 ＝ ₱940）<br>剩余流水 ＝ 需完成流水 − 领取成功后的 Slot 有效投注</div>
+    <b>涉及端</b>
+    <div class="ends"><span>后端</span><span>APP</span><span>H5</span></div>
+  </div>
+</div>
+
+<div class="fpcard" id="F04-01">
+  <h3><span class="code">F04-01</span>活动配置<a href="789Bingo APP下载奖励活动-需求开发PRD文档.html#F04-01">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul>
+      <li>【活动中心】新增「APP下载奖励活动」，活动配置 Tab 分基本信息、参与条件、奖励配置、前台展示四个子标签页，切换不丢失已填内容</li>
+      <li>底部「保存配置」一次保存全部子标签页，「重置配置」恢复为当前生效配置</li>
+      <li>保存校验不通过：提示出错字段，跳到第一个出错的子标签页，并在子标签页名称旁标出错；通过：配置生效并写操作日志（操作人、时间、修改前后值）</li>
+      <li>领取方式只开放「用户手动领取」，发放方式只开放「系统自动发放」，另一项不可选并标「后续版本开放」</li>
+      <li>活动时间只选日期；有效投注只针对 Slot，不提供游戏类别和领取端配置</li>
+      <li>活动状态默认关闭；改动后点「保存配置」生效；关闭后前台立即隐藏全部活动元素并停止领取；开启时结束日期早于当天保存失败</li>
+<li>APP 充值要求、有效投注要求大于 0，最多两位小数</li>
+      <li>开启时，除活动状态开关和活动总预算外，其他配置项全部禁用，页面顶部显示锁定提示</li>
+      <li>活动总预算：填金额或勾选「不限预算」二选一；勾选后金额框显示「∞」不可编辑，取消后恢复上一期预算金额（首期为空，必填）</li>
+      <li>开启状态下预算只能增加；已保存为不限预算时不能改回具体金额；关闭状态下不能低于本期已发放金额</li>
+      <li>剩余预算低于活动总预算的 10% 时，后台顶部「预算告警」+1</li>
+    </ul>
+    <b>公式与判定</b>
+    <div class="formula">活动时间 ＝ 开始日期 00:00:00 至 结束日期 23:59:59（GMT+8），结束日期 ≥ 开始日期<br>页面显示需完成流水 ＝ 奖励金额 × 流水倍数<br>开启时保存预算：新预算 ≥ 已保存预算 → 成功；新预算 ＜ 已保存预算 → 失败并提示<br>预算耗尽 ＝ 剩余预算 ＜ 奖励金额</div>
+    <b>涉及端</b>
+    <div class="ends"><span>后台前端</span><span>后端</span></div>
+  </div>
+</div>
+
+<div class="fpcard" id="F04-02">
+  <h3><span class="code">F04-02</span>领取记录<a href="789Bingo APP下载奖励活动-需求开发PRD文档.html#F04-02">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul>
+      <li>筛选：账号 / 会员ID、日期（必填，最长 31 天，GMT+8）、达标状态、领取状态（未领取 / 已领取 / 已领取（回滚异常））、领取端、过滤测试用户（默认勾选）</li>
+      <li>筛选：日期类型可选 APP 登录时间（默认，本期首次）或领取时间；列表含会员账号列；默认按 APP 登录时间倒序，相同时按会员ID倒序</li>
+<li>汇总：APP 已登录人数、已达标人数、已领取人数、已发放金额按当前筛选条件全量统计；「预算剩余（本期）」为本期整体值，不随筛选变化</li>
+      <li>列表 10 个字段 + 详情；分页显示「共 N 条」，无数据显示「暂无数据」</li>
+      <li>只记录活动开启期间的数据</li>
+      <li>详情显示账变单号、账变类型、奖金提现流水要求、资金记录（本活动账变的单号、金额、时间和账变后余额）、拦截与发奖失败记录、领取设备</li>
+      <li>导出全部符合筛选条件的数据，在【数据报表 › 报表下载】获取</li>
+    </ul>
+    <b>公式</b>
+    <div class="formula">已达标人数 ＝ 当前仍达标的人数（随回滚同步减少）</div>
+    <b>涉及端</b>
+    <div class="ends"><span>后台前端</span><span>后端</span></div>
+  </div>
+</div>
+
+<div class="fpcard" id="F04-03">
+  <h3><span class="code">F04-03</span>报表与账变同步<a href="789Bingo APP下载奖励活动-需求开发PRD文档.html#F04-03">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul>
+      <li>领取成功生成本活动账变订单（账变类型为活动奖励），计入【财务管理 › 资金明细】</li>
+      <li>【数据报表 › 活动费用报表】新增活动「下载奖励活动」：每笔领取成功计入；活动目的跟随后台设置；活动状态跟随后台开关（开启为进行中，关闭为已下架）</li>
+      <li>同时接入【活动报表 › 活动奖励报表】和【营销活动数据报表】：派发方式为系统自动派发，审核人显示 System</li>
+      <li>按领取成功时间归入日期；「已领取（回滚异常）」照常计入，发奖失败和被拦截的不计入</li>
+    </ul>
+    <b>公式</b>
+    <div class="formula">参与人数 ＝ 领取成功的用户数（按用户去重）<br>活动费用 ＝ Σ 领取成功的奖励金额</div>
+    <b>涉及端</b>
+    <div class="ends"><span>后端</span><span>后台前端</span></div>
+  </div>
+</div>
+
+<div class="fpcard" id="F04-04">
+  <h3><span class="code">F04-04</span>权限与日志<a href="789Bingo APP下载奖励活动-需求开发PRD文档.html#F04-04">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul>
+      <li>活动配置的查看、编辑，领取记录的查看、导出，分别设置权限；只有查看权限时配置只读、不显示保存和重置；没有导出权限时不显示导出按钮</li>
+      <li>配置保存、开关变更、导出都写入【日志管理 › 操作日志】（操作人、时间、修改前后值）</li>
+    </ul>
+    <b>公式</b>
+    <div class="formula">无</div>
+    <b>涉及端</b>
+    <div class="ends"><span>后台前端</span><span>后端</span></div>
+  </div>
+</div>
+
+</article></div>
+</div>
+<script>window.NAV_ROOT = "../";</script>
+<script src="../assets/nav-data.js"></script>
+<script src="../assets/nav.js"></script>
+</body>
+</html>
