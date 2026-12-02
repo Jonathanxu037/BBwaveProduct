@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>后台会员日志内容优化-后台操作手册</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="with-nav">
+  <header class="mh">
+    <div class="k"><span data-site-tag>789BINGO</span> · 后台操作手册 <span class="vp">v1.0</span></div>
+    <h1>后台会员日志内容优化 · 操作日志和会员操作日志查询手册</h1>
+    <p>写给客服和风控：怎么用两份日志查会员问题和后台人员的操作。</p>
+    <div class="btns"><a class="b1" href="../prototype/admin/后台会员日志内容优化-后台操作日志页面.html">打开后台原型 ›</a><a class="b2" href="后台会员日志内容优化-需求开发PRD文档.html">查看 PRD ›</a></div>
+  </header>
+
+  <div class="mk">
+    <b>重要结论</b>
+    <ul>
+      <li>查会员自己做了什么（注册、登录、改资料、充提发起、领奖），用「会员操作日志」；查后台人员做了什么（审核、出款、改额度、改配置），用「操作日志」（PRD「0. 本迭代范围」）。</li>
+      <li>只记清单内的操作，清单外的查不到（PRD N3）；充提审核、到账以订单记录为准（PRD N18）。</li>
+      <li>两份日志的时间都按 GMT+8，上线前的老记录也一样（PRD N1、N12）。</li>
+      <li>日期可选最近 180 天内任意区间，超过 30 天时系统自动分段查询；更早的已归档，后台查不到，确需调阅找产品或风控负责人申请（PRD N12、N14）。</li>
+    </ul>
+  </div>
+
+  <div class="mbody">
+    <nav class="mtoc" aria-label="手册目录">
+      <a href="#m0">00 整体操作流程</a>
+      <a href="#m1">01 会员操作日志</a>
+      <a href="#m2">02 操作日志</a>
+      <a href="#m3">03 后台通用</a>
+      <a href="#m4">04 异常规则阈值</a>
+      <a href="#m9">常见问题</a>
+    </nav>
+    <div>
+      <section class="mcard" id="m0">
+        <h2><span class="no2">00</span>整体操作流程</h2>
+        <div class="msteps">
+          <div class="mstep"><i>1</i><div>查会员问题：打开「会员操作日志」，按会员号查。</div></div>
+          <div class="mstep"><i>2</i><div>看「具体操作」和「结果」，点「详情」看完整记录。</div></div>
+          <div class="mstep"><i>3</i><div>需要留存时点「导出」（需要导出权限）。</div></div>
+          <div class="mstep"><i>4</i><div>查后台人员的操作：打开「操作日志」，按操作人或订单号查。</div></div>
+        </div>
+      </section>
+
+      <section class="mcard" id="m1">
+        <h2><span class="no2">01</span>会员操作日志</h2>
+        <h3>菜单路径与权限</h3>
+        <p>日志管理 › 会员操作日志；也可在会员详情的「操作记录」页签查看该会员的记录（「会员」固定为当前会员）。需要会员操作日志查看权限，导出另需导出权限。</p>
+        <h3>字段说明</h3>
+        <table data-fit>
+          <tr><th>字段</th><th>含义</th><th>取值范围</th><th>默认值</th></tr>
+          <tr><td>会员</td><td>输入会员号、会员账号或手机号精确查询，结果里的手机号脱敏显示。</td><td>精确匹配</td><td>空</td></tr>
+          <tr><td>操作类型</td><td>按操作模块筛选，选模块后可在「操作项」里选具体操作。</td><td>11 个模块</td><td>全部</td></tr>
+          <tr><td>操作项</td><td>只对上线后的新记录生效；选「全部」时上线前的记录照常显示。</td><td>可多选</td><td>全部</td></tr>
+          <tr><td>结果</td><td>按实际结果筛选，只对上线后的新记录生效。</td><td>全部 / 成功 / 失败</td><td>全部</td></tr>
+          <tr><td>操作IP</td><td>输入完整 IP 精确查询，上线前后的记录都能查。</td><td>精确匹配</td><td>空</td></tr>
+          <tr><td>操作端</td><td>会员操作时所用的端；「后台」表示后台人员代会员操作。</td><td>H5、PC、PWA、iOS、Android、后台</td><td>全部</td></tr>
+          <tr><td>操作来源</td><td>前台是会员自己操作，后台是后台人员代会员修改。</td><td>全部 / 前台 / 后台</td><td>全部</td></tr>
+          <tr><td>是否异常</td><td>只看命中风控异常规则的记录，鼠标移到「异常」标签可看规则名称。</td><td>全部 / 仅异常</td><td>全部</td></tr>
+          <tr><td>日期范围</td><td>按 GMT+8 时间查询，可选最近 180 天内任意区间；超过 30 天时按 30 天一段分段查询，翻到末尾自动接着查。</td><td>最近 180 天</td><td>当天</td></tr>
+          <tr><td>内容搜索</td><td>会员号、账号、手机号、订单号可直接精确查询；其他关键词需先填写会员，或同时输入订单号，或把日期范围缩小到 1 天以内。</td><td>多个关键词用空格隔开</td><td>空</td></tr>
+          <tr><td>具体操作</td><td>一句话说明这次操作：模块 · 操作项 · 主要内容 · 结果。上线前的记录显示「-」，请点「详情」查看。</td><td>-</td><td>-</td></tr>
+          <tr><td>结果（列）</td><td>上线前的记录结果可能不准确，以详情为准。</td><td>成功 / 失败</td><td>-</td></tr>
+        </table>
+        <h3>操作步骤</h3>
+        <div class="msteps">
+          <div class="mstep"><i>1</i><div>在「会员」输入会员号或手机号，日期范围选到问题发生的那几天（最近 180 天内）。</div></div>
+          <div class="mstep"><i>2</i><div>需要时选「操作类型」和「操作项」缩小范围，点「搜索」。</div></div>
+          <div class="mstep"><i>3</i><div>看「具体操作」和「结果」列；点「详情」看完整记录（设备、IP、关联单号）。</div></div>
+          <div class="mstep"><i>4</i><div>翻页只有「上一页 / 下一页」，不显示总条数；记录多时先缩小条件。</div></div>
+        </div>
+      </section>
+
+      <section class="mcard" id="m2">
+        <h2><span class="no2">02</span>操作日志</h2>
+        <h3>菜单路径与权限</h3>
+        <p>日志管理 › 操作日志。需要操作日志查看权限。</p>
+        <h3>字段说明</h3>
+        <table data-fit>
+          <tr><th>字段</th><th>含义</th><th>取值范围</th><th>默认值</th></tr>
+          <tr><td>操作人</td><td>后台账号或账号 ID。</td><td>精确匹配</td><td>空</td></tr>
+          <tr><td>操作类型</td><td>按操作所在的菜单筛选；几个页面共用的操作只显示一级菜单。查上线前的记录请选「历史类型」。</td><td>所在模块 + 历史类型</td><td>全部</td></tr>
+          <tr><td>操作项</td><td>只对上线后的新记录生效；选「全部」时上线前的记录照常显示。</td><td>可多选</td><td>全部</td></tr>
+          <tr><td>操作结果</td><td>按操作是否成功筛选，只对上线后的新记录生效。</td><td>全部 / 成功 / 失败</td><td>全部</td></tr>
+          <tr><td>日期范围</td><td>按 GMT+8 时间查询，可选最近 180 天内任意区间；超过 30 天时按 30 天一段分段查询，翻到末尾自动接着查。</td><td>最近 180 天</td><td>昨天到今天</td></tr>
+          <tr><td>内容搜索</td><td>会员号、账号、手机号、订单号可直接精确查询；其他关键词需先填写操作人，或同时输入订单号，或把日期范围缩小到 1 天以内。</td><td>多个关键词用空格隔开</td><td>空</td></tr>
+          <tr><td>具体操作</td><td>一句话说明这次操作：模块 · 操作项 · 主要内容 · 结果。上线前的记录显示「-」，请点「详情」查看。</td><td>-</td><td>-</td></tr>
+        </table>
+        <h3>操作步骤</h3>
+        <div class="msteps">
+          <div class="mstep"><i>1</i><div>查某笔订单被谁处理：在「内容搜索」输入订单号，点「搜索」。</div></div>
+          <div class="mstep"><i>2</i><div>查某个后台账号做了什么：填「操作人」，选日期范围。</div></div>
+          <div class="mstep"><i>3</i><div>查谷歌验证失败：「身份验证失败」不是模块或操作项名称，不能直接搜。先填「操作人」、会员或单号，或把开始和结束日期选成同一天，再在内容搜索输入「身份验证失败」。</div></div>
+        </div>
+      </section>
+
+      <section class="mcard" id="m3">
+        <h2><span class="no2">03</span>后台通用</h2>
+        <ul>
+          <li>查看和导出权限分开配置；没有查看权限时菜单不显示。</li>
+          <li>会员操作日志导出单次最多 10 万条，超过时提示「超过单次导出上限（10 万条），请缩小查询范围。」；成功时提示「导出成功，共 N 条。」导出内容同样脱敏。</li>
+          <li>每次导出都记入操作日志。</li>
+          <li>两份日志没有编辑和删除入口。</li>
+        </ul>
+      </section>
+
+      <section class="mcard" id="m4">
+        <h2><span class="no2">04</span>异常规则阈值</h2>
+        <h3>菜单路径与权限</h3>
+        <p>系统管理 › 系统参数管理（具体位置由技术确定）；需要系统参数权限。保存后立即生效，修改记入操作日志「系统参数保存」。</p>
+        <h3>字段说明</h3>
+        <table data-fit>
+          <tr><th>规则</th><th>默认阈值</th><th>取值范围</th></tr>
+          <tr><td>登录失败频繁</td><td>同一账号 10 分钟内登录失败 ≥ 5 次</td><td rowspan="5">次数 2–100 的整数；时间窗口 1–1440 分钟；不能留空，超出时提示「阈值超出可填范围。」（示意，运营确认）</td></tr>
+          <tr><td>同一 IP 多账号注册</td><td>同一 IP 24 小时内注册成功 ≥ 3 个账号</td></tr>
+          <tr><td>同一设备多账号登录</td><td>同一设备标识 24 小时内登录 ≥ 3 个账号</td></tr>
+          <tr><td>找回密码校验失败频繁</td><td>同一账号 30 分钟内找回验证码校验失败 ≥ 5 次</td></tr>
+          <tr><td>提款账户频繁变更</td><td>同一账号 24 小时内新增或删除提款账户 ≥ 3 次</td></tr>
+        </table>
+        <p><span class="warn-2">※ 阈值调低会增加告警，调高可能漏掉一人多号。</span></p>
+      </section>
+
+      <section class="mcard" id="m9">
+        <h2>常见问题</h2>
+        <dl class="faq">
+          <dt>为什么查不到某个操作？</dt>
+          <dd>先确认日期范围（GMT+8）和是否超过 180 天；再确认该操作在清单内（PRD 4.2.3、4.4.2）。清单外的操作、游戏内操作、充提审核和到账都不在日志里。</dd>
+          <dt>为什么所在模块只显示「充值配置」，看不出是哪个页面？</dt>
+          <dd>这个操作由几个页面共用，只能显示到一级菜单；看「具体操作」和「详情」里的具体内容（如支付名称）判断。</dd>
+          <dt>老记录为什么「具体操作」是「-」、详情里是接口地址？</dt>
+          <dd>上线前的记录保持原样不改，只有上线后的记录按新内容记录。会员操作日志老记录的「结果」可能不准确，以详情为准。</dd>
+          <dt>手机号为什么是星号？</dt>
+          <dd>日志里的手机号只显示前 3 位和后 4 位；会员号完整显示，可用会员号核对。</dd>
+          <dt>账号被锁定、冻结的记录在哪里看？</dt>
+          <dd>这部分在《后台谷歌身份验证安全加固》需求上线后才开始记录，现在查不到。</dd>
+        </dl>
+      </section>
+    </div>
+  </div>
+</div>
+<script>window.NAV_ROOT = "../";</script>
+<script src="../assets/nav-data.js"></script>
+<script src="../assets/nav.js"></script>
+</body>
+</html>

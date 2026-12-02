@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>后台会员日志内容优化-客服QA</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="qa-page">
+<div class="with-nav">
+<div class="desk"><article class="paper qa">
+
+<h1 class="doc-title">后台会员日志内容优化 · 客服 QA</h1>
+<div class="doc-meta"><span>版本：v1.0</span><span>适用：内部同事（客服、风控）</span><span>依据：PRD、后台操作手册</span></div>
+<hr class="doc-rule">
+
+<h2 id="q0">适用范围</h2>
+<p>只改管理后台的两份日志，玩家端没有变化，本页只写内部答疑口径。查询步骤见后台操作手册。</p>
+
+<h2 id="q3">问答</h2>
+<section class="qa-card" id="qa1">
+  <h3><span class="qa-no">1</span><span>同事问：会员说做过某个操作，日志里查不到，怎么回事？</span></h3>
+  <div class="qa-row"><b>答疑口径</b><div>依次确认：① 日期范围按 GMT+8 选（两份日志的时间都是 GMT+8，含老记录）；② 是否超过 180 天（之前的已归档，后台查不到）；③ 这个操作是否在清单内，清单外的操作、游戏内操作、充提审核和到账都不在日志里；④ 会员操作日志上线前的老记录只有原来 7 类资料修改。仍查不到的转技术。</div></div>
+</section>
+<section class="qa-card" id="qa2">
+  <h3><span class="qa-no">2</span><span>同事问：所在模块为什么只显示一级菜单（如「充值配置」）？</span></h3>
+  <div class="qa-row"><b>答疑口径</b><div>这个操作由几个页面共用，只能显示到一级菜单。看「具体操作」和「详情」里的具体内容（如支付名称、调整前后）就能知道改了什么。</div></div>
+</section>
+<section class="qa-card" id="qa3">
+  <h3><span class="qa-no">3</span><span>同事问：180 天以前的记录怎么查？</span></h3>
+  <div class="qa-row"><b>答疑口径</b><div>后台只能查最近 180 天，日期控件里更早的日期是灰的；更早的记录已归档，保留 1 年，后台查不到。确需调阅的（会员投诉、风控追查、监管调阅），找产品或风控负责人提申请，由技术按会员号、后台账号或单号和时间范围导出脱敏数据。</div></div>
+</section>
+<section class="qa-card" id="qa4">
+  <h3><span class="qa-no">4</span><span>同事问：会员操作日志为什么看不到总条数、不能跳页？</span></h3>
+  <div class="qa-row"><b>答疑口径</b><div>为了查询速度，会员操作日志只有「上一页 / 下一页」。记录多时先填会员号、选操作类型或缩小日期。</div></div>
+</section>
+<section class="qa-card" id="qa5">
+  <h3><span class="qa-no">5</span><span>同事问：为什么有的记录手机号是星号、会员号是完整的？</span></h3>
+  <div class="qa-row"><b>答疑口径</b><div>日志里的手机号只显示前 3 位和后 4 位，会员号完整显示，用会员号核对会员即可。按完整手机号搜索仍然能查到。</div></div>
+</section>
+<section class="qa-card" id="qa6">
+  <h3><span class="qa-no">6</span><span>同事问：内容搜索输入关键词没反应，提示要先填操作人、会员或单号？</span></h3>
+  <div class="qa-row"><b>答疑口径</b><div>会员号、账号、手机号、订单号可以直接搜；其他关键词要先指定操作人或会员（或输入单号），或把开始和结束日期选成同一天。</div></div>
+</section>
+<section class="qa-card" id="qa7">
+  <h3><span class="qa-no">7</span><span>同事问：老记录为什么还显示「成功」、详情里是接口地址？</span></h3>
+  <div class="qa-row"><b>答疑口径</b><div>上线前的记录保持原样不改，结果可能不准确，以详情为准；上线后的新记录结果按实际显示，详情是完整的业务内容。</div></div>
+</section>
+<section class="qa-card" id="qa8">
+  <h3><span class="qa-no">8</span><span>同事问：记录带「异常」标签是什么意思？</span></h3>
+  <div class="qa-row"><b>答疑口径</b><div>命中了异常规则（如同一账号 10 分钟内登录失败 5 次、同一设备 24 小时内登录 3 个账号），鼠标移到标签上能看到规则名称。按风控流程处理。</div></div>
+</section>
+<section class="qa-card" id="qa9">
+  <h3><span class="qa-no">9</span><span>同事问：账号被锁定、冻结的记录在哪里看？</span></h3>
+  <div class="qa-row"><b>答疑口径</b><div>这部分在《后台谷歌身份验证安全加固》需求上线后才开始记录，现在查不到。</div></div>
+</section>
+
+</article></div>
+</div>
+<script>window.NAV_ROOT = "../";</script>
+<script src="../assets/nav-data.js"></script>
+<script src="../assets/nav.js"></script>
+<script>
+(function () {
+  /* 语言切换：双语 / 中文 / English，记在本机浏览器 */
+  var KEY = "后台会员日志内容优化功能需求-客服QA-lang";
+  function set(l) {
+    document.body.dataset.lang = l;
+    document.querySelectorAll(".qa-lang button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.l === l); });
+    try { localStorage.setItem(KEY, l); } catch (e) {}
+  }
+  document.querySelectorAll(".qa-lang button").forEach(function (b) { b.onclick = function () { set(b.dataset.l); }; });
+  try { var s = localStorage.getItem(KEY); if (s) set(s); } catch (e) {}
+  /* 复制英文回复 */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest(".qa-copy"); if (!b) return;
+    var box = b.parentNode.cloneNode(true); box.querySelector(".qa-copy").remove();
+    var text = box.textContent.trim();
+    function done(ok) { b.textContent = ok ? "已复制 Copied" : "复制失败 Failed"; setTimeout(function () { b.textContent = "复制 Copy"; }, 1500); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallback(text)); });
+    else done(fallback(text));
+  });
+  function fallback(text) {
+    var t = document.createElement("textarea"); t.value = text; t.style.cssText = "position:fixed;left:-9999px"; document.body.appendChild(t); t.select();
+    var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    t.remove(); return ok;
+  }
+})();
+</script>
+</body>
+</html>

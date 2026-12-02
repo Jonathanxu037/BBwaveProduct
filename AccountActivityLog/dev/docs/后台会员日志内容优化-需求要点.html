@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>后台会员日志内容优化-需求要点</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="with-nav">
+<div class="desk"><article class="paper">
+
+<h1 class="doc-title">后台会员日志内容优化 · 需求要点 · v1.0</h1>
+<div class="doc-meta"><span>版本：v1.0</span><span>端：管理后台（789Bingo、789Games）</span><span>依据：<a href="后台会员日志内容优化-需求开发PRD文档.html">需求开发 PRD 文档</a></span></div>
+<hr class="doc-rule">
+
+<h2 id="k1">一句话需求</h2>
+<div class="oneline">管理后台【日志管理 › 操作日志】和【日志管理 › 会员操作日志】按清单记录每次操作的时间、操作人或会员、所在模块、操作项、结果和具体内容，失败写清原因；列表新增「具体操作」列，「详情」显示完整业务内容，不再只显示接口地址。</div>
+
+<h2 id="k2">业务流程</h2>
+<div class="flow">
+  <div class="fs key"><div class="no">1</div><div><b>提交操作</b>：只处理清单内的操作（操作日志 109 项、会员操作日志 52 项，N3）。</div></div>
+  <div class="fa">↓</div>
+  <div class="fs"><div class="no">2</div><div><b>需要谷歌验证时先验证</b>：按结果分支。</div></div>
+</div>
+<div class="brs">
+  <div class="bc"><h5>A - 验证通过</h5><p class="s"><b>执行并记具体内容</b><small>不单独记「验证成功」</small></p></div>
+  <div class="bc br"><h5>B - 验证失败</h5><p class="s"><b>记「身份验证失败 N 次」</b><small>N 按显示的所在模块计算（N6）</small></p></div>
+  <div class="bc br"><h5>C - 锁定、冻结、IP 暂停中</h5><p class="s"><b>记一条被拒记录</b><small>加固需求上线后生效（N7）</small></p></div>
+</div>
+<div class="flow">
+  <div class="fa">↓</div>
+  <div class="fs key"><div class="no">3</div><div><b>服务端处理完成后写日志</b>：成功记具体内容，失败记清单里的失败原因（N4）。</div></div>
+  <div class="fa">↓</div>
+  <div class="fs"><div class="no">4</div><div><b>后台查看</b>：新老记录在同一页面；「具体操作」一句话摘要，「详情」看完整记录（N9）。</div></div>
+</div>
+
+<h2 id="k3">开发功能点</h2>
+<div class="fpcard" id="F01-01">
+  <h3><span class="code">F01-01</span>操作日志：记录内容与清单<a href="后台会员日志内容优化-需求开发PRD文档.html#F01-01">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul><li>只记 PRD 4.2.3 清单内 109 项，成功和失败都记；清单外不记，发现漏项先告诉产品补进清单（N3、N4）。</li><li>所在模块取接口配置的菜单权限；共用接口只显示一级菜单；操作内容必须写具体内容（N2）。</li><li>失败原因按清单业务说法显示，错误码由技术对应（N4）；敏感信息按 N5 不记或脱敏。</li><li>1 秒内重复提交且都成功的只记一条，失败每次都记；批量一批一条汇总（N17）。</li></ul>
+    <b>公式</b>
+    <div class="formula">无</div>
+    <b>涉及端</b>
+    <div class="ends"><span>管理后台</span></div>
+  </div>
+</div>
+<div class="fpcard" id="F01-02">
+  <h3><span class="code">F01-02</span>操作日志：谷歌验证与登录记录<a href="后台会员日志内容优化-需求开发PRD文档.html#F01-02">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul><li>验证失败记「用户名 + 所在模块 + 身份验证失败 N 次」（N6）。</li><li>后台登录成功和失败写入操作日志，账号不存在时 ID 记「-」（N8）。</li><li>锁定、冻结、解冻、IP 暂停的记录：加固需求上线后生效，本期不开发（N7）。</li></ul>
+    <b>公式</b>
+    <div class="formula">N = 该账号在当前显示的所在模块里的验证失败次数（含本次）；在该模块验证成功后清零；被拒（锁定中、IP 暂停中、冻结中、验证码已使用、未绑定）不增加</div>
+    <b>涉及端</b>
+    <div class="ends"><span>管理后台</span></div>
+  </div>
+</div>
+<div class="fpcard" id="F02-01">
+  <h3><span class="code">F02-01</span>操作日志页面：筛选与搜索<a href="后台会员日志内容优化-需求开发PRD文档.html#F02-01">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul><li>D01–D08：操作人、操作类型（选项为所在模块 + 历史类型）、新增操作项和操作结果、日期可选最近 180 天且超过 30 天分段查询（N12）、内容搜索按 N11。</li></ul>
+    <b>公式</b>
+    <div class="formula">其他关键词可搜 = 已指定操作人 / 会员或单号，或开始和结束日期为同一天</div>
+    <b>涉及端</b>
+    <div class="ends"><span>管理后台</span></div>
+  </div>
+</div>
+<div class="fpcard" id="F02-02">
+  <h3><span class="code">F02-02</span>操作日志页面：列表与详情<a href="后台会员日志内容优化-需求开发PRD文档.html#F02-02">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul><li>D09–D19：保留现有各列，新增「具体操作」列（老记录显示「-」）；详情显示完整记录，不出现接口地址；分页沿用现有（N9、N13）。</li><li>批量操作全部成功记「成功」，有任何一笔失败记「失败」，写明成功和失败各几笔（N17）。</li></ul>
+    <b>公式</b>
+    <div class="formula">无</div>
+    <b>涉及端</b>
+    <div class="ends"><span>管理后台</span></div>
+  </div>
+</div>
+<div class="fpcard" id="F03-01">
+  <h3><span class="code">F03-01</span>会员操作日志：记录内容与清单<a href="后台会员日志内容优化-需求开发PRD文档.html#F03-01">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul><li>只记 PRD 4.4.2 清单内 52 项；Q1 列出的 12 项待核对事项由技术和测试在开发评审前核对（N22）。</li><li>充值、提现只记会员发起；自动发奖不记；后台代会员修改资料在生效时记（N18）。</li><li>记操作端和设备标识；会员号完整显示，手机号脱敏（N1、N5）。</li></ul>
+    <b>公式</b>
+    <div class="formula">连续失败次数 = 该账号现有错误计数的当前值（与前台提示剩余次数用同一个计数）</div>
+    <b>涉及端</b>
+    <div class="ends"><span>H5</span><span>PC</span><span>PWA</span><span>iOS</span><span>Android</span><span>管理后台</span></div>
+  </div>
+</div>
+<div class="fpcard" id="F03-02">
+  <h3><span class="code">F03-02</span>会员操作日志：异常标记与告警<a href="后台会员日志内容优化-需求开发PRD文档.html#F03-02">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul><li>5 条异常规则命中时整行浅红底、加「异常」标签；顶部「异常行为」计数（N19，D48、D40）。</li></ul>
+    <b>公式</b>
+    <div class="formula">默认阈值见 PRD 4.4.4，在系统参数管理可调整</div>
+    <b>涉及端</b>
+    <div class="ends"><span>管理后台</span></div>
+  </div>
+</div>
+<div class="fpcard" id="F04-01">
+  <h3><span class="code">F04-01</span>会员操作日志页面：筛选、搜索与导出<a href="后台会员日志内容优化-需求开发PRD文档.html#F04-01">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul><li>D30–D43：新增操作项、结果、IP、操作端、操作来源、是否异常筛选；日期可选最近 180 天且超过 30 天分段查询（N12）；每页默认 10 条（N13）；内容搜索按 N11；导出单次最多 10 万条（N20）。</li></ul>
+    <b>公式</b>
+    <div class="formula">同 F02-01</div>
+    <b>涉及端</b>
+    <div class="ends"><span>管理后台</span></div>
+  </div>
+</div>
+<div class="fpcard" id="F04-02">
+  <h3><span class="code">F04-02</span>会员操作日志页面：列表、详情与翻页<a href="后台会员日志内容优化-需求开发PRD文档.html#F04-02">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul><li>新记录结果列按实际结果显示，修正失败显示「成功」的问题；老记录保持原样，「?」提示以详情为准（N10，D46）。</li><li>新增「具体操作」列；详情显示完整记录（N9）。</li><li>只有「上一页 / 下一页」，不显示总条数，不能跳页（N13）。</li><li>会员详情新增「操作记录」页签，按权限显示（N21）。</li></ul>
+    <b>公式</b>
+    <div class="formula">无</div>
+    <b>涉及端</b>
+    <div class="ends"><span>管理后台</span></div>
+  </div>
+</div>
+<div class="fpcard" id="F05-01">
+  <h3><span class="code">F05-01</span>通用规则：脱敏、保留期、语言与只增不改<a href="后台会员日志内容优化-需求开发PRD文档.html#F05-01">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul><li>脱敏按 N5；时间统一 GMT+8（N1）。</li><li>后台可查 180 天，之后归档 1 年，不永久保留；不做调取页面，确需调阅由产品或风控负责人申请、技术导出脱敏数据并留档（N14）。</li><li>只增不改；写日志失败不影响业务，持续失败告警（N15）。</li><li>内容随后台语言显示中英文（N16）。</li></ul>
+    <b>公式</b>
+    <div class="formula">无</div>
+    <b>涉及端</b>
+    <div class="ends"><span>管理后台</span></div>
+  </div>
+</div>
+
+</article></div>
+</div>
+<script>window.NAV_ROOT = "../";</script>
+<script src="../assets/nav-data.js"></script>
+<script src="../assets/nav.js"></script>
+</body>
+</html>

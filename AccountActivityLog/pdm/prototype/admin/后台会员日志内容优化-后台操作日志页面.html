@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>后台会员日志内容优化-后台操作日志页面</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+/* 本页自定义类名统一加 lg- 前缀，避免和模板通用样式重名 */
+.bo-tabs{flex-wrap:wrap}
+.bo-tabs span{cursor:pointer}.bo-tabs span:hover{color:#409EFF}
+.lg-top1 .lg-time{color:#FFD666}
+.lg-alert{color:#fff;text-decoration:none;cursor:pointer}
+.lg-alert:hover{text-decoration:underline}
+.lg-crumb{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.lg-crumb input{height:26px;border:1px solid #DCDFE6;border-radius:3px;padding:0 8px;font-size:12px;width:160px;font-family:inherit}
+.bo-menu a.i{display:block;text-decoration:none;cursor:pointer}
+.bo-menu a.i:hover{color:#409EFF}
+.bo-menu .i.on{box-shadow:inset 3px 0 0 #F5222D}
+.lg-f{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;color:#606266;font-size:13px;white-space:nowrap;max-width:100%}
+.lg-f .bo-inp{min-width:0}
+.lg-err{width:100%;margin:0;color:#F56C6C;font-size:12px}
+.lg-tbl{overflow-x:auto;max-width:100%}
+.lg-fail{color:#F56C6C}
+.lg-state{text-align:center!important;color:#909399!important;padding:28px 8px!important;white-space:normal!important}
+.lg-dlg{width:min(680px,94vw);max-height:86vh;overflow:auto}
+.lg-kv{border-collapse:collapse;width:100%;font-size:12.5px}
+.lg-kv th,.lg-kv td{border:1px solid #EBEEF5;padding:7px 8px;text-align:left;vertical-align:top;color:#606266;white-space:normal;word-break:break-all}
+.lg-kv th{background:#FAFAFA;width:96px;font-weight:700;color:#555;white-space:nowrap}
+.lg-sec{margin:4px 0 0;font-weight:700;color:#333}
+.lg-old p{margin:0 0 6px;word-break:break-all;color:#606266}
+.lg-ms{width:200px}
+.lg-ms .ms-box.lg-dis{background:#F5F7FA;cursor:not-allowed}
+.lg-ms .ms-pop{min-width:220px}
+.lg-msq{width:calc(100% - 16px);margin:2px 8px 6px;height:28px}
+.lg-msl{max-height:220px;overflow:auto}
+.lg-msl label{display:flex;align-items:center;gap:6px;padding:0 12px;line-height:30px;color:#606266;cursor:pointer;white-space:nowrap}
+.lg-msl label:hover{background:#F5F7FA}
+.lg-nores{padding:6px 12px;color:#C0C4CC;font-size:12px}
+.lg-perm{padding:60px 14px;text-align:center;color:#909399}
+</style>
+</head>
+<body>
+<!-- 后台原型：日志管理 › 操作日志。还原 UAT 截图的后台外框；内容区按 PRD（规则 N1–N22，提示文字 4.6 节）做。
+     示例数据一律虚构（IP 用 203.0.113.x 文档示例段，域名用 example.com）。示例假设本功能 2026-12-02 06:00 上线，之前的为老记录。 -->
+<div class="with-nav">
+<div class="adm-stage">
+  <div class="bo">
+    <div class="bo-top1 lg-top1"><span class="lg-time">当前时间: 2026/12/02 02:09:30 -04:00</span><span class="sp" aria-hidden="true">⛶</span><span>简体中文 ▾</span><span>运营账号A ▾</span></div>
+    <div class="bo-top2">
+      <span>在线人数<b class="bo-n r">12</b></span><span>当日注册<b class="bo-n g">8</b></span><span>实名认证-待处理<b class="bo-n r">2</b></span><span>当日充值成功<b class="bo-n g">15</b></span><span>充值<b class="bo-n g">0</b></span><span>提款<b class="bo-n g">0</b></span><span>提款超时(&gt;10分)<b class="bo-n r">0</b></span><span>风控审核<b class="bo-n r">1</b></span><span>风控超时(&gt;30分)<b class="bo-n r">0</b></span><span>预算告警<b class="bo-n r">0</b></span>
+      <span class="ui-nw glow"><a class="lg-alert" href="后台会员日志内容优化-后台会员操作日志页面.html#abnormal" data-dev="D40">异常行为<b class="bo-n r">1</b></a><i class="qm" tabindex="0" data-tip="今天（GMT+8）命中异常规则的会员操作记录数，点击查看。">?</i></span>
+    </div>
+    <div class="bo-body">
+      <nav class="bo-menu" aria-label="后台菜单" id="menu">
+        <div class="mt">菜单 ≡</div>
+        <div class="g">用户管理</div><div class="g">财务管理</div><div class="g">实物奖品管理</div><div class="g">提现管理</div><div class="g">数据报表</div><div class="g">平台概况</div><div class="g">游戏管理</div><div class="g">公告管理</div><div class="g">充值配置</div>
+        <div class="g open">日志管理</div>
+        <div class="i">登录日志</div><div class="i on" id="menuSelf">操作日志</div><a class="i" href="后台会员日志内容优化-后台会员操作日志页面.html">会员操作日志</a><div class="i">登录审计日志</div>
+        <div class="g">活动配置</div><div class="g">系统管理</div>
+      </nav>
+      <div class="bo-main">
+        <div class="bo-crumb lg-crumb"><span>位置 › 日志管理 › <b>操作日志</b></span><input placeholder="搜索页面…" aria-label="搜索页面"></div>
+        <div class="bo-tabs" role="tablist">
+          <span role="tab" tabindex="0">监控大盘</span><span role="tab" tabindex="0">OTP 短信监控报表</span><span role="tab" tabindex="0" class="on" aria-selected="true">操作日志</span>
+        </div>
+
+        <section id="vPerm" class="lg-perm" hidden><p data-dev="D18">没有查看权限，请联系管理员开通。</p></section>
+
+        <section id="vList">
+          <div class="bo-filter" id="filter">
+            <label class="lg-f" for="fOp">操作人<input class="bo-inp" id="fOp" style="width:130px" placeholder="操作人账号" data-dev="D01"></label>
+            <label class="lg-f" for="fType"><span class="ui-nw">操作类型<i class="qm" tabindex="0" data-tip="按操作所在的菜单筛选；几个页面共用的操作只显示一级菜单。查上线前的记录请选「历史类型」。">?</i></span>
+              <select class="bo-inp" id="fType" style="width:190px" data-dev="D02"></select></label>
+            <span class="lg-f"><span class="ui-nw">操作项<i class="qm" tabindex="0" data-tip="只对上线后的新记录生效；选「全部」时上线前的记录照常显示。">?</i></span>
+              <div class="ms lg-ms glow" id="msOp"><div class="ms-box lg-dis" id="msBox" tabindex="0" role="button" aria-haspopup="listbox" aria-label="操作项" data-dev="D03"><span class="ms-ph">请先选操作类型</span></div>
+                <div class="ms-pop" id="msPop" hidden><input class="bo-inp lg-msq" id="msQ" placeholder="搜索操作项" aria-label="搜索操作项"><div class="lg-msl" id="msList" role="listbox" aria-multiselectable="true"></div></div></div></span>
+            <label class="lg-f" for="fRes"><span class="ui-nw">操作结果<i class="qm" tabindex="0" data-tip="按成功或失败筛选，只对上线后的新记录生效。">?</i></span>
+              <select class="bo-inp glow" id="fRes" style="width:90px" data-dev="D04"><option value="">全部</option><option>成功</option><option>失败</option></select></label>
+            <span class="lg-f"><span class="ui-nw">日期范围<i class="qm" tabindex="0" data-tip="按 GMT+8 时间查询，可选最近 180 天内任意区间；超过 30 天时按 30 天一段分段查询，翻到末尾自动接着查。">?</i></span>
+              <input class="bo-inp" type="date" id="fD1" aria-label="开始日期" style="width:140px" data-dev="D05"> ~ <input class="bo-inp" type="date" id="fD2" aria-label="结束日期" style="width:140px"></span>
+            <label class="lg-f" for="fKw"><span class="ui-nw">内容搜索<i class="qm" tabindex="0" data-tip="会员号、账号、手机号、订单号可直接精确查询；其他关键词需先填写操作人，或同时输入订单号，或把日期范围缩小到 1 天以内。">?</i></span>
+              <input class="bo-inp" id="fKw" style="width:200px" placeholder="会员号 / 账号 / 手机号 / 订单号" data-dev="D06"></label>
+            <button class="bo-btn q" type="button" id="btnSearch" data-dev="D07">搜索</button>
+            <p class="lg-err" id="fErr" role="alert" data-dev="D08" hidden></p>
+          </div>
+          <div class="bo-content">
+            <div class="lg-tbl">
+              <table>
+                <thead><tr><th>操作人ID</th><th>操作人名称</th><th data-dev="D10" data-dev-inline>操作类型</th><th>操作IP</th><th data-dev="D19" data-dev-inline>操作日期（GMT+8）</th><th data-dev="D11" data-dev-inline>事件</th><th class="glow" data-dev="D09" data-dev-inline><span class="ui-nw">具体操作<i class="qm" tabindex="0" data-tip="一句话说明这次操作：所在模块 · 操作项 · 主要内容 · 结果。上线前的记录显示「-」，请点「详情」查看。">?</i></span></th><th>详情</th></tr></thead>
+                <tbody id="tBody"></tbody>
+              </table>
+            </div>
+            <div class="bo-page" id="pager" role="navigation" aria-label="分页" data-dev="D16">
+              <span id="pgLbl">共 <b id="pgTotal">0</b> 条</span>
+              <label>每页 <select id="pgSize" aria-label="每页条数"><option selected>10</option><option>20</option><option>50</option><option>100</option></select> 条</label>
+              <button type="button" id="pgPrev" aria-label="上一页">‹</button>
+              <span id="pgNums"></span>
+              <button type="button" id="pgNext" aria-label="下一页">›</button>
+              <label>前往 <input id="pgGo" inputmode="numeric" aria-label="前往页码" value="1"> 页</label>
+            </div>
+            <p class="ui-reqnote">列表原有 7 列、排序和分页沿用现有，只在「事件」后加「具体操作」列；「操作类型」「事件」两列对上线后的记录分别显示所在模块和操作项。下拉里的模块和操作项只列示例，完整清单见 PRD 4.2 节。示例数据均为虚构，假设 2026-12-02 06:00 上线。</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes adm-notes">
+    <h2>后台操作日志页面</h2>
+    <p class="sub">【日志管理 › 操作日志】。新老记录同一页查：列表保留原 7 列，在「事件」后加「具体操作」；筛选加操作项、操作结果；点「详情」看完整记录。带淡色光晕的是本需求新增的内容。</p>
+    <h3>模拟场景</h3>
+    <div class="sim" id="simPanel"></div>
+    <h3>规则批注</h3>
+    <ol>
+      <li><b>新老记录同页</b>：上线前的老记录保持原样不改：操作类型、事件按原值显示，「具体操作」显示「-」，详情仍是【标题】【对象】【函数】三行；上线后的记录按新内容记录。<span class="ref">PRD 规则 N9 · F02-02 列表与详情</span></li>
+      <li><b>操作类型（所在模块）</b>：按接口配置的菜单权限显示「一级菜单 › 二级页面」；几个页面共用的操作只显示一级菜单，如「充值配置」，具体对象写进操作内容（如「支付名称：Gcash」）。原 27 个操作类型放在「历史类型」里，只筛老记录。<span class="ref">PRD 规则 N2、N9 · F02-01 筛选与搜索</span></li>
+      <li><b>操作项联动</b>：未选操作类型或选了历史类型时不可选；切换操作类型后清空已选操作项。「操作项」「操作结果」只对新记录生效，选「全部」时老记录照常显示。<span class="ref">PRD 规则 N9 · F02-01 筛选与搜索</span></li>
+      <li><b>具体操作</b>：所在模块 · 操作项 · 主要内容 · 结果；失败时文字标红，写清单里的失败原因（业务说法），不只显示错误码。<span class="ref">PRD 规则 N4、N9 · F02-02 列表与详情</span></li>
+      <li><b>谷歌验证失败</b>：记「所在模块简称，身份验证失败 N 次」（如「提款记录，身份验证失败 2 次」），N 按所在模块分开计算，该模块验证成功后清零；不记验证码。验证成功只记具体操作。<span class="ref">PRD 规则 N6 · F01-02 谷歌验证与登录记录</span></li>
+      <li><b>后台登录</b>：登录成功、失败都记，所在模块「后台登录」，详情多一项「访问域名」。账号不存在时操作人ID 记「-」、名称记提交的账号，登录页仍只提示「账号或密码错误」。<span class="ref">PRD 规则 N8 · F01-02 谷歌验证与登录记录</span></li>
+      <li><b>锁定与冻结</b>：一级锁定、二级冻结、解冻、IP 暂停中被拒的记录，谷歌验证加固需求上线后生效，本期不开发，原型不演示。<span class="ref">PRD 规则 N7 · F01-02 谷歌验证与登录记录</span></li>
+      <li><b>只记清单内操作</b>：清单以外的操作本期不记录。<span class="ref">PRD 规则 N3 · F01-01 记录内容与清单</span></li>
+      <li><b>日期范围</b>：默认昨天到今天，「今天」「昨天」按 GMT+8 计算；只能选最近 180 天内的日期，更早的日期置灰不可选。不限查询跨度：超过 30 天时按 30 天一段分段查询，按时间倒序先查出最近一段，翻到已查出部分的最后一页时自动接着查下一段，分段查询时分页处显示「已加载 N 条」（随已查出的段累加），不分段时照常显示「共 N 条」。<span class="ref">PRD 规则 N12、N14 · F02-01 筛选与搜索</span></li>
+      <li><b>时间</b>：列表和详情里的时间都按 GMT+8 显示，上线前的老记录按同一时刻换算为 GMT+8，内容不改；顶部时间栏保持现状。<span class="ref">PRD 规则 N1、N9 · F02-02 列表与详情</span></li>
+      <li><b>内容搜索</b>：会员号、账号、手机号、订单号精确查；模块和操作项中英文都能搜；其他关键词（如「身份验证失败」）要先填「操作人」或在搜索框里带上会员号 / 单号，或开始和结束日期选同一天，否则不查询，提示「请先填写操作人或单号，或把日期范围缩小到 1 天以内。」多个关键词用空格隔开。<span class="ref">PRD 规则 N11 · F02-01 筛选与搜索</span></li>
+      <li><b>详情弹窗</b>：时间、操作人、操作IP、操作端、设备标识、访问域名（只限后台登录）、所在模块、操作项、操作结果、失败原因、操作内容；批量操作列出每个对象的结果。右上角 × 等同「确认」。<span class="ref">PRD 规则 N1、N9 · F02-02 列表与详情</span></li>
+      <li><b>批量操作结果</b>：一批全部成功记「成功」；有任何一笔失败就记「失败」，具体操作文字标红并写明成功、失败各几笔，详情列出每笔结果和失败原因；批量明细按处理顺序排列，页码分页，每页 20 条。<span class="ref">PRD 规则 N17 · F01-01 记录内容与清单</span></li>
+      <li><b>页面状态</b>：加载中显示「加载中…」；没有结果显示「暂无数据」；查询失败显示「加载失败」和「重试」，不显示成「暂无数据」；没有查看权限时菜单不显示，直接访问提示「没有查看权限，请联系管理员开通。」任何角色都没有编辑和删除入口。<span class="ref">PRD 规则 N15、N21 · F02-02 列表与详情</span></li>
+      <li><b>保留期</b>：后台可查 180 天，之后归档，归档保留 1 年；已归档的记录在后台查不到。<span class="ref">PRD 规则 N14 · F05-01 通用规则</span></li>
+    </ol>
+    <div class="pager"><span></span><a href="后台会员日志内容优化-后台会员操作日志页面.html">下一页：后台会员操作日志页面 →</a></div>
+  </aside>
+</div>
+</div>
+
+<!-- 详情弹窗 -->
+<div class="bo-mask" id="dMask" hidden>
+  <div class="bo-dlg lg-dlg" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+    <h4 id="dTitle">详情</h4>
+    <div id="dBody"></div>
+    <div class="row2"><button class="bo-btn q" type="button" id="dOk" data-cancel>确认</button></div>
+  </div>
+</div>
+
+<script>window.NAV_ROOT = "../../";</script>
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script src="../../assets/proto.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  P.init({ key: "lg-oplog", defaults: {} });
+
+  /* 所在模块和操作项（示例，完整清单见 PRD 4.2 节）；EN 为英文界面名称，用于演示中英文都能搜 */
+  var MODS = {
+    "用户管理 › 会员": ["额度修改", "批量修改会员余额", "解锁金额", "清除稽核记录", "编辑用户"],
+    "财务管理 › 修改余额审批": ["通过", "拒绝", "批量通过", "批量拒绝"],
+    "财务管理 › 充值记录": ["通过", "解锁并通过", "驳回", "锁单", "解锁"],
+    "财务管理 › 提款记录": ["出款确认", "自动出款", "驳回", "锁单", "解锁", "发起导出"],
+    "充值配置": ["在线支付配置编辑", "在线支付配置启用 / 停用", "线下收款账号编辑", "收款渠道切换"],
+    "提现管理 › 提现出款设置": ["设置修改", "首提白名单新增", "首提白名单删除"],
+    "系统管理 › 系统参数管理": ["系统参数保存", "修改登录谷歌验证开关"],
+    "右上角 › 谷歌验证码": ["刷新本人谷歌密钥", "绑定本人谷歌验证器"],
+    "后台登录": ["后台登录成功", "后台登录失败"],
+    "数据报表 › 报表下载": ["重跑任务", "下载文件"]
+  };
+  var EN = { "提款记录": "Withdrawal Records", "出款确认": "Payout Confirm", "充值记录": "Recharge Records", "驳回": "Reject", "充值配置": "Recharge Settings", "后台登录": "Back-office Login", "额度修改": "Balance Adjustment", "报表下载": "Report Download", "发起导出": "Export", "修改余额审批": "Balance Change Approval", "系统参数管理": "System Parameters" };
+  var HIST = ["充值", "公告", "系统参数", "游戏", "用户", "注单", "提款", "后台加钱", "层级", "活动", "代理结算", "费用结算", "平台管理", "余额宝", "信贷吧", "调度定时任务", "刷新缓存", "第三方", "返点", "红包雨配置", "调整投注站押金", "调整投注站可用额度", "短信", "导出", "任务活动", "积分商城"];
+
+  /* 示例记录（时间倒序） */
+  var ROWS = [
+    { uid: "1001", un: "运营账号A", mod: "财务管理 › 提款记录", ev: "出款确认", ip: "203.0.113.11", at: "2026-12-02 13:58:21", op: "提款记录 · 出款确认 · 订单号 W2026120200015 · 成功", res: "成功", term: "PC", dev: "设备 7F3A · Windows · Chrome 131",
+      content: [["订单号", "W2026120200015"], ["会员", "091****5678（会员号 1234567）"], ["金额", "₱1,000.00"], ["提款账户", "GCash 尾号 5678"], ["代付渠道", "示例代付A"], ["处理结果", "已出款"]] },
+    { uid: "1002", un: "运营账号B", mod: "财务管理 › 提款记录", ev: "出款确认", ip: "203.0.113.12", at: "2026-12-02 13:55:02", op: "提款记录 · 出款确认 · 身份验证失败 2 次", res: "失败", reason: "身份验证失败 2 次（谷歌验证码错误）", term: "PC", dev: "设备 2B81 · macOS · Safari 18",
+      content: [["被拦下的操作", "出款确认（未执行）"], ["订单号", "W2026120200016"], ["失败次数", "提款记录，身份验证失败 2 次"]] },
+    { uid: "1001", un: "运营账号A", mod: "用户管理 › 会员", ev: "额度修改", ip: "203.0.113.11", at: "2026-12-02 13:41:37", op: "会员 · 额度修改 · 会员号 1234567 · 增加 ₱500.00 · 已提交，待审批", res: "成功", term: "PC", dev: "设备 7F3A · Windows · Chrome 131",
+      content: [["会员", "091****5678（会员号 1234567）"], ["调整方向", "增加"], ["金额", "₱500.00"], ["金额类型", "彩金"], ["稽核方式", "1 倍流水"], ["备注", "活动补偿"], ["申请单号", "AJ2026120200003"], ["处理结果", "已提交，待审批"]] },
+    { uid: "1003", un: "运营账号C", mod: "充值配置", ev: "在线支付配置编辑", ip: "203.0.113.13", at: "2026-12-02 13:20:05", op: "充值配置 · 在线支付配置编辑 · 支付名称：Gcash · 成功", res: "成功", term: "PC", dev: "设备 5C0E · Windows · Edge 131",
+      content: [["支付名称", "Gcash"], ["变更项", "单笔最高充值：₱50,000.00 → ₱30,000.00"]] },
+    { uid: "1002", un: "运营账号B", mod: "财务管理 › 充值记录", ev: "驳回", ip: "203.0.113.12", at: "2026-12-02 12:48:44", op: "充值记录 · 驳回 · 订单号 R2026120200088 · 失败：订单已被他人处理", res: "失败", reason: "订单已被他人处理", term: "PC", dev: "设备 2B81 · macOS · Safari 18",
+      content: [["订单号", "R2026120200088"], ["会员", "093****1234（会员号 1234588）"], ["金额", "₱300.00"], ["驳回备注", "未收到款项"]] },
+    { uid: "1004", un: "财务主管D", mod: "财务管理 › 修改余额审批", ev: "批量通过", ip: "203.0.113.14", at: "2026-12-02 11:30:19", op: "修改余额审批 · 批量通过 · 3 笔 · ₱1,500.00 · 失败：成功 2 笔，失败 1 笔", res: "失败", reason: "成功 2 笔，失败 1 笔（每笔原因见批量明细）", term: "PC", dev: "设备 9D42 · Windows · Chrome 131",
+      content: [["本批笔数", "3 笔"], ["总金额", "₱1,500.00"], ["结论", "通过"], ["成功 / 失败", "成功 2 笔，失败 1 笔"]],
+      batch: [["AJ2026120200001", "091****5678（1234567）", "₱500.00", "成功", ""], ["AJ2026120200002", "093****1234（1234588）", "₱500.00", "成功", ""], ["AJ2026120200004", "095****2468（1234599）", "₱500.00", "失败", "申请已被他人审批"]] },
+    { uid: "1001", un: "运营账号A", mod: "财务管理 › 提款记录", ev: "发起导出", ip: "203.0.113.11", at: "2026-12-02 10:15:33", op: "提款记录 · 发起导出 · 1,286 条 · 成功", res: "成功", term: "PC", dev: "设备 7F3A · Windows · Chrome 131",
+      content: [["导出的页面", "财务管理 › 提款记录"], ["筛选条件", "日期 2026-11-01 ~ 2026-11-30 · 状态：全部"], ["导出条数", "1,286"]] },
+    { uid: "1005", un: "超级管理员A", mod: "系统管理 › 系统参数管理", ev: "修改登录谷歌验证开关", ip: "203.0.113.15", at: "2026-12-02 09:02:10", op: "系统参数管理 · 修改登录谷歌验证开关 · 关闭 → 开启 · 成功", res: "成功", term: "PC", dev: "设备 A0B1 · Windows · Chrome 131",
+      content: [["设置项", "登录谷歌验证开关"], ["调整", "关闭 → 开启"]] },
+    { uid: "1001", un: "运营账号A", mod: "后台登录", ev: "后台登录成功", ip: "203.0.113.11", at: "2026-12-02 08:59:47", op: "后台登录 · 后台登录成功 · 成功", res: "成功", term: "PC", dev: "设备 7F3A · Windows · Chrome 131", domain: "bo.example.com",
+      content: [["登录账号", "运营账号A"]] },
+    { uid: "-", un: "ops_test99", mod: "后台登录", ev: "后台登录失败", ip: "203.0.113.99", at: "2026-12-02 08:57:30", op: "后台登录 · 后台登录失败 · 失败：账号不存在", res: "失败", reason: "账号不存在", term: "H5", dev: "设备 E5F6 · Android · Chrome 130", domain: "bo.example.com",
+      content: [["提交的登录账号", "ops_test99"]] },
+    { uid: "1002", un: "运营账号B", type: "活动", ev: "Activity - Login reward - Save or update", ip: "203.0.113.12", at: "2026-12-02 05:40:12", old: { t: "Activity - Login reward - Save or update", o: "/api/admin/activity/loginReward/save,", f: "saveOrUpdate()" } },
+    { uid: "1003", un: "运营账号C", type: "充值", ev: "充值确认成功", ip: "203.0.113.13", at: "2026-12-02 05:12:44", old: { t: "充值确认成功", o: "/api/admin/userrech/confirm,", f: "confirm()" } },
+    /* 以下三条只在日期范围拉长时出现，用来演示超过 30 天的分段查询（时间已按同一时刻换算为 GMT+8） */
+    { uid: "1004", un: "财务主管D", type: "提款", ev: "提款审核确定通过", ip: "203.0.113.14", at: "2026-11-20 16:22:05", old: { t: "提款审核确定通过", o: "/api/admin/withdraw/audit,", f: "audit()" } },
+    { uid: "1002", un: "运营账号B", type: "后台加钱", ev: "修改账户金额", ip: "203.0.113.12", at: "2026-10-28 10:03:41", old: { t: "修改账户金额", o: "/api/admin/user/balance/update,", f: "updateBalance()" } },
+    { uid: "1003", un: "运营账号C", type: "导出", ev: "导出用户充值", ip: "203.0.113.13", at: "2026-10-20 19:45:10", old: { t: "导出用户充值", o: "/api/admin/userrech/export,", f: "export()" } }
+  ];
+  ROWS.forEach(function (r, i) { r.i = i; });
+
+  /* 操作类型下拉：全部 + 所在模块 + 历史类型 */
+  (function () {
+    var s = $("fType"), h = '<option value="">全部</option><optgroup label="所在模块">';
+    Object.keys(MODS).forEach(function (m) { h += '<option value="m:' + esc(m) + '">' + esc(m) + "</option>"; });
+    h += '</optgroup><optgroup label="历史类型（上线前记录）">';
+    HIST.forEach(function (t) { h += '<option value="h:' + esc(t) + '">' + esc(t) + "</option>"; });
+    s.innerHTML = h + "</optgroup>";
+  })();
+
+  /* 操作项多选（与操作类型联动，可搜索） */
+  var sel = [];
+  function curMod() { var v = $("fType").value; return v.indexOf("m:") === 0 ? v.slice(2) : ""; }
+  function drawMsBox() {
+    var box = $("msBox"), m = curMod();
+    box.classList.toggle("lg-dis", !m);
+    box.setAttribute("aria-disabled", m ? "false" : "true");
+    if (!m) { box.innerHTML = '<span class="ms-ph">请先选操作类型</span>'; return; }
+    if (!sel.length) { box.innerHTML = '<span class="ms-ph">全部</span>'; return; }
+    box.innerHTML = sel.map(function (x) { return '<span class="ms-tag">' + esc(x) + "</span>"; }).join("");
+  }
+  function drawMsList() {
+    var m = curMod(), q = $("msQ").value.trim(), items = (MODS[m] || []).filter(function (x) { return !q || x.indexOf(q) >= 0 || (EN[x] || "").toLowerCase().indexOf(q.toLowerCase()) >= 0; });
+    $("msList").innerHTML = items.length ? items.map(function (x) {
+      return '<label><input type="checkbox" value="' + esc(x) + '"' + (sel.indexOf(x) >= 0 ? " checked" : "") + "> " + esc(x) + "</label>";
+    }).join("") : '<div class="lg-nores">无匹配操作项</div>';
+  }
+  function openMs(on) {
+    if (on && !curMod()) return;
+    $("msPop").hidden = !on; $("msBox").classList.toggle("focus", on);
+    if (on) { $("msQ").value = ""; drawMsList(); $("msQ").focus(); }
+  }
+  $("msBox").addEventListener("click", function () { openMs($("msPop").hidden); });
+  $("msBox").addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openMs($("msPop").hidden); } });
+  $("msQ").addEventListener("input", drawMsList);
+  $("msList").addEventListener("change", function (e) {
+    var v = e.target.value; if (!v) return;
+    if (e.target.checked) { if (sel.indexOf(v) < 0) sel.push(v); } else sel = sel.filter(function (x) { return x !== v; });
+    drawMsBox();
+  });
+  document.addEventListener("click", function (e) { if (!$("msPop").hidden && !e.target.closest("#msOp")) openMs(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("msPop").hidden) openMs(false); });
+  $("fType").addEventListener("change", function () { sel = []; openMs(false); drawMsBox(); });
+
+  /* 日期：默认昨天到今天 */
+  var D1 = "2026-12-01", D2 = "2026-12-02", DMIN = "2026-06-06";   /* 只能选最近 180 天（含今天），更早的日期不可选 */
+  ["fD1", "fD2"].forEach(function (id) {
+    var el = $(id); el.min = DMIN; el.max = D2;
+    el.addEventListener("change", function () { if (el.value && el.value < DMIN) el.value = DMIN; if (el.value > D2) el.value = D2; });
+  });
+  function days(a, b) { return Math.round((Date.parse(b) - Date.parse(a)) / 86400000) + 1; }
+
+  /* 内容搜索：精确类（会员号 7 位、手机号 11 位、订单号、后台账号）和名称类（模块、操作项中英文）可直接查；其他关键词受限 */
+  function isExact(t) { return /^\d{7}$/.test(t) || /^09\d{9}$/.test(t) || /^(W|R|RW|AJ)\d{10,}$/i.test(t) || /^(运营账号|财务主管|超级管理员)\S+$/.test(t) || /^ops_\w+$/i.test(t); }
+  function isName(t) {
+    var lt = t.toLowerCase(), hit = false;
+    Object.keys(MODS).forEach(function (m) { if (m.indexOf(t) >= 0) hit = true; MODS[m].forEach(function (x) { if (x === t) hit = true; }); });
+    Object.keys(EN).forEach(function (k) { if (k === t || EN[k].toLowerCase() === lt) hit = true; });
+    return hit;
+  }
+  function tokens(kw) { return isExact(kw) || isName(kw) ? [kw] : kw.split(/\s+/); }   /* 整句是名称（如英文「Payout Confirm」）时不拆开 */
+  function enOf(t) { var lt = t.toLowerCase(), r = ""; Object.keys(EN).forEach(function (k) { if (EN[k].toLowerCase() === lt) r = k; }); return r; }
+  function rowText(r) {
+    var s = [r.uid, r.un, r.mod || r.type, r.ev, r.op || "", r.reason || ""].join(" ");
+    (r.content || []).forEach(function (c) { s += " " + c.join(" "); });
+    (r.batch || []).forEach(function (c) { s += " " + c.join(" "); });
+    if (r.old) s += " " + r.old.t;
+    return s;
+  }
+  function kwHit(r, t) {
+    var s = rowText(r);
+    if (/^\d{7}$/.test(t)) return s.indexOf("会员号 " + t) >= 0 || s.indexOf("（" + t + "）") >= 0;
+    if (/^09\d{9}$/.test(t)) return s.indexOf(t.slice(0, 3) + "****" + t.slice(-4)) >= 0;   /* 示例：完整手机号精确查，结果仍脱敏显示 */
+    var zh = enOf(t) || t;
+    return s.toLowerCase().indexOf(zh.toLowerCase()) >= 0;
+  }
+
+  var Q = { op: "", type: "", items: [], res: "", d1: D1, d2: D2, kw: "" };
+  function validate() {
+    var d1 = $("fD1").value, d2 = $("fD2").value, kw = $("fKw").value.trim();
+    if (!d1 || !d2) return "请选择日期范围。";
+    if (d2 < d1) return "结束日期不能早于开始日期。";
+    if (kw) {
+      var ts = tokens(kw), exact = ts.some(isExact), other = ts.filter(function (t) { return !isExact(t) && !isName(t); });
+      if (other.length && !exact && !$("fOp").value.trim() && d1 !== d2) return "请先填写操作人或单号，或把日期范围缩小到 1 天以内。";
+    }
+    return "";
+  }
+  function filtered(from, to) {
+    return ROWS.filter(function (r) {
+      var day = r.at.slice(0, 10);
+      if (day < from || day > to) return false;
+      if (Q.op && (r.un + " " + r.uid).indexOf(Q.op) < 0) return false;
+      if (Q.type) {
+        if (Q.type.indexOf("m:") === 0) { if (r.old || r.mod !== Q.type.slice(2)) return false; }
+        else if (!r.old || r.type !== Q.type.slice(2)) return false;
+      }
+      if (Q.items.length && (r.old || Q.items.indexOf(r.ev) < 0)) return false;
+      if (Q.res && (r.old || r.res !== Q.res)) return false;
+      if (Q.kw) { var ok = tokens(Q.kw).every(function (t) { return kwHit(r, t); }); if (!ok) return false; }
+      return true;
+    });
+  }
+
+  /* 分段查询：日期范围超过 30 天时，按 30 天一段从最近往前查；翻到已查出部分的最后一页时自动接着查下一段 */
+  function addDays(s, n) { return new Date(Date.parse(s) + n * 86400000).toISOString().slice(0, 10); }
+  function segs(d1, d2) { var out = [], to = d2; while (to >= d1) { var from = addDays(to, -29); if (from < d1) from = d1; out.push([from, to]); to = addDays(from, -1); } return out; }
+  var SEGS = [], SEGI = 0, MORE = false, TOKEN = 0;
+  function startList() {
+    TOKEN++; MORE = false; SEGS = segs(Q.d1, Q.d2); SEGI = 0; LIST = filtered(SEGS[0][0], SEGS[0][1]);
+    while (!LIST.length && SEGI < SEGS.length - 1) { SEGI++; LIST = filtered(SEGS[SEGI][0], SEGS[SEGI][1]); }   /* 本段没有记录时直接接着查下一段 */
+  }
+  function loadMore(b) {
+    if (BIG || MORE || SEGI >= SEGS.length - 1 || PG.page < pages()) return;
+    MORE = true; var tk = TOKEN;
+    b.insertAdjacentHTML("beforeend", '<tr><td colspan="8" class="lg-state">加载中…</td></tr>');
+    setTimeout(function () { if (tk !== TOKEN || MODE !== "data") return; MORE = false; SEGI++; LIST = LIST.concat(filtered(SEGS[SEGI][0], SEGS[SEGI][1])); draw(); }, 450);
+  }
+
+  /* 列表和分页 */
+  var MODE = "data", LIST = [], BIG = 0;
+  var PG = { total: 0, size: 10, page: 1 };
+  function pages() { return Math.max(1, Math.ceil(PG.total / PG.size)); }
+  function rowHtml(r) {
+    var op = r.old ? "-" : (r.res === "失败" ? '<span class="lg-fail">' + esc(r.op) + "</span>" : esc(r.op));
+    return "<tr><td>" + esc(r.uid) + "</td><td>" + esc(r.un) + "</td><td>" + esc(r.old ? r.type : r.mod) + "</td><td>" + esc(r.ip) + "</td><td>" + esc(r.at) + "</td><td>" + esc(r.ev) +
+      '</td><td class="w">' + op + '</td><td><button class="bo-btn link" type="button" data-detail="' + r.i + '" data-dev="D12">详情</button></td></tr>';
+  }
+  function draw() {
+    var b = $("tBody");
+    $("pager").hidden = MODE !== "data";
+    if (MODE === "loading") { b.innerHTML = '<tr><td colspan="8" class="lg-state">加载中…</td></tr>'; return; }
+    if (MODE === "error") { b.innerHTML = '<tr><td colspan="8" class="lg-state">加载失败 <button class="bo-btn link" type="button" id="btnRetry" data-dev="D17">重试</button></td></tr>'; return; }
+    PG.total = BIG || LIST.length;
+    var n = pages(); PG.page = Math.min(Math.max(1, PG.page), n);
+    if (!PG.total) { b.innerHTML = '<tr><td colspan="8" class="lg-state">暂无数据</td></tr>'; drawPager(); return; }
+    var out = [], start = (PG.page - 1) * PG.size, end = Math.min(start + PG.size, PG.total);
+    for (var k = start; k < end; k++) out.push(rowHtml(LIST[k % LIST.length]));   /* 多页演示时示例记录循环填充 */
+    b.innerHTML = out.join("");
+    drawPager();
+    loadMore(b);
+  }
+  function drawPager() {
+    var n = pages();
+    /* 分段查询时显示「已加载 N 条」，不分段时显示「共 N 条」 */
+    $("pgLbl").innerHTML = (!BIG && SEGS.length > 1 ? "已加载 " : "共 ") + '<b id="pgTotal">' + PG.total + "</b> 条";
+    var box = $("pgNums"); box.textContent = "";
+    for (var i = 1; i <= n; i++) {
+      if (n > 7 && i > 2 && i < n - 1 && Math.abs(i - PG.page) > 1) { if (!box.lastChild || box.lastChild.textContent !== "…") box.appendChild(document.createTextNode("…")); continue; }
+      var bt = document.createElement("button"); bt.type = "button"; bt.textContent = i; if (i === PG.page) bt.setAttribute("aria-current", "page");
+      bt.onclick = (function (k) { return function () { PG.page = k; draw(); }; })(i); box.appendChild(bt);
+    }
+    $("pgPrev").disabled = PG.page <= 1; $("pgNext").disabled = PG.page >= n; $("pgGo").value = PG.page;
+  }
+  $("pgPrev").onclick = function () { PG.page--; draw(); };
+  $("pgNext").onclick = function () { PG.page++; draw(); };
+  $("pgSize").onchange = function () { PG.size = +this.value; PG.page = 1; draw(); };
+  $("pgGo").onkeydown = function (e) { if (e.key === "Enter") { var v = parseInt(this.value, 10); PG.page = isNaN(v) ? PG.page : v; draw(); } };
+
+  function runSearch(fail) {
+    var msg = validate();
+    $("fErr").hidden = !msg; $("fErr").textContent = msg;
+    if (msg) return;
+    Q = { op: $("fOp").value.trim(), type: $("fType").value, items: sel.slice(), res: $("fRes").value, d1: $("fD1").value, d2: $("fD2").value, kw: $("fKw").value.trim() };
+    MODE = "loading"; BIG = 0; TOKEN++; draw();
+    setTimeout(function () { if (fail) { MODE = "error"; draw(); return; } startList(); MODE = "data"; PG.page = 1; draw(); }, 450);
+  }
+  $("btnSearch").onclick = function () { runSearch(false); };
+  $("tBody").addEventListener("click", function (e) {
+    if (e.target.id === "btnRetry") { runSearch(false); return; }
+    var b = e.target.closest("[data-detail]"); if (b) openDetail(ROWS[+b.dataset.detail]);
+  });
+
+  /* 详情弹窗 */
+  function kv(rows) { return '<table class="lg-kv">' + rows.map(function (x) { return "<tr><th>" + (x[2] ? '<span class="ui-nw">' + esc(x[0]) + '<i class="qm" tabindex="0" data-tip="' + esc(x[2]) + '">?</i></span>' : esc(x[0])) + "</th><td>" + x[1] + "</td></tr>"; }).join("") + "</table>"; }
+  var TIP_DEV = "区分同一台设备的标识，以及设备型号、浏览器或 App 版本；标识相同表示同一台设备。";
+  function openDetail(r) {
+    var h;
+    if (r.old) {
+      h = '<div class="lg-old" data-dev="D15"><p>【标题】' + esc(r.old.t) + "</p><p>【对象】" + esc(r.old.o) + "</p><p>【函数】" + esc(r.old.f) + "</p></div>";
+    } else {
+      var base = [
+        ["时间", esc(r.at) + "（GMT+8）"], ["操作人", esc(r.un) + "（ID：" + esc(r.uid) + "）"], ["操作IP", esc(r.ip)], ["操作端", esc(r.term)], ["设备标识", esc(r.dev), TIP_DEV]
+      ];
+      if (r.domain) base.push(["访问域名", esc(r.domain)]);
+      base.push(["所在模块", esc(r.mod)], ["操作项", esc(r.ev)], ["操作结果", r.res === "失败" ? '<span class="lg-fail">失败</span>' : "成功"]);
+      if (r.res === "失败") base.push(["失败原因", '<span class="lg-fail">' + esc(r.reason) + "</span>"]);
+      h = '<div data-dev="D13">' + kv(base) + "</div>";
+      if (r.content && r.content.length) h += '<p class="lg-sec">操作内容</p>' + kv(r.content.map(function (c) { return [c[0], esc(c[1])]; }));
+      if (r.batch) h += '<p class="lg-sec">批量明细</p><div id="bWrap" data-dev="D14"></div>';
+    }
+    $("dBody").innerHTML = h; $("dMask").hidden = false; setTimeout(function () { $("dOk").focus(); }, 0);
+    if (r.batch) { BP.r = r; BP.page = 1; drawBatch(); }
+  }
+  /* 批量明细：按处理顺序排列，页码分页，每页 20 条 */
+  var BP = { r: null, page: 1, size: 20 };
+  function drawBatch() {
+    var list = BP.r.batch, n = Math.max(1, Math.ceil(list.length / BP.size)), s = (BP.page - 1) * BP.size;
+    var h = '<div class="lg-tbl"><table class="lg-kv"><tr><th>申请单号</th><th>会员</th><th>金额</th><th>结果</th><th>失败原因</th></tr>' +
+      list.slice(s, s + BP.size).map(function (c) { return "<tr><td>" + esc(c[0]) + "</td><td>" + esc(c[1]) + "</td><td>" + esc(c[2]) + "</td><td>" + (c[3] === "失败" ? '<span class="lg-fail">失败</span>' : "成功") + "</td><td>" + esc(c[4] || "-") + "</td></tr>"; }).join("") + "</table></div>";
+    h += '<div class="bo-page"><span>共 <b>' + list.length + '</b> 条</span><button type="button" data-bp="' + (BP.page - 1) + '"' + (BP.page <= 1 ? " disabled" : "") + ' aria-label="上一页">‹</button>';
+    for (var i = 1; i <= n; i++) h += '<button type="button" data-bp="' + i + '"' + (i === BP.page ? ' aria-current="page"' : "") + ">" + i + "</button>";
+    h += '<button type="button" data-bp="' + (BP.page + 1) + '"' + (BP.page >= n ? " disabled" : "") + ' aria-label="下一页">›</button></div>';
+    $("bWrap").innerHTML = h;
+  }
+  $("dBody").addEventListener("click", function (e) { var b = e.target.closest("[data-bp]"); if (b && !b.disabled) { BP.page = +b.dataset.bp; drawBatch(); } });
+  /* 演示用：45 笔的批量操作（全部成功） */
+  var BIGBATCH = (function () {
+    var r = { uid: "1004", un: "财务主管D", mod: "财务管理 › 修改余额审批", ev: "批量通过", ip: "203.0.113.14", at: "2026-12-02 11:05:40", op: "修改余额审批 · 批量通过 · 45 笔 · ₱22,500.00 · 成功", res: "成功", term: "PC", dev: "设备 9D42 · Windows · Chrome 131",
+      content: [["本批笔数", "45 笔"], ["总金额", "₱22,500.00"], ["结论", "通过"], ["成功 / 失败", "成功 45 笔，失败 0 笔"]], batch: [] };
+    for (var k = 1; k <= 45; k++) { var no = ("00" + k).slice(-3); r.batch.push(["AJ2026120201" + no, "09" + (k % 10) + "****" + ("0000" + (1000 + k)).slice(-4) + "（" + (1235000 + k) + "）", "₱500.00", "成功", ""]); }
+    return r;
+  })();
+  function closeDetail() { $("dMask").hidden = true; }
+  $("dOk").onclick = closeDetail;
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("dMask").hidden) closeDetail(); });
+
+  function setPerm(no) {
+    $("vPerm").hidden = !no; $("vList").hidden = no;
+    $("menuSelf").hidden = no;
+  }
+  function resetFilters() {
+    $("fOp").value = ""; $("fType").value = ""; sel = []; drawMsBox(); $("fRes").value = ""; $("fD1").value = D1; $("fD2").value = D2; $("fKw").value = ""; $("fErr").hidden = true;
+    Q = { op: "", type: "", items: [], res: "", d1: D1, d2: D2, kw: "" };
+  }
+  function scene(fn) { setPerm(false); closeDetail(); fn(); }
+
+  P.panel($("simPanel"), [
+    { title: "页面状态", items: [
+      { type: "button", tag: "状态", label: "有数据（默认：昨天到今天）", run: function () { scene(function () { resetFilters(); startList(); BIG = 0; MODE = "data"; PG.page = 1; draw(); }); } },
+      { type: "button", tag: "状态", label: "多页（共 352 条，演示翻页）", run: function () { scene(function () { resetFilters(); startList(); BIG = 352; MODE = "data"; PG.page = 1; draw(); }); } },
+      { type: "button", tag: "状态", label: "加载中", run: function () { scene(function () { MODE = "loading"; draw(); }); } },
+      { type: "button", tag: "状态", label: "暂无数据（筛选无结果）", run: function () { scene(function () { resetFilters(); $("fKw").value = "1999999"; runSearch(false); }); } },
+      { type: "button", tag: "状态", label: "加载失败（可点重试）", run: function () { scene(function () { runSearch(true); }); } },
+      { type: "button", tag: "状态", label: "无权限（菜单不显示，直接访问提示）", run: function () { closeDetail(); setPerm(true); } }
+    ]},
+    { title: "筛选演示", items: [
+      { type: "button", label: "操作类型选「财务管理 › 提款记录」，联动出操作项", run: function () { scene(function () { resetFilters(); $("fType").value = "m:财务管理 › 提款记录"; sel = []; drawMsBox(); setTimeout(function () { openMs(true); }, 0); }); } },
+      { type: "button", label: "历史类型选「活动」，只看老记录", run: function () { scene(function () { resetFilters(); $("fType").value = "h:活动"; drawMsBox(); runSearch(false); }); } },
+      { type: "button", label: "操作结果选「失败」", run: function () { scene(function () { resetFilters(); $("fRes").value = "失败"; runSearch(false); }); } },
+      { type: "button", label: "内容搜索：会员号 1234567（精确查）", run: function () { scene(function () { resetFilters(); $("fKw").value = "1234567"; runSearch(false); }); } },
+      { type: "button", label: "内容搜索：英文「Payout Confirm」", run: function () { scene(function () { resetFilters(); $("fKw").value = "Payout Confirm"; runSearch(false); }); } },
+      { type: "button", label: "搜索限制：关键词「补偿」+ 日期 2 天 → 提示", run: function () { scene(function () { resetFilters(); $("fKw").value = "补偿"; runSearch(false); }); } },
+      { type: "button", label: "搜索限制解除：关键词「补偿」+ 日期 1 天 → 可查", run: function () { scene(function () { resetFilters(); $("fKw").value = "补偿"; $("fD1").value = "2026-12-02"; runSearch(false); }); } },
+      { type: "button", label: "搜索限制：关键词「身份验证失败」+ 日期 2 天 → 提示", run: function () { scene(function () { resetFilters(); $("fKw").value = "身份验证失败"; runSearch(false); }); } },
+      { type: "button", label: "搜索限制解除：同上再填操作人「运营账号B」→ 可查", run: function () { scene(function () { resetFilters(); $("fKw").value = "身份验证失败"; $("fOp").value = "运营账号B"; runSearch(false); }); } },
+      { type: "button", label: "选 45 天（2026-10-19 ~ 2026-12-02）：分段查询，翻到第 2 页末尾自动查下一段", run: function () { scene(function () { resetFilters(); $("fD1").value = "2026-10-19"; runSearch(false); }); } }
+    ]},
+    { title: "详情演示", items: [
+      { type: "button", label: "新记录详情（出款确认成功）", run: function () { scene(function () { openDetail(ROWS[0]); }); } },
+      { type: "button", label: "批量操作详情（含失败明细）", run: function () { scene(function () { openDetail(ROWS[5]); }); } },
+      { type: "button", label: "批量明细多页（45 笔，每页 20 条）", run: function () { scene(function () { openDetail(BIGBATCH); }); } },
+      { type: "button", label: "后台登录失败详情（账号不存在，含访问域名）", run: function () { scene(function () { openDetail(ROWS[9]); }); } },
+      { type: "button", label: "老记录详情（保持原样三行）", run: function () { scene(function () { openDetail(ROWS[10]); }); } }
+    ]},
+    { title: "演示值说明", items: [{ type: "note", text: "当前日期按 2026-12-02（GMT+8），假设 06:00 上线，之前的为老记录；另有 11-20、10-28、10-20 三条老记录，只在日期拉长时出现。精确查示例：会员号 1234567、手机号 09120005678、订单号 W2026120200015。所有数据均为虚构。" }] },
+    { items: [{ type: "reset" }] }
+  ]);
+
+  $("fD1").value = D1; $("fD2").value = D2; drawMsBox();
+  startList(); draw();
+})();
+</script>
+</body>
+</html>
