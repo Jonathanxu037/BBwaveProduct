@@ -166,6 +166,15 @@
       "version": "v1.0",
       "createdAt": "2026-12-02T08:31:54.590Z",
       "lastUploadAt": null
+    },
+    {
+      "id": 18,
+      "name": "APP下载奖励活动",
+      "owner": "Claire",
+      "folder": "DownloadAppPrizes",
+      "version": "v1.0",
+      "createdAt": "2026-12-02T08:33:01.978Z",
+      "lastUploadAt": null
     }
   ]
 }
