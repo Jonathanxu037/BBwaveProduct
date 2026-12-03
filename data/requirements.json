@@ -175,6 +175,15 @@
       "version": "v1.0",
       "createdAt": "2026-12-02T08:33:01.978Z",
       "lastUploadAt": null
+    },
+    {
+      "id": 19,
+      "name": "OTP登录成功率告警",
+      "owner": "Boss",
+      "folder": "OTPRateAlert",
+      "version": "v1.0",
+      "createdAt": "2026-12-03T03:44:41.071Z",
+      "lastUploadAt": null
     }
   ]
 }
