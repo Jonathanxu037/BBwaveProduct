@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>平台概况OTP登录成功率告警-客服QA</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="qa-page" data-lang="zh">
+<div class="with-nav">
+<div class="desk"><article class="paper qa">
+
+<h1 class="doc-title">平台概况OTP登录成功率告警 · 客服 QA</h1>
+<div class="doc-meta"><span>版本：v1.0</span><span>适用：内部人员（客服、运营、值班）</span><span>依据：<a href="平台概况OTP登录成功率告警-需求开发PRD文档.html">PRD</a>、<a href="平台概况OTP登录成功率告警-后台操作手册.html">后台操作手册</a></span></div>
+<hr class="doc-rule">
+
+<h2 id="q0">适用范围</h2>
+<p>789Bingo、789Games 管理后台【平台概况 › 监控大盘】和后台顶栏，本功能上线后适用。只是后台内部提醒，玩家端（H5、PC、App）没有任何变化。</p>
+
+<h2 id="q1">这次改了什么</h2>
+<p>① OTP登录成功率低于预警配置中的阈值（单位 %）并持续达到持续时长时，监控大盘「系统与服务」里的 OTP登录成功率卡片标红（浅红底 + 右上红点），恢复后取消标红。② 后台顶栏新增「三方通讯预警 N」，N 是「系统与服务」分组所有卡片（OTP登录成功率、充值成功率、提款成功率、三方建单成功率、三方充值错误率、KYC 类、客服咨询、SEO 等）中当前标红的张数，为 0 时不显示；点击直接跳到监控大盘「系统与服务」。③ 只有具备监控大盘查看权限的账号能看到这个入口。预警配置和预警记录不变。</p>
+
+<h2 id="q2">客服核查步骤</h2>
+<p class="qa-note">玩家集中反映收不到验证码、登录不了时，按顺序查。</p>
+<ol class="qa-steps">
+  <li><b>看顶栏</b>：顶栏有没有「三方通讯预警 N」。没有入口不代表没有问题，也可能是账号没有监控大盘查看权限。</li>
+  <li><b>看卡片</b>：点入口，或进【平台概况 › 监控大盘】，看「系统与服务」里 OTP登录成功率卡片是否标红。</li>
+  <li><b>看记录</b>：在「预警记录」页签按指标名称「OTP登录成功率」查询，看发生时间点和状态（告警中 / 已恢复）。</li>
+  <li><b>回复玩家</b>：沿用现有收不到验证码的话术和处理流程，本功能不新增玩家话术。</li>
+</ol>
+
+<h2 id="q3">问答</h2>
+<section class="qa-card" id="qa1">
+  <h3><span class="qa-no">1</span>顶栏「三方通讯预警」后面的数字代表什么？</h3>
+  <div class="qa-row"><b>回答</b>
+    <div>监控大盘「系统与服务」分组所有卡片中，当前标红的张数。例：显示 2 表示该分组有 2 张卡片在预警，不一定包括 OTP登录成功率卡片。数字为 0 时入口不显示。点击入口直接跳到「系统与服务」查看是哪几张。</div></div>
+</section>
+
+<section class="qa-card" id="qa2">
+  <h3><span class="qa-no">2</span>OTP登录成功率卡片标红了，可卡片上的数字看起来不低，是不是出错了？</h3>
+  <div class="qa-row"><b>回答</b>
+    <div>不是。卡片上的数字是今日累计值；是否标红只看预警规则是否处于「告警中」（按规则设定的持续时长判断）。以「预警记录」里这条记录的状态为准，记录变为「已恢复」后卡片自动取消标红。</div></div>
+</section>
+
+<section class="qa-card" id="qa3">
+  <h3><span class="qa-no">3</span>同事能看到「三方通讯预警」，我的后台看不到，为什么？</h3>
+  <div class="qa-row"><b>回答</b>
+    <div>有两种可能：①「系统与服务」分组卡片都没有标红，入口本来就不显示；② 你的账号没有【平台概况 › 监控大盘】查看权限，这时有预警也不显示入口。需要查看时，找后台管理员按现有流程申请权限。</div></div>
+</section>
+
+<h2 id="q4">转交与升级</h2>
+<div class="tbl"><table class="qa-tbl">
+  <thead><tr><th>情况</th><th>转给</th></tr></thead>
+  <tbody>
+    <tr><td>OTP登录成功率卡片标红，同时玩家反映收不到验证码或登录不了</td><td>技术（按现有故障通报流程）</td></tr>
+    <tr><td>需要查看监控大盘但账号没有权限</td><td>后台管理员</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="q5">资料未覆盖的问题</h2>
+<ul class="qa-open">
+  <li>789Games 后台是否有同样的监控大盘和预警功能，待开发人员在现网核对（PRD Q3 789Games 现状）；核对前以 789Bingo 为准，有疑问转运营确认。</li>
+</ul>
+
+</article></div>
+</div>
+<script>window.NAV_ROOT = "../";</script>
+<script src="../assets/nav-data.js"></script>
+<script src="../assets/nav.js"></script>
+</body>
+</html>

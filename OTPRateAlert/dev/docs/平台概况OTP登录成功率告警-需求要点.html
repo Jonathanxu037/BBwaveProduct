@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>平台概况OTP登录成功率告警-需求要点</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="with-nav">
+<div class="desk"><article class="paper">
+
+<h1 class="doc-title">平台概况OTP登录成功率告警 · 需求要点 · v1.0</h1>
+<div class="doc-meta"><span>版本：v1.0</span><span>站点：789Bingo、789Games</span><span>端：管理后台（后台前端、后端）</span><span>依据：<a href="平台概况OTP登录成功率告警-需求开发PRD文档.html">需求开发 PRD 文档</a></span></div>
+<hr class="doc-rule">
+
+<h2 id="k1">一句话需求</h2>
+<div class="oneline">两站管理后台【平台概况 › 监控大盘】：OTP登录成功率低于预警配置中的阈值并持续达到持续时长（现网示例 &lt; 80%、5 分钟）时，「系统与服务」分组的 OTP登录成功率卡片标红；顶栏显示「三方通讯预警 N」，点击跳到监控大盘并定位到「系统与服务」。预警配置、预警记录沿用现有，不改。</div>
+
+<h2 id="k2">业务流程</h2>
+<div class="flow">
+  <div class="fs"><div class="no">1</div><div><b>判定（沿用）</b>：OTP登录成功率规则触发 → 预警记录生成「告警中」</div></div>
+  <div class="fa">↓</div>
+  <div class="fs key"><div class="no">2</div><div><b>标红</b>：OTP登录成功率卡片浅红底 + 右上红点</div></div>
+  <div class="fa">↓</div>
+  <div class="fs key"><div class="no">3</div><div><b>顶栏</b>：「三方通讯预警 N」数字加 1（只有 OTP 卡片标红时显示 1），点击 → 监控大盘「系统与服务」</div></div>
+  <div class="fa">↓</div>
+  <div class="fs"><div class="no">4</div><div><b>恢复</b>：记录变为「已恢复」→ 取消标红，顶栏数字减 1，为 0 时隐藏</div></div>
+</div>
+<p>OTP 规则状态为「关闭」时不标红、不计入顶栏。「系统与服务」分组其他卡片（充值成功率、提款成功率、三方建单成功率、三方充值错误率、KYC 类、客服咨询、SEO 等）按现网判定标红时也计入顶栏。不做：任何对外推送、新增配置项、新增记录列、改动其他卡片的标红判定。</p>
+
+<h2 id="k3">开发功能点</h2>
+
+<div class="fpcard" id="F01-01">
+  <h3><span class="code">F01-01</span>OTP 卡片预警标红<a href="平台概况OTP登录成功率告警-需求开发PRD文档.html#F01-01">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul><li>OTP登录成功率规则开启且处于「告警中」时，卡片浅红底 + 右上红点，样式同「三方充值错误率」。</li><li>恢复或规则关闭后取消标红；卡片数值显示不变。</li><li>只跟随规则预警状态，不按卡片今日累计值单独判断。</li></ul>
+    <b>公式</b>
+    <div class="formula">标红 = 规则状态为开启 且 该规则处于「告警中」（触发：成功率低于阈值并持续达到持续时长；恢复：沿用现有判定；阈值单位为 %，阈值、持续时长以预警配置为准）</div>
+    <b>涉及端</b>
+    <div class="ends"><span>后台前端</span><span>后端</span></div>
+  </div>
+</div>
+
+<div class="fpcard" id="F02-01">
+  <h3><span class="code">F02-01</span>顶栏入口显示与数字<a href="平台概况OTP登录成功率告警-需求开发PRD文档.html#F02-01">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul><li>顶栏新增「三方通讯预警 N」，徽标样式同「风控审核」，后台所有页面都显示。</li><li>计数对象为「系统与服务」分组所有卡片（现网 11 张：OTP登录成功率、充值成功率、提款成功率、三方建单成功率、三方充值错误率、Auto KYC认证成功率、KYC认证成功率、客服咨询次数、客服咨询人数、SEO 今日爬取、今日爬虫成功率）；其他分组不计；入口名称仍为「三方通讯预警」（Q4 顶栏计数范围，大当家 2026-12-03 已确认）。</li><li>OTP 卡片标红跟随其预警规则（F01-01 OTP 卡片预警标红）；其他卡片的标红沿用现网判定，本需求不改（判定依据待开发人员在现网核对，Q5 其他卡片判定依据）。</li><li>N 为 0 时不显示。</li><li>只对有【平台概况 › 监控大盘】查看权限的账号显示。</li></ul>
+    <b>公式</b>
+    <div class="formula">N = 「系统与服务」分组所有卡片中当前处于预警标红状态的张数，取值 0 到该分组卡片总数（例：OTP登录成功率、三方充值错误率两张标红 → 2；再加提款成功率标红 → 3）</div>
+    <b>涉及端</b>
+    <div class="ends"><span>后台前端</span><span>后端</span></div>
+  </div>
+</div>
+
+<div class="fpcard" id="F02-02">
+  <h3><span class="code">F02-02</span>点击跳转定位<a href="平台概况OTP登录成功率告警-需求开发PRD文档.html#F02-02">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul><li>点击打开【平台概况 › 监控大盘】的「监控大盘」页签，定位到「系统与服务」分组。</li><li>已在监控大盘其他页签时，先切到「监控大盘」页签再定位。</li><li>已在「监控大盘」页签时直接定位；页面已滚到底时，以分组标题完整可见为准。</li><li>跳转后卡片显示最新状态；顶栏数字在其下一次刷新时与卡片一致。</li></ul>
+    <b>公式</b>
+    <div class="formula">无</div>
+    <b>涉及端</b>
+    <div class="ends"><span>后台前端</span></div>
+  </div>
+</div>
+
+<div class="fpcard" id="F03-01">
+  <h3><span class="code">F03-01</span>预警配置（沿用）<a href="平台概况OTP登录成功率告警-需求开发PRD文档.html#F03-01">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul><li>不改：不加列、配置项、弹窗。</li><li>OTP 规则的阈值（单位 %）、持续时长、状态修改后，按现有生效方式影响标红和顶栏。</li></ul>
+    <b>公式</b>
+    <div class="formula">无</div>
+    <b>涉及端</b>
+    <div class="ends"><span>无改动</span></div>
+  </div>
+</div>
+
+<div class="fpcard" id="F03-02">
+  <h3><span class="code">F03-02</span>预警记录（沿用）<a href="平台概况OTP登录成功率告警-需求开发PRD文档.html#F03-02">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul><li>不改：不加列、筛选项、弹窗；上线前已有的记录内容不变。</li><li>OTP 卡片标红跟随这里该规则记录的「告警中 / 已恢复」状态。</li></ul>
+    <b>公式</b>
+    <div class="formula">无</div>
+    <b>涉及端</b>
+    <div class="ends"><span>无改动</span></div>
+  </div>
+</div>
+
+</article></div>
+</div>
+<script>window.NAV_ROOT = "../";</script>
+<script src="../assets/nav-data.js"></script>
+<script src="../assets/nav.js"></script>
+</body>
+</html>

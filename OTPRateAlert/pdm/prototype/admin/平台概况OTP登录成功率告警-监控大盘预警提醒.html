@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>平台概况OTP登录成功率告警-监控大盘预警提醒</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+.bo-tabs span{cursor:pointer}.bo-tabs span:hover{color:#409EFF}
+/* 顶栏「三方通讯预警」入口：徽标沿用「风控审核」的 .bo-n.r */
+.mon-entry{cursor:pointer;border-radius:3px;padding:1px 2px}
+.mon-entry:hover,.mon-entry:focus{outline:0;background:rgba(255,255,255,.18)}
+/* 监控大盘卡片 */
+.mon-wrap{padding:14px;background:#F5F7FA}
+.mon-omit{font-size:12px;color:#909399;margin:0 0 8px}
+.mon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-bottom:14px}
+.mon-card{background:#fff;border:1px solid #EBEEF5;border-top:2px solid #1AA59A;border-radius:3px;padding:14px 14px 12px;min-height:112px;box-sizing:border-box;transition:background .3s}
+.mon-card.biz{border-top-color:#E6A23C}
+.mon-card.alarm{background:#FEF0F0;border-color:#FBC4C4;border-top-color:#FBC4C4}
+.mon-h{display:flex;align-items:center;gap:6px;font-size:13px;color:#333}
+.mon-h .nm{flex:1;min-width:0}
+.mon-h small{font-size:11px;color:#909399;margin-left:4px}
+.mon-i{display:inline-block;width:13px;height:13px;border-radius:50%;background:#409EFF;color:#fff;font-size:10px;line-height:13px;text-align:center;font-style:italic;font-weight:700;font-family:Georgia,serif}
+.mon-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#52C41A;flex:none}
+.mon-card.alarm .mon-dot,.mon-dot.r{background:#F56C6C}
+.mon-v{font-size:24px;font-weight:700;color:#222;margin:8px 0 6px;letter-spacing:.3px}
+.mon-s{font-size:11.5px;color:#909399;line-height:1.6}
+.mon-s b{font-weight:400;color:#333}
+.mon-s .up{color:#52C41A}.mon-s .dn{color:#F56C6C}
+.mon-sec{border-left:3px solid #1AA59A;background:linear-gradient(90deg,#E8F6F5,#F5F7FA);color:#1AA59A;font-size:15px;font-weight:700;padding:7px 12px;margin:4px 0 12px;scroll-margin-top:12px}
+.mon-sec.flash{animation:monFlash 1.6s ease 1}
+@keyframes monFlash{0%,60%{box-shadow:0 0 0 3px rgba(64,158,255,.45)}100%{box-shadow:none}}
+/* 预警配置（照现网截图） */
+.mon-cfg-h{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:#222;margin:0 0 10px}
+.mon-cfg-h .ic{display:inline-block;width:15px;height:15px;border-radius:50%;background:#409EFF;color:#fff;font-size:11px;line-height:15px;text-align:center}
+.bo .mon-cfg th,.bo .mon-cfg td{text-align:center;padding:7px 8px}
+.mon-cfg .bo-inp{height:30px;width:100%;min-width:72px;box-sizing:border-box;font-size:12.5px}
+.mon-cfg select.bo-inp{padding:0 6px}
+/* 预警记录（照现网截图） */
+.bo .mon-rec th,.bo .mon-rec td{text-align:center}
+.mon-lv{display:inline-block;width:12px;height:12px;border-radius:50%;background:#E6A23C;vertical-align:middle}
+.bo .mon-rec .cur{color:#F56C6C}
+.bo .mon-rec .st-alarm{color:#F56C6C;font-weight:700}
+.bo .mon-rec .st-ok{color:#909399}
+.mon-f select.bo-inp{width:130px;color:#909399}
+.mon-f .bo-inp.sm{width:70px}
+</style>
+</head>
+<body>
+<div class="with-nav">
+<div class="adm-stage">
+  <div class="bo">
+    <div class="bo-top1"><span>当前时间：2026/12/03 11:13:00</span><span class="sp">简体中文</span><span>运营账号A ▾</span></div>
+    <div class="bo-top2"><span>在线人数<b class="bo-n r">12</b></span><span>当日注册<b class="bo-n g">8</b></span><span>当日充值成功<b class="bo-n g">15</b></span><span>提款<b class="bo-n g">0</b></span><span>风控审核<b class="bo-n r">1</b></span><span class="mon-entry glow" id="topAlarm" role="button" tabindex="0" data-dev="D21">三方通讯预警<b class="bo-n r" id="topAlarmN">2</b></span></div>
+    <div class="bo-body">
+      <nav class="bo-menu" aria-label="后台菜单">
+        <div class="mt">菜单 ≡</div>
+        <div class="g">用户管理</div><div class="g">财务管理</div><div class="g">数据报表</div>
+        <div class="g open">平台概况</div>
+        <div class="i on">监控大盘</div><div class="i">OTP短信监控报表</div><div class="i">用户数据</div><div class="i">财务数据</div>
+        <div class="g">系统管理</div>
+      </nav>
+      <div class="bo-main" id="boMain">
+        <div class="bo-crumb">位置 › 平台概况 › <b>监控大盘</b></div>
+        <div class="bo-tabs" role="tablist">
+          <span role="tab" tabindex="0" data-tab="dash" id="tabDash">监控大盘</span>
+          <span role="tab" tabindex="0" data-tab="cfg" id="tabCfg">预警配置</span>
+          <span role="tab" tabindex="0" data-tab="rec" id="tabRec">预警记录</span>
+        </div>
+
+        <!-- ============ 监控大盘 ============ -->
+        <section id="vDash" hidden>
+          <div class="mon-wrap">
+            <p class="mon-omit">…… 上方其他分组沿用现网，原型省略 ……</p>
+            <div class="mon-grid">
+              <div class="mon-card biz"><div class="mon-h"><span class="nm">杀率<small>(前端计算)</small></span><span class="mon-dot"></span></div><div class="mon-v">8.94%</div><div class="mon-s">较昨日同期 <b>0.00%</b><br>昨日：-11.02%</div></div>
+              <div class="mon-card biz"><div class="mon-h"><span class="nm">提款成功笔数</span><span class="mon-dot"></span></div><div class="mon-v">0</div><div class="mon-s">无昨日数据</div></div>
+              <div class="mon-card biz"><div class="mon-h"><span class="nm">提款成功金额</span><span class="mon-dot"></span></div><div class="mon-v">0.00</div><div class="mon-s">无昨日数据</div></div>
+              <div class="mon-card biz"><div class="mon-h"><span class="nm">活动金额</span><span class="mon-dot"></span></div><div class="mon-v">736.00</div><div class="mon-s">较昨日同期 <span class="up">↑ +100.00%</span><br>昨日：0.00</div></div>
+              <div class="mon-card biz"><div class="mon-h"><span class="nm">红包发送总金额</span><span class="mon-dot"></span></div><div class="mon-v">0.00</div><div class="mon-s">无昨日数据</div></div>
+              <div class="mon-card biz"><div class="mon-h"><span class="nm">红包领取总金额</span><span class="mon-dot"></span></div><div class="mon-v">0.00</div><div class="mon-s">无昨日数据</div></div>
+            </div>
+
+            <div class="mon-sec" id="secSys">系统与服务</div>
+            <div class="mon-grid">
+              <div class="mon-card glow" id="cardOtp" data-dev="D20"><div class="mon-h"><span class="nm">OTP登录成功率</span><span class="mon-dot"></span></div><div class="mon-v" id="otpV">72.35%</div><div class="mon-s" id="otpS">较昨日同期 <span class="dn">↓ -27.65%</span><br>昨日：100.00%</div></div>
+              <div class="mon-card"><div class="mon-h"><span class="nm">充值成功率<small>(发起订单口径)</small></span><span class="mon-i">i</span><span class="mon-dot"></span></div><div class="mon-v">0.00%</div><div class="mon-s">较昨日同期 <span class="dn">↓ -100.00%</span><br>昨日：75.00%</div></div>
+              <div class="mon-card" id="cardWd"><div class="mon-h"><span class="nm">提款成功率</span><span class="mon-i">i</span><span class="mon-dot"></span></div><div class="mon-v" id="wdV">100.00%</div><div class="mon-s" id="wdS">较昨日同期 <b>0.00%</b><br>昨日：100.00%</div></div>
+              <div class="mon-card" id="cardBuild"><div class="mon-h"><span class="nm">三方建单成功率</span><span class="mon-dot"></span></div><div class="mon-v" id="buildV">100.00%</div><div class="mon-s" id="buildS">较昨日同期 <b>0.00%</b><br>昨日：100.00%</div></div>
+              <div class="mon-card alarm" id="cardPay"><div class="mon-h"><span class="nm">三方充值错误率</span><span class="mon-i">i</span><span class="mon-dot"></span></div><div class="mon-v" id="payV">100.00%</div><div class="mon-s" id="payS">较昨日同期 <b>0.00%</b><br>昨日：100.00%</div></div>
+              <div class="mon-card"><div class="mon-h"><span class="nm">Auto KYC认证成功率</span><span class="mon-dot"></span></div><div class="mon-v">0.00%</div><div class="mon-s">无昨日数据</div></div>
+              <div class="mon-card"><div class="mon-h"><span class="nm">KYC认证成功率</span><span class="mon-i">i</span><span class="mon-dot"></span></div><div class="mon-v">--</div><div class="mon-s">—</div></div>
+              <div class="mon-card"><div class="mon-h"><span class="nm">客服咨询次数</span><span class="mon-i">i</span><span class="mon-dot"></span></div><div class="mon-v">0</div><div class="mon-s">较昨日同期 —<br>昨日：0</div></div>
+              <div class="mon-card"><div class="mon-h"><span class="nm">客服咨询人数</span><span class="mon-i">i</span><span class="mon-dot"></span></div><div class="mon-v">0</div><div class="mon-s">较昨日同期 —<br>昨日：0</div></div>
+              <div class="mon-card"><div class="mon-h"><span class="nm">SEO 今日爬取</span><span class="mon-dot"></span></div><div class="mon-v">769</div><div class="mon-s">较昨日同期 <span class="up">↑ +6.07%</span></div></div>
+              <div class="mon-card"><div class="mon-h"><span class="nm">今日爬虫成功率</span><span class="mon-dot"></span></div><div class="mon-v">90.51%</div><div class="mon-s">较昨日同期 <span class="dn">↓ 6.18%</span></div></div>
+            </div>
+            <p class="ui-reqnote">卡片内容照现网截图，OTP登录成功率的数值为演示虚构。本需求只改 OTP登录成功率卡片（带淡色光晕）的预警标红，样式与「三方充值错误率」现有预警样式一致：浅红底 + 右上红点。本分组其他卡片的标红沿用现网判定、不改，原型只用三方充值错误率、三方建单成功率、提款成功率演示它们计入顶栏数字。OTP 卡片是否标红跟随「预警记录」第 1 行 OTP 记录的状态：规则开启且记录为「告警中」时标红，不按卡片数值单独判断。</p>
+          </div>
+        </section>
+
+        <!-- ============ 预警配置（沿用现网） ============ -->
+        <section id="vCfg" hidden>
+          <div class="bo-content">
+            <div class="mon-cfg-h"><span class="ic">!</span>异常预警配置</div>
+            <table class="mon-cfg" id="cfgTable">
+              <tr><th>序号</th><th>指标类型</th><th>指标名称</th><th>预警类型</th><th>条件</th><th>阈值/同期值</th><th>持续时长 (min)</th><th>异常等级</th><th>状态</th></tr>
+            </table>
+            <p class="ui-reqnote">照现网同步，本需求不改。共 18 条规则，原型只列前 11 条。OTP登录成功率这一行（序号 1）的阈值、持续时长、状态决定监控大盘卡片是否标红；原型里改这一行的阈值或状态，「预警记录」第 1 行状态和「监控大盘」卡片会随之变化。阈值单位为 %（列值 80 即 80%），数值以后台配置为准。</p>
+          </div>
+        </section>
+
+        <!-- ============ 预警记录（沿用现网） ============ -->
+        <section id="vRec" hidden>
+          <div class="bo-filter mon-f">
+            <label>指标类型 <select class="bo-inp" aria-label="指标类型"><option>请选择</option><option>主链路指标</option><option>业务指标</option></select></label>
+            <label>指标名称 <select class="bo-inp" style="width:170px" aria-label="指标名称"><option>请选择</option><option>OTP登录成功率</option></select></label>
+            <label>异常等级 <select class="bo-inp" style="width:90px" aria-label="异常等级"><option>请选择</option><option>P0</option><option>P1</option></select></label>
+            <label>持续时长 <input class="bo-inp sm" inputmode="numeric" aria-label="持续时长最小值"> ~ <input class="bo-inp sm" inputmode="numeric" aria-label="持续时长最大值"></label>
+            <label>查询日期 <input class="bo-inp" style="width:220px" value="2026-12-03  ~  2026-12-03" aria-label="查询日期"></label>
+            <button class="bo-btn q" type="button" id="btnQuery">查询</button>
+            <button class="bo-btn q" type="button" id="btnExport">导出</button>
+          </div>
+          <div class="bo-content">
+            <table class="mon-rec" id="recTable">
+              <tr><th>日期</th><th>指标类型</th><th>指标名称</th><th>异常程度</th><th>异常等级</th><th>阈值/同期值</th><th>当前达成值</th><th>发生时间点</th><th>持续时长</th><th>状态</th></tr>
+            </table>
+            <p class="ui-reqnote">照现网同步，本需求不改筛选栏和列。示例数据为虚构：第 1 行是 OTP登录成功率「告警中」（OTP 卡片标红、计入顶栏的依据；在预警配置把阈值改到 72.35 及以下时变为「已恢复」），最后一行是 OTP登录成功率「已恢复」。异常程度的颜色、分页以现网为准。</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes adm-notes">
+    <h2>监控大盘预警提醒</h2>
+    <p class="sub">平台概况 › 监控大盘。本需求只改两处：OTP登录成功率卡片的预警标红、顶栏新增「三方通讯预警」入口（带淡色光晕）。预警配置、预警记录照现网同步，不改。两站相同。</p>
+    <h3>模拟场景</h3>
+    <div class="sim">
+      <button type="button" id="simLow"><span class="simtag">监控大盘</span>只有 OTP 卡片标红（顶栏 1）</button>
+      <button type="button" id="simPay"><span class="simtag">监控大盘</span>只有三方充值错误率标红（顶栏 1）</button>
+      <button type="button" id="simBoth"><span class="simtag">监控大盘</span>OTP + 三方充值错误率标红（顶栏 2）</button>
+      <button type="button" id="simAll"><span class="simtag">监控大盘</span>OTP + 三方充值错误率 + 三方建单成功率 + 提款成功率标红（顶栏 4）</button>
+      <button type="button" id="simOk"><span class="simtag">监控大盘</span>「系统与服务」卡片都正常（顶栏隐藏）</button>
+      <button type="button" id="simNoPerm"><span class="simtag">顶栏</span>无监控大盘查看权限的账号</button>
+      <button type="button" id="simOff"><span class="simtag">预警配置</span>OTP + 三方充值错误率标红时关闭 OTP 规则（顶栏 2 变 1）</button>
+      <button type="button" id="simJump"><span class="simtag">顶栏</span>在「预警记录」页签点入口</button>
+      <button type="button" data-go="cfg"><span class="simtag">预警配置</span>查看配置表</button>
+      <button type="button" data-go="rec"><span class="simtag">预警记录</span>查看记录表</button>
+    </div>
+    <h3>规则批注</h3>
+    <ol>
+      <li><b>卡片标红</b>：OTP登录成功率规则状态为开启，且成功率低于阈值并持续达到持续时长（即该规则处于「告警中」）时，卡片变为浅红底 + 右上红点；恢复后变回白底、右上绿点。<span class="ref">PRD 规则 N1、N2 · F01-01 OTP 卡片预警标红</span></li>
+      <li><b>规则关闭</b>：OTP 规则状态为关闭时，不标红、不计入顶栏。<span class="ref">PRD 规则 N3 · F01-01 OTP 卡片预警标红</span></li>
+      <li><b>顶栏入口</b>：显示「三方通讯预警 N」，N = 「系统与服务」分组所有卡片中当前标红的张数，其他分组不计，N 为 0 时不显示；入口名称不变。OTP 卡片标红跟随其预警规则，其他卡片沿用现网判定。例：OTP登录成功率、三方充值错误率两张标红时显示 2。<span class="ref">PRD 规则 N4 · F02-01 顶栏入口显示与数字</span></li>
+      <li><b>入口权限</b>：只对有【平台概况 › 监控大盘】查看权限的账号显示。<span class="ref">PRD 规则 N4 · F02-01 顶栏入口显示与数字</span></li>
+      <li><b>点击跳转</b>：打开「监控大盘」页签并定位到「系统与服务」分组；已在其他页签时先切换再定位，已在「监控大盘」页签时直接定位。<span class="ref">PRD 规则 N5 · F02-02 点击跳转定位</span></li>
+      <li><b>配置与记录</b>：照现网同步，阈值、持续时长、状态以后台配置为准。<span class="ref">PRD 规则 N6 · F03-01 预警配置（沿用）、F03-02 预警记录（沿用）</span></li>
+      <li><b>不模拟的内容</b>：持续时长、等于阈值、跨天、两站不在原型中模拟，以 PRD 第 6 章为准。</li>
+    </ol>
+    <h3>评审待确认</h3>
+    <ol>
+      <li><b>789Games 现状</b>：789Games 是否有同样的监控大盘、预警配置和预警记录，待开发人员在现网核对。<span class="ref">PRD 待确认 Q3</span></li>
+      <li><b>其他卡片判定依据</b>：「系统与服务」分组 OTP登录成功率以外的卡片现网按什么判定标红，待开发人员在现网核对。<span class="ref">PRD 待确认 Q5</span></li>
+      <li><b>判定频率与关闭后旧记录</b>：预警多久判定一次；规则关闭后旧「告警中」记录如何处理，待开发人员在现网核对。<span class="ref">PRD 待确认 Q6</span></li>
+    </ol>
+    <div class="pager"><span></span><span></span></div>
+  </aside>
+</div>
+</div>
+
+<script>window.NAV_ROOT = "../../";</script>
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  /* 演示状态：low = OTP 成功率 72.35%（已持续达到规则持续时长）；ok = 100.00%
+     build / pay / wd = 三方建单成功率 / 三方充值错误率 / 提款成功率卡片按现网判定标红（标红沿用现网，这里只演示「系统与服务」其他卡片计入顶栏数字）
+     noPerm = 当前账号没有监控大盘查看权限（顶栏入口不显示） */
+  var S = { low: true, build: false, pay: true, wd: false, noPerm: false };
+
+  function toast(text, ok) {
+    var m = document.createElement("div"); m.className = "bo-msg " + (ok ? "ok" : "err"); m.textContent = text; m.setAttribute("role", "status");
+    document.body.appendChild(m); setTimeout(function () { m.remove(); }, 1800);
+  }
+
+  /* ---------- 预警配置：照现网截图 ---------- */
+  var CFG = [
+    ["主链路指标", "OTP登录成功率", "阈值型", "<", "80", "5", "P0", "开启"],
+    ["主链路指标", "充值成功率", "阈值型", "<", "100", "5", "P0", "关闭"],
+    ["主链路指标", "提款成功率", "阈值型", "<", "85", "5", "P0", "关闭"],
+    ["主链路指标", "KYC认证成功率", "阈值型", "<", "85", "5", "P0", "关闭"],
+    ["业务指标", "当前在线人数", "环比型", "下降", "30", "5", "P1", "关闭"],
+    ["业务指标", "访问人次", "环比型", "下降", "30", "5", "P1", "开启"],
+    ["业务指标", "新用户注册数", "环比型", "下降", "30", "5", "P1", "开启"],
+    ["业务指标", "充值笔数", "环比型", "下降", "30", "5", "P1", "开启"],
+    ["业务指标", "充值金额", "环比型", "下降", "30", "5", "P1", "开启"],
+    ["业务指标", "提款笔数", "环比型", "下降", "30", "5", "P1", "开启"],
+    ["业务指标", "提款金额", "环比型", "下降", "30", "5", "P1", "开启"]
+  ];
+  var OPT = { 0: ["主链路指标", "业务指标"], 2: ["阈值型", "环比型"], 3: ["<", "下降"], 6: ["P0", "P1"], 7: ["开启", "关闭"] };
+  function sel(list, v, label) {
+    var s = document.createElement("select"); s.className = "bo-inp"; s.setAttribute("aria-label", label);
+    list.forEach(function (o) { var e = document.createElement("option"); e.textContent = o; s.appendChild(e); }); s.value = v; return s;
+  }
+  function drawCfg() {
+    var t = $("cfgTable"), heads = ["指标类型", "指标名称", "预警类型", "条件", "阈值/同期值", "持续时长", "异常等级", "状态"];
+    CFG.forEach(function (row, i) {
+      var r = t.insertRow(); r.insertCell().textContent = i + 1;
+      row.forEach(function (v, k) {
+        var c = r.insertCell(), el;
+        if (k === 1) el = sel([v], v, heads[k]);
+        else if (OPT[k]) el = sel(OPT[k], v, heads[k]);
+        else { el = document.createElement("input"); el.className = "bo-inp"; el.value = v; el.setAttribute("inputmode", "numeric"); el.setAttribute("aria-label", heads[k]); }
+        if (i === 0 && (k === 4 || k === 7)) { el.id = k === 4 ? "otpThr" : "otpSt"; el.addEventListener("change", drawAll); el.addEventListener("input", drawAll); }
+        c.appendChild(el);
+      });
+      if (i === 0) r.cells[2].setAttribute("data-dev", "D22");
+    });
+  }
+
+  /* ---------- 判定（演示） ---------- */
+  function otpValue() { return S.low ? 72.35 : 100; }
+  function ruleOn() { return $("otpSt").value === "开启"; }
+  function threshold() { var v = parseFloat($("otpThr").value); return isNaN(v) ? 80 : v; }
+  /* 预警记录第 1 行（OTP）的状态：演示数据低于阈值时为「告警中」，否则「已恢复」；改阈值时同步切换 */
+  function recAlarm() { return S.low && otpValue() < threshold(); }
+  /* 卡片标红 = 规则开启 且 OTP 记录为「告警中」（不按卡片数值单独判断） */
+  function alarmOn() { return ruleOn() && recAlarm(); }
+
+  /* ---------- 监控大盘 OTP 卡片 + 顶栏 ---------- */
+  function drawDash() {
+    var on = alarmOn();
+    $("cardOtp").classList.toggle("alarm", on);
+    $("otpV").textContent = otpValue().toFixed(2) + "%";
+    $("otpS").innerHTML = S.low ? '较昨日同期 <span class="dn">↓ -27.65%</span><br>昨日：100.00%' : "较昨日同期 <b>0.00%</b><br>昨日：100.00%";
+    $("cardPay").classList.toggle("alarm", S.pay);
+    $("payV").textContent = S.pay ? "100.00%" : "0.00%";
+    $("payS").innerHTML = S.pay ? "较昨日同期 <b>0.00%</b><br>昨日：100.00%" : '较昨日同期 <span class="dn">↓ -100.00%</span><br>昨日：100.00%';
+    $("cardBuild").classList.toggle("alarm", S.build);
+    $("buildV").textContent = S.build ? "62.50%" : "100.00%";
+    $("buildS").innerHTML = S.build ? '较昨日同期 <span class="dn">↓ -37.50%</span><br>昨日：100.00%' : "较昨日同期 <b>0.00%</b><br>昨日：100.00%";
+    $("cardWd").classList.toggle("alarm", S.wd);
+    $("wdV").textContent = S.wd ? "60.00%" : "100.00%";
+    $("wdS").innerHTML = S.wd ? '较昨日同期 <span class="dn">↓ -40.00%</span><br>昨日：100.00%' : "较昨日同期 <b>0.00%</b><br>昨日：100.00%";
+    /* N = 「系统与服务」分组所有卡片中当前标红的张数（其他分组不计）；无监控大盘权限的账号不显示入口 */
+    var n = $("secSys").nextElementSibling.querySelectorAll(".mon-card.alarm").length;
+    $("topAlarmN").textContent = n; $("topAlarm").hidden = n === 0 || S.noPerm;
+  }
+
+  /* ---------- 预警记录：照现网截图 + OTP 示例 ---------- */
+  function recRows() {
+    return [
+      ["12月3日", "主链路指标", "OTP登录成功率", "P0", "80%", "72.35% ↓", "2026-12-03 11:05:00", "8min", recAlarm() ? "告警中" : "已恢复", true],
+      ["12月3日", "业务指标", "GGR", "P1", "30%", "2094.59% ↓", "2026-12-03 11:03:00", "10min", "告警中"],
+      ["12月3日", "业务指标", "访问人次", "P1", "30%", "85.71% ↓", "2026-12-03 10:30:00", "20min", "已恢复"],
+      ["12月3日", "业务指标", "充值金额", "P1", "30%", "100% ↓", "2026-12-03 09:52:00", "10min", "已恢复"],
+      ["12月3日", "业务指标", "充值笔数", "P1", "30%", "100% ↓", "2026-12-03 09:52:00", "10min", "已恢复"],
+      ["12月3日", "业务指标", "投注金额", "P1", "30%", "100% ↓", "2026-12-03 09:24:00", "34min", "已恢复"],
+      ["12月3日", "主链路指标", "OTP登录成功率", "P0", "80%", "76.10% ↓", "2026-12-03 08:40:00", "12min", "已恢复", true]
+    ];
+  }
+  function drawRec() {
+    var t = $("recTable"); while (t.rows.length > 1) t.deleteRow(1);
+    recRows().forEach(function (d) {
+      var r = t.insertRow(), vals = [d[0], d[1], d[2], null, d[3], d[4], d[5], d[6], d[7], d[8]];
+      vals.forEach(function (v, k) {
+        var c = r.insertCell();
+        if (k === 3) { var dot = document.createElement("span"); dot.className = "mon-lv"; c.appendChild(dot); return; }
+        c.textContent = v;
+        if (k === 6) c.className = "cur";
+        if (k === 9) c.className = v === "告警中" ? "st-alarm" : "st-ok";
+      });
+      if (d[9]) r.cells[2].setAttribute("data-dev", "D23");
+    });
+  }
+
+  function drawAll() { drawDash(); drawRec(); }
+
+  /* ---------- 视图 ---------- */
+  var VIEWS = { dash: ["vDash", "tabDash"], cfg: ["vCfg", "tabCfg"], rec: ["vRec", "tabRec"] };
+  function show(view, locate) {
+    if (!VIEWS[view]) view = "dash";
+    Object.keys(VIEWS).forEach(function (k) {
+      var on = k === view; $(VIEWS[k][0]).hidden = !on;
+      $(VIEWS[k][1]).classList.toggle("on", on); $(VIEWS[k][1]).setAttribute("aria-selected", on);
+    });
+    drawAll();
+    if (locate && view === "dash") {
+      var sec = $("secSys"); sec.scrollIntoView({ block: "start", behavior: "instant" });
+      sec.classList.remove("flash"); void sec.offsetWidth; sec.classList.add("flash");
+    }
+    if (location.hash.slice(1) !== view) history.replaceState(null, "", "#" + view);
+    if (window.self !== window.top) window.parent.postMessage({ type: "proto-view", view: view }, "*");
+  }
+  window.addEventListener("hashchange", function () { show(location.hash.slice(1)); });
+  document.querySelectorAll("[data-tab]").forEach(function (t) {
+    t.onclick = function () { show(t.dataset.tab); };
+    t.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(t.dataset.tab); } };
+  });
+  document.addEventListener("click", function (e) { var b = e.target.closest("[data-go]"); if (b) { e.preventDefault(); show(b.dataset.go); } });
+
+  /* 顶栏入口：跳到监控大盘页签并定位「系统与服务」 */
+  function jump() { show("dash", true); }
+  $("topAlarm").addEventListener("click", jump);
+  $("topAlarm").addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); jump(); } });
+
+  /* ---------- 模拟场景 ---------- */
+  function base(low, build, pay, wd) { S.low = low; S.build = build; S.pay = pay; S.wd = !!wd; S.noPerm = false; $("otpSt").value = "开启"; $("otpThr").value = "80"; }
+  $("simLow").onclick = function () { base(true, false, false); show("dash", true); };
+  $("simPay").onclick = function () { base(false, false, true); show("dash", true); };
+  $("simBoth").onclick = function () { base(true, false, true); show("dash", true); };
+  $("simAll").onclick = function () { base(true, true, true, true); show("dash", true); };
+  $("simOk").onclick = function () { base(false, false, false); show("dash", true); };
+  $("simNoPerm").onclick = function () { base(true, false, true); S.noPerm = true; show("dash", true); toast("已模拟：无监控大盘查看权限的账号，有卡片标红也不显示顶栏入口（下方卡片仅作对照）", true); };
+  $("simOff").onclick = function () { base(true, false, true); $("otpSt").value = "关闭"; show("cfg"); toast("已模拟：OTP + 三方充值错误率标红时把 OTP 规则改为关闭，顶栏由 2 变 1；切到「监控大盘」页签查看卡片", true); };
+  $("simJump").onclick = function () { base(true, false, false); show("rec"); toast("请点击顶栏「三方通讯预警 1」", true); };
+  $("btnQuery").onclick = function () { drawRec(); };
+  $("btnExport").onclick = function () { toast("导出成功", true); };
+
+  drawCfg();
+  show(location.hash.slice(1) || "dash");
+})();
+</script>
+</body>
+</html>
