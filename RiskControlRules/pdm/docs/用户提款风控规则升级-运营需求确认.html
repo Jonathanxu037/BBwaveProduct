@@ -126,7 +126,7 @@
   </div>
 </div>
 <div class="oc-lightbox" id="lb" hidden><button type="button" class="x-close" aria-label="关闭" title="关闭">×</button><img alt="截图大图"></div>
-<script>window.NAV_ROOT = "../"; window.NAV_AUTO_HIDE = true; /* 默认隐藏目录栏，原型可看全宽 */</script>
+<script>window.NAV_ROOT = "../"; window.NAV_AUTO_HIDE = true; /* 默认隐藏目录栏，原型可看全宽 */ window.NO_REF_LINKS = true; /* 确认页不把编号换成链接 */</script>
 <script src="../assets/nav-data.js"></script>
 <script src="../assets/nav.js"></script>
 <script src="../assets/proto-changes.js"></script>
@@ -360,7 +360,7 @@
     saveTimer = setTimeout(function () {
       S.draft = ed.innerHTML;
       var data = JSON.parse(JSON.stringify(S));
-      var fail = function () { say("本机浏览器空间不足，内容没能保存。请尽快提交并下载版本，以免刷新后丢失。", true); };
+      var fail = function () { say("本机浏览器空间不足，内容没能保存。请立即提交并下载版本；提交前不要刷新或关闭页面，否则内容会丢失。", true); };
       if (db) {
         try { var tx = db.transaction("kv", "readwrite"); tx.objectStore("kv").put(data, "state"); tx.onerror = tx.onabort = fail; }
         catch (e) { fail(); }
@@ -735,8 +735,8 @@
         var d = OCStore.dec(r);
         /* 导出文件和复制内容（不是页面显示）：截图地址先校验、再转义，不能跳出 src 属性 */
         var im = r.imgs.filter(function (s) { return /^data:image\//.test(s); });
-        return "<tr><td>" + (i + 1) + "</td><td>" + (im.length ? im.map(function (s) { return '<img src="' + esc(s) + '" alt="截图">'; }).join("") : "无") + "</td><td>" + (r.html || "（只有截图）") +
-          '</td><td class="p' + r.pri + '">' + r.pri + "</td><td>" + (OCStore.replied(r) ? (esc(r.reply || "").replace(/\n/g, "<br>") || "（只给了结论）") + '<div class="oc-nt">产品回复于 ' + esc(r.repliedAt) + "（GMT+8）</div>" : "—") + notesHTML(r) +
+        return "<tr><td>" + (i + 1) + "</td><td>" + (im.length ? im.map(function (s) { return '<img src="' + esc(s) + '" alt="截图">'; }).join("") : "-") + "</td><td>" + (r.html || "（只有截图）") +
+          '</td><td class="p' + r.pri + '">' + r.pri + "</td><td>" + (OCStore.replied(r) ? (esc(r.reply || "").replace(/\n/g, "<br>") || "（只给了结论）") + '<div class="oc-nt">产品回复于 ' + esc(r.repliedAt) + "（GMT+8）</div>" : "-") + notesHTML(r) +
           '</td><td class="d' + d + '">' + d + (d !== (r.decision || DEC[0]) ? "<br><small>首次回复：" + (r.decision || DEC[0]) + "</small>" : "") + "</td></tr>";
       }).join("") + "</tbody></table>";
   }
@@ -836,7 +836,7 @@
     S.mod = null; persist(); render(); say("已放弃修改");
   }
   function exportHTML(v) {
-    return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>用户提款风控规则升级-运营需求确认</title>' +
+    return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + esc(ITER ? v.name.replace(TOPIC, TOPIC + "-" + ITER + "-") : v.name) + '</title>' +
       '<style>body{font-family:"Microsoft YaHei","微软雅黑",sans-serif;max-width:1000px;margin:32px auto;padding:0 16px;line-height:1.7;color:#1B1720;background:#fff}h1{font-size:19px;border-bottom:2px solid #C89A3C;padding-bottom:8px}.m{color:#6A6076;font-size:13px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{border:1px solid #D9D2E4;padding:8px;text-align:left;vertical-align:top}th{background:#F3EFF8;white-space:nowrap}td:first-child,td:last-child,td:nth-child(4){white-space:nowrap;text-align:center}img{max-width:280px;display:block;margin:0 0 6px;border:1px solid #D9D2E4;border-radius:4px}.p高{color:#C00000;font-weight:700}.d确认修改{color:#237804;font-weight:700}.d部分修改{color:#AD6800;font-weight:700}.d不修改{color:#6A6076;font-weight:700}.d待确认{color:#1677FF}</style></head><body>' +
       "<h1>" + esc(v.name) + '</h1><p class="m">' + stats(v) + (v.from ? " · 由「" + esc(v.from) + "」修改" : "") + "</p>" + verTable(v) +
       /* 内嵌数据：在「运营需求确认」页点「导入版本文件」可以读回（含产品回复和结果） */
@@ -892,7 +892,7 @@
     vd.hidden = false; document.body.classList.add("oc-modal-on");
     $("vdClose").focus();
   }
-  function updMeta() { if (curV) $("vdMeta").textContent = "提交时间 " + (curV.at || "—") + "（GMT+8）· " + stats(curV) + (curV.from ? " · 由「" + curV.from + "」修改" : "") + " · 版本名称、回复和补充的时间均为 GMT+8"; }
+  function updMeta() { if (curV) $("vdMeta").textContent = "提交时间 " + (curV.at || "-") + "（GMT+8）· " + stats(curV) + (curV.from ? " · 由「" + curV.from + "」修改" : "") + " · 版本名称、回复和补充的时间均为 GMT+8"; }
   function closeDetail() { vd.hidden = true; document.body.classList.remove("oc-modal-on"); curV = null; renderVers(); }
   /* 草稿：未提交的回复和补充只保存在本机，提交后才生效 */
   function onDraft(e) {

@@ -11,7 +11,7 @@
 <div class="desk"><article class="paper cc">
 
 <h1 class="doc-title">用户提款风控规则升级 · 文案确认</h1>
-<div class="doc-meta"><span id="ccCount">待确认文案：—</span><span id="ccLast">最近一次提交：—</span><span id="ccRole"></span></div>
+<div class="doc-meta"><span id="ccCount">待确认文案：-</span><span id="ccLast">最近一次提交：-</span><span id="ccRole"></span></div>
 <p class="sum-note">※ 这里列出本需求里缺失或还没定稿的文案（标「示意」的英文、待定的提示、短信和 push 文案等）。运营逐条选择「确认」或「修改」，点「提交确认结果」后保存到云端，换电脑、换浏览器都能看到；产品在任何电脑上都能查看每条的处理结果、标记是否采纳，并下载文案确认文档。</p>
 <div class="oc-sync" id="ccSync">正在读取云端…</div>
 
@@ -41,7 +41,7 @@
 
 </article></div>
 </div>
-<script>window.NAV_ROOT = "../";</script>
+<script>window.NAV_ROOT = "../"; window.NO_REF_LINKS = true; /* 确认页不把编号换成链接 */</script>
 <script src="../assets/nav-data.js"></script>
 <script src="../assets/nav.js"></script>
 <script src="../assets/oc-store.js"></script>
@@ -75,7 +75,7 @@
   function eid(s) { var h = 0x811c9dc5; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return "E-" + ("00000" + h.toString(36)).slice(-6); }
   var EN = window.PROTO_EN || {}, n = 0;
   Object.keys(EN).forEach(function (k) {
-    if (!/示意/.test(String(EN[k]))) return;
+    if (!/示意|\(\s*placeholder\s*\)/i.test(String(EN[k]) + " " + k)) return;   /* 英文或中文带「（示意）」或「(placeholder)」都算待定稿（2026-10-27，来源「游戏快捷侧边栏」） */
     n++; ITEMS.push({ id: eid(k), page: "前台原型", place: "英文对照表", zh: k, en: EN[k], note: "英文是示意，未定稿" });
   });
   /* 多迭代需求包：proto-en.js 各迭代共用，「示意」英文只列本迭代前台原型里真正出现的那些——读取目录数据里本迭代 prototype/<迭代文件夹>/front/ 下的页面比对；
@@ -167,7 +167,7 @@
   function adoption(r) { return ADOPT[OCStore.dec(r)] || "待产品确认"; }
   function renderHist() {
     var box = $("ccHist"), V = OCStore.byTime(versions);
-    $("ccLast").textContent = "最近一次提交：" + (V[0] ? V[0].at + "（GMT+8）" : "—");
+    $("ccLast").textContent = "最近一次提交：" + (V[0] ? V[0].at + "（GMT+8）" : "-");
     if (!V.length) { box.innerHTML = '<p class="cc-hint">还没有提交记录。</p>'; return; }
     box.innerHTML = V.map(function (v) {
       return '<section class="cc-ver"><h3>' + esc(v.name) + ' <small>' + esc(v.at) + "（GMT+8）· " + v.rows.length + " 条</small></h3>" +

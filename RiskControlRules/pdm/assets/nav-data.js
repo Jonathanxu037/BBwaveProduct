@@ -35,14 +35,19 @@ window.NAV_DATA = {
         { title: "10. 待确认事项", href: "docs/用户提款风控规则升级-需求开发PRD文档.html#c10" },
         { title: "11. 各角色协作 Tips", href: "docs/用户提款风控规则升级-需求开发PRD文档.html#c11" },
         { title: "附录 A 评审清单核对", href: "docs/用户提款风控规则升级-需求开发PRD文档.html#appA" },
-        { title: "附录 B 原型对照表", href: "docs/用户提款风控规则升级-需求开发PRD文档.html#appB" }
+        { title: "附录 B 原型对照表", href: "docs/用户提款风控规则升级-需求开发PRD文档.html#appB" },
+        { title: "附录 D 页面控件说明", href: "docs/用户提款风控规则升级-需求开发PRD文档.html#appD" }
       ]},
       { title: "开发自查清单", href: "docs/用户提款风控规则升级-开发自查清单.html", type: "doc", roles: ["dev"] },
       { title: "后台操作手册", href: "docs/用户提款风控规则升级-后台操作手册.html", type: "doc", roles: ["opr"] },
       { title: "客服QA", href: "docs/用户提款风控规则升级-客服QA.html", type: "doc", roles: ["opr"] },
       { title: "需求修改总结", href: "docs/用户提款风控规则升级-需求修改总结.html", type: "doc", roles: ["opr"] },
       { title: "运营需求确认", href: "docs/用户提款风控规则升级-运营需求确认.html", type: "doc", roles: ["opr"] },
-      { title: "文案确认", href: "docs/用户提款风控规则升级-文案确认.html", type: "doc", roles: ["opr"] }
+      { title: "文案确认", href: "docs/用户提款风控规则升级-文案确认.html", type: "doc", roles: ["opr"] },
+      { title: "功能问题确认", href: "docs/用户提款风控规则升级-功能问题确认.html", type: "doc", roles: ["opr"], children: [
+        { title: "1. 功能问题", href: "docs/用户提款风控规则升级-功能问题确认.html#c1" },
+        { title: "2. 文案确认（中英对照）", href: "docs/用户提款风控规则升级-功能问题确认.html#c2" }
+      ]}
     ]}
   ]
 };

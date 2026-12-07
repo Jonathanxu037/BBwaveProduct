@@ -23,12 +23,12 @@
 <div class="bi"><div class="zh">所有端（H5、PC、iOS、Android）的会员提现。上线日期待排期。</div><div class="en">Member withdrawals on all channels (H5, PC, iOS, Android). Launch date to be scheduled.</div></div>
 
 <h2 id="q1">这次改了什么 <span class="en-t">What changed</span></h2>
-<div class="bi"><div class="zh">平台增加了提现风控检查。会员提交提现时，如果命中任意一条检查规则，这笔提现会转入人工审核，会员端订单显示 Under review，审核完成后通过出款或驳回。会员界面和提交方式没有变化；新规则命中时不弹窗，原有的单笔、笔数、累计金额限额命中时照常弹窗。<b>对会员不说明具体规则名称和阈值。</b></div><div class="en">The platform has added risk checks on withdrawals. If a withdrawal matches any check, it goes to manual review and shows Under review until it is approved for payout or rejected. The member interface and how to submit are unchanged. No popup is shown for the new checks; the existing single-amount, daily-count and daily-total limits still show their popup. <b>Do not tell members the specific rule names or thresholds.</b></div></div>
+<div class="bi"><div class="zh">平台增加了提现风控检查。会员提交提现时，如果命中任意一条检查规则，这笔提现会转入人工审核，会员端订单显示 Under review，审核完成后通过出款或驳回。会员界面和提交方式没有变化；新规则命中时不弹窗，原有的单笔、笔数限额命中时照常弹窗。原有的每日累计限额在新的拆分提现检查开启前照常生效、照常弹窗，开启后取消。<b>对会员不说明具体规则名称和阈值，不提及反洗钱、可疑交易或上报。</b></div><div class="en">The platform has added risk checks on withdrawals. If a withdrawal matches any check, it goes to manual review and shows Under review until it is approved for payout or rejected. The member interface and how to submit are unchanged. No popup is shown for the new checks; the existing single-amount and daily-count limits still show their popup. The existing daily-total limit stays in effect, with its popup, until the new split-withdrawal check is turned on, and is then removed. <b>Do not tell members the specific rule names or thresholds, and do not mention anti-money laundering, suspicious transactions or reporting.</b></div></div>
 
 <h2 id="q2">客服核查步骤 <span class="en-t">How to check</span></h2>
 <ol class="qa-steps">
   <li class="bi"><div class="zh"><b>订单是否在风控审核</b>：【提现管理 › 提现风控审核】按会员名搜索，审核状态选「待审核」。</div><div class="en"><b>Is the order under risk review</b>: 提现管理 › 提现风控审核 (Withdrawal Management › Withdrawal Risk Review), search by username with status 待审核 (Pending Review).</div></li>
-  <li class="bi"><div class="zh"><b>为什么进入审核</b>：点「查看命中详情」看命中的规则和原因，只用于内部判断，不告诉会员。</div><div class="en"><b>Why it is under review</b>: click 查看命中详情 (View Trigger Details). For internal use only; do not share with the member.</div></li>
+  <li class="bi"><div class="zh"><b>为什么进入审核</b>：看「触发风控条件」列的英文风控原因，需要数据时点「查看命中详情」，只用于内部判断，不告诉会员。</div><div class="en"><b>Why it is under review</b>: see the English risk reason in the Triggered Risk Conditions column; click 查看命中详情 (View Trigger Details) for the data. For internal use only; do not share with the member.</div></li>
   <li class="bi"><div class="zh"><b>审核结果</b>：审核状态「已通过」看【财务管理 › 提款记录】出款进度；「已驳回」看驳回原因，金额已退回余额。</div><div class="en"><b>Review result</b>: if 已通过 (Approved), check payout progress in 财务管理 › 提款记录 (Finance › Withdrawal Records); if 已驳回 (Rejected), check the reason — the amount has been returned to the balance.</div></li>
 </ol>
 
@@ -36,8 +36,8 @@
 <section class="qa-card" id="qa1">
   <h3><span class="qa-no">1</span><span class="bi-inline"><span class="zh">我的提现为什么一直显示 Under review？</span><span class="en">Why does my withdrawal keep showing Under review?</span></span></h3>
   <div class="qa-row"><b>回复玩家<small>Reply</small></b>
-    <div class="bi"><div class="en qa-reply">Your withdrawal is being reviewed by our team as part of our routine security checks. Once the review is complete, it will be processed right away. Thank you for your patience.<button type="button" class="qa-copy">复制 Copy</button></div>
-    <div class="zh">您的提现正在按平台例行安全检查进行人工审核，审核完成后会立即处理，感谢耐心等待。</div></div></div>
+    <div class="bi"><div class="en qa-reply">Your withdrawal is being reviewed by our team as part of our routine security checks. We will continue processing your withdrawal once the review is complete. Processing time follows our Terms and Conditions. Thank you for your patience.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">您的提现正在按平台例行安全检查进行人工审核。审核完成后我们会继续处理您的提现，处理时效以服务条款为准，感谢耐心等待。</div></div></div>
   <div class="qa-row"><b>客服核查<small>Check</small></b>
     <div class="bi"><div class="zh">在提现风控审核确认订单为「待审核」；不说明命中了哪条规则。</div><div class="en">Confirm the order is Pending Review in Withdrawal Risk Review; do not say which rule was triggered.</div></div></div>
   <div class="qa-row"><b>转交<small>Escalate</small></b>
@@ -46,20 +46,20 @@
 <section class="qa-card" id="qa2">
   <h3><span class="qa-no">2</span><span class="bi-inline"><span class="zh">为什么我的提现要审核，别人的不用？</span><span class="en">Why does my withdrawal need review when others don't?</span></span></h3>
   <div class="qa-row"><b>回复玩家<small>Reply</small></b>
-    <div class="bi"><div class="en qa-reply">Withdrawals are checked automatically for account and fund security, and some are selected for a manual review. This does not mean there is a problem with your account. We will process it as soon as the review is done.<button type="button" class="qa-copy">复制 Copy</button></div>
-    <div class="zh">为保障账户和资金安全，系统会自动检查提现，部分提现会转人工审核，并不代表账户有问题，审核完成后会尽快处理。</div></div></div>
+    <div class="bi"><div class="en qa-reply">Withdrawals are checked automatically for account and fund security, and some may require a manual review. We will continue processing your withdrawal once the review is complete. Processing time follows our Terms and Conditions. Thank you for your patience.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">为保障账户和资金安全，系统会自动检查提现，部分提现需要人工审核。审核完成后我们会继续处理您的提现，处理时效以服务条款为准，感谢耐心等待。</div></div></div>
   <div class="qa-row"><b>客服核查<small>Check</small></b>
-    <div class="bi"><div class="zh">不比较其他会员，不透露规则和阈值。</div><div class="en">Do not compare with other members or reveal rules and thresholds.</div></div></div>
+    <div class="bi"><div class="zh">不比较其他会员，不透露规则和阈值，不提及反洗钱、可疑交易或上报。</div><div class="en">Do not compare with other members, reveal rules or thresholds, or mention anti-money laundering, suspicious transactions or reporting.</div></div></div>
   <div class="qa-row"><b>转交<small>Escalate</small></b>
-    <div class="bi"><div class="zh">会员投诉或要求说明原因时转风控审核主管。</div><div class="en">If the member complains or insists on a reason, escalate to the risk review supervisor.</div></div></div>
+    <div class="bi"><div class="zh">会员投诉或要求说明原因时转风控审核主管；主管回复会员同样只用通用说明。</div><div class="en">If the member complains or insists on a reason, escalate to the risk review supervisor. The supervisor's reply to the member also uses general wording only.</div></div></div>
 </section>
 <section class="qa-card" id="qa3">
   <h3><span class="qa-no">3</span><span class="bi-inline"><span class="zh">我的提现被驳回了，钱去哪了？</span><span class="en">My withdrawal was rejected. Where is my money?</span></span></h3>
   <div class="qa-row"><b>回复玩家<small>Reply</small></b>
-    <div class="bi"><div class="en qa-reply">The amount of the rejected withdrawal has been returned to your account balance. Please check the reason in your inbox message. You may submit a new withdrawal request.<button type="button" class="qa-copy">复制 Copy</button></div>
-    <div class="zh">被驳回的提现金额已退回您的账户余额，原因请查看站内信，您可以重新申请提现。</div></div></div>
+    <div class="bi"><div class="en qa-reply">The amount of the rejected withdrawal has been returned to your account balance. If you have received an inbox message, it explains the reason. You may submit a new withdrawal request.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">被驳回的提现金额已退回您的账户余额。如收到站内信，里面写有原因。您可以重新申请提现。</div></div></div>
   <div class="qa-row"><b>客服核查<small>Check</small></b>
-    <div class="bi"><div class="zh">在提现风控审核查看驳回原因，在资金明细确认已退回余额。</div><div class="en">Check the rejection reason in Withdrawal Risk Review and confirm the refund in Funds Details.</div></div></div>
+    <div class="bi"><div class="zh">在提现风控审核查看驳回原因，在资金明细确认已退回余额；确认【系统参数 › 提款驳回提醒】已开启。未开启时，向会员口头说明驳回原因的概要，只用通用说明（如「未通过安全审核」），不透露规则和阈值。</div><div class="en">Check the rejection reason in Withdrawal Risk Review and confirm the refund in Funds Details. Confirm that 系统参数 › 提款驳回提醒 (System Parameters › Withdrawal Rejection Notice) is on. If it is off, give the member a short summary of the reason using general wording only (e.g. "did not pass our security review"), without revealing rules or thresholds.</div></div></div>
   <div class="qa-row"><b>转交<small>Escalate</small></b>
     <div class="bi"><div class="zh">资金明细里没有退回记录时转技术。</div><div class="en">If no refund appears in Funds Details, escalate to tech.</div></div></div>
 </section>
@@ -71,12 +71,14 @@
   <tr><td class="bi"><div class="zh">待审核超过 30 分钟</div><div class="en">Pending review over 30 minutes</div></td><td class="bi"><div class="zh">风控审核人员</div><div class="en">Risk review team</div></td></tr>
   <tr><td class="bi"><div class="zh">会员投诉审核或要求说明原因</div><div class="en">Member complains or asks for the reason</div></td><td class="bi"><div class="zh">风控审核主管</div><div class="en">Risk review supervisor</div></td></tr>
   <tr><td class="bi"><div class="zh">驳回后余额没有退回</div><div class="en">Balance not refunded after rejection</div></td><td class="bi"><div class="zh">技术</div><div class="en">Tech</div></td></tr>
+  <tr><td class="bi"><div class="zh">自我排除中的会员提现进入审核</div><div class="en">A self-excluded member's withdrawal is under review</div></td><td class="bi"><div class="zh">风控审核人员：照常审核，按正常时效处理，不以审核拖延或劝留</div><div class="en">Risk review team: review as usual within normal processing time; do not delay the review or try to retain the member</div></td></tr>
   </tbody>
 </table></div>
+<div class="bi"><div class="zh"><b>对会员的说明口径</b>：驳回原因和对会员的任何说明（含风控审核主管的回复）只用通用说明（如「未通过安全审核」），不写命中规则、阈值，不提及反洗钱、可疑交易或上报。</div><div class="en"><b>What to tell members</b>: rejection reasons and any explanation to members (including replies from the risk review supervisor) use general wording only (e.g. "did not pass our security review"). Do not state the triggered rules or thresholds, and do not mention anti-money laundering, suspicious transactions or reporting.</div></div>
 
 <h2 id="q5">资料未覆盖的问题 <span class="en-t">Not covered yet</span></h2>
 <ul class="qa-open">
-  <li class="bi"><div class="zh">风控审核的承诺处理时长：资料未覆盖，统一转运营确认后再对会员承诺时间。</div><div class="en">Committed review time: not covered yet. Confirm with operations before promising a time to members.</div></li>
+  <li class="bi"><div class="zh">风控审核本身的处理时长：资料未覆盖。对会员说明时效以服务条款第 5 条（提现到账时间）为准，不另行承诺时间。</div><div class="en">Review time itself: not covered yet. When telling members about timing, follow Section 5 of the Terms and Conditions (withdrawal processing time) and do not promise any other time.</div></li>
   <li class="bi"><div class="zh">会员能否取消审核中的提现：沿用现状，资料未覆盖，转运营确认。</div><div class="en">Whether a member can cancel a withdrawal under review: follows current behavior, not documented. Confirm with operations.</div></li>
 </ul>
 </article></div>

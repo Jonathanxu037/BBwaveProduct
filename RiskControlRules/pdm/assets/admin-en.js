@@ -1,6 +1,6 @@
 /* 后台原型语言切换（本需求的三个后台原型页共用）：顶栏「简体中文」改为语言下拉（简体中文 / English），和线上后台一样切换整个后台画面的语言。
    范围：后台画面（.bo）、后台弹窗（.bo-mask）、操作提示（.bo-msg）里的文字和 placeholder、title、aria-label、data-tip。
-   不翻译：规则批注和模拟面板（.notes）、需求说明（.ui-reqnote）、「查看需求方案」标签和弹窗（.wr-orig、#dlgOrig）——这些是给内部看的说明，始终中文。
+   不翻译：规则批注和模拟面板（.notes）、需求说明（.ui-reqnote）、「查看需求方案」标签和弹窗（.wr-orig、#dlgOrig）、「疑似冲突」浮签和弹窗（.wr-cf、#dlgCf）、「待技术确认」标签和弹窗（.wr-tq、#dlgTq）、研发说明圆点（.ui-devtag）——这些是给内部看的说明，始终中文。
    语言记在当前标签页（sessionStorage「adm-lang」），三页共用；地址加 ?lang=en / ?lang=zh 也可切换。默认简体中文。
    本地预览英文时，对照表里没有英文的中文用红框标出，左下角显示漏翻条数，控制台列出原文（window.ADMIN_EN_MISSING）。
    对照表 window.ADMIN_EN 在 admin-en-dict.js：键是中文原文（去掉首尾空格后完全一致），值是英文；带变量的写成 "已选 {a} / {b} 个层级": "{a} / {b} tiers selected"。 */
@@ -47,7 +47,8 @@
   }
   /* 同一个中文在不同位置英文不同时，对照表用「.类名 中文」写专用译法，例如 ".wr-st 关闭": "Disabled"（层级状态），优先于通用译法 */
   function ctx(n) { var p = n.parentNode, t = String(n.nodeValue).trim(); if (p && p.classList) for (var i = 0; i < p.classList.length; i++) { var v = D["." + p.classList[i] + " " + t]; if (v != null) { DONE[v] = 1; return n.nodeValue.replace(t, v); } } return tr(n.nodeValue); }
-  var ROOT = ".bo, .bo-mask, .bo-msg", SKIP = ".notes, .ui-reqnote, .wr-orig, #dlgOrig, script, style";
+  /* 研发说明圆点（.ui-devtag，nav.js 生成，插在后台画面里）不翻译，需求包框架规范第 4 节「英文化不翻译标签」 */
+  var ROOT = ".bo, .bo-mask, .bo-msg", SKIP = ".notes, .ui-reqnote, .wr-orig, #dlgOrig, .wr-cf, #dlgCf, .wr-tq, #dlgTq, .ui-devtag, script, style";
   var ATTRS = ["placeholder", "title", "aria-label", "alt", "data-tip"];
   function miss(el) { if (preview && el && el.classList) el.classList.add("en-miss"); }
   function walk(n, on) {
