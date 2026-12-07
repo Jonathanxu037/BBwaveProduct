@@ -60,7 +60,7 @@
 <div class="desk"><article class="paper">
 
 <h1 class="doc-title">VIP会员体系-v1.3-版本需求说明</h1>
-<div class="doc-meta"><span>更新日期：2026-11-18（GMT+8）</span><span>适用：v1.3</span><span>可见角色：产品、开发</span><span>依据：v1.3 原型和需求开发PRD文档 v1.3（2026-11-18），规则和数值以 PRD 为准</span></div>
+<div class="doc-meta"><span>更新日期：2026-12-04（GMT+8）</span><span>适用：v1.3</span><span>可见角色：产品、开发</span><span>依据：v1.3 原型和需求开发PRD文档 v1.4（2026-12-04），规则和数值以 PRD 为准</span></div>
 <hr class="doc-rule">
 
 <h2 id="s1">一、一句话概述</h2>
@@ -143,7 +143,7 @@
   <!-- 上方：后台配置 -->
   <g><title>体系开关：「VIP会员系统」，默认关闭，同时控制前台 VIP中心显示；关闭时未领取奖金全部发放或全部作废；修改等级表须先关闭；再次开启时按最新配置重新核算（N26、N27）</title><rect x="10" y="14" width="100" height="44" rx="10" fill="#EEF1F5" stroke="#5E6E82" stroke-width="2"/><text x="60" y="43" fill="#3F4B5B">体系开关</text></g>
   <g><title>增删等级：只在最高一级增删，重新开启时全部玩家重算（N49、N50、N55）</title><rect x="132" y="14" width="100" height="44" rx="10" fill="#EEF1F5" stroke="#5E6E82" stroke-width="2"/><text x="182" y="43" fill="#3F4B5B">增删等级</text></g>
-  <g><title>全量重算：上线结算、再次开启（关闭期间有配置修改的，开启时按新规则和累计数据重新核算全部玩家等级，可升可降；只新增等级的不全量重算，Q131，用户 2026-11-18）都按此任务执行（N59）</title><rect x="254" y="14" width="100" height="44" rx="10" fill="#EEF1F5" stroke="#5E6E82" stroke-width="2"/><text x="304" y="43" fill="#3F4B5B">全量重算</text></g>
+  <g><title>全量重算：上线结算、再次开启（关闭期间改了升级门槛、月度流水门槛或删除了等级的，开启时按新规则和累计数据重新核算全部玩家等级，可升可降；只新增等级或只改奖金金额的不全量重算，Q131，用户 2026-11-18；用户 2026-12-04，开发问题 D3）都按此任务执行（N59）</title><rect x="254" y="14" width="100" height="44" rx="10" fill="#EEF1F5" stroke="#5E6E82" stroke-width="2"/><text x="304" y="43" fill="#3F4B5B">全量重算</text></g>
   <g><title>结算时间：研发配置，固定每月 1 日 04:00:00（GMT+8）开始结算上一自然月，后台不提供设置（N12，用户 2026-11-17）</title><rect x="376" y="14" width="100" height="44" rx="10" fill="#EEF1F5" stroke="#5E6E82" stroke-width="2"/><text x="426" y="43" fill="#3F4B5B">结算时间</text></g>
   <g><title>门槛奖金：关闭期间保存，重新开启时生效；新配置用于尚未结算的考核月份，含重新开启所在月（N11、N43）</title><rect x="132" y="104" width="100" height="44" rx="10" fill="#EEF1F5" stroke="#5E6E82" stroke-width="2"/><text x="182" y="133" fill="#3F4B5B">门槛奖金</text></g>
   <!-- 上方：结算异常、通知、过期 -->
@@ -157,7 +157,7 @@
   <g><title>弹窗领取：有手动领取金额时点「领取」到账后关闭；未领取就退出的，下次进入平台补弹（N34）</title><rect x="620" y="296" width="100" height="44" rx="10" fill="#FDF2E3" stroke="#D9821A" stroke-width="2"/><text x="670" y="325" fill="#9A5A0C">弹窗领取</text></g>
   <!-- 下方：KYC 与风控 -->
   <g><title>需完成 KYC：未完成 KYC 只累计、不定级（N23）</title><rect x="132" y="384" width="100" height="44" rx="10" fill="#FBEAEA" stroke="#D14343" stroke-width="2"/><text x="182" y="413" fill="#A32626">需完成 KYC</text></g>
-  <g><title>风控暂停：冻结、风险分 ≥ 70 等，奖金暂停发放，运营放行或作废（N31–N33）</title><rect x="986" y="384" width="100" height="44" rx="10" fill="#FBEAEA" stroke="#D14343" stroke-width="2"/><text x="1036" y="413" fill="#A32626">风控暂停</text></g>
+  <g><title>风控暂停：冻结、禁止投注、临时冻结，奖金暂停发放，运营放行或作废（N31–N33）</title><rect x="986" y="384" width="100" height="44" rx="10" fill="#FBEAEA" stroke="#D14343" stroke-width="2"/><text x="1036" y="413" fill="#A32626">风控暂停</text></g>
 </g>
 </svg>
 </div>
@@ -185,15 +185,15 @@
 <div class="bp c-rk"><h3>参与范围</h3>
 <p class="bp-k"><b>作用</b>界定谁算玩家、谁参与 VIP。</p>
 <div class="bp-k"><b>逻辑</b><ul>
-<li>玩家：前台有账号、能正常充值和游戏的账户。<span class="vmark" data-v="v1.3">账号状态为「待审核」的不算玩家（不定级、不结算、不生成奖金，审核通过后在下一次充值或注单结算时按实时升级判定）；会员类型不区分；PWA 与 H5 相同，Maya / Glife 小程序不显示 VIP中心，等级和奖金照常计算，在 App 或 H5 领取（用户 2026-11-10）。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
+<li>玩家：前台有账号、能正常充值和游戏的账户。<span class="vmark" data-v="v1.4">账号状态为「待审核」的不算玩家（不定级、不结算、不生成奖金，审核通过后在下一笔注单结算或打开 VIP中心时（研发确认 P13）按实时升级判定）；会员类型不区分；PWA 与 H5 相同，Maya / Glife 小程序不显示 VIP中心，等级和奖金照常计算，在 App 或 H5 领取（用户 2026-11-10）。<button class="vtag" data-v="v1.4">v1.4</button></span></li>
 <li>参与条件：<span class="vmark" data-v="v1.3">「VIP会员系统」开启<button class="vtag" data-v="v1.3">v1.3</button></span>；<span class="vmark" data-v="v1.3">须已完成 KYC（用户 2026-11-18）<button class="vtag" data-v="v1.3">v1.3</button></span>。</li>
-<li><span class="vmark" data-v="v1.3">参与资格按月末 23:59:59 的状态判定。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
+<li><span class="vmark" data-v="v1.4">考核等级和每月奖金等级上限按月末 23:59:59 判定；是否参与结算（账号状态、KYC、风控状态）按结算执行那一刻判断（研发确认 P7）（用户 2026-12-04，检查 C16）。<button class="vtag" data-v="v1.4">v1.4</button></span></li>
 <li><span class="vmark" data-v="v1.3">站点：新站 789Games、老站 789Bingo 都上线，各自独立上线、独立开关「VIP会员系统」；等级表、领取方式、有效期、流水倍数、通知内容在各自后台独立设置；两站账号相互独立，等级、累计、奖金、月度结算、活动奖励统计、结算记录、操作日志不互通、不合并统计（用户 2026-11-17）。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
 </ul></div>
 <table class="vs-t sc"><colgroup><col class="a"><col></colgroup><thead><tr><th>场景</th><th>方案</th></tr></thead><tbody>
-<tr><td>正常（含风险分 40–69）</td><td>全部照常</td></tr>
-<tr><td>账号冻结（含原因「自我排除」）、风险分 ≥ 70、禁止投注、临时冻结</td><td>等级照算，奖金暂停发放</td></tr>
-<tr><td>停用（含原因「自我排除」）、注销</td><td>不计算、不结算，存量奖金系统作废、不能补发<span class="vmark" data-v="v1.3">（有意取舍）；停用恢复使用后，在下一次充值或注单结算时按实时升级判定，停用期间达到的更高等级照常生成升级奖金（用户 2026-11-09）<button class="vtag" data-v="v1.3">v1.3</button></span><span class="vmark" data-v="v1.3">；月末仍为正常、结算时已停用的，照常结算该月等级但不生成奖金（用户 2026-11-10）<button class="vtag" data-v="v1.3">v1.3</button></span></td></tr>
+<tr><td>正常</td><td>全部照常</td></tr>
+<tr><td>账号冻结（含原因「自我排除」）、禁止投注、临时冻结</td><td>等级照算，奖金暂停发放<span class="vmark" data-v="v1.4">（平台没有风险分，不按风险分暂停，用户 2026-12-01，研发确认 P1）<button class="vtag" data-v="v1.4">v1.4</button></span></td></tr>
+<tr><td>停用（含原因「自我排除」）、注销</td><td>不计算、不结算，存量奖金系统作废、不能补发<span class="vmark" data-v="v1.4">（有意取舍）；停用恢复使用后，在下一笔注单结算或打开 VIP中心时（研发确认 P13）按实时升级判定，停用期间达到的更高等级照常生成升级奖金（用户 2026-11-09）<button class="vtag" data-v="v1.4">v1.4</button></span><span class="vmark" data-v="v1.4">；月末仍为正常、结算执行时已停用的，该月不结算、不生成奖金（用户 2026-11-10；2026-12-01 按研发确认 P7 改写）<button class="vtag" data-v="v1.4">v1.4</button></span></td></tr>
 <tr><td>从未到达 VIP1 的 VIP0</td><td>只累计升级，不参与月结</td></tr>
 </tbody></table>
 <p class="bp-ref"><b>依据</b>N57 玩家与参与范围 · N13 考核等级 · N31 风控暂停</p></div>
@@ -216,15 +216,15 @@
 <div class="bp c-up"><h3>累计口径与撤单</h3>
 <p class="bp-k"><b>作用</b>统一升级、<span class="vmark" data-v="v1.3">每月奖金考核<button class="vtag" data-v="v1.3">v1.3</button></span>使用的投注和充值口径。</p>
 <div class="bp-k"><b>逻辑</b><ul>
-<li>累计充值：沿用平台现有口径。</li>
-<li>有效投注：赢取 Min(赢额, 本金)，输取投注 − 派彩；所有游戏按现网有效投注口径计入，不乘倍数；低赔率体育注单不计入（第 18 批 X24）。</li>
-<li>排除同账号或关联账号对押、对立盘口。</li>
+<li>累计充值：沿用平台现有口径<span class="vmark" data-v="v1.4">；兑换码领取的金额不计入（用户 2026-12-01，研发确认 P5）<button class="vtag" data-v="v1.4">v1.4</button></span><span class="vmark" data-v="v1.4">；计入玩家充值成功的订单（线上三方充值、投注站代会员充值）；不计入后台充值（含后台加钱）、充值返利、手动添加礼金或其他额度、兑换码、活动奖励；提款不扣减累计充值（Q152）（用户 2026-12-04，检查 C05）<button class="vtag" data-v="v1.4">v1.4</button></span>。</li>
+<li><span class="vmark" data-v="v1.4">有效投注：与平台返水使用的有效投注一致（三方注单提供的有效投注），VIP 不另行计算，不乘倍数；撤单、长时间未返回结果等特殊注单与返水处理一致；低赔率体育注单不计入（第 18 批 X24）；平台没有对押识别，不做对押排除（用户 2026-12-01，研发确认 P1、P2）。<button class="vtag" data-v="v1.4">v1.4</button></span></li>
+<li><span class="vmark" data-v="v1.4">上线结算按平台现有累计投注统计定级（只有 2025 年以后、首次充值后的投注），不回算注册起的全部历史（用户 2026-12-01，研发确认 P3）。<button class="vtag" data-v="v1.4">v1.4</button></span></li>
 <li>当月有效投注按注单结算时间归月；结算开始后才入库的上月注单计入当月。</li>
 </ul></div>
 <table class="vs-t sc"><colgroup><col class="a"><col></colgroup><thead><tr><th>场景</th><th>方案</th></tr></thead><tbody>
 <tr><td>撤单</td><td>扣累计；<span class="vmark" data-v="v1.3">原注单所属月份的结算尚未开始的，同时扣回该月有效投注；已开始的只扣累计（用户 2026-11-10）<button class="vtag" data-v="v1.3">v1.3</button></span></td></tr>
-<tr><td><span class="vmark" data-v="v1.3">撤单、充值撤销<button class="vtag" data-v="v1.3">v1.3</button></span></td><td><span class="vmark" data-v="v1.3">被撤销的单子计入了达到某级的判定时，去掉它按当时累计重新判定、回退达不到的等级；达到之后才产生的只扣累计、不回退（不限当月，已结算月份不重算）；被回退的各级未到账（待领取、暂停发放（含风控和领取结果异常）、发放失败）的升级奖金系统作废（「撤单」或「充值撤销」），领取中的按规则 N29 挂起、确认未到账的改为系统作废，已到账不追回；关闭「VIP会员系统」期间、KYC 冻结期间发生的回退照常执行（只改当前等级、历史最高并系统作废），不通知，重新开启时不撤销已执行的回退（撤销场景清单见 Q100，用户 2026-11-10；重新开启时是否重新核算按 Q131，用户 2026-11-18）；再次达到时已到账的不再发、因撤销作废的重新生成（用户 2026-11-06；金额和奖励类型沿用被作废的那笔，有效期从重新达到当天起算，用户 2026-11-09；重新生成的升级奖金按当时的领取方式处理，自动领取的直接到账（不发到账通知，Q126，用户 2026-11-18），手动领取的为待领取，等级调整补偿一律先为待领取，用户 2026-11-10）<button class="vtag" data-v="v1.3">v1.3</button></span></td></tr>
-<tr><td>单人单月撤单扣回 &gt; ₱100,000<span class="vmark" data-v="v1.3">，或充值撤销、扣回合计 &gt; ₱100,000（用户 2026-11-10）<button class="vtag" data-v="v1.3">v1.3</button></span></td><td>告警，未领奖金暂停（撤单复核），已到账的不追回<span class="vmark" data-v="v1.3">；全部撤单复核记录被放行或作废后视为复核解除（用户 2026-11-10）<button class="vtag" data-v="v1.3">v1.3</button></span></td></tr>
+<tr><td><span class="vmark" data-v="v1.4">撤单、充值被判定无效或被扣回（第三方充值结果异常、三方拒付等，含运营人工扣回；用户 2026-12-01，研发确认 P4；Teams 研发确认 R19）<button class="vtag" data-v="v1.4">v1.4</button></span></td><td><span class="vmark" data-v="v1.4">被撤单的注单或被判定无效的充值计入了达到某级的判定时，按扣除它后的当前累计重新判定（用户 2026-12-04，开发问题 D10）、回退达不到的等级；达到之后才产生的只扣累计、不回退（不限当月，已结算月份不重算）；被回退的各级未到账（待领取、暂停发放（风控）、发放失败）的升级奖金系统作废（「撤单」或「充值无效」；不设「领取中」状态，用户 2026-12-04，开发问题 D15），已到账不追回；关闭「VIP会员系统」期间、KYC 冻结期间发生的回退照常执行（只改当前等级、历史最高并系统作废），不通知，重新开启时不撤销已执行的回退（场景清单见 Q100：撤单、改单以收到厂商通知为准，收不到的不处理；撤单仍回退等级（研发建议只扣累计、不降级，不采纳）；充值被判定无效或被扣回（含三方拒付、运营人工扣回）的同样扣回累计充值并回退等级，运营扣回充值时须标明「扣回充值」和原充值订单号，系统同步处理；普通后台扣钱不影响累计充值和等级（用户 2026-12-04，检查 C04），用户 2026-11-10、2026-12-01，研发确认 P4、P6；Teams 研发确认 R18、R19；重新开启时是否重新核算按 Q131，用户 2026-11-18；只改奖金金额的不重新核算，用户 2026-12-04，开发问题 D3）；再次达到时已到账的不再发、因回退作废的重新生成（用户 2026-11-06；金额和奖励类型沿用被作废的那笔，有效期从重新达到当天起算，用户 2026-11-09；频繁撤单等异常行为由风控的其他规则关注，不因此改变正常撤单玩家的处理，用户 2026-12-04，开发问题 D4；重新生成的升级奖金按当时的领取方式处理，自动领取的直接到账（不发到账通知，Q126，用户 2026-11-18），手动领取的为待领取，等级调整补偿一律先为待领取，用户 2026-11-10）<button class="vtag" data-v="v1.4">v1.4</button></span></td></tr>
+<tr><td>单人单月撤单扣回 &gt; ₱100,000<span class="vmark" data-v="v1.4">，或因充值被判定无效扣回的充值合计 &gt; ₱100,000（用户 2026-11-10；2026-12-01 按研发确认 P4 改写）<button class="vtag" data-v="v1.4">v1.4</button></span></td><td><span class="vmark" data-v="v1.4">本需求不开发：只由运维在现有监控平台配置告警提醒，运营按需关注，VIP 后台不设告警界面；系统和运营都不暂停任何奖金（撤单、充值无效后数据回退，未领取的升级奖金作废，已领取的不退回，再次升级时不再发已领过的升级奖金；规则 N5 ④，用户 2026-12-04，开发问题 D15）<button class="vtag" data-v="v1.4">v1.4</button></span></td></tr>
 <tr><td><span class="vmark" data-v="v1.3">10-31 23:50 结算、11-01 05:00 入库（晚于 04:00 结算开始，用户 2026-11-17）<button class="vtag" data-v="v1.3">v1.3</button></span></td><td>计入 11 月，10 月不重算</td></tr>
 </tbody></table>
 <p class="bp-ref"><b>依据</b>N3 累计充值 · N4 有效投注 · N5 撤单与回退</p></div>
@@ -233,13 +233,13 @@
 <p class="bp-k"><b>作用</b>累计达标即升级，不等月结。</p>
 <div class="bp-k"><b>逻辑</b><ul>
 <li>累计有效投注、累计充值同时 ≥ 某级门槛才算达到。</li>
-<li>每次充值成功、注单结算后实时判定。</li>
+<li><span class="vmark" data-v="v1.4">注单结算后实时判定，投注达标立即升级；因充值达标或 KYC 通过而满足条件的，在玩家下一笔注单结算或打开 VIP中心时升级（用户 2026-12-01，研发确认 P13）。<button class="vtag" data-v="v1.4">v1.4</button></span></li>
 <li>达到的等级 &gt; H 时，当前和 H 同时升，可一次跨多级。</li>
 <li>降级后累计仍够 H 及以下，不立即升回，只能月结恢复。</li>
 </ul></div>
 <table class="vs-t sc"><colgroup><col class="a"><col></colgroup><thead><tr><th>场景</th><th>方案</th></tr></thead><tbody>
 <tr><td>累计 ₱10,000 / ₱1,999</td><td>不升级</td></tr>
-<tr><td>再充 ₱1</td><td>升 VIP1，生成 ₱8 待领取</td></tr>
+<tr><td>再充 ₱1</td><td><span class="vmark" data-v="v1.4">下一笔注单结算或打开 VIP中心时升 VIP1，生成 ₱8 待领取（用户 2026-12-04，检查 C02）<button class="vtag" data-v="v1.4">v1.4</button></span></td></tr>
 <tr><td>当前 VIP4、H = VIP5，累计够 VIP5</td><td>不升回，等月结</td></tr>
 <tr><td>累计够 H + 1</td><td>立即升级，只发新等级奖金</td></tr>
 <tr><td>结算期间升级</td><td>照常升级；结算结果取较高者</td></tr>
@@ -252,15 +252,15 @@
 <li><span class="vmark" data-v="v1.3">未完成 KYC：只累计，不定级、不发奖、不结算、不发生日提醒，VIP中心显示 KYC 引导（用户 2026-11-18）。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
 <li>完成 KYC：按累计定级，补发已达等级的升级奖金；期间<span class="vmark" data-v="v1.3">每月奖金<button class="vtag" data-v="v1.3">v1.3</button></span>、生日奖金不补。</li>
 <li><span class="vmark" data-v="v1.3">完成 KYC 指后台 KYC 状态为「完全认证」（前台 Fully Verified），「部分认证」「待复审」「补充信息」等其他状态都按未完成 KYC 处理（用户 2026-11-18）。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
-<li><span class="vmark" data-v="v1.3">KYC 被撤销（已定级玩家从「完全认证」变成其他状态）：等级冻结，未到账奖金暂停（原因「未完成 KYC（KYC 被撤销）」），这类暂停不能放行，可以作废；重新完成 KYC 后自动解冻（用户 2026-11-18）。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
-<li><span class="vmark" data-v="v1.3">「VIP会员系统」关闭期间重新完成 KYC 的：在重新开启时按累计定级，关闭期间有配置修改的随重新核算一起处理（Q131，用户 2026-11-18）。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
+<li><span class="vmark" data-v="v1.4">KYC 被撤销（已定级玩家从「完全认证」变成其他状态）：等级冻结，未到账奖金暂停（原因「未完成 KYC（KYC 被撤销）」），这类暂停不能放行，可以作废；重新完成 KYC 后自动解冻（用户 2026-11-18）。冻结期间经历「VIP会员系统」关闭的，只有系统关闭期间累计新达到的等级记「不发放（重新开启核算）」、不发升级奖金，与 KYC 正常的玩家一致；系统关闭之前、冻结期间已达到的等级（当时因冻结没有升级），重新完成 KYC 时照常生成升级奖金；重新开启之后新达到的等级也照常生成（用户 2026-12-04，开发问题 D1）。<button class="vtag" data-v="v1.4">v1.4</button></span></li>
+<li><span class="vmark" data-v="v1.4">「VIP会员系统」关闭期间重新完成 KYC 的：在重新开启时按累计定级，关闭期间改了升级门槛、月度流水门槛或删除了等级的随重新核算一起处理（Q131，用户 2026-11-18；只改奖金金额的不重新核算，用户 2026-12-04，开发问题 D3）。<button class="vtag" data-v="v1.4">v1.4</button></span></li>
 </ul></div>
 <table class="vs-t sc"><colgroup><col class="a"><col></colgroup><thead><tr><th>场景</th><th>方案</th></tr></thead><tbody>
 <tr><td>累计 ₱260,000 / ₱52,000 完成 KYC</td><td>定 VIP4，补发 ₱92；<span class="vmark" data-v="v1.3">现网升级弹窗显示 VIP4 和合计 ₱92，不逐级列出<button class="vtag" data-v="v1.3">v1.3</button></span></td></tr>
 <tr><td>上线时够 VIP2，到 VIP4 才完成 KYC</td><td>只补 VIP3、VIP4 共 ₱66</td></tr>
 <tr><td><span class="vmark" data-v="v1.3">KYC 被撤销冻结期间累计达更高级，重新完成 KYC 解冻<button class="vtag" data-v="v1.3">v1.3</button></span></td><td>解冻后升级并发奖，暂停奖金<span class="vmark" data-v="v1.3">中生成时为手动领取的<button class="vtag" data-v="v1.3">v1.3</button></span>恢复待领取<span class="vmark" data-v="v1.3">，生成时为自动领取的直接到账（生日奖金生日当天起到账，用户 2026-11-10；不发到账通知，Q126，用户 2026-11-18）<button class="vtag" data-v="v1.3">v1.3</button></span></td></tr>
-<tr><td><span class="vmark" data-v="v1.3">解冻后暂停奖金恢复为待领取<button class="vtag" data-v="v1.3">v1.3</button></span></td><td><span class="vmark" data-v="v1.3">与运营放行一致：发 1 条待领取站内信和推送，不弹升级弹窗，次日起计入待领取奖金通知（用户 2026-11-02）</span></td></tr>
-<tr><td><span class="vmark" data-v="v1.3">体系关闭期间完成 KYC，重新开启<button class="vtag" data-v="v1.3">v1.3</button></span></td><td><span class="vmark" data-v="v1.3">关闭前累计已达到的等级在重新开启时按 KYC 定级补发（不弹升级弹窗，待领取站内信即时生成，推送按 10:00–21:00 发送窗口发）；关闭期间新达到的记「不发放（重新开启核算）」（用户 2026-11-10）；关闭期间有配置修改（只新增等级的除外）的，随开启时的重新核算一起处理（Q131、Q132，用户 2026-11-18）</span></td></tr>
+<tr><td><span class="vmark" data-v="v1.3">解冻后暂停奖金恢复为待领取<button class="vtag" data-v="v1.3">v1.3</button></span></td><td><span class="vmark" data-v="v1.4">发 1 条待领取站内信和推送，不弹升级弹窗，次日起计入待领取奖金通知（用户 2026-11-02；运营放行改为直接到账，不再与此一致，用户 2026-12-04，开发问题 D7）</span></td></tr>
+<tr><td><span class="vmark" data-v="v1.3">体系关闭期间完成 KYC，重新开启<button class="vtag" data-v="v1.3">v1.3</button></span></td><td><span class="vmark" data-v="v1.4">关闭前累计已达到的等级在重新开启时按 KYC 定级补发（不弹升级弹窗，待领取站内信即时生成，推送按 10:00–21:00 发送窗口发）；关闭期间新达到的记「不发放（重新开启核算）」（用户 2026-11-10）；关闭期间改了升级门槛、月度流水门槛或删除了等级的，随开启时的重新核算一起处理（Q131、Q132，用户 2026-11-18；只改奖金金额或只新增等级的不重新核算，用户 2026-12-04，开发问题 D3）</span></td></tr>
 </tbody></table>
 <p class="bp-ref"><b>依据</b><span class="vmark" data-v="v1.3">N23 需完成 KYC · N25 KYC 被撤销与冻结 · Q124（用户 2026-11-18）<button class="vtag" data-v="v1.3">v1.3</button></span></p></div>
 
@@ -277,17 +277,17 @@
 <tr><td>累计 ₱120,000 / ₱25,000</td><td>定 VIP3，不发升级奖金</td></tr>
 <tr><td>累计 ₱120,000 / ₱19,999</td><td>定 VIP2</td></tr>
 <tr><td>10-28 上线，生日 10-30 / 10-05</td><td>10-30 生成；10-05 不补</td></tr>
-<tr><td>上线时未完成 KYC</td><td>只记上线结算等级，完成 KYC 时只补更高等级</td></tr>
+<tr><td>上线时未完成 KYC</td><td>只记上线结算等级，<span class="vmark" data-v="v1.4">完成 KYC 后定级时只补更高等级（用户 2026-12-04，检查 C02）<button class="vtag" data-v="v1.4">v1.4</button></span></td></tr>
 <tr><td><span class="vmark" data-v="v1.3">开启后的月度结算<button class="vtag" data-v="v1.3">v1.3</button></span></td><td><span class="vmark" data-v="v1.3">结算时间点不早于第一次开启时刻 + 28 天（恰好满 28 天也算）才结算；之前的结算时间点不评定等级（等级不变）、不发每月奖金，照常为当月生日、且生日不早于开启日期的玩家生成生日奖金。例：10-28 开启，满 28 天为 11-25；11-01 不评定等级、不发每月奖金，生成 11 月生日奖金；12-01 起正常结算（结算 11 月）。开启确认框显示「预计首次结算：YYYY-MM-DD，评定 YYYY-MM」；结算时间固定为每月 1 日 04:00（研发配置），要让下一个 1 日 04:00 首次结算，最晚开启：31 天月份 4 日 04:00、30 天月份 3 日 04:00、2 月 1 日 04:00（闰年 2 日 04:00），建议每月 1 日结算完成后至 3 日 04:00 前开启（2 月须在 2 月 1 日 04:00 前，闰年 2 日 04:00 前，用户 2026-11-17）</span></td></tr>
 </tbody></table>
-<p class="bp-ref"><b>依据</b>N26 VIP 体系开关与上线结算 · <span class="vmark" data-v="v1.3">N23 需完成 KYC<button class="vtag" data-v="v1.3">v1.3</button></span> · Q38 上线当月结算 · Q39 上线当月生日奖金</p></div>
+<p class="bp-ref"><b>依据</b>N26 VIP会员系统开关与上线结算 · <span class="vmark" data-v="v1.3">N23 需完成 KYC<button class="vtag" data-v="v1.3">v1.3</button></span> · Q38 上线当月结算 · Q39 上线当月生日奖金</p></div>
 
 <div class="bp c-st"><h3>月度结算</h3>
 <p class="bp-k"><b>作用</b>按上月有效投注评定次月等级和<span class="vmark" data-v="v1.3">每月奖金<button class="vtag" data-v="v1.3">v1.3</button></span>。</p>
 <div class="bp-k"><b>逻辑</b><ul>
 <li>考核等级 C = 月末 23:59:59 的当前等级；当月升级的按新等级考核整月。</li>
 <li>k = 当月有效投注达到<span class="vmark" data-v="v1.3">月度流水门槛（前台叫「每月奖金投注」）<button class="vtag" data-v="v1.3">v1.3</button></span>的最高等级，不超过 H。</li>
-<li><span class="vmark" data-v="v1.3">结算资格：结算时间点不早于第一次开启「VIP会员系统」的时刻 + 28 天才评定等级和发每月奖金，之前的结算时间点只生成生日奖金；再次开启不重新计 28 天。月末仍为正常、结算时已停用的玩家照常结算该月等级，但不生成奖金（用户 2026-11-10）。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
+<li><span class="vmark" data-v="v1.4">结算资格：结算时间点不早于第一次开启「VIP会员系统」的时刻 + 28 天才评定等级和发每月奖金，之前的结算时间点只生成生日奖金；再次开启不重新计 28 天。考核等级按月末最后一刻，账号状态、KYC、风控状态按结算执行那一刻判断：月末仍为正常、结算执行时已停用的玩家，该月不结算、不生成奖金（用户 2026-11-10；2026-12-01 按研发确认 P7 改写）。<button class="vtag" data-v="v1.4">v1.4</button></span></li>
 <li>k = C 保级；k &gt; C 恢复到 k（可多级）；k &lt; C 降 1 级。</li>
 <li>每月最多降 1 级，VIP1 降为 VIP0；H 不变。</li>
 <li>恢复不发升级奖金、不弹<span class="vmark" data-v="v1.3">升级弹窗<button class="vtag" data-v="v1.3">v1.3</button></span>；每人每月只结算一次。</li>
@@ -395,11 +395,11 @@
 <div class="bp-k"><b>逻辑</b><ul>
 <li>三类各设手动 / 自动，默认手动；<span class="vmark" data-v="v1.3">在规则页随「保存规则配置」生效，只影响之后新生成的，已有记录保留原领取方式。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
 <li>手动：生成待领取，在等级卡「查看详情」弹窗领取；升级奖金也可在<span class="vmark" data-v="v1.3">现网升级弹窗点「领取」<button class="vtag" data-v="v1.3">v1.3</button></span>领取。<span class="vmark" data-v="v1.3">VIP 奖金不进入平台领取中心（Bonus / My Rewards），不触发领取中心的到期提醒和 Rewards 红点（用户 2026-11-10）。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
-<li><span class="vmark" data-v="v1.3">有效期三类各一项 N 天（默认 15，1–20），含起算当天至第 N 天 23:59:59；每笔手动记录都有截止日期，过期不能领、不补发；同类合并通知显示最早截止日期。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
+<li><span class="vmark" data-v="v1.4">有效期三类各一项 N 天（默认 15，3–20；下限由 1 天提高到 3 天，计算方式不变，用户 2026-12-04，开发问题 D8），含起算当天至第 N 天 23:59:59；每笔手动记录都有截止日期，过期不能领、不补发；同类合并通知显示最早截止日期。<button class="vtag" data-v="v1.4">v1.4</button></span></li>
 <li>起算：升级当天、结算完成当天、<span class="vmark" data-v="v1.3">生日和生日奖金生成日中较晚的一天<button class="vtag" data-v="v1.3">v1.3</button></span>。</li>
 <li>自动：升级、每月奖金生成即到账；生日奖金在生日当天 00:00 到账，生日之后才生成的生成即到账。配置变更批次仍须手动领取；切换前手动记录按原方式处理。</li>
 <li><span class="vmark" data-v="v1.3">每笔手动领取的奖金只按自己的截止日期过期，生成新奖金时不作废旧记录，同类多笔可并存；暂停发放的由运营放行或作废（用户 2026-11-06）。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
-<li>不设审核；重复点击、多端只成功 1 次；到账失败保持待领取。</li>
+<li>不设审核；重复点击、多端只成功 1 次；到账失败保持待领取<span class="vmark" data-v="v1.4">；一次领取多笔时全部成功或全部失败，领取超时按领取失败处理，不设「领取中」状态（用户 2026-12-04，开发问题 D12、D15）<button class="vtag" data-v="v1.4">v1.4</button></span>。</li>
 </ul></div>
 <table class="vs-t sc"><colgroup><col class="a"><col></colgroup><thead><tr><th>场景</th><th>方案</th></tr></thead><tbody>
 <tr><td>11-01 升级 ₱48 未领（有效期 15 天）</td><td>11-15 23:59:59 前可领；过期后 VIP5 不再生成</td></tr>
@@ -416,24 +416,24 @@
 <div class="bp c-rk"><h3>风控暂停与人工处理</h3>
 <p class="bp-k"><b>作用</b>拦截风险账号的奖金，由运营人工处理。</p>
 <div class="bp-k"><b>逻辑</b><ul>
-<li>触发：账号冻结（含原因「自我排除」）、风险分 ≥ 70、禁止投注、临时冻结；40–69 照常。</li>
-<li>等级照算，奖金为「暂停发放（风控）」；暂停期间不发 VIP 通知，解除后不补发；<span class="vmark" data-v="v1.3">放行后恢复为待领取的发待领取通知（站内信即时生成，推送按 10:00–21:00 发送窗口发、窗口外顺延，Q132），直接到账的不发通知（Q126，用户 2026-11-18）<button class="vtag" data-v="v1.3">v1.3</button></span>。</li>
+<li>触发：账号冻结（含原因「自我排除」）、禁止投注、临时冻结<span class="vmark" data-v="v1.4">；平台没有风险分，以后增加后另提需求（用户 2026-12-01，研发确认 P1）<button class="vtag" data-v="v1.4">v1.4</button></span>。</li>
+<li>等级照算，奖金为「暂停发放（风控）」；暂停期间不发 VIP 通知，解除后不补发；<span class="vmark" data-v="v1.4">放行一律直接到账，不发到账通知，也不发待领取站内信和推送（Q126，用户 2026-11-18；用户 2026-12-04，开发问题 D7）<button class="vtag" data-v="v1.4">v1.4</button></span>。</li>
 <li><span class="vmark" data-v="v1.3">暂停原因为「未完成 KYC（KYC 被撤销）」的不能放行：「确认放行」置灰，提示「该会员 KYC 已被撤销，重新完成 KYC 后自动恢复」；可以作废（用户 2026-11-18）。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
 <li>解除后不自动恢复，运营逐条放行或作废。</li>
-<li>放行：手动领取的恢复待领取（有效期不顺延，已过期直接到账）；自动领取的直接到账<span class="vmark" data-v="v1.3">（生日奖金在生日前放行的，生日当天到账）<button class="vtag" data-v="v1.3">v1.3</button></span>；<span class="vmark" data-v="v1.3">玩家仍处于风控暂停状态时不能放行（原因为「撤单复核」的不受此限；原因为「领取结果异常」的同样受此限制，用户 2026-11-10）<button class="vtag" data-v="v1.3">v1.3</button></span><span class="vmark" data-v="v1.3">；该玩家全部「撤单复核」记录都放行或作废后视为复核解除，之后新生成的奖金按正常规则处理（用户 2026-11-10）<button class="vtag" data-v="v1.3">v1.3</button></span>。</li>
-<li><span class="vmark" data-v="v1.3">暂停原因为「领取结果异常」（规则 N29，不算玩家处于风控暂停）的，放行一律直接到账，不恢复为待领取；仍受「玩家仍在风控暂停时不能放行」和「生日奖金生日当天起才能到账」的限制。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
-<li>补发：只对人工作废、发放失败的原记录，最多 1 次，直接到账<span class="vmark" data-v="v1.3">；生日前的生日奖金不能补发，生日当天起才能补发<button class="vtag" data-v="v1.3">v1.3</button></span>。</li>
-<li><span class="vmark" data-v="v1.3">领取中（领取结果未确认，规则 N29）：前台提示「领取处理中，请稍后查看」，该行显示「领取中…」、不可点，不计入「领取 ₱x」、红点和待领取奖金通知；确认前任何入口都不能再领或补发；后台不能放行、作废、补发，不计入关闭系统确认框的待领取合计；确认后为已到账、待领取或暂停发放（领取结果异常）。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
+<li>放行：<span class="vmark" data-v="v1.4">一律直接到账，不再恢复为待领取（不分手动、自动领取，不论是否过有效期）；生日奖金在生日前放行的，只解除暂停，生日当天 00:00 后自动到账，放行到生日当天前【活动奖励统计】该记录的发放状态为「待领取」，「说明」列显示「生日当天到账」，按待领取筛选和统计（用户 2026-12-04，开发问题 D7）<button class="vtag" data-v="v1.4">v1.4</button></span>；<span class="vmark" data-v="v1.4">玩家仍处于风控暂停状态时不能放行（用户 2026-11-10；暂停原因「撤单复核」已删除，用户 2026-12-04，开发问题 D15）<button class="vtag" data-v="v1.4">v1.4</button></span>。</li>
+
+<li>补发：只对人工作废、发放失败的原记录，最多 1 次，直接到账<span class="vmark" data-v="v1.4">；补发金额默认为原记录金额，可改小，不能超过原记录金额、须大于 0，需要多补的走人工加款，不走 VIP 补发（用户 2026-12-04，开发问题 D5）；生日前的生日奖金不能补发，生日当天起才能补发<button class="vtag" data-v="v1.4">v1.4</button></span>。</li>
+
 <li>作废和补发不能同一账号；<span class="vmark" data-v="v1.3">不设第二人审批，放行、补发不分金额，确认后直接执行（用户 2026-10-31）<button class="vtag" data-v="v1.3">v1.3</button></span>。</li>
-<li><span class="vmark" data-v="v1.3">VIP会员系统关闭期间放行的手动领取类奖金直接到账（生日前的生日奖金除外：只解除暂停、改为待领取，生日前不可领，重新开启后按原可领日领取，规则 N32 ⑤，用户 2026-11-09），不发到账通知（Q126，用户 2026-11-18）。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
+<li><span class="vmark" data-v="v1.4">VIP会员系统关闭期间放行的奖金直接到账（生日前的生日奖金只解除暂停，关闭期间不到账，重新开启后生日当天 00:00 后自动到账，规则 N32 ⑤，用户 2026-12-04，开发问题 D7），不发到账通知（Q126，用户 2026-11-18）。<button class="vtag" data-v="v1.4">v1.4</button></span></li>
 </ul></div>
 <table class="vs-t sc"><colgroup><col class="a"><col></colgroup><thead><tr><th>场景</th><th>方案</th></tr></thead><tbody>
-<tr><td>风险分 75 时升级</td><td><span class="vmark" data-v="v1.3">照常弹现网升级弹窗，只显示恭喜升级和等级，不显示奖金行<button class="vtag" data-v="v1.3">v1.3</button></span></td></tr>
+<tr><td>账号被临时冻结时升级</td><td><span class="vmark" data-v="v1.3">照常弹现网升级弹窗，只显示恭喜升级和等级，不显示奖金行<button class="vtag" data-v="v1.3">v1.3</button></span></td></tr>
 <tr><td>升级弹窗点「领取」时风控命中</td><td><span class="vmark" data-v="v1.3">提示「暂不可领取，有疑问联系客服」后关闭，奖金转为暂停发放<button class="vtag" data-v="v1.3">v1.3</button></span></td></tr>
 <tr><td>玩家仍在风控中</td><td>不能放行、不能补发</td></tr>
 <tr><td>系统作废、已过期、不发放</td><td>无「补发」，不能补发</td></tr>
 <tr><td>发放失败但资金已入账</td><td>不能补发</td></tr>
-<tr><td><span class="vmark" data-v="v1.3">原金额 ₱48、当前配置 ₱80，申请补发 ₱68<button class="vtag" data-v="v1.3">v1.3</button></span></td><td><span class="vmark" data-v="v1.3">上限为 ₱80；修改金额后须勾选「已核对金额」，填写原因和谷歌验证码。通过账号分权、未入账及风控校验后确认发放<button class="vtag" data-v="v1.3">v1.3</button></span></td></tr>
+<tr><td><span class="vmark" data-v="v1.3">原金额 ₱48、当前配置 ₱80，申请补发 ₱68<button class="vtag" data-v="v1.3">v1.3</button></span></td><td><span class="vmark" data-v="v1.4">不能保存，提示「补发金额不能超过原金额 ₱48」；补发上限为原记录金额，需要多补的走人工加款（用户 2026-12-04，开发问题 D5）；改小金额后须勾选「已核对金额」，填写原因和谷歌验证码。通过账号分权、未入账及风控校验后确认发放<button class="vtag" data-v="v1.4">v1.4</button></span></td></tr>
 </tbody></table>
 <p class="bp-ref"><b>依据</b>N29 到账失败 · N31 风控暂停 · N32 放行 · N33 作废与补发</p></div>
 
@@ -441,7 +441,7 @@
 <p class="bp-k"><b>作用</b>告知升级和待领奖金，引导领取。</p>
 <div class="bp-k"><b>逻辑</b><ul>
 <li><span class="vmark" data-v="v1.3">升级：任何页面（含第三方游戏页）只弹平台现网升级弹窗，画面、音效、分档和 3 秒内合并沿用现网（自动关闭时长和画面分档由技术确定）；标题「Congratulations! You've leveled up to VIPn!」；弹窗内不设「查看权益」（用户 2026-10-31）。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
-<li><span class="vmark" data-v="v1.3">有手动领取金额：只显示手动领取的金额 +「领取」，没有 ×、不自动关闭；领取失败不关闭、可重试，风控命中或已在别处领取提示后关闭；一次领多笔部分失败时成功的到账，弹窗只留失败金额并提示重试；某笔恰好已被作废时提示「奖金已失效」，这笔从弹窗去掉、其余照常，只剩这笔时关闭（用户 2026-11-02）。<span class="vmark" data-v="v1.3">领取失败时同样不显示 ×，在「领取」下方显示「稍后再领」：点击关闭弹窗，奖金保持待领取、截止日期不变，不再补弹，次日起计入待领取奖金通知（用户 2026-11-06）。<button class="vtag" data-v="v1.3">v1.3</button></span>没有手动领取金额（全部自动、风控暂停，或各级升级奖金都为 0）：按现网时长自动关闭（由技术确定），可点 ×；合计只算大于 0 的等级。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
+<li><span class="vmark" data-v="v1.4">有手动领取金额：只显示手动领取的金额 +「领取」，没有 ×、不自动关闭；领取失败不关闭、可重试，风控命中或已在别处领取提示后关闭；一次领多笔时全部成功或全部失败，失败时都不到账，提示「领取失败，请重试」（用户 2026-12-04，开发问题 D12）；某笔恰好已被作废时提示「奖金已失效」，本次都不到账，这笔从弹窗去掉，再点「领取」领取其余，只剩这笔时关闭（用户 2026-11-02；开发问题 D12，打包前检查 2026-12-07）。<span class="vmark" data-v="v1.3">领取失败时同样不显示 ×，在「领取」下方显示「稍后再领」：点击关闭弹窗，奖金保持待领取、截止日期不变，不再补弹，次日起计入待领取奖金通知（用户 2026-11-06）。<button class="vtag" data-v="v1.3">v1.3</button></span>没有手动领取金额（全部自动、风控暂停，或各级升级奖金都为 0）：按现网时长自动关闭（由技术确定），可点 ×；合计只算大于 0 的等级。<button class="vtag" data-v="v1.4">v1.4</button></span></li>
 <li>跨多级、连续升级、KYC 定级只显示最终等级和合计；<span class="vmark" data-v="v1.3">弹窗未领取就退出 App、刷新或断线的，下次进入平台原生页面补弹（不重放动画音效），直到领取、过期、风控暂停、系统关闭或被作废；补弹排在待领取奖金通知之前。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
 <li>待领取奖金通知：每天首次进入平台原生页面弹 1 次，合并手动领取的待领奖金；<span class="vmark" data-v="v1.3">升级当天不叠加（「升级当天」只指首次弹出升级弹窗的那一天，不按升级时间所在的自然日；之后的补弹日照常弹，排在补弹之后，不重复列补弹里的升级奖金）；生日奖金单独弹出的当天，排在生日弹窗之后，不重复列生日奖金；<button class="vtag" data-v="v1.3">v1.3</button></span><span class="vmark" data-v="v1.3">每月奖金领取弹窗弹出的当天同样不列这笔每月奖金，次日起提醒（用户 2026-11-17）；<button class="vtag" data-v="v1.3">v1.3</button></span>「查看权益」定位当前等级卡，有待领取的等级在刻度上显示红点、该卡显示「领取 ₱x」按钮；<span class="vmark" data-v="v1.3">通知按钮只有「领取」「查看权益」，没有 ×，点遮罩或按 Esc 不关闭，全部领取失败时弹窗不关（用户 2026-11-05）。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
 <li>站内信、推送：生成待领取时发（写截止日期，英文如「Oct 27」）；<span class="vmark" data-v="v1.3">发送时间：站内信触发时即时生成；推送只在每天 10:00–21:00（GMT+8）发，升级奖金生成时发，每月奖金结算完成后发，生日奖金生日当天发，窗口外触发的顺延到下一个窗口，见下方「通知配置与短信」（Q127、Q129，用户 2026-11-18）<button class="vtag" data-v="v1.3">v1.3</button></span>；<span class="vmark" data-v="v1.3">等级调整补偿生成时不发，到账时也不发（Q126，用户 2026-11-18）<button class="vtag" data-v="v1.3">v1.3</button></span>；<span class="vmark" data-v="v1.3">奖金到账不发站内信和推送（自动领取到账、放行或补发直接到账、关闭 VIP会员系统时手动发放到账、玩家自己点领取到账都不发，Q126，用户 2026-11-18）；标题和正文由运营在「通知配置」输入，每条可分别关闭站内信或推送；一次升多级只发 1 条（用户 2026-11-02）。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
@@ -457,7 +457,7 @@
 <tr><td>上线结算、月结恢复、增删等级重算、<span class="vmark" data-v="v1.3">VIP会员系统关闭期间<button class="vtag" data-v="v1.3">v1.3</button></span></td><td>不弹升级弹窗</td></tr>
 <tr><td><span class="vmark" data-v="v1.3">生日奖金手动领取<button class="vtag" data-v="v1.3">v1.3</button></span></td><td><span class="vmark" data-v="v1.3">单独弹出时用统一领取弹窗（现网升级弹窗的样式和交互，标题「生日快乐！」，用户 2026-11-17），显示「₱x 生日奖金待领取」和「领取」，可在弹窗领取，没领的不补弹（在 VIP中心和待领取奖金通知领取）；自动领取时沿用现网生日弹窗；与升级合并且都手动时同一弹窗分两行显示升级奖金和生日奖金，点「领取」一起领取；升级自动 + 生日手动时为同一个弹窗：第一行升级奖金到账金额，第二行「₱x 生日奖金待领取」和「领取」；按生日单独弹出的规则处理（没有 ×、不补弹，用户 2026-11-10）；1 日生日玩家在当月结算完成前已进入过平台的，结算完成后首次进入时弹 1 次生日弹窗，与每月奖金弹窗合并为一个弹窗（用户 2026-11-18）</span></td></tr>
 <tr><td><span class="vmark" data-v="v1.3">每月奖金手动领取<button class="vtag" data-v="v1.3">v1.3</button></span></td><td><span class="vmark" data-v="v1.3">月度结算生成该玩家的每月奖金后，玩家第一次进入平台原生页面时弹统一领取弹窗「{M} 月每月奖金来了！」+「₱x 每月奖金待领取」+「领取」，弹 1 次、不补弹，第三方游戏页不弹；失败时显示「稍后再领」；当天待领取奖金通知不列这笔，次日起提醒；自动领取、暂停发放（风控）、「VIP会员系统」关闭、账号状态不符时不弹（用户 2026-11-17）；同时有多笔待领取每月奖金（补结算的上月 + 当月）时弹窗每笔一行、标月份（与详情一致），标题 {M} 取最新月份，首次进入时已不是待领取的（已过期、已作废、已发放）不弹（用户 2026-11-18）</span></td></tr>
-<tr><td><span class="vmark" data-v="v1.3">多类同时要弹<button class="vtag" data-v="v1.3">v1.3</button></span></td><td><span class="vmark" data-v="v1.3">同一次进入有升级、生日、每月中两类以上手动领取奖金要弹的，合并为一个弹窗，按升级、生日、每月分行，标题取排在最前一类；点一次「领取」全部领取，部分失败只留失败的那行；合并里的升级奖金仍补弹，生日、每月不补弹（用户 2026-11-17）</span></td></tr>
+<tr><td><span class="vmark" data-v="v1.3">多类同时要弹<button class="vtag" data-v="v1.3">v1.3</button></span></td><td><span class="vmark" data-v="v1.4">同一次进入有升级、生日、每月中两类以上手动领取奖金要弹的，合并为一个弹窗，按升级、生日、每月分行，标题取排在最前一类；点一次「领取」全部领取，全部成功或全部失败；合并里的升级奖金仍补弹，生日、每月不补弹（用户 2026-11-17；用户 2026-12-04，开发问题 D12）</span></td></tr>
 <tr><td><span class="vmark" data-v="v1.3">VIP会员系统关闭后点旧 VIP 站内信、推送<button class="vtag" data-v="v1.3">v1.3</button></span></td><td><span class="vmark" data-v="v1.3">关闭前和关闭期间发出的都只显示内容、不跳转；直接打开 VIP中心链接回平台首页（用户 2026-11-02）</span></td></tr>
 </tbody></table>
 <p class="bp-ref"><b>依据</b>N34 现网升级弹窗 · N37 站内信与 APP 推送 · N56 待领取奖金通知 · N46 老版本 App · N27 VIP 体系关闭 · Q78 系统关闭后旧通知不跳转</p></div>
@@ -469,9 +469,9 @@
 <li><span class="vmark" data-v="v1.3">VIP「通知消息配置」只管生日提醒短信、3 条待领取站内信和推送的发送开关和内容（用户 2026-11-17）；本需求不设免打扰和不发送短信的金额区间，没有「遵守免打扰」勾选；短信和推送发送时间固定为每天 10:00–21:00（GMT+8），站内信即时生成（Q129，用户 2026-11-18）。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
 <li><span class="vmark" data-v="v1.3">短信 1 条（生日提醒）、站内信与推送 3 条（升级 / 每月 / 生日奖金待领取）的内容由运营手动输入；奖金到账不发短信、站内信和推送（Q126，用户 2026-11-18）。对外只发英文（变量按英文输出，如 {截止日期}「Oct 27」、{月份}「Oct」）：正文 ≤ 500 字、标题 ≤ 50 字，按变量替换后的英文最长取值计算；保存后一直保留，取消勾选不清空，未保存的修改刷新后丢弃（用户 2026-10-31、11-02）。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
 <li><span class="vmark" data-v="v1.3">站内信与推送配置区每条可分别勾选「站内信」「推送」，都不勾选 = 该条不发。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
-<li><span class="vmark" data-v="v1.3">发送时间（技术写死、后台不设置）：VIP 短信和待领取 APP 推送只在每天 10:00–21:00（GMT+8）发送；触发时在窗口内的立即发，不在窗口内的顺延到下一个窗口（10:00 前触发的当天 10:00 发，21:00 后触发的次日 10:00 发）；待领取站内信在触发时即时生成，不受此限（用户 2026-11-18）。触发时机：① 升级奖金待领取：奖金生成时；② 每月奖金待领取：当月结算完成时；补结算、重新结算、单人补结算生成的，生成时；③ 生日：生日提醒短信和生日奖金待领取在玩家生日当天，1 日生日在当月结算完成时，生日奖金在生日当天或之后才生成的（Q120 补发）在生成时；④ 运营放行、KYC 解冻、重新开启「VIP会员系统」后恢复为待领取的，在恢复时（Q127、Q129、Q132，用户 2026-11-18）。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
-<li><span class="vmark" data-v="v1.3">「通知配置」是同一个页签：短信在上、站内信与推送在下，默认全部展开；点「保存通知配置」只保存本页，不需要谷歌验证码；站内信和推送沿用平台现有站内信和 OneSignal 推送通道。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
-<li><span class="vmark" data-v="v1.3">奖金到账（含自动领取、放行或补发直接到账、关闭 VIP会员系统时「确认发放」到账）不发 VIP 的到账短信、站内信和推送（Q126）；到账产生账变的，按平台现有账变短信规则发送账变短信，VIP 不另设（Q133，用户 2026-11-18）。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
+<li><span class="vmark" data-v="v1.4">发送时间（技术写死、后台不设置）：VIP 短信和待领取 APP 推送只在每天 10:00–21:00（GMT+8）发送；触发时在窗口内的立即发，不在窗口内的顺延到下一个窗口（10:00 前触发的当天 10:00 发，21:00 后触发的次日 10:00 发）；待领取站内信在触发时即时生成，不受此限（用户 2026-11-18）。触发时机：① 升级奖金待领取：奖金生成时；② 每月奖金待领取：当月结算完成时；补结算、重新结算、单人补结算生成的，生成时；③ 生日：生日提醒短信和生日奖金待领取在玩家生日当天，1 日生日在当月结算完成时，生日奖金在生日当天或之后才生成的（Q120 补发）在生成时；④ KYC 解冻、重新开启「VIP会员系统」后恢复为待领取的，在恢复时（Q127、Q129、Q132，用户 2026-11-18；运营放行直接到账、不发，用户 2026-12-04，开发问题 D7）。<button class="vtag" data-v="v1.4">v1.4</button></span></li>
+<li><span class="vmark" data-v="v1.4">「通知配置」是同一个页签：短信在上、站内信与推送在下，默认全部展开；点「保存通知配置」只保存本页，不需要谷歌验证码；站内信和推送沿用平台现有站内信和推送通道。<button class="vtag" data-v="v1.4">v1.4</button></span></li>
+<li><span class="vmark" data-v="v1.3">奖金到账（含自动领取、放行或补发直接到账、关闭 VIP会员系统时「确认发放」到账）不发 VIP 的到账短信、站内信和推送（Q126）；到账产生账变的，按平台现有账变短信规则发送账变短信，VIP 不另设（Q133，用户 2026-11-18）。<button class="vtag" data-v="v1.3">v1.3</button></span><span class="vmark" data-v="v1.4">账变短信即时发送，自动领取在 00:00、04:00 到账的可能在凌晨送达；10:00–21:00 发送时间窗只管 VIP 自身的短信和推送（Q135，用户 2026-11-26，技术兼容清单 7483）。<button class="vtag" data-v="v1.4">v1.4</button></span></li>
 <li><span class="vmark" data-v="v1.3">生日提醒：只向生日奖金为手动领取、今年生日奖金为待领取的玩家发送，每人每年最多 1 条；默认勾选；发送时间由技术写死、后台不设置：生日当天 10:00–21:00（GMT+8）发，1 日生日在该玩家当月结算完成后发（补结算的在补结算完成后发），都按 10:00–21:00 发送窗口，窗口外顺延（Q127、Q129，用户 2026-11-18）；金额和截止日期按该笔生日奖金的实际值，发送前复查仍为待领取才发（用户 2026-11-17）。2 日至月末生日、生日当天 10:00 生日奖金还没生成的（补结算、重新结算、继续结算后才生成），奖金生成后补发 1 条（按发送窗口，生日之后某天 10:00 前生成的当天 10:00 发），与 1 日生日一致（用户 2026-11-18）。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
 <li>沿用平台现有短信通道；金额写「PHP」；<span class="vmark" data-v="v1.3">生日提醒短信不按金额判断是否发送（Q129，用户 2026-11-18）<button class="vtag" data-v="v1.3">v1.3</button></span>；短信量和费用由技术评估，沿用现有机制。</li>
 <li><span class="vmark" data-v="v1.3">顺延到下一个发送窗口的消息发送前复查：待领取类须奖金仍待领取、系统开启、该条仍勾选（奖金到账不发通知，Q126）；内容按发送时配置，金额和截止日期按触发时；每天 10:00 集中发出的由系统分批发送，节奏由技术确定（Q129，用户 2026-11-18）。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
@@ -481,8 +481,8 @@
 <tr><td><span class="vmark" data-v="v1.3">21:30 生成升级奖金（待领取）<button class="vtag" data-v="v1.3">v1.3</button></span></td><td><span class="vmark" data-v="v1.3">待领取站内信 21:30 即时生成；推送顺延到次日 10:00 发，发送前已领取的不发（Q129，用户 2026-11-18）<button class="vtag" data-v="v1.3">v1.3</button></span></td></tr>
 <tr><td><span class="vmark" data-v="v1.3">每月 1 日结算在 09:00 完成 / 10:30 完成<button class="vtag" data-v="v1.3">v1.3</button></span></td><td><span class="vmark" data-v="v1.3">每月奖金待领取推送：09:00 完成的 10:00 发；10:30 完成的完成后发；站内信在结算完成时即时生成（Q127、Q129，用户 2026-11-18）<button class="vtag" data-v="v1.3">v1.3</button></span></td></tr>
 <tr><td><span class="vmark" data-v="v1.3">玩家生日（含 1 日生日）<button class="vtag" data-v="v1.3">v1.3</button></span></td><td><span class="vmark" data-v="v1.3">生日提醒短信和生日奖金待领取推送在生日当天 10:00–21:00 发，1 日生日在当月结算完成后、10:00–21:00 内发；生日奖金待领取站内信在生日当天（1 日生日在结算完成时）即时生成（Q127、Q129，用户 2026-11-18）<button class="vtag" data-v="v1.3">v1.3</button></span></td></tr>
-<tr><td><span class="vmark" data-v="v1.3">运营 05:00 放行、手动领取的奖金恢复为待领取<button class="vtag" data-v="v1.3">v1.3</button></span></td><td><span class="vmark" data-v="v1.3">待领取站内信放行时即时生成；推送当天 10:00 发，22:00 放行的次日 10:00 发（Q132，用户 2026-11-18）<button class="vtag" data-v="v1.3">v1.3</button></span></td></tr>
-<tr><td>风控暂停、VIP会员系统关闭、未完成 KYC<span class="vmark" data-v="v1.3">、生日奖金为自动领取、自我限制 / 冷静期（用户 2026-11-10）<button class="vtag" data-v="v1.3">v1.3</button></span></td><td>生日提醒不发</td></tr>
+<tr><td><span class="vmark" data-v="v1.4">运营 05:00 放行手动领取的奖金（用户 2026-12-04，开发问题 D7）<button class="vtag" data-v="v1.4">v1.4</button></span></td><td><span class="vmark" data-v="v1.4">直接到账，不再恢复为待领取；不发到账通知，也不发待领取站内信和推送（用户 2026-12-04，开发问题 D7）<button class="vtag" data-v="v1.4">v1.4</button></span></td></tr>
+<tr><td>风控暂停、VIP会员系统关闭、未完成 KYC<span class="vmark" data-v="v1.4">、生日奖金为自动领取、自我限制 / 冷静期（设了投注或充值限额、后台勾选冷静期、玩家自己申请冷静期，按平台负责任博彩记录识别、不按账号状态识别；同时处于冻结、禁止投注、临时冻结的按风控暂停处理；用户 2026-11-10，2026-12-01 研发确认 P14）（用户 2026-12-04，检查 C09）<button class="vtag" data-v="v1.4">v1.4</button></span></td><td>生日提醒不发</td></tr>
 <tr><td><span class="vmark" data-v="v1.3">内容为空、超长或含本条没有的变量<button class="vtag" data-v="v1.3">v1.3</button></span></td><td><span class="vmark" data-v="v1.3">标红、不保存，直接定位到第一个出错字段并展开该条<button class="vtag" data-v="v1.3">v1.3</button></span></td></tr>
 </tbody></table>
 <p class="bp-ref"><b>依据</b>N35 到账不发通知（Q126） · N36 生日提醒 · N37 站内信与 APP 推送 · N38 发送时间 · N39 短信金额写法<span class="vmark" data-v="v1.3"> · Q127 待领取提醒发送时间 · Q129 发送时间窗 · Q132 恢复为待领取的通知 · Q133 账变短信（用户 2026-11-18）<button class="vtag" data-v="v1.3">v1.3</button></span></p></div>
@@ -493,14 +493,14 @@
 <li>新增：加在最高一级之上，名为 SUPER VIP，原 SUPER VIP 改名 VIPn；一次 1 级、不设上限、单独保存。</li>
 <li><span class="vmark" data-v="v1.3">新等级三项奖金在等级表新增行里填写（默认 0），影响预览里只核对、不填写（用户 2026-10-31）。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
 <li>删除：只能删最高一级，<span class="vmark" data-v="v1.3">不能撤销；被删等级未领取的升级奖金作废、不补偿<button class="vtag" data-v="v1.3">v1.3</button></span>；至少保留 1 个 VIP 等级<span class="vmark" data-v="v1.3">；该级已有玩家（本站当前等级为该级的人数大于 0）时不能删除，「删除」置灰，提示「该等级已有 N 名玩家，不能删除」（Q128，用户 2026-11-18）<button class="vtag" data-v="v1.3">v1.3</button></span>。</li>
-<li><span class="vmark" data-v="v1.3">重新开启「VIP会员系统」时全部玩家重算<button class="vtag" data-v="v1.3">v1.3</button></span>：不弹窗、不发站内信、不算降级。</li>
+<li><span class="vmark" data-v="v1.4">重新开启「VIP会员系统」时：删除了等级的全部玩家重算；只新增等级（可同时改奖金金额）的不全量重算，累计已达到新等级门槛的玩家升到新等级并发该等级的升级奖金（用户 2026-12-04，开发问题 D3、D11）<button class="vtag" data-v="v1.4">v1.4</button></span>；不弹窗、不发站内信、不算降级。</li>
 <li><span class="vmark" data-v="v1.3">修改等级表（门槛、三种奖金、月度流水门槛、新增 / 删除等级）须先关闭「VIP会员系统」：开启时等级表置灰，提示「请先关闭 VIP会员系统再修改」；关闭期间保存只做影响预览试算并保存配置，作废、重算、生成奖金在重新开启时统一执行；其他配置保持现方式。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
 <li>结算期间、重算期间不能增删。</li>
 <li><span class="vmark" data-v="v1.3">新增等级只能加在最高一级之后，三项门槛都必须大于当前最高一级的对应门槛；新增的等级从重新开启时起参与还没结算的月份的考核；已删除的等级不再作为每月奖金等级 k 的候选。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
 </ul></div>
 <table class="vs-t sc"><colgroup><col class="a"><col></colgroup><thead><tr><th>场景</th><th>方案</th></tr></thead><tbody>
-<tr><td>原最高级奖金已领，累计够新等级</td><td>升到新等级，不发新等级奖金</td></tr>
-<tr><td>原最高级 ₱118,888 未领，新等级 ₱188,888</td><td>原记录作废，补偿 ₱118,888 待领取</td></tr>
+<tr><td>原最高级奖金已领，累计够新等级</td><td><span class="vmark" data-v="v1.4">只新增等级（可同时改奖金金额）：升到新等级，照发新等级升级奖金（待领取，说明「配置变更」）；同一次还改了门槛或删除了等级、全量重算的：<button class="vtag" data-v="v1.4">v1.4</button></span>升到新等级，不发新等级奖金</td></tr>
+<tr><td>原最高级 ₱118,888 未领，新等级 ₱188,888</td><td><span class="vmark" data-v="v1.4">只新增等级：原记录保留，照发新等级 ₱188,888（用户 2026-12-04，开发问题 D11）；全量重算的：<button class="vtag" data-v="v1.4">v1.4</button></span>原记录作废，补偿 ₱118,888 待领取<span class="vmark" data-v="v1.4">（被「等级配置调整」作废的原 SUPER VIP 升级奖金，以后再升到该级也不能重新获得，只有这笔等级调整补偿，用户 2026-12-04，开发问题 D6）<button class="vtag" data-v="v1.4">v1.4</button></span></td></tr>
 <tr><td><span class="vmark" data-v="v1.3">删除最高级，该级有 1 名玩家<button class="vtag" data-v="v1.3">v1.3</button></span></td><td><span class="vmark" data-v="v1.3">不能删除，提示「该等级已有 1 名玩家，不能删除」；0 名时才能删除（用户 2026-11-18）<button class="vtag" data-v="v1.3">v1.3</button></span></td></tr>
 <tr><td>删除最高级，降级玩家 H 被删</td><td>H 下调为累计能满足的最高级（不低于当前）</td></tr>
 <tr><td>删后再新增</td><td>领过被删级奖金者，首个新增级不发</td></tr>
@@ -510,10 +510,10 @@
 <div class="bp c-cf"><h3>门槛和奖金修改</h3>
 <p class="bp-k"><b>作用</b>调整门槛、<span class="vmark" data-v="v1.3">月度流水门槛<button class="vtag" data-v="v1.3">v1.3</button></span>和三类奖金金额。</p>
 <div class="bp-k"><b>逻辑</b><ul>
-<li>门槛三列逐级严格递增，整数 1–99,999,999,999；奖金 0–9,999,999.99。</li>
+<li>门槛三列逐级严格递增，整数 1–99,999,999,999；奖金 0–9,999,999.99<span class="vmark" data-v="v1.4">；升级奖金须逐级严格递增（每级高于低一级，VIP1 不限，可为 0；新增等级须高于原 SUPER VIP），不通过不保存，提示如「VIP5 的升级奖金须高于 VIP4（₱38）」（用户 2026-12-04，开发问题 D6）<button class="vtag" data-v="v1.4">v1.4</button></span>。</li>
 <li>保存前影响预览试算，完成后才能保存；须谷歌验证码。</li>
 <li>门槛下调：<span class="vmark" data-v="v1.3">重新开启时按新门槛和累计数据重新核算全部玩家等级，可升可降，历史最高按核算结果重置（Q131，用户 2026-11-18）<button class="vtag" data-v="v1.3">v1.3</button></span>，奖金先待领取，<span class="vmark" data-v="v1.3">不弹升级弹窗，只发待领取站内信和推送<button class="vtag" data-v="v1.3">v1.3</button></span>。</li>
-<li>门槛上调：<span class="vmark" data-v="v1.3">重新开启时同样按新门槛和累计数据重新核算，可升可降，当前等级和历史最高都按核算结果；已发不追回（Q131，用户 2026-11-18）<button class="vtag" data-v="v1.3">v1.3</button></span>。</li>
+<li>门槛上调：<span class="vmark" data-v="v1.4">重新开启时同样按新门槛和累计数据重新核算，可升可降，当前等级和历史最高都按核算结果；已发不追回（Q131，用户 2026-11-18；原「门槛上调后等级不降」的说法已删除，只改奖金金额的不重算，用户 2026-12-04，开发问题 D9、D3）<button class="vtag" data-v="v1.4">v1.4</button></span>。</li>
 <li><span class="vmark" data-v="v1.3">等级表在重新开启时生效；月度流水门槛和每月奖金金额适用于届时尚未结算的考核月份。已生成奖金的金额和流水倍数不变。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
 <li><span class="vmark" data-v="v1.3">不设第二人审批：流水倍数修改确认后直接生效，等级表保存后在重新开启时生效，不区分金额和变动比例（用户 2026-10-31）。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
 <li><span class="vmark" data-v="v1.3">金额核对提醒：影响预览中奖金单项变动超过 ±50%、或高于高一级同类奖金的标红，门槛任一列下调超过 20% 也标红（用户 2026-11-09）；原值为 0 的不按比例，只按高于高一级 / 低于低一级判断；新增行奖金为 0 也标红；提示「变动较大，请核对」，勾选「已核对标红的奖金」才能保存（不是审批）。本次配置变更批次（门槛下调生成的升级奖金和等级调整补偿）合计超过 ₱100,000 时标红，须勾选「已核对金额」才能保存。试算失败显示「试算失败，请重试」和「重试」，确认按钮保持置灰。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
@@ -521,7 +521,8 @@
 <table class="vs-t sc"><colgroup><col class="a"><col></colgroup><thead><tr><th>场景</th><th>方案</th></tr></thead><tbody>
 <tr><td>VIP5 累计充值改为 = VIP4</td><td>标红，不保存</td></tr>
 <tr><td><span class="vmark" data-v="v1.3">10-25 关闭系统并修改 VIP5 月度流水门槛，11-05 重新开启<button class="vtag" data-v="v1.3">v1.3</button></span></td><td><span class="vmark" data-v="v1.3">11-03 关闭期间重新结算 10 月用旧配置；11-06 才重新结算 10 月用新配置；重新开启所在的 11 月也用新配置<button class="vtag" data-v="v1.3">v1.3</button></span></td></tr>
-<tr><td>VIP5 升级奖金 ₱48 → ₱80</td><td><span class="vmark" data-v="v1.3">谷歌验证码确认后保存配置，重新开启时生效<button class="vtag" data-v="v1.3">v1.3</button></span></td></tr>
+<tr><td><span class="vmark" data-v="v1.4">VIP8 升级奖金 ₱288 → ₱450（打包前检查 2026-12-07）<button class="vtag" data-v="v1.4">v1.4</button></span></td><td><span class="vmark" data-v="v1.3">谷歌验证码确认后保存配置，重新开启时生效<button class="vtag" data-v="v1.3">v1.3</button></span><span class="vmark" data-v="v1.4">（影响预览标红，勾选「已核对标红的奖金」后才能保存）（打包前检查 2026-12-07）<button class="vtag" data-v="v1.4">v1.4</button></span></td></tr>
+<tr><td><span class="vmark" data-v="v1.4">VIP5 升级奖金 ₱48 → ₱80（高于 VIP6 的 ₱68）（打包前检查 2026-12-07）<button class="vtag" data-v="v1.4">v1.4</button></span></td><td><span class="vmark" data-v="v1.4">校验不通过，提示「VIP6 的升级奖金须高于 VIP5（₱80）」，不能保存（打包前检查 2026-12-07）<button class="vtag" data-v="v1.4">v1.4</button></span></td></tr>
 <tr><td>结算期间修改</td><td>输入框置灰</td></tr>
 <tr><td>两人同时保存</td><td>后者提示刷新，不覆盖</td></tr>
 </tbody></table>
@@ -533,53 +534,54 @@
 <li><span class="vmark" data-v="v1.3">「VIP会员系统」即体系开关，默认关闭；开启时前台显示 VIP中心并执行 VIP 逻辑，关闭时前台隐藏 VIP中心入口和页面（用户 2026-11-02）<button class="vtag" data-v="v1.3">v1.3</button></span>；开关都须确认 + 谷歌验证码；<span class="vmark" data-v="v1.3">月度结算或等级重算进行中不能开启，但可以关闭（谷歌验证码 + 二次确认），关闭后中止当前任务；已结算玩家的等级和奖金照常有效，中止的月度结算在 VIP月度结算记录显示「已中止」，重新开启后可「继续结算」，只结算未结算的玩家（用户 2026-11-02）<button class="vtag" data-v="v1.3">v1.3</button></span>。</li>
 <li>首次开启：执行上线结算。</li>
 <li>关闭期间：累计照常；停止升级、结算、生成奖金和 VIP 通知（不弹升级弹窗、不补弹，不发待领取奖金通知、站内信、推送和生日提醒）。<span class="vmark" data-v="v1.3">可做的操作：修改并保存等级表、「重新结算」、放行、人工作废、补发；其他配置按规则 N44 ⑥；不能「继续结算」（用户 2026-11-10）。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
-<li><span class="vmark" data-v="v1.3">关闭时的未领取奖金（用户 2026-11-17 改版）：确认框只显示一行红色加粗文字「共有 N 名会员，共 ₱X 为待领取状态」，没有会员表格和逐人勾选；按钮「确认发放」（全部直接到账，「系统关闭手动发放」，不发到账通知，Q126，用户 2026-11-18）、「确认作废」（全部作废，「系统作废：系统关闭」，不能补发、不通知）、「取消」（不关闭）；待领取为 0 时为「确认关闭」「取消」；须填谷歌验证码；没有「已核对金额」勾选（取代 Z02）；暂停发放（风控，含风控暂停、KYC 冻结的玩家）、领取结果异常、领取中的不计入、保持原状态；未到可领日的生日奖金不计入、保持原状态（关闭期间不可领，重新开启后按原可领日领取，有效期从生日和重新开启日中较晚的一天起算，用户 2026-11-05、11-06）；被中止结算月份已生成的奖金不计入、保持原状态（关闭期间暂停领取；重新开启后每月奖金从重新开启当天起算有效期，生日奖金从生日和重新开启日中较晚的一天起算，用户 2026-11-10）；配置变更批次计入待领取，随按钮发放或作废；何时关闭由运营判断（如结算日的第二天）；关闭期间到了结算时间点的月份不自动结算，显示「未结算（系统关闭）」，运营可「重新结算」，生成每月奖金和生日奖金（用户 2026-11-02）。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
-<li>再次开启：<span class="vmark" data-v="v1.3">关闭期间有配置修改（只新增等级的除外）的，开启那一刻按新的 VIP 规则和玩家累计数据（累计充值、累计有效投注等）重新核算全部玩家等级（含之前中止未处理的、关闭期间重新完成 KYC 的）；结果可升可降，当前等级和历史最高都按核算结果重置，降级中的玩家直接按累计结果定级，已发奖金不追回；原「只升不降、降级中的玩家不回升」只适用于正常运行期间，重新核算时已被 Q131 取代；没有修改的不重新核算；只新增等级、不改其他配置的不做全量重算，累计已达到新等级门槛的玩家升到新等级并按规则发升级奖金（沿用原新增等级规则），其他玩家不变（Q131，用户 2026-11-18）；关闭期间玩家自己投注、充值达到的等级不发奖；因关闭期间下调门槛新达到的等级照常生成升级奖金（待领取）；因新增等级新达到的只按等级调整补偿处理，重算前历史最高那一级已领的不再发；都不弹升级弹窗；等级表修改在重新开启时刻生效；不重新计 28 天。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
+<li><span class="vmark" data-v="v1.4">关闭时的未领取奖金（用户 2026-11-17 改版）：确认框只显示一行红色加粗文字「共有 N 名会员，共 ₱X 为待领取状态」，没有会员表格和逐人勾选；按钮「确认发放」（全部直接到账，「系统关闭手动发放」，不发到账通知，Q126，用户 2026-11-18）、「确认作废」（全部作废，「系统作废：系统关闭」，不能补发、不通知）、「取消」（不关闭）；待领取为 0 时为「确认关闭」「取消」；须填谷歌验证码；没有「已核对金额」勾选（取代 Z02）；暂停发放（风控，含风控暂停、KYC 冻结的玩家）的不计入、保持原状态（不设「领取中」和「领取结果异常」，用户 2026-12-04，开发问题 D15）；未到可领日的生日奖金不计入、保持原状态（关闭期间不可领，重新开启后按原可领日领取，有效期从生日和重新开启日中较晚的一天起算，用户 2026-11-05、11-06）；被中止结算月份已生成的奖金不计入、保持原状态（关闭期间暂停领取；重新开启后每月奖金从重新开启当天起算有效期，生日奖金从生日和重新开启日中较晚的一天起算，用户 2026-11-10）；配置变更批次计入待领取，随按钮发放或作废；何时关闭由运营判断（如结算日的第二天）；关闭期间到了结算时间点的月份不自动结算，显示「未结算（系统关闭）」，运营可「重新结算」，生成每月奖金和生日奖金（用户 2026-11-02）。<button class="vtag" data-v="v1.4">v1.4</button></span></li>
+<li>再次开启：<span class="vmark" data-v="v1.4">按关闭期间改了哪些配置分三种情况（用户 2026-12-04，开发问题 D3）。ⓞ 改了升级门槛（累计有效投注、累计充值）、月度流水门槛或删除了等级的，开启那一刻按新的 VIP 规则和玩家累计数据（累计充值、累计有效投注等）重新核算全部玩家等级（含之前中止未处理的、关闭期间重新完成 KYC 的）；结果可升可降，当前等级和历史最高都按核算结果重置，降级中的玩家直接按累计结果定级，已发奖金不追回；「只升不降、降级中的玩家不回升」只适用于正常运行期间；门槛上调同样按新门槛重算、可升可降（开发问题 D9）。ⓐ 只新增等级（可同时改奖金金额）的不做全量重算，累计已达到新等级门槛的玩家升到新等级并发该等级的升级奖金（待领取，说明「配置变更」），其他玩家不变（Q131，用户 2026-11-18；用户 2026-12-04，开发问题 D3、D11）。ⓑ 没有修改或只改奖金金额等不影响门槛的配置的不重新核算，按未改等级表处理：只升不降，降级中的玩家不动（用户 2026-12-04，开发问题 D3）。ⓞ 中关闭期间玩家自己投注、充值达到的等级不发奖；因关闭期间下调门槛新达到的等级照常生成升级奖金（待领取）；因新增等级新达到的只按等级调整补偿处理，重算前历史最高那一级已领的不再发；都不弹升级弹窗；等级表修改在重新开启时刻生效；不重新计 28 天。<button class="vtag" data-v="v1.4">v1.4</button></span></li>
 </ul></div>
 <table class="vs-t sc"><colgroup><col class="a"><col></colgroup><thead><tr><th>场景</th><th>方案</th></tr></thead><tbody>
 <tr><td>结算时刻体系处于关闭</td><td>该月不自动结算，显示「未结算（系统关闭）」，可手动重新结算</td></tr>
 <tr><td><span class="vmark" data-v="v1.3">短暂关闭后再次开启（如 11-05 关闭、当天再开启）<button class="vtag" data-v="v1.3">v1.3</button></span></td><td><span class="vmark" data-v="v1.3">不重新计 28 天，12-01 照常结算 11 月；关闭期间达到的等级在重新开启时定级，但不发升级奖金；结算可手动重新结算</span></td></tr>
-<tr><td><span class="vmark" data-v="v1.3">降级中玩家（当前 VIP3、历史最高 VIP5、累计满足 VIP5）再次开启<button class="vtag" data-v="v1.3">v1.3</button></span></td><td><span class="vmark" data-v="v1.3">关闭期间没有配置修改（或只新增等级）：不重新核算，仍为 VIP3；关闭期间有配置修改：按累计直接定级为 VIP5，历史最高按核算结果为 VIP5，VIP5 升级奖金以前已生成过的不再发（Q131，用户 2026-11-18）<button class="vtag" data-v="v1.3">v1.3</button></span></td></tr>
+<tr><td><span class="vmark" data-v="v1.3">降级中玩家（当前 VIP3、历史最高 VIP5、累计满足 VIP5）再次开启<button class="vtag" data-v="v1.3">v1.3</button></span></td><td><span class="vmark" data-v="v1.4">关闭期间没有配置修改（或只新增等级、只改奖金金额，用户 2026-12-04，开发问题 D3）：不重新核算，仍为 VIP3；关闭期间改了升级门槛、月度流水门槛或删除了等级：按累计直接定级为 VIP5，历史最高按核算结果为 VIP5，VIP5 升级奖金以前已生成过的不再发（Q131，用户 2026-11-18）<button class="vtag" data-v="v1.4">v1.4</button></span></td></tr>
 <tr><td>关闭期间累计达 VIP6</td><td>重开定 VIP6，记「不发放（重新开启核算）」</td></tr>
 <tr><td><span class="vmark" data-v="v1.3">关闭期间下调门槛，重新开启后玩家再投注、充值才达到新等级<button class="vtag" data-v="v1.3">v1.3</button></span></td><td><span class="vmark" data-v="v1.3">按重新开启时刻的累计区分：用旧门槛也能达到的算玩家自己达到，只有按新门槛才能达到的算因门槛下调达到；重新开启后新增投注、充值才达到的按实时升级处理，不归入这一批，与执行先后无关（规则 N59 ③，用户 2026-11-09）<button class="vtag" data-v="v1.3">v1.3</button></span></td></tr>
-<tr><td><span class="vmark" data-v="v1.3">关闭期间运营放行风控暂停的手动领取类奖金<button class="vtag" data-v="v1.3">v1.3</button></span></td><td><span class="vmark" data-v="v1.3">直接到账，不发到账通知（Q126，用户 2026-11-18）；之前收到的站内信点击不跳转</span></td></tr>
+<tr><td><span class="vmark" data-v="v1.4">关闭期间运营放行风控暂停的奖金<button class="vtag" data-v="v1.4">v1.4</button></span></td><td><span class="vmark" data-v="v1.4">直接到账，不发到账通知（Q126，用户 2026-11-18）；生日前的生日奖金只解除暂停，关闭期间不到账，重新开启后生日当天 00:00 后自动到账（用户 2026-12-04，开发问题 D7）；之前收到的站内信点击不跳转</span></td></tr>
 <tr><td><span class="vmark" data-v="v1.3">手动发放到账失败<button class="vtag" data-v="v1.3">v1.3</button></span></td><td><span class="vmark" data-v="v1.3">自动重试 3 次，仍失败记「发放失败」，可作废或补发，不发通知</span></td></tr>
 <tr><td>上线后需回滚</td><td>关闭体系；已到账不追回</td></tr>
 </tbody></table>
-<p class="bp-ref"><b>依据</b>N26 VIP 体系开关与上线结算 · N27 关闭与再次开启 · 第 11 章回滚</p></div>
+<p class="bp-ref"><b>依据</b>N26 VIP会员系统开关与上线结算 · N27 关闭与再次开启 · 第 11 章回滚</p></div>
 
 <div class="bp c-cf"><h3>旧体系替换</h3>
-<p class="bp-k"><b>作用</b>用新 VIP 替换原 LEVEL 和旧版 VIP。</p>
+<p class="bp-k"><b>作用</b>用新 VIP 替换原 LEVEL 和旧版 VIP<span class="vmark" data-v="v1.4">的前台展示和发奖；两套原等级照旧计算，供现网活动和返利使用（用户 2026-12-04，原活动沿用原等级）<button class="vtag" data-v="v1.4">v1.4</button></span>。</p>
 <div class="bp-k"><b>逻辑</b><ul>
 <li>后台菜单为【用户管理 › VIP会员等级配置】，前台为 VIP中心，替换现网会员等级菜单和 Level Center；<span class="vmark" data-v="v1.3">上线后原 Level Center 页面下线，原入口直接进入 VIP Center，不另设旧地址跳转规则；「VIP会员系统」关闭时 VIP Center 和入口都不显示。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
-<li>去掉【VIP特权】、系统参数「新版VIP特权状态」和旧版「VIP活动」<span class="vmark" data-v="v1.3">；系统参数「VIP 在线客服 URL 和标签」上线后去掉，不再显示 VIP 专属客服入口（用户 2026-11-09）<button class="vtag" data-v="v1.3">v1.3</button></span>。</li>
+<li>去掉【VIP特权】和旧版「VIP活动」<span class="vmark" data-v="v1.4">；系统参数「新版VIP特权状态」后台不再显示、不可修改（用户 2026-11-26，技术兼容清单 7483）；原 VIP 特权等级照旧计算，供现网活动和返利使用，原等级的后台配置（原会员等级的门槛、原 VIP 特权的等级比例等）保留、不可修改，后台保留只读页面还是隐藏编辑入口由研发评估；以后运营需要针对活动按等级调整，另提需求（用户 2026-12-04，原活动沿用原等级）<button class="vtag" data-v="v1.4">v1.4</button></span><span class="vmark" data-v="v1.4">；系统参数「VIP 在线客服 URL 和标签」保留，VIP 专属客服入口沿用原等级（用户 2026-11-09；用户 2026-12-04，原活动沿用原等级）<button class="vtag" data-v="v1.4">v1.4</button></span>。</li>
 <li>版本发布时旧体系未到账奖励一律作废，已到账不追回；作废清单导出留档。</li>
 <li>旧等级不迁移、不换算；历史记录保留；实体奖品本期不做（置灰）。</li>
 <li>VIP 等级不同步支付层级。</li>
-<li><span class="vmark" data-v="v1.3">其他依赖旧等级的后台功能：LEVEL 等级、成长值、旧 VIP 等级及其展示、筛选全部去掉；「消费活动 › 可参与的会员层级」里配置的旧 VIP 等级上线时一律视为「不限」；大额充值审核列表、代理后台会员报告的等级改用新 VIP 等级，聊天室发图门槛按运营设置的新 VIP 等级；公告定向、会员筛选、会员信息卡的等级改用新 VIP 等级（充值记录中的「会员层级」保持不变，上线前核对现网）；「成长值」「vip 生日」不再使用；用户管理现有的「会员层级」（充值渠道、风控分组使用）保持不变，不与 VIP 挂钩。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
+<li><span class="vmark" data-v="v1.4">其他依赖旧等级的后台功能：LEVEL 等级、成长值、旧 VIP 等级在后台的展示、筛选去掉（照旧计算，供现网活动和返利使用，用户 2026-12-04）；代理后台会员报告的等级改用新 VIP 等级，聊天室发图门槛照旧按原等级判断（用户 2026-12-04）；会员筛选、会员信息卡的等级改用新 VIP 等级（充值记录中的「会员层级」保持不变，上线前核对现网）；「成长值」不再显示，「vip 生日」不再使用；用户管理现有的「会员层级」（充值渠道、风控分组使用）保持不变，不与 VIP 挂钩。<button class="vtag" data-v="v1.4">v1.4</button></span></li>
+<li><span class="vmark" data-v="v1.4">活动和返利的等级：现网活动（消费活动中的返水、实时返水、payday、金蛋，活动 v2，任务金蛋，旧邀请活动等）暂时继续沿用原来的会员等级判断，本期不改为新 VIP 等级：不读新 VIP 等级，原等级条件照旧生效；上线不需要按新等级重新配置，不做对比期，发布时不关闭、不暂停活动；凡与等级有关联的（包括研发担心的底层关联）一律先沿用原等级，不做发布前查库；以后运营要修改某个活动的等级限制或关联，按具体活动另提需求，届时针对性替换，<span class="vmark" data-v="v1.4">活动不分期，个别活动有多个的，按活动 ID 或能唯一标识该活动的标识区分（用户 2026-12-07）<button class="vtag" data-v="v1.4">v1.4</button></span>（用户 2026-12-04，检查 C01）（Q136、Q137、Q139、Q143、Q144）。返水、分润、充值返利等按等级计算的环节照旧按原等级的配置计算（充值返利 = 充值通道比例 × 原 VIP 特权等级比例），计算结果与上线前一致；上线时不关闭，不需要运营按新等级配置比例（Q140）（用户 2026-12-01，Teams 研发确认 R21；用户 2026-12-04，原活动沿用原等级）。<button class="vtag" data-v="v1.4">v1.4</button></span><span class="vmark" data-v="v1.4">通用口径（与活动无关）：VIP 内部所有按等级比较的逻辑（如聊天室发图门槛、头像框段位），SUPER VIP 按其等级值（位置序号）计，名称只用于显示（Q139 ②）（用户 2026-12-04，检查 C42）。4.4、4.5 所列显示和筛选位置在版本发布时一次切换（现网活动和按等级计算的环节除外，照旧用原等级，用户 2026-12-04），未列出、仍读取原等级的地方（如传给三方游戏的等级）和原 Level 30+ 权益同样沿用原等级，不按「无等级」处理、不取消（Q138，用户 2026-12-04）。【公告配置】「用户等级」定向和大额充值审核列表「会员等级」列实际按支付层级，维持现网不改（Q151）（用户 2026-11-26，技术兼容清单 7483）。<button class="vtag" data-v="v1.4">v1.4</button></span></li>
 </ul></div>
 <table class="vs-t sc"><colgroup><col class="a"><col></colgroup><thead><tr><th>场景</th><th>方案</th></tr></thead><tbody>
 <tr><td>原 LEVEL 生日礼包待领取</td><td>作废，不补发</td></tr>
-<tr><td>旧版 VIP 下注限额、返水</td><td><span class="vmark" data-v="v1.3">下注限额按平台和游戏现有默认限额（单注、串关、冠军下注上限，上线前由技术和风控核对）；返水按什么配置执行待技术、风控确认（Q101，用户 2026-11-10）<button class="vtag" data-v="v1.3">v1.3</button></span></td></tr>
+<tr><td>旧版 VIP 下注限额、返水</td><td><span class="vmark" data-v="v1.4">单注、串关、冠军下注上限和体育返水比例、单注最大返水只用于已停运的自研体育，不用替换，现网投注不受影响（三方游戏限额由游戏厂商设置和玩家「负责任博彩」自设上限决定）<button class="vtag" data-v="v1.4">v1.4</button></span><span class="vmark" data-v="v1.4">；充值返利照旧按充值通道比例 × 原 VIP 特权等级比例计算，与上线前一致，上线时不关闭（Q140）（用户 2026-12-01，Teams 研发确认 R21；用户 2026-12-04，原活动沿用原等级）<button class="vtag" data-v="v1.4">v1.4</button></span></td></tr>
 <tr><td>老版本 App</td><td><span class="vmark" data-v="v1.3">原 LEVEL 和 VIP 特权等功能全部作废；「VIP会员系统」第一次开启前强制更新到含 VIP中心的版本（用户 2026-11-02）<button class="vtag" data-v="v1.3">v1.3</button></span></td></tr>
 </tbody></table>
 <div class="bp-k"><b>受影响的现有页面</b><ul>
 <li><span class="vmark" data-v="v1.3">头像角标显示 VIPn；头像框按 8 个段位；头像本身不变（玩家上传的、选的平台头像、默认头像都不变），VIP 等级只体现在头像框和角标上（第 18 批 X25）。系统未第一次开启或已关闭时，不显示 VIP 角标和头像框、沿用现网默认样式和现行默认头像，点头像进个人中心；未完成 KYC 未定级、KYC 被撤销而冻结的玩家不显示角标（用户 2026-11-18）；四端都验收（用户 2026-11-02）。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
-<li><span class="vmark" data-v="v1.3">入口名称「VIP Center」，原 Level Center（已登录、未登录两版）下线；Level 30 及以上权益取消（运营通知玩家、客服按 QA 答复）；聊天室播报显示奖金名称（用户 2026-10-31）。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
+<li><span class="vmark" data-v="v1.3">入口名称「VIP Center」，原 Level Center（已登录、未登录两版）下线；Level 30 及以上权益取消（运营通知玩家、客服按 QA 答复）；聊天室播报显示奖金名称（用户 2026-10-31）。<button class="vtag" data-v="v1.3">v1.3</button></span><span class="vmark" data-v="v1.4">每月奖金、生日奖金自动到账时不播报，玩家手动领取到账、升级奖金到账照常播报（Q146，用户 2026-11-26，技术兼容清单 7483）。<button class="vtag" data-v="v1.4">v1.4</button></span><span class="vmark" data-v="v1.4">重新开启核算时批量到账的奖金也不播报。（用户 2026-11-28，确认页 26 FF09）<button class="vtag" data-v="v1.4">v1.4</button></span></li>
 </ul></div>
 <p class="bp-ref"><b>依据</b>N40 替换原会员等级 · N41 支付层级不同步 · N46 老版本 App · N47 去掉旧版 VIP · N48 旧奖励作废 · 第 4 章受影响的现有页面</p></div>
 
 <div class="bp c-cf"><h3>后台报表</h3>
 <p class="bp-k"><b>作用</b>供运营核对奖金和结算结果。</p>
 <div class="bp-k"><b>逻辑</b><ul>
-<li>活动奖励统计：按会员、类型、状态、结算月份筛选<span class="vmark" data-v="v1.3">，进入页签时默认选中最近一个结算月份（Q119，用户 2026-11-18）<button class="vtag" data-v="v1.3">v1.3</button></span><span class="vmark" data-v="v1.3">，「过滤测试用户」默认勾选（测试用户按平台现有测试用户标识判断，与其他报表一致，照常参加 VIP，用户 2026-11-10；VIP月度结算记录同样有此筛选；活动费用统计默认排除测试用户，用户 2026-11-09）<button class="vtag" data-v="v1.3">v1.3</button></span>；放行、作废、补发、重试、导出（没有整批作废；筛选栏没有生成时间，列表按生成时间倒序，用户 2026-11-17）；<span class="vmark" data-v="v1.3">「查询总计」按 8 种状态分列笔数和金额，为 0 的也列出（用户 2026-11-02）<button class="vtag" data-v="v1.3">v1.3</button></span>。</li>
-<li>奖金状态 8 种：已到账、待领取、暂停发放（风控）、已过期、已作废、不发放、发放失败、领取中。</li>
+<li>活动奖励统计：按会员、类型、状态、结算月份筛选<span class="vmark" data-v="v1.4">，进入页签时结算月份默认选中本月（GMT+8 当前自然月），可改选；不填会员账号时必须选结算月份，填了会员账号可清空查该玩家全部记录（用户 2026-12-04，开发问题 D14）<button class="vtag" data-v="v1.4">v1.4</button></span><span class="vmark" data-v="v1.3">，「过滤测试用户」默认勾选（测试用户按平台现有测试用户标识判断，与其他报表一致，照常参加 VIP，用户 2026-11-10；VIP月度结算记录同样有此筛选；活动费用统计默认排除测试用户，用户 2026-11-09）<button class="vtag" data-v="v1.3">v1.3</button></span>；放行、作废、补发、重试、导出（没有整批作废；筛选栏没有生成时间，列表按生成时间倒序，用户 2026-11-17）；<span class="vmark" data-v="v1.4">不填会员账号时必须选结算月份；分页只有「上一页」「下一页」，每页最多 50 条，不显示总条数和页码；「查询总计」不填会员账号时只显示已到账的笔数和金额，填了会员账号时按 7 种状态分列该玩家的笔数和金额，为 0 的也列出（用户 2026-11-02；用户 2026-12-04，开发问题 D14）；各状态汇总（待领取、已过期、已作废等）由 VIP月度结算记录和活动费用报表提供，关闭系统前的待领取总额看关闭确认框的红字合计（用户 2026-12-04，开发问题 D14）<button class="vtag" data-v="v1.4">v1.4</button></span>。</li>
+<li>奖金状态 <span class="vmark" data-v="v1.4">7 种：已到账、待领取、暂停发放（风控）、已过期、已作废、不发放、发放失败（不设「领取中」，用户 2026-12-04，开发问题 D15）<button class="vtag" data-v="v1.4">v1.4</button></span>。</li>
 <li>VIP月度结算记录：每月一行，含参与、升级、等级变更、保级、恢复、降级、失败人数和已到账；明细可筛选、导出、重新结算、完成。</li>
 <li><span class="vmark" data-v="v1.3">其他报表：VIP 三类奖金计入活动费用报表，同样计入活动报表、营销活动数据报表（ROI）、平台报表活动领取用户、财务数据活动总额、各资金报表的活动金额、资金明细活动奖励金额，新增的 3 个 VIP 账变类型按活动类统计，口径与活动费用报表一致（用户 2026-11-10）。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
 <li><span class="vmark" data-v="v1.3">领取率、过期率：只统计生成时为手动领取、有效期已结束的记录；领取率 = 玩家手动领取到账笔数 ÷（玩家手动领取到账 + 已过期）笔数，过期率 = 已过期笔数 ÷ 同一分母；需要时由技术导出（用户 2026-11-10）。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
-<li><span class="vmark" data-v="v1.3">「说明」列包含：「系统作废：系统关闭」「系统作废：充值撤销」「系统关闭手动发放」（用户 2026-11-02）。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
+<li><span class="vmark" data-v="v1.4">「说明」列包含：「系统作废：系统关闭」「系统作废：充值无效」「系统关闭手动发放」（用户 2026-11-02）。<button class="vtag" data-v="v1.4">v1.4</button></span></li>
 <li><span class="vmark" data-v="v1.3">后台同一页面 3 个外层菜单页签：VIP会员等级配置（顶部「VIP会员系统」总开关，下面「VIP会员规则配置」、内层「VIP会员等级配置」、「通知消息配置」三个配置页签，分别点「保存规则配置」「保存等级配置」「保存通知配置」保存，用户 2026-11-05；外层菜单页签与内层配置页签同名，内层只放等级表）、活动奖励统计、VIP月度结算记录；本页不设「操作日志」，所有操作按平台现有方式记录到平台操作日志（后台操作来源记「后台」，玩家领取记「领取 VIP 福利」，用户 2026-10-31、2026-11-09）。<button class="vtag" data-v="v1.3">v1.3</button></span></li>
-<li>时间统一 GMT+8；VIP会员数据、等级变动本期无查询页；<span class="vmark" data-v="v1.3">【用户管理 › 会员】详情有 4 个只读项：VIP 当前等级、历史最高等级、累计有效投注、累计充值（用户 2026-11-02）<button class="vtag" data-v="v1.3">v1.3</button></span>；其他数据由技术查询。</li>
+<li>时间统一 GMT+8；VIP会员数据、等级变动本期无查询页；<span class="vmark" data-v="v1.4">【用户管理 › 会员】详情有 4 个只读项：VIP 当前等级、历史最高等级、累计有效投注、累计充值（用户 2026-11-02）；「VIP会员系统」关闭期间会员详情显示关闭前的等级（标注「VIP会员系统已关闭」），会员列表等级列为空；KYC 被撤销冻结的玩家，会员详情显示撤销时的当前等级和历史最高，会员列表等级列为空（用户 2026-12-04，开发问题 D13）<button class="vtag" data-v="v1.4">v1.4</button></span>；其他数据由技术查询。</li>
 </ul></div>
 <table class="vs-t sc"><colgroup><col class="a"><col></colgroup><thead><tr><th>场景</th><th>方案</th></tr></thead><tbody>
 <tr><td>点「已到账 n 笔 / ₱x」</td><td>跳活动奖励统计，笔数和金额一致</td></tr>
@@ -605,7 +607,7 @@
 <table class="vs-t sc"><colgroup><col class="a"><col></colgroup><thead><tr><th>场景</th><th>方案</th></tr></thead><tbody>
 <tr><td>未登录</td><td>登录引导，等级和奖金表照常看</td></tr>
 <tr><td>未完成 KYC</td><td>KYC 引导，等级全部未解锁</td></tr>
-<tr><td>风控暂停</td><td>提示「部分 VIP 奖金暂未发放」<span class="vmark" data-v="v1.3">；有因「撤单复核」「领取结果异常」暂停发放的奖金时同样提示（用户 2026-11-10）<button class="vtag" data-v="v1.3">v1.3</button></span></td></tr>
+<tr><td>风控暂停</td><td>提示「部分 VIP 奖金暂未发放」<span class="vmark" data-v="v1.4">；不设「撤单复核」和「领取结果异常」暂停（用户 2026-12-04，开发问题 D15）<button class="vtag" data-v="v1.4">v1.4</button></span></td></tr>
 <tr><td>VIP会员系统关闭</td><td><span class="vmark" data-v="v1.3">前台隐藏 VIP中心入口和页面；停留在 VIP中心时下一次操作提示后回首页，点「领取」时按记录提示：已发放到账为「奖金已到账」，已作废为「奖金已失效」；个人中心入口在进入个人中心、App 回到前台时刷新<button class="vtag" data-v="v1.3">v1.3</button></span></td></tr>
 <tr><td><span class="vmark" data-v="v1.3">风控暂停同时未完成 KYC<button class="vtag" data-v="v1.3">v1.3</button></span></td><td><span class="vmark" data-v="v1.3">KYC 引导卡和风控提示条都显示（用户 2026-11-02）</span></td></tr>
 
@@ -625,8 +627,8 @@
 <tr><td>升级奖金</td><td>VIP1 ₱8；VIP5 ₱48；SUPER VIP ₱118,888；全部合计 ₱305,400</td><td>7.2、3.3</td></tr>
 <tr><td><span class="vmark" data-v="v1.3">每月奖金<button class="vtag" data-v="v1.3">v1.3</button></span></td><td>VIP1 ₱6；VIP5 ₱38；SUPER VIP ₱100,000</td><td>7.2 默认值</td></tr>
 <tr><td>生日奖金</td><td>VIP1–VIP5 ₱88；VIP6–VIP10 ₱188 … VIP24 ₱2,888；SUPER VIP ₱5,888</td><td>N20</td></tr>
-<tr><td>取值范围</td><td>门槛整数 1–99,999,999,999，逐级严格递增；奖金 0–9,999,999.99，填 0 不发</td><td>7.2、7.3</td></tr>
-<tr><td>领奖有效期</td><td>默认 15 天（1–20），含起算当天至第 N 天 23:59:59；三类各一项；生日奖金从生日和生成日中较晚的一天起算</td><td>N22、N52、Q25 领奖有效期</td></tr>
+<tr><td>取值范围</td><td>门槛整数 1–99,999,999,999，逐级严格递增；奖金 0–9,999,999.99，填 0 不发<span class="vmark" data-v="v1.4">；升级奖金逐级严格递增（VIP1 不限，用户 2026-12-04，开发问题 D6）<button class="vtag" data-v="v1.4">v1.4</button></span></td><td>7.2、7.3</td></tr>
+<tr><td>领奖有效期</td><td>默认 15 天（<span class="vmark" data-v="v1.4">3–20，用户 2026-12-04，开发问题 D8<button class="vtag" data-v="v1.4">v1.4</button></span>），含起算当天至第 N 天 23:59:59；三类各一项；生日奖金从生日和生成日中较晚的一天起算</td><td>N22、N52、Q25 领奖有效期</td></tr>
 <tr><td>领取方式</td><td>三类各自手动 / 自动，默认都手动；<span class="vmark" data-v="v1.3">每笔手动记录都有截止日期，只按自己的截止日期过期，生成新奖金时不作废旧记录<button class="vtag" data-v="v1.3">v1.3</button></span></td><td>N52、N53、Q30 领取方式</td></tr>
 <tr><td>月度结算时间</td><td><span class="vmark" data-v="v1.3">研发配置，固定每月 1 日 04:00:00（GMT+8）开始，后台不提供设置；考核上一自然月（用户 2026-11-17）<button class="vtag" data-v="v1.3">v1.3</button></span></td><td>N12、Q107 去掉结算时间设置、Q109 结算时间 04:00</td></tr>
 <tr><td><span class="vmark" data-v="v1.3">结算资格<button class="vtag" data-v="v1.3">v1.3</button></span></td><td><span class="vmark" data-v="v1.3">结算时间点不早于第一次开启 + 28 天（恰好满 28 天也算）才结算；之前的结算时间点不评定等级、不发每月奖金，只生成生日奖金；再次开启不重新计 28 天</span></td><td>N26</td></tr>
@@ -636,39 +638,36 @@
 <tr><td><span class="vmark" data-v="v1.3">发送时间<button class="vtag" data-v="v1.3">v1.3</button></span></td><td><span class="vmark" data-v="v1.3">VIP 短信和待领取 APP 推送只在每天 10:00–21:00（GMT+8）发送，窗口外触发的顺延到下一个窗口（10:00 前触发的当天 10:00 发，21:00 后触发的次日 10:00 发）；待领取站内信即时生成，不受此限；技术写死、后台不设置（Q129，用户 2026-11-18）<button class="vtag" data-v="v1.3">v1.3</button></span></td><td>N38、Q129</td></tr>
 <tr><td>短信门槛</td><td><span class="vmark" data-v="v1.3">生日提醒短信不按金额判断（Q129）；VIP 不发到账短信（Q126）；到账产生账变的，按平台现有账变短信规则发账变短信（Q133，用户 2026-11-18）<button class="vtag" data-v="v1.3">v1.3</button></span>；短信金额写「PHP」</td><td>N35、N36、N39</td></tr>
 <tr><td><span class="vmark" data-v="v1.3">通知内容<button class="vtag" data-v="v1.3">v1.3</button></span></td><td><span class="vmark" data-v="v1.3">运营手动输入，只发英文：正文 ≤ 500 字、标题 ≤ 50 字，按变量替换后的英文最长取值计算（用户 2026-11-10）</span></td><td>N35–N37</td></tr>
-<tr><td>风控暂停</td><td>账号冻结（含原因「自我排除」）、风险分 ≥ 70、禁止投注、临时冻结；40–69 照常</td><td>N31、Q12 风控暂停范围</td></tr>
+<tr><td>风控暂停</td><td>账号冻结（含原因「自我排除」）、禁止投注、临时冻结<span class="vmark" data-v="v1.4">（平台没有风险分，用户 2026-12-01，研发确认 P1）<button class="vtag" data-v="v1.4">v1.4</button></span></td><td>N31、Q12 风控暂停范围</td></tr>
 <tr><td><span class="vmark" data-v="v1.3">第二人审批<button class="vtag" data-v="v1.3">v1.3</button></span></td><td><span class="vmark" data-v="v1.3">不设（用户 2026-10-31）：流水倍数修改（等级表保存后在重新开启时生效）、放行、补发、作废确认后直接生效</span></td><td>Q65 补发与审批规则、Q71 不设第二人审批</td></tr>
-<tr><td>撤单复核</td><td>单人单月撤单扣回 &gt; ₱100,000 转人工<span class="vmark" data-v="v1.3">；充值撤销、扣回合计 &gt; ₱100,000 同样转人工；全部撤单复核记录被放行或作废后解除（用户 2026-11-10）<button class="vtag" data-v="v1.3">v1.3</button></span></td><td>N5、Q66 撤单复核</td></tr>
+<tr><td><span class="vmark" data-v="v1.4">撤单、充值无效超额告警（用户 2026-12-04，开发问题 D15）<button class="vtag" data-v="v1.4">v1.4</button></span></td><td><span class="vmark" data-v="v1.4">单人当月撤单扣回或因充值被判定无效扣回的充值超过 ₱100,000：只由运维在现有监控平台告警提醒，运营按需关注；系统和运营都不暂停任何奖金（原暂停原因「撤单复核」已删除，用户 2026-12-04，开发问题 D15）<button class="vtag" data-v="v1.4">v1.4</button></span></td><td>N5 撤单与回退、Q66 撤单与生日字段</td></tr>
 <tr><td>配置变更记录</td><td><span class="vmark" data-v="v1.3">门槛下调、新增等级在重新开启时生成的升级奖金和等级调整补偿，「说明」列标「配置变更」；没有整批作废，配错时逐条作废（用户 2026-11-17）<button class="vtag" data-v="v1.3">v1.3</button></span></td><td>N33</td></tr>
 <tr><td>发放次数</td><td>升级奖金：每人每级 1 笔；每月奖金：每人每个结算月份 1 笔；生日奖金：<span class="vmark" data-v="v1.3">每个账号每个自然年最多 1 笔，同一 KYC 身份在同一站点每个自然年也最多 1 笔（用户 2026-11-18）<button class="vtag" data-v="v1.3">v1.3</button></span></td><td>N9、N14、N21</td></tr>
+<tr><td><span class="vmark" data-v="v1.4">同一身份多个账号<button class="vtag" data-v="v1.4">v1.4</button></span></td><td><span class="vmark" data-v="v1.4">同一 KYC 身份（证件类型和证件号码都相同）在同一站点只有 1 个账号享受 VIP：先定级的账号享受；上线结算时同身份多个账号同时定级的，取注册时间最早的账号；证件号为空或明显无效的一直不定级，本期不设人工放行入口，须更正证件信息、重新走 KYC 流程（用户 2026-12-01，研发确认 P11）；其他账号不定级、不生成 VIP 奖金，VIP中心显示「当前账号暂不能加入 VIP，有疑问请联系客服」引导卡、不显示「去认证」（用户 2026-12-04，检查 C10）；享受 VIP 的账号停用或注销后资格不转移；生日奖金按上一行（Q142）（用户 2026-11-28，确认页 26 FF06）<button class="vtag" data-v="v1.4">v1.4</button></span></td><td>N21、N23、N57</td></tr>
+<tr><td><span class="vmark" data-v="v1.3">账号范围<button class="vtag" data-v="v1.3">v1.3</button></span></td><td><span class="vmark" data-v="v1.4">转线生成的影子号不算玩家，不定级、不参加结算、不生成奖金，等级和累计随转线后实际使用的账号（Q148）；整线停用按「停用」处理（Q150）；重新注册复用旧账号的，累计从重新注册时起算（Q149）（用户 2026-11-26，技术兼容清单 7483）<button class="vtag" data-v="v1.4">v1.4</button></span></td><td>N3、N4、N31、N57</td></tr>
+<tr><td><span class="vmark" data-v="v1.4">提款与其他活动<button class="vtag" data-v="v1.4">v1.4</button></span></td><td><span class="vmark" data-v="v1.4">与其他活动奖金一致：「稽核不通过限制提款」开关打开时，带流水的 VIP 奖金到账后未打满流水前不能提款（含本金），开关关闭时只锁奖金对应的流水（Q141）；负盈利、救援金、返水按各自现有规则计算，VIP 奖金不另作扣除（Q134）；代理报表 NGR 不扣减 VIP 奖金，代理佣金不受影响（Q147）（用户 2026-11-26，技术兼容清单 7483）<button class="vtag" data-v="v1.4">v1.4</button></span></td><td>3.1、N45</td></tr>
 <tr><td>默认开关</td><td><span class="vmark" data-v="v1.3">「VIP会员系统」关闭；生日提醒勾选（生日当天）；3 条待领取通知站内信、推送都勾选；奖金到账不发通知（Q126，用户 2026-11-18）<button class="vtag" data-v="v1.3">v1.3</button></span></td><td>第 12 章、N36、N35</td></tr>
 <tr><td>段位</td><td>默认每段 4 级：青铜 VIP1–4 … 星耀 VIP21–24；VIP0 黑铁、SUPER VIP 荣耀</td><td>N51</td></tr>
 <tr><td>等级加载与超时</td><td><span class="vmark" data-v="v1.3">前台全部等级一次加载、不分页；刻度超过 30 个时省略显示<button class="vtag" data-v="v1.3">v1.3</button></span>；前台加载超过 10 秒提示加载失败</td><td>7.6、第 9 章</td></tr>
 <tr><td>上线方式</td><td>版本照常发布、开关默认关闭；调好首轮配置再开启；不灰度<span class="vmark" data-v="v1.3">；新站 789Games、老站 789Bingo 各自按 PRD 第 11、12 章上线步骤执行，可分别开启，验收在两站各验一遍（用户 2026-11-17）<button class="vtag" data-v="v1.3">v1.3</button></span></td><td>N26、Q6 上线方式、Q55 不灰度<span class="vmark" data-v="v1.3">、Q115 两站都做<button class="vtag" data-v="v1.3">v1.3</button></span></td></tr>
-<tr><td><span class="vmark" data-v="v1.3">站点<button class="vtag" data-v="v1.3">v1.3</button></span></td><td><span class="vmark" data-v="v1.3">两站同一套规则和页面；配置、账号、等级、累计、奖金、结算、统计、日志按站点独立，不互通；生日奖金「同一 KYC 身份每年 1 笔」按站点各自判断；短信、站内信、推送默认内容和前台画面中的站名按站点写（789Bingo / 789Games，用户 2026-11-17）</span></td><td>Q115 两站都做</td></tr>
+<tr><td><span class="vmark" data-v="v1.3">站点<button class="vtag" data-v="v1.3">v1.3</button></span></td><td><span class="vmark" data-v="v1.3">两站同一套规则和页面；配置、账号、等级、累计、奖金、结算、统计、日志按站点独立，不互通；生日奖金「同一 KYC 身份每年 1 笔」按站点各自判断；短信、站内信、推送默认内容和前台画面中的站名按站点写（789Bingo / 789Games，用户 2026-11-17）</span><span class="vmark" data-v="v1.4">；不再单独核对新站与老站的现状差异，两站一并按本需求规则实现（用户 2026-12-01）<button class="vtag" data-v="v1.4">v1.4</button></span></td><td>Q115 两站都做、Q114</td></tr>
 </tbody></table>
 
 <h3 class="vs-h3" style="--bar:#D14343">② 未完全确认的问题</h3>
 <table class="vs-t qa"><colgroup><col class="a"><col><col class="c"><col class="d"></colgroup><thead><tr><th>编号</th><th>内容</th><th>由谁确认</th><th>状态</th></tr></thead><tbody>
-<tr><td>Q14</td><td>前台文案、VIP 规则全文和短信英文定稿（文案确认页逐条定稿，不设期限）</td><td>运营</td><td class="st-open">待确认</td></tr>
-<tr><td><span class="vmark" data-v="v1.3">Q100<button class="vtag" data-v="v1.3">v1.3</button></span></td><td><span class="vmark" data-v="v1.3">撤单、改单、充值撤销扣回的场景清单（哪些场景触发扣回和等级回退，规则 N5，用户 2026-11-10）<button class="vtag" data-v="v1.3">v1.3</button></span></td><td>研发</td><td class="st-open">待确认</td></tr>
-<tr><td><span class="vmark" data-v="v1.3">Q101<button class="vtag" data-v="v1.3">v1.3</button></span></td><td><span class="vmark" data-v="v1.3">旧 VIP 特权表去掉后，返水按什么配置执行（规则 N47，用户 2026-11-10）<button class="vtag" data-v="v1.3">v1.3</button></span></td><td>技术、风控</td><td class="st-open">待确认</td></tr>
-<tr><td><span class="vmark" data-v="v1.3">Q114<button class="vtag" data-v="v1.3">v1.3</button></span></td><td><span class="vmark" data-v="v1.3">新站 789Games 现状与老站 789Bingo 的差异清单（现有菜单、现网升级弹窗、等级中心入口、短信与推送通道、【公告管理】菜单、KYC、风控、活动费用报表等，资料只覆盖老站），技术评审时核对（用户 2026-11-17）<button class="vtag" data-v="v1.3">v1.3</button></span></td><td>研发、产品</td><td class="st-open">待确认</td></tr>
 
-<tr><td>14.1</td><td>VIP 规则全文（4.1）；规则第 9、10 条在全手动、全自动、混合三种领取方式下的中英文<span class="vmark" data-v="v1.3">，以及领取与有效期一条（文案确认 T01–T03）<button class="vtag" data-v="v1.3">v1.3</button></span></td><td>运营</td><td class="st-open">待定稿</td></tr>
-<tr><td>14.1</td><td><span class="vmark" data-v="v1.3">短信「生日提醒」默认内容的英文（文案确认 T11，Q126，用户 2026-11-18）<button class="vtag" data-v="v1.3">v1.3</button></span></td><td>运营</td><td class="st-open">待定稿</td></tr>
-<tr><td>14.1</td><td><span class="vmark" data-v="v1.3">现网升级弹窗（手动领取的奖金行和「领取」）、待领取奖金通知、站内信和推送 3 条（待领取）默认内容（Q126，用户 2026-11-18）、聊天室播报奖金名称（文案确认 T08–T10、T14）<button class="vtag" data-v="v1.3">v1.3</button></span></td><td>运营</td><td class="st-open">待定稿</td></tr>
-<tr><td>14.1</td><td><span class="vmark" data-v="v1.3">生日、每月奖金领取弹窗的标题和奖金行（「生日快乐！」「{M} 月每月奖金来了！」，文案确认 T15，用户 2026-11-17）<button class="vtag" data-v="v1.3">v1.3</button></span></td><td>运营</td><td class="st-open">待定稿</td></tr>
-<tr><td>14.1</td><td>后台各页面提示（以原型为准）</td><td>运营</td><td class="st-open">待定稿</td></tr>
-<tr><td>4.2</td><td>等级表「?」奖金领取规则弹窗全文（<span class="vmark" data-v="v1.3">文案确认 T04<button class="vtag" data-v="v1.3">v1.3</button></span>）</td><td>运营</td><td class="st-open">待确认</td></tr>
-<tr><td>资料未覆盖</td><td><span class="vmark" data-v="v1.3">「VIP会员系统」<button class="vtag" data-v="v1.3">v1.3</button></span>、风险分的测试环境值；上线前按生产配置核对（3.5）</td><td>运营</td><td class="st-open">待核对</td></tr>
+
+<tr><td><span class="vmark" data-v="v1.4">Q145<button class="vtag" data-v="v1.4">v1.4</button></span></td><td><span class="vmark" data-v="v1.4">按 VIP 限制进入游戏的标记含义和现网开关值；会限制进入游戏的，VIP 奖金带流水时按平台现有「未完成流水」规则限制，与其他活动奖金一致（用户 2026-11-26，技术兼容清单 7483）<button class="vtag" data-v="v1.4">v1.4</button></span></td><td>技术</td><td class="st-open">待技术确认</td></tr>
+
+<tr><td>14.1</td><td><span class="vmark" data-v="v1.4">前台、短信、站内信、推送文案：已定，用 PRD 第 6 章、14.1 和附录 C 的默认文案，运营可在文案确认页修改，以修改后为准（Q14）（用户 2026-12-04，检查 C13）<button class="vtag" data-v="v1.4">v1.4</button></span></td><td>运营</td><td>已定</td></tr>
+<tr><td>资料未覆盖</td><td><span class="vmark" data-v="v1.3">「VIP会员系统」<button class="vtag" data-v="v1.3">v1.3</button></span>的测试环境值；上线前按生产配置核对（3.5）</td><td>运营</td><td class="st-open">待核对</td></tr>
 <tr><td>资料未覆盖</td><td>原 LEVEL、旧版 VIP 历史记录的查询方式，需要时由技术查询（第 11 章）</td><td>研发</td><td class="st-open">待确认</td></tr>
 </tbody></table>
-<p class="vs-note">问题表的已定事项及后续补充以 PRD 附录 Q 表为准；Q14 文案定稿仍由运营确认<span class="vmark" data-v="v1.3">，Q100 由研发确认，Q101 由技术、风控确认（用户 2026-11-10）<button class="vtag" data-v="v1.3">v1.3</button></span><span class="vmark" data-v="v1.3">，Q114 由研发、产品在技术评审时确认（用户 2026-11-17）<button class="vtag" data-v="v1.3">v1.3</button></span>。</p>
+<p class="vs-note">问题表的已定事项及后续补充以 PRD 附录 Q 表为准；<span class="vmark" data-v="v1.4">Q14 已定：英文用 PRD 第 6 章默认文案，运营在文案确认页修改的以修改后为准（用户 2026-12-01，研发确认 P17）；Q100 已定（用户 2026-12-01，研发确认 P4、P6；Teams 研发确认 R18、R19）<button class="vtag" data-v="v1.4">v1.4</button></span><span class="vmark" data-v="v1.4">，Q145 由技术确认（用户 2026-11-26，技术兼容清单 7483）<button class="vtag" data-v="v1.4">v1.4</button></span><span class="vmark" data-v="v1.4">；Q114 已定：不再单独核对新站与老站的现状差异，两站一并按本需求规则实现（用户 2026-12-01）<button class="vtag" data-v="v1.4">v1.4</button></span>。</p>
 
 <h3 class="vs-h3" style="--bar:#D9821A">③ 需运营确认</h3>
 <table class="vs-t ls"><colgroup><col class="a"><col><col class="c"></colgroup><thead><tr><th>#</th><th>事项</th><th>依据</th></tr></thead><tbody>
-<tr><td>1</td><td>在「文案确认」页逐条定稿前台文案、规则、短信和推送英文</td><td>Q14 文案定稿、14.1</td></tr>
+<tr><td>1</td><td><span class="vmark" data-v="v1.4">英文默认用 PRD 第 6 章文案；需要改的在「文案确认」页修改，以修改后为准（用户 2026-12-01，研发确认 P17）<button class="vtag" data-v="v1.4">v1.4</button></span></td><td>Q14 文案定稿、14.1</td></tr>
 <tr><td>2</td><td>开启前调好首轮配置：门槛、奖金、领取方式、领奖有效期、<span class="vmark" data-v="v1.3">通知配置；VIP 可单独开启，不依赖其他需求（Q129，用户 2026-11-18）<button class="vtag" data-v="v1.3">v1.3</button></span></td><td>N26、Q6 上线方式、第 12 章</td></tr>
 <tr><td>3</td><td>核对上线结算预览和首次结算试算（各级人数、金额），与产品确认后开启；<span class="vmark" data-v="v1.3">负责人确认成本上限后再开启（第 11 章，用户 2026-11-10）；<button class="vtag" data-v="v1.3">v1.3</button></span><span class="vmark" data-v="v1.3">第一次开启满 28 天后的第一个结算时间点才开始月度结算（之前的结算时间点只生成生日奖金）；建议每月 1 日结算完成后至 3 日 04:00 前开启（2 月须在 2 月 1 日 04:00 前，用户 2026-11-17），最晚开启时间见后台操作手册「操作时间建议」<button class="vtag" data-v="v1.3">v1.3</button></span></td><td>第 11 章、Q38 上线当月结算</td></tr>
 <tr><td>4</td><td><span class="vmark" data-v="v1.3">在「通知配置」核对短信 1 条（生日提醒）、站内信与推送 3 条（待领取）的内容和发送勾选（Q126，用户 2026-11-18）（默认内容见文案确认 T10、T11）；生日提醒在生日当天 10:00–21:00 发送，1 日生日在当月结算完成后、10:00–21:00 内发送，10:00 时生日奖金还没生成的生成后补发（Q120、Q127、Q129，用户 2026-11-18），内容按当天可领核对（用户 2026-11-17）<button class="vtag" data-v="v1.3">v1.3</button></span></td><td>N35–N37</td></tr>
@@ -679,7 +678,7 @@
 <tr><td>9</td><td><span class="vmark" data-v="v1.3">首次及每月结算由程序自动执行、无人值守，不需确认「已完成」；结算异常由技术侧监控并告知运维值班人员或技术人员（Q130）；结算完成后运营核对每月奖金笔数和金额（用户 2026-11-18）<button class="vtag" data-v="v1.3">v1.3</button></span></td><td>第 12 章、Q118 结算无人值守</td></tr>
 <tr><td>10</td><td>上线后第一周每日核对到账合计与资金明细，看领取率、过期率<span class="vmark" data-v="v1.3">（只统计生成时为手动领取、有效期已结束的记录，口径见 PRD 8.4，用户 2026-11-10）<button class="vtag" data-v="v1.3">v1.3</button></span></td><td>第 12 章、8.4</td></tr>
 <tr><td>11</td><td>上线前按生产配置核对测试环境值</td><td>3.5</td></tr>
-<tr><td>12</td><td><span class="vmark" data-v="v1.3">版本发布前列出配置了旧 VIP 等级的消费活动，逐个选「接受不限 / 发布前暂停 / 改用其他条件」，交产品确认（用户 2026-11-10）<button class="vtag" data-v="v1.3">v1.3</button></span></td><td>第 12 章、4.5</td></tr>
+<tr><td>12</td><td><span class="vmark" data-v="v1.4">现网活动（消费活动、活动 v2、任务金蛋、旧邀请活动等）和返水、分润、充值返利等按等级计算的环节沿用原会员等级，本期不改，上线不需要按新等级重新配置，不做对比期；充值返利照旧按充值通道比例 × 原 VIP 特权等级比例计算，上线时不关闭；验收时核对活动参与资格和返利、返水金额与上线前一致（Q136、Q137、Q139、Q140、Q143、Q144）（用户 2026-12-01，Teams 研发确认 R21；用户 2026-12-04，原活动沿用原等级）<button class="vtag" data-v="v1.4">v1.4</button></span></td><td>第 12 章、4.5</td></tr>
 <tr><td>13</td><td><span class="vmark" data-v="v1.3">在新站 789Games、老站 789Bingo 后台分别完成以上配置、核对和开启（两站配置不互相同步，可分别开启）；通知默认内容里的站名按本站核对（用户 2026-11-17）<button class="vtag" data-v="v1.3">v1.3</button></span></td><td>Q115 两站都做、第 11、12 章</td></tr>
 </tbody></table>
 
@@ -689,18 +688,18 @@
 <tr><td>2</td><td>玩家升级时未及时收到升级提示的，进入平台页面照常弹出升级弹窗（具体实现由技术确定）</td><td>第 5 章弹窗时序</td></tr>
 <tr><td>3</td><td>允许的最长结算时长</td><td>N19</td></tr>
 <tr><td>4</td><td>全量重算任务的预计规模和最长耗时</td><td>N59</td></tr>
-<tr><td>5</td><td><span class="vmark" data-v="v1.3">App 强制更新：最低版本号由技术确定，更新提示文案由运营定稿（写入 PRD 第 12 章）<button class="vtag" data-v="v1.3">v1.3</button></span></td><td>N46、Q58 老版本 Level Center</td></tr>
+<tr><td>5</td><td><span class="vmark" data-v="v1.4">App 强制更新：最低版本号由技术确定，更新提示用默认文案（PRD 14.1），运营可在文案确认页修改（Q14）（用户 2026-12-04，检查 C13）<button class="vtag" data-v="v1.4">v1.4</button></span></td><td>N46、Q58 老版本 Level Center</td></tr>
 <tr><td>6</td><td><span class="vmark" data-v="v1.3">刻度超过 30 个时的省略显示方式（以设计稿为准）<button class="vtag" data-v="v1.3">v1.3</button></span></td><td>7.6</td></tr>
-<tr><td>7</td><td>撤单、改单的识别来源和时效（确认后补写进 PRD）</td><td>N4</td></tr>
-<tr><td>8</td><td><span class="vmark" data-v="v1.3">VIP 短信和待领取推送按 10:00–21:00 发送窗口开发和验收，待领取站内信即时生成（Q129，用户 2026-11-18）；结算异常由技术侧监控，告知运维值班人员或技术人员（Q130，用户 2026-11-18）；<button class="vtag" data-v="v1.3">v1.3</button></span><span class="vmark" data-v="v1.3">站内信和推送沿用平台现有站内信和 OneSignal 推送通道<button class="vtag" data-v="v1.3">v1.3</button></span></td><td>N37、N38</td></tr>
-<tr><td>9</td><td>短信、推送沿用现有能力：次数上限、发送记录、失败处理（短信发送失败不补发，超过每人每天次数上限的不发；推送记录在【公告管理 › 消息推送 › 推送记录】查，用户 2026-11-09）</td><td>N35、Q53 短信沿用现有功能</td></tr>
+<tr><td>7</td><td><span class="vmark" data-v="v1.4">撤单、改单以收到游戏厂商撤单 / 改单通知为准，收不到的不处理（P6）；各厂商通知的接入方式由技术确定（用户 2026-12-04，检查 C38）<button class="vtag" data-v="v1.4">v1.4</button></span></td><td>N5 ⓪、Q100</td></tr>
+<tr><td>8</td><td><span class="vmark" data-v="v1.3">VIP 短信和待领取推送按 10:00–21:00 发送窗口开发和验收，待领取站内信即时生成（Q129，用户 2026-11-18）；结算异常由技术侧监控，告知运维值班人员或技术人员（Q130，用户 2026-11-18）；<button class="vtag" data-v="v1.3">v1.3</button></span><span class="vmark" data-v="v1.4">站内信和推送沿用平台现有站内信和推送通道<button class="vtag" data-v="v1.4">v1.4</button></span></td><td>N37、N38</td></tr>
+<tr><td>9</td><td>短信、推送沿用现有能力：次数上限、发送记录、失败处理（短信发送失败不补发，超过每人每天次数上限的不发；<span class="vmark" data-v="v1.4">上述「每人每天次数上限」是平台现有短信通道的上限，照旧适用；营销群发另设的「营销短信每人每日上限」不适用于 VIP，因为 VIP 只发账变短信和生日提醒短信，不属于营销群发（用户 2026-12-04，开发问题 D15）<button class="vtag" data-v="v1.4">v1.4</button></span>；<span class="vmark" data-v="v1.4">站内信查【公告管理 › 消息列表】、短信查【公告管理 › 短信列表】，APP 推送记录入口以技术上线前复核结果为准（用户 2026-12-04，检查 C21）<button class="vtag" data-v="v1.4">v1.4</button></span>）</td><td>N35、Q53 短信沿用现有功能</td></tr>
 <tr><td>10</td><td>新增 3 个账变类型（具体实现由技术确定）</td><td>N28</td></tr>
 <tr><td>11</td><td>单人结算失败的原因固定 7 类加「其他」，可按原因筛选</td><td>7.5.1、Q35 结算未完成的处理</td></tr>
-<tr><td>12</td><td>上线前历史累计回算并抽查核对、导出上线结算预览和旧奖励待作废清单</td><td>第 11 章、N48</td></tr>
+<tr><td>12</td><td><span class="vmark" data-v="v1.4">上线结算按平台现有累计投注统计（只有 2025 年以后、首次充值后的投注，不回算注册起的全部历史，用户 2026-12-01，研发确认 P3）<button class="vtag" data-v="v1.4">v1.4</button></span>，抽查核对、导出上线结算预览和旧奖励待作废清单</td><td>第 11 章、N48</td></tr>
 <tr><td>13</td><td>本期无 VIP会员数据、等级变动查询页；会员详情 4 个 VIP 只读项之外的数据，客服核查依赖技术查询</td><td>7.5.4、Q23 后台功能补回范围</td></tr>
 <tr><td>14</td><td><span class="vmark" data-v="v1.3">「VIP会员系统」第一次开启前导出并回填成本估算，交负责人确认成本上限（用户 2026-11-10）<button class="vtag" data-v="v1.3">v1.3</button></span></td><td>第 11 章</td></tr>
-<tr><td>15</td><td><span class="vmark" data-v="v1.3">撤单、改单、充值撤销扣回的场景清单（Q100）；返水去掉后按什么配置执行（Q101，与风控一起确认）<button class="vtag" data-v="v1.3">v1.3</button></span></td><td>N5、N47</td></tr>
-<tr><td>16</td><td><span class="vmark" data-v="v1.3">技术评审时核对新站 789Games 现状与老站的差异（Q114），有实质不一致的补进 PRD；两站的配置、数据、结算、统计、日志按站点独立实现，两站各自上线、各自验收（用户 2026-11-17）<button class="vtag" data-v="v1.3">v1.3</button></span></td><td>Q114、Q115</td></tr>
+<tr><td>15</td><td><span class="vmark" data-v="v1.4">运营扣回充值（含三方拒付时人工调整余额）时，须在【用户管理 › 会员 › 额度修改】标明「扣回充值」并选择或填写原充值订单号、填写扣回金额，系统同步扣回累计充值并按该订单判断是否回退等级；部分扣回按扣回金额扣累计；具体实现由技术确定（用户 2026-12-04，检查 C04）（Q100 ③，规则 N5 ⑥；用户 2026-12-01，Teams 研发确认 R19）<button class="vtag" data-v="v1.4">v1.4</button></span><span class="vmark" data-v="v1.4">；上线前核对：「稽核不通过限制提款」开关的现网设置（Q141）、转线影子号的识别标志和数量（Q148）、按 VIP 限制进入游戏的标记（Q145）、4.5 未列出仍读取旧等级的地方（Q138）（用户 2026-11-26，技术兼容清单 7483）<button class="vtag" data-v="v1.4">v1.4</button></span><span class="vmark" data-v="v1.4">；批量短信不影响发奖速度（Q135）（用户 2026-11-28，确认页 26 FF11；三方中奖通知改传原等级，不再核对传 0，Q138，用户 2026-12-04）<button class="vtag" data-v="v1.4">v1.4</button></span></td><td>N5、N47</td></tr>
+<tr><td>16</td><td><span class="vmark" data-v="v1.4">不再单独核对新站 789Games 与老站的现状差异，两站一并按本需求规则实现（Q114，用户 2026-12-01）；两站的配置、数据、结算、统计、日志按站点独立实现，两站各自上线、各自验收（用户 2026-11-17）<button class="vtag" data-v="v1.4">v1.4</button></span></td><td>Q114、Q115</td></tr>
 </tbody></table>
 
 </article></div>

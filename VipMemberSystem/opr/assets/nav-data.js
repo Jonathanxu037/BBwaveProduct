@@ -4,7 +4,7 @@
    需求不涉及前台或后台时，删掉对应的三级目录和原型文件；不涉及后台时删掉「后台操作手册」。 */
 window.NAV_DATA = {
   role: "opr",   /* 发布站点的角色：运营 */
-  title: "VIP会员体系（v1.3）", href: "index.html",
+  title: "VIP会员体系（v1.4）", href: "index.html",
   api: "https://oc-feedback.jonathanxu037.workers.dev", oprKey: "opr-7e295e9a66a7f703410b6d0465a447d00dc311f40eb66150",   /* 云端存储接口和运营写入口令；用 .claude/tools/set_cloud_api.ps1 修改 */
   siteTag: "789Bingo&789Games",   /* 目录栏和产品密码页最上方的站点标识：本需求覆盖两个站（用户 2026-11-18 确认）；只针对老站写 "789Bingo"，只针对新站写 "789Games"（需求包框架规范第 3.2 节） */
   showChanges: false,   /* 运营需求确认页是否显示原型修改标注（版本痕迹）：默认 false 不显示，需要时改成 true（需求包框架规范第 6.1 节） */
@@ -29,7 +29,12 @@ window.NAV_DATA = {
               { title: "文案确认", href: "docs/v1.3/VIP会员体系-文案确认.html", type: "doc", roles: ["opr"] },
               { title: "后台操作手册", href: "docs/v1.3/VIP会员体系-后台操作手册.html", type: "doc", roles: ["opr"], children: [
               { title: "01 VIP会员系统与规则配置", href: "docs/v1.3/VIP会员体系-后台操作手册.html#m1" },   /* Y11（用户 2026-11-09）：与手册第 01 节对应 */
-              { title: "01A 通知配置", href: "docs/v1.3/VIP会员体系-后台操作手册.html#m2s" }   /* 2026-10-30 用户要求短信提醒独立成节；Q125、Q129（用户 2026-11-18）：本需求不涉及免打扰、金额区间，「01C 消息通知配置」#m2n 目录项已删除 */
+              { title: "01A 通知配置", href: "docs/v1.3/VIP会员体系-后台操作手册.html#m2s" },   /* 2026-10-30 用户要求短信提醒独立成节；Q125、Q129（用户 2026-11-18）：本需求不涉及免打扰、金额区间，「01C 消息通知配置」#m2n 目录项已删除 */
+              { title: "01B 等级表与新增、删除等级", href: "docs/v1.3/VIP会员体系-后台操作手册.html#m2" },   /* 检查 C54（用户 2026-12-04）：按手册顺序补齐 01B、02–05 */
+              { title: "02 活动奖励统计", href: "docs/v1.3/VIP会员体系-后台操作手册.html#m3" },
+              { title: "03 VIP月度结算记录", href: "docs/v1.3/VIP会员体系-后台操作手册.html#m4" },
+              { title: "04 权限、日志与后台通用", href: "docs/v1.3/VIP会员体系-后台操作手册.html#m5" },
+              { title: "05 操作时间建议", href: "docs/v1.3/VIP会员体系-后台操作手册.html#m6" }
             ] },
               { title: "客服QA", href: "docs/v1.3/VIP会员体系-客服QA.html", type: "doc", roles: ["opr"] },
               { title: "需求问题", href: "docs/v1.3/VIP会员体系-需求问题.html", type: "doc", roles: ["opr"] }
