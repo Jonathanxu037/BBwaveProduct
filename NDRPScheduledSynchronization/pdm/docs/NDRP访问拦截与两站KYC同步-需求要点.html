@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NDRP访问拦截与两站KYC同步-需求要点</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="with-nav">
+<div class="desk"><article class="paper">
+
+<h1 class="doc-title">NDRP访问拦截与两站KYC同步 · 需求要点 · v1.0</h1>
+<div class="doc-meta"><span>版本：v1.0</span><span>站点：789Bingo、789Games</span><span>端：H5、PC、PWA、iOS、Android、小程序、管理后台</span><span>依据：<a href="NDRP访问拦截与两站KYC同步-需求开发PRD文档.html">需求开发 PRD 文档</a></span></div>
+<hr class="doc-rule">
+
+<h2 id="k1">一句话需求</h2>
+<div class="oneline">两站后台新增菜单【用户管理 › NDRP名单审核】（「KYC审核」下方）：名单库每日 04:00 同步、可手动同步或上传 PAGCOR 名单文件，只增不减，按同一人判定新增、补充或进入「新增待处理」由人工确认；每天 06:00 扫描全部会员（名单有变化时即时扫描），维护与 KYC 结果分开的 NDRP 状态（命中、疑似、过期、正常），非正常会员进入名单列表，可查询、导出、对比、修改；KYC 结果按 KYC 本身记录，KYC 通过时按证件更新会员资料并立即比对名单；「开启 NDRP」（下称总开关）开启时，命中、疑似的会员打开、登录或 KYC 通过后比中时弹「访问受限」弹窗并退出，关闭时正常使用；比对和标记不受总开关影响。注册不改，系统不冻结账号。</div>
+
+<h2 id="k2">业务流程</h2>
+<h3 id="k2-1">① 名单更新</h3>
+<div class="flow">
+  <div class="fs key"><div class="no">1</div><div><b>三种方式</b>：每日 04:00 同步 / 手动同步线上名单 / 上传 PAGCOR 文件（校验不过整份不导入）</div></div>
+  <div class="fa">↓</div>
+  <div class="fs"><div class="no">2</div><div><b>逐人做同一人判定</b>（见 ②）</div></div>
+  <div class="fa">↓</div>
+</div>
+<div class="brs">
+  <div class="bc"><h5>不同人</h5><p class="s"><b>新增记录</b><small>名单人数 +1</small></p></div>
+  <div class="bc"><h5>同一人</h5><p class="s"><b>补充或覆盖</b><small>线上：只补空项，禁入日期覆盖；文件：有值的项覆盖；文件更新过的记录线上不再改</small></p></div>
+  <div class="bc br"><h5>疑似同一人</h5><p class="s"><b>进入新增待处理</b><small>人工选「合并到已有记录」或「作为新人员加入」，确认前不参与比对</small></p></div>
+</div>
+<div class="flow">
+  <div class="fa">↓</div>
+  <div class="fs"><div class="no">3</div><div><b>只增不减</b>：本次没有的人员保留，只能后台手动删除；手动同步、文件同步有变化时立即扫描会员</div></div>
+</div>
+
+<h3 id="k2-2">② 同一人判定</h3>
+<div class="flow">
+  <div class="fs key"><div class="no">1</div><div><b>姓、名一致？</b>否 → 不同人</div></div>
+  <div class="fa">↓ 是</div>
+  <div class="fs key"><div class="no">2</div><div><b>中间名</b>：一边为空 → 疑似同一人；两边有值且不同 → 不同人；一致或都为空 → 下一步</div></div>
+  <div class="fa">↓</div>
+  <div class="fs key"><div class="no">3</div><div><b>生日、电话、邮箱</b>：至少两项一致 → 同一人；否则 → 疑似同一人（一边为空的项不算一致）</div></div>
+</div>
+
+<h3 id="k2-3">③ 会员扫描与状态判定</h3>
+<div class="flow">
+  <div class="fs key"><div class="no">1</div><div><b>扫描时机</b>：每天 06:00 全量；名单有变化、待处理确认、人工改名单时即时；KYC 通过、后台建号、另一站同步时只比这个会员</div></div>
+  <div class="fa">↓</div>
+  <div class="fs"><div class="no">2</div><div><b>判定</b>：姓、名不一致 → 正常；中间名一边为空 → 疑似，两边有值且不同 → 正常；中间名一致（含都为空）时生日、电话、邮箱至少两项一致 → 命中，否则疑似；会员没有姓名，且电话或邮箱一致 → 疑似；名单记录只有全名，且全名整体一致 → 疑似（不判命中）</div></div>
+  <div class="fa">↓</div>
+</div>
+<div class="brs">
+  <div class="bc"><h5>命中 / 疑似</h5><p class="s"><b>进入名单列表</b><small>加标记、两站同步；疑似告警；总开关开启时拦截</small></p></div>
+  <div class="bc"><h5>过期</h5><p class="s"><b>留在名单列表</b><small>比中记录的禁入结束日期都已过；不拦截</small></p></div>
+  <div class="bc br"><h5>正常</h5><p class="s"><b>移出名单列表</b><small>人工改为正常或取消疑似的，没有新的一致项不再自动改回；名单更新后出现新的一致项时重新判定</small></p></div>
+</div>
+
+<h3 id="k2-4">④ KYC 时会员数据覆盖与比对</h3>
+<div class="flow">
+  <div class="fs"><div class="no">1</div><div><b>KYC前姓名填写页</b>：填名、中间名（没有可不填）、姓，点「下一步」只保存，不比对</div></div>
+  <div class="fa">↓</div>
+  <div class="fs key"><div class="no">2</div><div><b>KYC 审核结果按 KYC 本身记录</b>：未通过 → 按现有记拒绝，不更新、不比对；待审核 → 审核点「通过」时再走下一步</div></div>
+  <div class="fa">↓ 通过</div>
+  <div class="fs key"><div class="no">3</div><div><b>按证件更新真实信息</b>：填写的姓名与证件姓名（含中间名）不一致的直接替换为证件姓名，KYC 没获取的项保留</div></div>
+  <div class="fa">↓</div>
+  <div class="fs"><div class="no">4</div><div><b>立即比对名单</b>（不等 06:00），只决定 NDRP 状态，不改变 KYC 结果</div></div>
+  <div class="fa">↓</div>
+</div>
+<div class="brs">
+  <div class="bc"><h5>比中 · 总开关开启</h5><p class="s"><b>改为命中或疑似</b><small>跳转首页，弹「访问受限」并退出</small></p></div>
+  <div class="bc"><h5>比中 · 总开关关闭</h5><p class="s"><b>改为命中或疑似</b><small>跳转首页，不弹窗</small></p></div>
+  <div class="bc br"><h5>未比中</h5><p class="s"><b>状态不变</b><small>跳转首页</small></p></div>
+</div>
+
+<h2 id="k3">开发功能点</h2>
+<div class="fpcard" id="F01-01">
+  <h3><span class="code">F01-01</span>名单更新与校验<a href="NDRP访问拦截与两站KYC同步-需求开发PRD文档.html#F01-01">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul><li>菜单【用户管理 › NDRP名单审核】，在「KYC审核」下方；权限沿用现有名单维护页。</li><li>每日 04:00 同步；「手动同步线上NDRP名单」；「下载模板」「上传名单」（PAGCOR 17 列，后台显示中文列名）。三种方式都只增不减。</li><li>顶部显示：更新系统名单库时间、更新渠道、名单人数、NDRP名单库新增待处理条数。</li><li>上传出错（列名或顺序不符、日期格式错、空文件、缺姓或名、电话或邮箱格式错）→ 带行号提示，整份不导入。</li><li>同一时间只运行一个名单更新任务，其他名单操作提示「名单正在更新，请稍后再试」。</li><li>每条名单记录记名单更新时间和更新渠道（每日同步、手动同步、文件同步、人工新增、人工修改）。</li></ul>
+    <b>公式</b>
+    <div class="formula">可导入 ＝ 列名和顺序同模板 且 有值的日期都为 MM/DD/YYYY 有效日期 且 人数 ＞ 0 且 每行姓、名齐全 且 电话、邮箱格式正确<br>更新系统名单库时间 ＝ 最近一次每日 / 手动 / 文件同步成功的时间</div>
+    <b>涉及端</b>
+    <div class="ends"><span>后台前端</span><span>后端</span></div>
+  </div>
+</div>
+<div class="fpcard" id="F01-02">
+  <h3><span class="code">F01-02</span>同一人判定与新增补充<a href="NDRP访问拦截与两站KYC同步-需求开发PRD文档.html#F01-02">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul><li>本次数据逐人和名单库比对，判为同一人、疑似同一人或不同人（流程 ②）。</li><li>不同人新增；同一人按来源补充或覆盖；疑似同一人进入新增待处理。</li><li>生日、电话、邮箱一边为空的项不算一致：本次数据只是已有记录的一部分、一致项不足两项的，进入新增待处理由人工确认（需求方 2026-12-08）。</li><li>本次数据与一条已有记录各项完全相同、或人工确认过的同一份数据再同步回来：视为已在名单，不新增、不改动、不进待处理。</li><li>只有全名的线上记录整体一致：按疑似同一人处理。</li><li>线上同步：只补空项，禁入日期覆盖，新电话补进空位；文件同步：有值的项覆盖，有电话时电话1–电话5 整体替换；本次为空的项不清空。</li><li>文件更新过的记录，之后每日、手动同步不再修改，只有再次文件同步判为同一人时按新文件改。</li></ul>
+    <b>公式</b>
+    <div class="formula">同一人 ＝ 姓、名一致 且 中间名一致（含都为空）且 生日、电话、邮箱至少两项一致<br>疑似同一人 ＝ 姓、名一致 且（中间名一边为空 或 生日、电话、邮箱一致不足两项）<br>不同人 ＝ 姓或名不一致 或 中间名两边有值且不同</div>
+    <b>涉及端</b>
+    <div class="ends"><span>后端</span></div>
+  </div>
+</div>
+<div class="fpcard" id="F01-03">
+  <h3><span class="code">F01-03</span>NDRP名单库新增待处理<a href="NDRP访问拦截与两站KYC同步-需求开发PRD文档.html#F01-03">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul><li>顶部条数可点，打开「NDRP名单库新增待处理」弹窗；每条上下两行对照本次数据和已有记录，不一致项标浅红底，显示来源、入库时间、疑似原因。</li><li>按入库时间升序，最早的在最上面；条数多时按后台常规分页（每页 10 / 20 / 50 / 100 条，默认 20 条）。</li><li>「合并到已有记录」：有值的项覆盖，空项保留；「作为新人员加入」：新增一条。确认后移出待处理并立即扫描。</li><li>确认前不参与会员比对；不过期；同一份数据不重复进入；没有时显示 0 和「暂无待处理数据」。</li><li>每小时整点检查，有入库超过 4 小时未处理的（正好 4 小时整的不算），告警运营和合规负责人，同一条只告警一次（条数、最早入库时间，不带明文）；之后每天 10:00 仍有超时未处理的，发一次汇总提醒，直到处理完；页面不加控件（N76）。</li><li>批量：每条前有勾选框，表头可勾选当前页全部；点「批量作为新人员加入」，二次确认「确认将选中的 {选中条数} 条作为新人员加入名单？加入后不能撤销。」，每条各新增一条记录，全部处理完后扫描一次会员；已被他人处理的跳过，按实际加入条数提示；没有勾选时按钮不可点；「合并到已有记录」不支持批量，仍逐条处理（N65 ⑦）。</li><li>入库时间相同的按同步数据里的原始顺序；已有记录是文件更新过的、本次数据来自线上同步时，「合并到已有记录」只补空项；来自文件同步的数据合并后，这条记录算文件更新过（N64、N65 ③）。</li></ul>
+    <b>公式</b>
+    <div class="formula">进入待处理 ＝ 同一人判定结果为疑似同一人 且 不属于已在名单</div>
+    <b>涉及端</b>
+    <div class="ends"><span>后台前端</span><span>后端</span></div>
+  </div>
+</div>
+<div class="fpcard" id="F01-04">
+  <h3><span class="code">F01-04</span>名单列表、查询与维护<a href="NDRP访问拦截与两站KYC同步-需求开发PRD文档.html#F01-04">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul><li>列表一行 ＝ 一个会员 × 一条比中的名单记录（会员比中几条显示几行），只列命中、疑似、过期；默认按名单更新时间倒序；列：照片、状态、会员账号（完整）、姓、中间名、名、生日、电话、邮箱（脱敏）、有效截止日期、名单更新时间（小字更新渠道）、操作。</li><li>查询：状态、会员账号（模糊）、会员姓名（模糊，含中间名）、有效截止日期区间；重置。</li><li>导出当前查询条件下的全部数据，去掉照片和操作列；无数据提示「暂无可导出的数据」。</li><li>操作：查看会员、对比（上下两行对照名单和会员，不一致标浅红底）、修改（名单信息和会员 NDRP 状态，改状态说明必填，不能选过期，过期会员下拉只给「正常」，可通过把禁入结束日期改为已过的日期让会员变为过期，改为已过日期时说明必填；只改状态的不校验名单信息、不改更新渠道；只有全名的记录全名只读显示、不校验姓名）、删除（删除原因必填，最多 200 字）；「+ 新增」名单人员（判为同一人的提示「名单里已有该人员，未新增」）。</li><li>人工改为命中或疑似后锁定：之后扫描、KYC、两站同步不再自动改变这个状态；名单记录被删除或修改、比中的记录都已过期、名单更新使会员出现新的一致项时照常重新判定（N73 ⑥）。</li><li>没有本站名单记录的命中、疑似会员（另一站同步来的无姓名账号、只靠 PAGCOR 实时核对比中的）单独占一行：有效截止日期、名单更新时间显示「-」，下方小字「另一站同步」或「PAGCOR 实时核对」；只有「查看会员」「修改」，修改只能改 NDRP 状态；不按本站名单转过期（N69 ⑤、N73 ⑦）。</li><li>改状态只改本站会员，变化来源「名单审核修改」；改为正常后同一条记录不再自动改回；名单更新后出现新的一致项时可自动改为疑似或命中。</li><li>曾出现在线上同步、之后连续 3 次成功的每日同步都没有出现的名单记录，对应行显示「线上名单已不含」（带「?」），只提示不删除；线上同步再出现时消失；前提是每日同步返回完整名单（N75）。</li></ul>
+    <b>公式</b>
+    <div class="formula">进入列表 ＝ 本站 NDRP 状态 ∈ {命中, 疑似, 过期}<br>电话显示 ＝ 前 3 位 ＋ **** ＋ 后 4 位；邮箱显示 ＝ @ 前首位 ＋ *** ＋ @ 前末位 ＋ @ 及之后</div>
+    <b>涉及端</b>
+    <div class="ends"><span>后台前端</span><span>后端</span></div>
+  </div>
+</div>
+<div class="fpcard" id="F02-01">
+  <h3><span class="code">F02-01</span>标记与身份标识<a href="NDRP访问拦截与两站KYC同步-需求开发PRD文档.html#F02-01">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul><li>NDRP 状态和 KYC 结果分开存：状态（命中 / 疑似 / 过期 / 正常）＋ 最近变化时间 ＋ 变化来源（含「到期检查」「名单审核修改」）。</li><li>命中、疑似、过期：会员列表、会员详情显示「NDRP名单内」；正常不显示（需求方 2026-12-08）。</li><li>会员列表导出不含标识，不加筛选。</li></ul>
+    <b>公式</b>
+    <div class="formula">显示「NDRP名单内」＝ NDRP 状态 ∈ {命中, 疑似, 过期}（不看总开关）</div>
+    <b>涉及端</b>
+    <div class="ends"><span>后台前端</span><span>后端</span></div>
+  </div>
+</div>
+<div class="fpcard" id="F02-02">
+  <h3><span class="code">F02-02</span>会员扫描与状态判定<a href="NDRP访问拦截与两站KYC同步-需求开发PRD文档.html#F02-02">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul><li>每天 06:00 扫描本站全部会员（含冻结、停用、注销）；04:00 同步未结束的等结束后扫，同步失败照常扫。</li><li>手动同步、文件同步有变化，人工新增 / 修改 / 删除名单，待处理确认后立即扫描。</li><li>先比疑似、命中、过期的会员，再扫其余；失败重试、告警。</li><li>上线前同步一次并全量扫描。存量名单记录（只有全名）上线后第一次成功的名单更新中，与本次数据全名整体一致且生日一致的，直接合并为一条，不进待处理，只做一次（N51）。</li><li>每日同步及其重试全部失败：2 小时内告警运营和合规负责人；名单管理岗位上传 PAGCOR 名单文件补位后立即扫描，20 小时内扫完；待处理每小时检查、入库超过 4 小时告警（N10、N76）。</li></ul>
+    <b>公式</b>
+    <div class="formula">会员数据 ＝ KYC 证件姓名（没有则 KYC 前填写的姓名）＋ KYC 生日 ＋ 注册手机号 ＋ 绑定邮箱<br>命中 ＝ 姓、名一致 且 中间名一致 且 生日、电话、邮箱至少两项一致<br>疑似 ＝ 中间名一边为空；或 中间名一致但一致项不足两项；或 名单记录只有全名 且 全名整体一致；或 会员没有姓名、电话或邮箱一致<br>正常 ＝ 其余，包括中间名两边都有值但不同<br>比中多条名单记录时只按未过期的记录取状态<br>三项计法 ＝ 生日、电话、邮箱各算 1 项；任一边为空（含两边都为空）不算一致；电话任一相同算 1 项<br>有姓名但没比中、电话或邮箱一致 → 不标记，只告警<br>电话一致 ＝ 名单电话1–电话5 任一 ＝ 注册手机号；一边为空的项不算一致<br>过期 ＝ 比中的记录禁入结束日期都已过（GMT+8，次日 00:00 起；为空不过期）<br>时效：PAGCOR 加入名单 → 完成标记 ≤ 48 小时；名单更新成功 → 扫描完成 ≤ 23 小时</div>
+    <b>涉及端</b>
+    <div class="ends"><span>后端</span></div>
+  </div>
+</div>
+<div class="fpcard" id="F02-03">
+  <h3><span class="code">F02-03</span>两站同步标记<a href="NDRP访问拦截与两站KYC同步-需求开发PRD文档.html#F02-03">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul><li>一站新加标记 → 按注册手机号找另一站账号；只同步标记，不同步 KYC、名单库、开关；同步引起的变化不回传。</li><li>原站自动取消 → 另一站只处理同步来的标记，先用自己的名单比一次，仍比中不取消、只告警。</li><li>人工取消疑似、名单审核页改状态都只改本站。</li></ul>
+    <b>公式</b>
+    <div class="formula">另一站加标记 ＝ 另一站账号无姓名 或 另一站比对结果为命中或疑似<br>另一站有姓名但未比中 → 只告警</div>
+    <b>涉及端</b>
+    <div class="ends"><span>后端</span></div>
+  </div>
+</div>
+<div class="fpcard" id="F02-04">
+  <h3><span class="code">F02-04</span>疑似核实与取消<a href="NDRP访问拦截与两站KYC同步-需求开发PRD文档.html#F02-04">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul><li>疑似和命中一样加标记、停发营销；总开关开启时一样拦截；疑似类告警每天 10:00 汇总一条发运营和合规负责人：站点、上次汇总以来新加疑似标记的条数、有姓名没比中但电话或邮箱一致的条数和其中最早的发生时间，不带明文；没有的不发；同一会员和同一条名单记录只在第一次出现时计入（X04，N56 ①）。</li><li>会员详情疑似时显示「取消疑似标记」，只对有 NDRP名单审核页修改权限的账号显示；核实说明必填，核实依据下限：至少把会员 KYC 证件上的全名和生日与名单记录比对，名单记录有生日且与证件生日不同的，可以取消；会员没做过 KYC，或名单记录没有生日、无法区分的，不取消，转合规负责人决定（N57 ②）。</li><li>本期没有恢复入口，取消有误的由合规负责人按记录提请技术恢复（N57 ⑦）。</li><li>取消后本站改为正常，来源「人工核实取消」，移出名单列表；不同步另一站；没有新的一致项不再变回疑似，名单更新后出现新的一致项时重新判为疑似或命中。</li></ul>
+    <b>公式</b>
+    <div class="formula">可人工取消 ＝ NDRP 状态 ＝ 疑似 且 操作人有 NDRP名单审核页修改权限 且 已填核实说明<br>取消后重新加标记 ＝ 名单更新后出现取消时没有的一致项（按 N53 判疑似或命中）</div>
+    <b>涉及端</b>
+    <div class="ends"><span>后台前端</span><span>后端</span></div>
+  </div>
+</div>
+<div class="fpcard" id="F03-01">
+  <h3><span class="code">F03-01</span>打开与登录拦截<a href="NDRP访问拦截与两站KYC同步-需求开发PRD文档.html#F03-01">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul><li>APP 冷启动、H5 加载、登录成功后读当前账号状态。</li><li>总开关开启且状态为命中或疑似 → 立即退出本站登录态，强制更新之后直接弹窗，21+ 等其他弹窗本次不弹。</li><li>总开关开启时被新标记的账号，以及总开关从关改为开时已登录的有标记账号：登录态立即失效，下次登录时弹窗。</li><li>读状态失败放行并记录告警。</li></ul>
+    <b>公式</b>
+    <div class="formula">拦截 ＝ 总开关开启 且 NDRP 状态 ＝ 命中或疑似</div>
+    <b>涉及端</b>
+    <div class="ends"><span>C 端</span><span>后端</span></div>
+  </div>
+</div>
+<div class="fpcard" id="F03-02">
+  <h3><span class="code">F03-02</span>后台建号比对<a href="NDRP访问拦截与两站KYC同步-需求开发PRD文档.html#F03-02">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul><li>「新增会员」「批量导入用户」用填写的真实姓名比对名单；命中或疑似时总开关开启不建号（批量导入只跳过这些行），关闭照常建号并加标记。</li><li>读名单库失败：照常建号，告警，由 06:00 扫描补比。</li><li>前台注册和所有新建账号入口不改。</li></ul>
+    <b>公式</b>
+    <div class="formula">不建号 ＝ 总开关开启 且 比对结果为命中或疑似<br>建号时加标记 ＝ 总开关关闭 且 比对结果为命中或疑似</div>
+    <b>涉及端</b>
+    <div class="ends"><span>后台前端</span><span>后端</span></div>
+  </div>
+</div>
+<div class="fpcard" id="F03-03">
+  <h3><span class="code">F03-03</span>访问受限弹窗<a href="NDRP访问拦截与两站KYC同步-需求开发PRD文档.html#F03-03">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul><li>按设计稿做，误列联系句加 BB Wave Inc.；老站标志和联系方式、求助机构信息、PAGCOR 邮箱和标识都以弹窗设计稿为准。</li><li>OK、× 都退出登录并直接关闭：Android 关闭 APP；H5、PC、PWA 关闭页面；iOS，以及浏览器不允许网页关闭页面时，停留在弹窗。点蒙层不关。</li><li>只有客服电话、客服邮箱、Customer Service、Live Chat、求助机构网址可点，点后不关弹窗。</li><li>强制更新之后直接弹本弹窗；21+、协议、责任博彩等其他弹窗本次都不弹。</li></ul>
+    <b>公式</b>
+    <div class="formula">无</div>
+    <b>涉及端</b>
+    <div class="ends"><span>C 端</span></div>
+  </div>
+</div>
+<div class="fpcard" id="F04-01">
+  <h3><span class="code">F04-01</span>KYC 命中处理<a href="NDRP访问拦截与两站KYC同步-需求开发PRD文档.html#F04-01">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul><li>KYC 结果按 KYC 本身审核结果记录，通过就是通过、拒绝就是拒绝；名单比对只决定 NDRP 状态（需求方 2026-12-08）。</li><li>KYC 通过（含注册或登录时按库内已有资料自动获得的 KYC 通过）时：按证件更新会员真实信息（姓名含中间名改为证件姓名，没获取的项保留），立即比对名单，不等 06:00。</li><li>KYC 未通过：按现有记拒绝，不更新、不比对。待人工审核：审核点「通过」、后台补录点 Pass KYC 时再更新和比对，后台不另提示（需求方 2026-12-08 已确认）。</li><li>前台 KYC 流程走完后一律跳转首页；比中且总开关开启 → 首页弹窗并退出；总开关关闭 → 只加标记。</li><li>读名单库失败：KYC 照常通过，记录告警，由 06:00 扫描补比（需求方 2026-12-08 已确认）。</li></ul>
+    <b>公式</b>
+    <div class="formula">KYC 结果 ＝ KYC 本身审核结果（不看名单、不看开关）<br>KYC 通过 → 更新资料 → 比对 → NDRP 状态</div>
+    <b>涉及端</b>
+    <div class="ends"><span>C 端</span><span>后台前端</span><span>后端</span></div>
+  </div>
+</div>
+<div class="fpcard" id="F04-02">
+  <h3><span class="code">F04-02</span>新站复用老站 KYC<a href="NDRP访问拦截与两站KYC同步-需求开发PRD文档.html#F04-02">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul><li>复用走完视为 KYC 通过：按老站 KYC 信息更新新站会员资料，再比对；复用照常生效，比中改 NDRP 状态，总开关开启时跳转首页后弹窗。</li><li>老站账号注销、冻结、停用的不复用。</li></ul>
+    <b>公式</b>
+    <div class="formula">可复用 ＝ 老站完全认证 且 老站账号未注销、冻结、停用</div>
+    <b>涉及端</b>
+    <div class="ends"><span>C 端</span><span>后端</span></div>
+  </div>
+</div>
+<div class="fpcard" id="F04-03">
+  <h3><span class="code">F04-03</span>KYC 前姓名填写<a href="NDRP访问拦截与两站KYC同步-需求开发PRD文档.html#F04-03">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul><li>任一 KYC 入口进入 KYC 前先显示「KYC前姓名填写页」：名、姓必填；中间名选填，下方提示「没有中间名可不填」；格式规则沿用现有。</li><li>「下一步」只校验、保存姓名，不比对名单，进入现有 KYC。</li><li>再次进入显示会员当前的姓名，可修改。</li><li>KYC 通过后，这里的姓名与证件姓名（含中间名）不一致的直接替换为证件姓名（F04-01）。</li></ul>
+    <b>公式</b>
+    <div class="formula">进入现有 KYC ＝ 名、姓都已填写 且 已填的各项格式正确（中间名可空）</div>
+    <b>涉及端</b>
+    <div class="ends"><span>C 端</span><span>后端</span></div>
+  </div>
+</div>
+<div class="fpcard" id="F05-01">
+  <h3><span class="code">F05-01</span>总开关拦截控制<a href="NDRP访问拦截与两站KYC同步-需求开发PRD文档.html#F05-01">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul><li>不新增配置项；KYC配置现有「开启 NDRP」（总开关）名称、位置不变，旁边加帮助提示；作用改为只控制拦截。</li><li>开：命中、疑似会员打开、登录、KYC 通过后比中时弹窗并退出，后台建号命中或疑似时不建号；从关改为开时已登录的有标记会员立即退出。</li><li>关：有标记会员和其他会员一样正常使用。</li><li>比对、扫描、标记、两站同步、后台建号比对、身份标识、营销停发不受它影响；上线前核对两站为开启；切换写操作日志。</li></ul>
+    <b>公式</b>
+    <div class="formula">拦截 ＝ 总开关开启 且 NDRP 状态 ＝ 命中或疑似<br>比对、加标记 ＝ 不看总开关</div>
+    <b>涉及端</b>
+    <div class="ends"><span>C 端</span><span>后台前端</span><span>后端</span></div>
+  </div>
+</div>
+<div class="fpcard" id="F06-01">
+  <h3><span class="code">F06-01</span>记录与告警<a href="NDRP访问拦截与两站KYC同步-需求开发PRD文档.html#F06-01">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul><li>拦截、放行、名单更新、待处理确认、名单人工新增 / 修改 / 删除、导出、扫描、状态变化、人工取消、同步、KYC 资料更新和比对、后台建号、开关切换全部记录，不可改删，保存 5 年。</li><li>告警接收人含合规负责人，疑似同时发运营；告警不写姓名、电话、邮箱明文。</li><li>NDRP名单审核页（列表、对比、待处理、上传、导出）只对名单管理岗位可见；照片有本页查询权限即可看，不能下载、导出；「取消疑似标记」只对有本页修改权限的账号显示。</li></ul>
+    <b>公式</b>
+    <div class="formula">无</div>
+    <b>涉及端</b>
+    <div class="ends"><span>后端</span></div>
+  </div>
+</div>
+<div class="fpcard" id="F06-02">
+  <h3><span class="code">F06-02</span>营销停发<a href="NDRP访问拦截与两站KYC同步-需求开发PRD文档.html#F06-02">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul><li>命中、疑似会员不发营销和提醒类消息，不看总开关；取消标记或转为过期后恢复；OTP、账变、KYC 结果照发。</li></ul>
+    <b>公式</b>
+    <div class="formula">不发 ＝ 发送时 NDRP 状态 ＝ 命中或疑似 且 消息属于营销或提醒类</div>
+    <b>涉及端</b>
+    <div class="ends"><span>后端</span></div>
+  </div>
+</div>
+
+</article></div>
+</div>
+<script>window.NAV_ROOT = "../";</script>
+<script src="../assets/nav-data.js"></script>
+<script src="../assets/nav.js"></script>
+</body>
+</html>

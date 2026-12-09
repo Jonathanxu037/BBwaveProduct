@@ -20,7 +20,7 @@
   var BRAND = { pdm: "需求与原型中心", opr: "运营需求中心", dev: "开发需求中心", repo: "需求报告中心" };
   /* REAL：访问者的真实角色。发布后的角色站点（pdm/、opr/、dev/）在 nav-data.js 里写死 role，以它为准 */
   /* 没有分身份的链接（不带 ?role=、也不是角色站点，即本地源文件夹预览）：
-     先用本标签页记住的角色（sessionStorage，每个标签页单独保存，不会被其他标签页或其他对话改掉），
+     先用本标签页记住的角色（sessionStorage，每个标签页单独保存，不会被其他标签页或其他窗口改掉），
      再用这台电脑上次使用的角色（localStorage，只给新开的标签页用），都没有时按产品角色（要输密码） */
   var FIXED_ROLE = !!(DATA && ROLE_NAMES[DATA.role]);
   var REAL = (function () {
@@ -213,6 +213,8 @@
   if (embedded) { document.documentElement.classList.add("embedded"); document.addEventListener("DOMContentLoaded", function () { document.body.classList.add("embedded"); }); return; }
 
   function mount() {
+    /* 页面正文里标了 data-site-tag 的站点名（后台操作手册、开发自查清单的页头）：和目录栏一样取 siteTag，没写时保留页面原文 789BINGO */
+    if (window.NAV_DATA && NAV_DATA.siteTag) [].forEach.call(document.querySelectorAll("[data-site-tag]"), function (el) { el.textContent = NAV_DATA.siteTag; });
     /* 目录栏 */
     var aside = document.createElement("aside");
     aside.className = "sidenav"; aside.setAttribute("aria-label", "目录");
@@ -595,7 +597,7 @@ function isPubAdmin() {
   }  /* 普通控件的绿点：控件隐藏、滚出可见区域、被页面弹窗盖住时隐藏；否则紧贴在控件右侧。只改绿点自己的 left / top。返回是否显示。 */
   function place(t) {
     var el = t._for;
-    t.style.visibility = "hidden";
+    t.style.visibility = "hidden"; t.style.left = "0px"; t.style.top = "0px";   /* 隐藏时退回定位基准原点：隐藏的绿点仍占滚动范围，留在宽表格右侧会把整页撑出横向滚动（2026-12-09） */
     if (!el.getClientRects().length) return false;
     var b = el.getBoundingClientRect(), clips = [{ left: 0, top: 0, right: innerWidth, bottom: innerHeight }];
     /* 控件在可滚动区域里被滚出可见范围时，绿点也隐藏（绿点的定位基准可能在滚动区域外面，不会跟着裁切） */
@@ -614,7 +616,8 @@ function isPubAdmin() {
     /* 紧贴右侧、垂直居中：圆点左边离元素 3px（16px 热区左边比元素右边少 1px）；右侧压到别的可点元素、绿点或超出可见范围时，放在元素右上角内侧 */
     var x = b.right - 1, y = (b.top + b.bottom) / 2 - 8;
     if (!free(x + 4, y + 4, 8, 8, el, clips)) { x = b.right - 15; y = b.top - 1; }
-    t.style.left = "0px"; t.style.top = "0px";
+    var cr = Math.min.apply(null, clips.map(function (c) { return c.right; }));
+    if (x + 16 > cr) x = Math.max(b.left, cr - 16);   /* 控件右边超出可见范围（宽表格、窄屏）时，绿点收进可见范围内，不撑宽页面 */
     var a = t.getBoundingClientRect();
     t.style.left = Math.round(x - a.left) + "px";
     t.style.top = Math.round(y - a.top) + "px";

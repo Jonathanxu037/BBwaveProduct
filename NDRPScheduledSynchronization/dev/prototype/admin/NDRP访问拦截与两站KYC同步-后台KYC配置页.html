@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NDRP访问拦截与两站KYC同步-后台KYC配置页</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+.nc-tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid #E4E7ED;padding:0 10px;background:#F5F7FA}
+.nc-tabs span{padding:10px 14px;font-size:13px;color:#606266;border-bottom:2px solid transparent;white-space:nowrap}
+.nc-tabs span.on{color:#13806F;border-bottom-color:#13806F;background:#fff}
+.nc-box{border:1px solid #EBEEF5;margin:14px}
+.nc-h{color:#13806F;padding:10px 12px;border-bottom:1px solid #EBEEF5;font-size:13px}
+.nc-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid #EBEEF5;min-height:24px}
+.nc-row:last-child{border-bottom:0}
+.nc-row .nm{flex:1;display:flex;align-items:center;color:#333}
+.nc-rd{display:inline-flex;align-items:center;gap:5px;margin-right:22px;color:#606266}
+.nc-rd i{width:12px;height:12px;border-radius:50%;border:1px solid #DCDFE6;display:inline-block}
+.nc-rd.on{color:#13806F}.nc-rd.on i{border:4px solid #13806F}
+.nc-sw{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;color:#999;font-size:13px}
+.nc-sw b{width:38px;height:20px;border-radius:10px;background:#DCDFE6;position:relative;transition:background .2s}
+.nc-sw b::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s}
+.nc-sw[aria-checked="true"]{color:#13806F;font-weight:700}
+.nc-sw[aria-checked="true"] b{background:#13806F}
+.nc-sw[aria-checked="true"] b::after{left:20px}
+.nc-sw:focus-visible{outline:2px solid #13806F;outline-offset:2px}
+.nc-save{height:30px;padding:0 14px;border:0;border-radius:3px;background:#13806F;color:#fff;cursor:pointer;font-family:var(--font)}
+</style>
+</head>
+<body>
+<div class="with-nav">
+<div class="adm-stage">
+  <div class="bo">
+    <div class="bo-top1"><span>当前时间：2026/12/04 10:30:00</span><span class="sp">简体中文</span><span>运营账号A ▾</span></div>
+    <div class="bo-top2"><span>在线人数<b class="bo-n r">12</b></span><span>当日注册<b class="bo-n g">8</b></span><span>当日充值成功<b class="bo-n g">15</b></span><span>提款<b class="bo-n g">0</b></span><span>风控审核<b class="bo-n r">1</b></span></div>
+    <div class="bo-body">
+      <nav class="bo-menu" aria-label="后台菜单">
+        <div class="mt">菜单 ≡</div>
+        <div class="g">用户管理</div><div class="g">财务管理</div>
+        <div class="g open">系统管理</div>
+        <div class="i">权限管理</div><div class="i">角色管理</div><div class="i on">系统参数管理</div>
+      </nav>
+      <div class="bo-main">
+        <div class="bo-crumb">位置 › 系统管理 › <b>系统参数管理</b></div>
+        <div class="nc-tabs" role="tablist" aria-label="系统参数分类">
+          <span>注册登陆</span><span>充值提款</span><span>推广相关</span><span>游戏配置</span><span>系统相关配置</span><span>在线用户数配置</span><span>短信相关配置</span><span>直播聊天室配置</span><span>发送邮箱配置</span><span>风控配置</span><span class="on" aria-selected="true">KYC配置</span>
+        </div>
+        <section class="nc-box" id="vKyc">
+          <div class="nc-h">KYC相关参数</div>
+          <p class="ui-reqnote" style="margin:8px 12px">现有的服务地址配置项（检测地址、人脸比对服务地址）不在本需求范围，原型省略。</p>
+          <div class="nc-row"><span class="nm">KYC供应商选择</span>
+            <span class="nc-rd"><i></i>Zoloz</span><span class="nc-rd on"><i></i>Paddle</span><span class="nc-rd"><i></i>Aliyun eKYC</span>
+            <button class="nc-save" type="button" data-save>保存</button></div>
+          <div class="nc-row"><span class="nm">zoloz用户使用不同证件的认证阻断</span><button class="nc-sw" type="button" role="switch" aria-checked="false"><b></b>开启</button></div>
+          <div class="nc-row"><span class="nm">部分认证用户是否可以提款</span><button class="nc-sw" type="button" role="switch" aria-checked="true"><b></b>开启</button></div>
+          <div class="nc-row"><span class="nm">部分认证用户是否需要继续完全认证</span><button class="nc-sw" type="button" role="switch" aria-checked="true"><b></b>开启</button></div>
+          <div class="nc-row"><span class="nm">添加银行卡需要人脸识别kyc开关(zoloz)</span><button class="nc-sw" type="button" role="switch" aria-checked="true"><b></b>开启</button></div>
+          <div class="nc-row"><span class="nm">用户需要人脸识别kyc开关(zoloz)</span><button class="nc-sw" type="button" role="switch" aria-checked="true"><b></b>开启</button></div>
+          <div class="nc-row glow"><span class="nm"><span class="ui-nw">开启 NDRP<i class="qm" tabindex="0" data-tip="名单比对和 NDRP 标记不受本开关影响，开启或关闭都照常。开启：NDRP 状态为命中、疑似的会员打开 APP 或 H5、登录时，以及 KYC 通过后比中名单时，弹出「访问受限」弹窗并退出登录；从关闭改为开启时，本站已登录的有标记会员立即退出登录。关闭：有标记的会员和其他会员一样正常使用平台。">?</i></span></span><button class="nc-sw" type="button" role="switch" aria-checked="true" id="swNdrp" data-dev="D37"><b></b>开启</button></div>
+        </section>
+        <p style="font-size:12px;color:#909399;margin:0 14px 14px">「KYC提交信息配置」等下方区块沿用现有，原型省略。示例数据均为虚构。</p>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes adm-notes">
+    <h2>后台KYC配置页</h2>
+    <p class="sub">【系统管理 › 系统参数管理 › KYC配置】。本需求不新增配置项，只调整「开启 NDRP」（下称总开关，带淡色光晕的一行）的作用：只控制是否拦截有标记的会员，名单比对和标记不受它影响。其他配置项沿用现有。</p>
+    <h3>模拟场景</h3>
+    <div class="sim">
+      <button type="button" data-set="on"><span class="simtag">开关</span>「开启 NDRP」开启 · 拦截有标记会员</button>
+      <button type="button" data-set="off"><span class="simtag">开关</span>「开启 NDRP」关闭 · 有标记会员正常使用</button>
+    </div>
+    <h3>规则批注</h3>
+    <ol>
+      <li><b>不新增配置项</b>：总开关的名称、位置、样式和切换即保存沿用现有；原「NDRP名单用户冻结」「NDRP名单用户弹窗」两个开关已去掉（需求方 2026-12-08）。系统不冻结任何账号，名单人员的退款和封禁沿用运营现有手工处理。<span class="ref">N40、N32</span></li>
+      <li><b>比对和标记不受影响</b>：不论总开关开启或关闭，以下都照常：KYC 通过后比对（KYC前姓名填写页点「下一步」仍不比对）、名单更新后扫描、两站同步、上线初始化、后台建号比对、人工取消疑似、「NDRP名单内」身份标识、在名单内会员停发营销和提醒类消息。<span class="ref">N41、N47</span></li>
+      <li><b>开启</b>：NDRP 状态为命中、疑似的会员打开 APP 或 H5、登录时，以及 KYC 通过后比中名单（命中或疑似）时，弹「访问受限」弹窗并退出登录。KYC 结果按 KYC 本身的审核结果记录，名单比对只决定会员的 NDRP 状态，不改变 KYC 结果（需求方 2026-12-08，原「KYC 比中时本次提交不生效、保持提交前状态」作废）。<span class="ref">N24、N34、N35</span></li>
+      <li><b>关闭</b>：有标记的会员和其他会员一样正常使用平台，不弹窗、不退出；KYC 按自身审核结果记录，比中只改 NDRP 状态；营销和提醒类消息仍停发。<span class="ref">N25、N34、N47</span></li>
+      <li><b>后台建号</b>：「新增会员」「批量导入用户」比对结果为命中或疑似时，总开关开启不建号（批量导入只跳过这些行），关闭照常建号并加标记；读取名单库失败照常建号。<span class="ref">N54</span></li>
+      <li><b>生效时间</b>：切换即保存，立即生效。从关闭改为开启时，本站已登录的有标记会员立即退出登录，下次登录时弹窗；从开启改为关闭时，已登录会话不受影响。<span class="ref">N42</span></li>
+      <li><b>上线与留痕</b>：上线前运营核对两站生产环境为开启；每次切换写后台操作日志（时间、操作人、改前、改后）；权限沿用本页。<span class="ref">N46</span></li>
+      <li><b>两站</b>：两站后台各自设置，只管本站账号，两站之间不同步。<span class="ref">N40</span></li>
+    </ol>
+    <div class="pager"><a href="../front/NDRP访问拦截与两站KYC同步-访问受限弹窗.html">← 上一页：访问受限弹窗</a><a href="NDRP访问拦截与两站KYC同步-后台NDRP名单管理页.html">下一页：后台NDRP名单审核页 →</a></div>
+  </aside>
+</div>
+</div>
+<script>window.NAV_ROOT = "../../";</script>
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script src="../../assets/proto.js"></script>
+<script>
+function msg(t, ok) { var m = document.createElement("div"); m.className = "bo-msg " + (ok ? "ok" : "err"); m.textContent = t; m.setAttribute("role", "status"); document.body.appendChild(m); setTimeout(function () { m.remove(); }, 1800); }
+document.querySelectorAll(".nc-sw").forEach(function (s) {
+  s.onclick = function () { s.setAttribute("aria-checked", s.getAttribute("aria-checked") === "true" ? "false" : "true"); msg("修改成功", true); };
+});
+document.querySelectorAll("[data-save]").forEach(function (b) { b.onclick = function () { msg("保存成功", true); }; });
+document.querySelectorAll(".nc-rd").forEach(function (r) { r.onclick = function () { document.querySelectorAll(".nc-rd").forEach(function (x) { x.classList.toggle("on", x === r); }); }; });
+document.querySelectorAll("[data-set]").forEach(function (b) {
+  b.onclick = function () {
+    var m = b.dataset.set;
+    document.getElementById("swNdrp").setAttribute("aria-checked", m === "on" ? "true" : "false");
+    P.note(m === "on" ? "「开启 NDRP」已开启：有标记的会员打开、登录、KYC 通过后被弹窗拦截并退出；比对和标记照常" : "「开启 NDRP」已关闭：有标记的会员和其他会员一样正常使用；比对和标记照常", b);
+  };
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NDRP访问拦截与两站KYC同步-访问受限弹窗</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>.nh-home{flex:1;margin:-12px -20px -22px;background:linear-gradient(180deg,#1d4a33,#0f2a1d)}.nr-exit{flex:1;display:grid;place-items:center;background:#000;margin:-12px -20px -22px;padding:20px}</style>
+</head>
+<body>
+<div class="with-nav">
+<div class="stage">
+  <div class="app" role="region" aria-label="手机画面">
+    <div class="sb"><span>9:41</span><span>●●● 5G</span></div>
+    <!-- 弹窗下面的站点首页（被蒙层盖住，不能操作） -->
+    <div class="view" id="vHome"><div class="nh-home"></div></div>
+    <!-- 点 OK / × 后：退出 -->
+    <div class="view" id="vExit" hidden>
+      <div class="nr-exit"><p class="ui-reqnote" id="exitTxt">点 OK 或 × 后：已退出本站登录态，按端退出或停留在弹窗。</p></div>
+    </div>
+    <div class="toast" id="toast" role="status" hidden></div>
+  </div>
+
+  <aside class="notes">
+    <h2>访问受限弹窗</h2>
+    <p class="sub">整页为本需求新增。只在后台「开启 NDRP」（下称总开关）开启时弹出，两种时机：打开 H5 或 APP、登录时，账号 NDRP 状态为命中或疑似；KYC 通过后比中 NDRP 名单，跳转首页时。内容按设计稿还原，英文原样保留，只在误列联系句加「BB Wave Inc.」；两站各一版。画面圈号对应下方批注。原型仅供参考，最终样式以设计稿为准。</p>
+    <h3>模拟场景</h3>
+    <div class="sim">
+      <button type="button" data-go="games"><span class="simtag">站点</span>789Games 版</button>
+      <button type="button" data-go="bingo"><span class="simtag">站点</span>789Bingo 版</button>
+      <button type="button" data-go="exit"><span class="simtag">状态</span>点 OK / × 后退出</button>
+    </div>
+    <h3>模拟操作</h3>
+    <div class="sim" id="simPanel"></div>
+    <h3>规则批注</h3>
+    <ol>
+      <li><b>① 站点标志和锁形盾牌图标</b>：789Games 版用 789Games 标志，789Bingo 版换成 789Bingo 标志；原型用文字示意，以设计稿图片为准。<span class="ref">N27</span></li>
+      <li><b>② 标题</b>「Access Restricted」。</li>
+      <li><b>③ NDRP 通知</b>「You are listed in the National Database of Restricted Persons (NDRP) and are prohibited from gambling.」<span class="ref">N27</span></li>
+      <li><b>④ 误列联系</b>：「If you believe that this is an error, please contact BB Wave Inc. Customer Service for assistance.」两站都加「BB Wave Inc.」；Customer Service 为绿色可点文字，点后打开在线客服。<span class="ref">N27、N28</span></li>
+      <li><b>⑤ 客服电话和客服邮箱</b>：以设计稿为准；手机端点电话调起拨号，点邮箱调起发邮件。789Bingo 版号码以弹窗设计稿为准（需求方 2026-12-08），原型里的红色虚线框是占位，不是实际号码；⑥ 里的电话同样替换。<span class="ref">N27、N28、Q2</span></li>
+      <li><b>⑥ 账户事务联系</b>：提现、账户访问、验证、交易和其他账户事务的联系说明（电话或 Live Chat），以设计稿为准；Live Chat 可点，和 Customer Service 打开同一个在线客服。新站设计稿里 Live Chat 是普通文字，请设计在两站稿里都标成链接样式。<span class="ref">N28</span></li>
+      <li><b>⑦ OK 按钮</b>和右上角 <b>×</b>：行为相同：弹出时已退出本站登录态，点击后直接关闭 APP 或 H5 页面：Android 关闭 APP；H5、PC、PWA 关闭页面；iOS，以及浏览器不允许网页关闭页面时，系统限制无法关闭，停留在弹窗（平台限制，具体实现由技术确定）；小程序返回宿主 App 或关闭。停留在弹窗时仍不能操作下方页面；会员自行关闭后再打开，处于未登录状态，不弹窗，登录时再判断。<span class="ref">N28、N21、N24</span></li>
+      <li><b>⑧ 问题博彩求助机构信息</b>：机构名称、地址、电话、邮箱、网址以设计稿为准；只有网址可点，打开网页，弹窗不关闭；机构电话和邮箱为纯文字。<span class="ref">N27、N28</span></li>
+      <li><b>⑨ 标志行和 PAGCOR 联系邮箱</b>：PAGCOR、21+、NPGH 热线标志和热线，两个 PAGCOR 邮箱，以弹窗设计稿为准（需求方 2026-12-08）；PAGCOR 标识用最新版。NPGH 热线和两个 PAGCOR 邮箱为纯文字，不可点。<span class="ref">N27、N28</span></li>
+      <li><b>可点项</b>：只有客服电话、客服邮箱（⑤）、Customer Service（④）、Live Chat（⑥）、求助机构网址（⑧）可点，点后弹窗不关闭；其余电话、邮箱为纯文字。<span class="ref">N28</span></li>
+      <li><b>弹出控制</b>：只在本站总开关开启时弹；关闭时有标记的会员和其他会员一样正常使用，不弹窗。名单比对和标记不受总开关影响。<span class="ref">N24、N25、N41</span></li>
+      <li><b>蒙层</b>：从底部弹出，下方页面被蒙层盖住、不能操作；点蒙层不关闭弹窗。内容超出屏幕高度时弹窗内可上下滚动。<span class="ref">N28</span></li>
+      <li><b>弹窗顺序</b>：命中（含疑似）时，有强制更新的先弹强制更新，之后直接弹本弹窗；21+、协议、责任博彩、登录后 KYC 提示和营销、奖励等其他弹窗本次都不弹（需求方 2026-12-07「优先级应该高于21+」；2026-12-08 确认「开关打开，命中登录即弹出首先弹窗」）。<span class="ref">N29、Q21</span></li>
+    </ol>
+    <h3>评审待确认</h3>
+    <ol>
+      <li><b>未登录能否使用在线客服</b>（Customer Service、Live Chat）：老站初判能，APP 内退出登录后和新站待开发确认；不能用时客服电话和客服邮箱仍可点。<span class="ref">Q4</span></li>
+      <li><b>小程序能否关闭</b>：取决于 Maya、GLife 是否提供关闭接口，待开发确认。<span class="ref">TQ06</span></li>
+    </ol>
+    <div class="pager"><a href="NDRP访问拦截与两站KYC同步-KYC前姓名填写页.html">← 上一页：KYC前姓名填写页</a><a href="../admin/NDRP访问拦截与两站KYC同步-后台KYC配置页.html">下一页：后台KYC配置页 →</a></div>
+  </aside>
+</div>
+</div>
+<script>window.NAV_ROOT = "../../";</script>
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script src="../../assets/proto-en.js"></script>
+<script src="../../assets/proto.js"></script>
+<script src="../../assets/ndrp-popup.js"></script>
+<script>
+P.init({ defaults: { platform: "H5" } });
+P.panel(document.getElementById("simPanel"), [
+  { title: "切换端（点 OK / × 后的处理）", items: [{ type: "select", key: "platform", label: "端", options: ["H5", "iOS", "Android"] }] },
+  { items: [{ type: "reset" }] }
+]);
+function anchor() { return document.querySelector(".notes .sim button"); }
+function exitText() {
+  P.$("exitTxt").textContent = P.get("platform") === "Android"
+    ? "Android：弹出时已退出本站登录态，点 OK 或 × 后直接关闭 APP。"
+    : "H5、PC、PWA：弹出时已退出本站登录态，点 OK 或 × 后直接关闭页面；浏览器不允许网页关闭页面时，系统限制无法关闭，停留在弹窗。小程序返回宿主 App 或关闭。";
+}
+window.addEventListener("proto-change", exitText);
+(function () {
+  function show(view) {
+    if (["games", "bingo", "exit"].indexOf(view) < 0) view = "games";
+    P.$("vHome").hidden = view === "exit"; P.$("vExit").hidden = view !== "exit";
+    NDRP_POPUP.hide(); exitText();
+    if (view !== "exit") NDRP_POPUP.show({ site: view, marks: true, onAction: function (a) {
+      if ((a === "ok" || a === "x") && P.get("platform") === "iOS") { P.note("iOS：弹出时已退出本站登录态；系统限制无法关闭 APP，停留在弹窗，下方页面不能操作", anchor()); return; }
+      if (a === "ok" || a === "x") { location.hash = "exit"; return; }
+      P.note(a === "cs" ? "点了 Customer Service 或 Live Chat：打开在线客服，弹窗不关闭" : a === "tel" ? "点了客服电话：调起拨号，弹窗不关闭" : a === "web" ? "点了求助机构网址：打开网页，弹窗不关闭" : "点了客服邮箱：调起发邮件，弹窗不关闭", anchor());
+    } });
+    if (location.hash.slice(1) !== view) history.replaceState(null, "", "#" + view);
+    if (window.self !== window.top) window.parent.postMessage({ type: "proto-view", view: view }, "*");
+  }
+  window.addEventListener("hashchange", function () { show(location.hash.slice(1) || "games"); });
+  document.addEventListener("click", function (e) { var b = e.target.closest("[data-go]"); if (b) { e.preventDefault(); show(b.dataset.go); } });
+  show(location.hash.slice(1) || "games");
+})();
+</script>
+</body>
+</html>
