@@ -142,12 +142,19 @@
     },
     {
       "id": 15,
-      "name": "NDRP名单定期同步",
+      "name": "NDRP名单同步限制",
       "owner": "fast",
       "folder": "NDRPScheduledSynchronization",
       "version": "v1.0",
       "createdAt": "2026-11-26T09:53:10.997Z",
-      "lastUploadAt": null
+      "lastUploadAt": null,
+      "nameHistory": [
+        {
+          "from": "NDRP名单定期同步",
+          "to": "NDRP名单同步限制",
+          "at": "2026-12-09T12:04:23+08:00"
+        }
+      ]
     },
     {
       "id": 16,
