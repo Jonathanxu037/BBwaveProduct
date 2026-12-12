@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NDRP访问拦截与两站KYC同步-v1.0-后台会员详情页</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<style>
+.md-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.md-box{border:1px solid #EBEEF5;border-radius:4px}
+.md-box h5{margin:0;padding:9px 12px;border-bottom:1px solid #EBEEF5;background:#FAFAFA;font-size:13px;color:#333;display:flex;align-items:center}
+.md-kv{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 10px;padding:12px;color:#606266}
+.md-kv b{font-weight:400;color:#333}
+.md-tag{display:inline-block;border-radius:3px;padding:0 8px;font-size:12px;line-height:22px;white-space:nowrap}
+.md-tag.in{background:#FEF0F0;color:#F56C6C;border:1px solid #FDE2E2}
+.md-tag.out{background:#F0F9EB;color:#67C23A;border:1px solid #E1F3D8}
+.md-tag.ok{background:#ECF5FF;color:#409EFF;border:1px solid #D9ECFF}
+.md-tag.sus{background:#FDF6EC;color:#E6A23C;border:1px solid #FAECD8}
+.md-tag.exp{background:#F4F4F5;color:#909399;border:1px solid #E9E9EB}
+.md-tag.ndrp{background:#F56C6C;color:#fff;border:1px solid #F56C6C;font-weight:700}
+.md-cell{display:grid;gap:3px}
+.md-cell small{color:#909399}
+</style>
+</head>
+<body>
+<div class="with-nav">
+<div class="adm-stage">
+  <div class="bo">
+    <div class="bo-top1"><span>当前时间：2026-12-05 10:00:00</span><span class="sp">简体中文</span><span>运营账号A ▾</span></div>
+    <div class="bo-top2"><span>在线人数<b class="bo-n r">12</b></span><span>当日注册<b class="bo-n g">8</b></span><span>当日充值成功<b class="bo-n g">15</b></span><span>提款<b class="bo-n g">0</b></span><span>风控审核<b class="bo-n r">1</b></span></div>
+    <div class="bo-body">
+      <nav class="bo-menu" aria-label="后台菜单">
+        <div class="mt">菜单 ≡</div>
+        <div class="g open">用户管理</div>
+        <div class="i on">会员</div><div class="i">KYC审核</div><div class="i">NDRP名单审核</div><div class="i">会员资料修改审核</div>
+        <div class="g">财务管理</div><div class="g">系统管理</div>
+      </nav>
+      <div class="bo-main">
+        <div class="bo-crumb" id="crumb">位置 › 用户管理 › 会员 › <b>会员详情</b></div>
+
+        <!-- ============ 会员详情 ============ -->
+        <section class="bo-content" id="vDetail">
+          <div class="md-grid">
+            <div class="md-box">
+              <h5>基本信息</h5>
+              <div class="md-kv">
+                <span>账号</span><b>user_a01</b>
+                <span class="ui-nw">身份标识<i class="qm" tabindex="0" data-tip="NDRP 状态为命中、疑似、过期时显示「NDRP名单内」；正常不显示。不受「开启 NDRP」影响。">?</i></span><b id="idTag" class="glow" data-dev="D23"><span class="md-tag ndrp">NDRP名单内</span></b>
+                <span>手机号</span><b>+63 917****567</b>
+                <span>真实姓名</span><b>Juan Santos Dela Cruz</b>
+                <span>注册时间</span><b>2026-10-12 14:22:08</b>
+                <span>账号状态</span><b id="acSt">正常</b>
+              </div>
+            </div>
+            <div class="md-box">
+              <h5>KYC 审核结果</h5>
+              <div class="md-kv">
+                <span>KYC 状态</span><b><span class="md-tag ok" id="kycSt">完全认证</span></b>
+                <span>审核时间</span><b id="kycAt">2026-11-02 16:40:51</b>
+                <span>操作人</span><b>System</b>
+              </div>
+            </div>
+            <div class="md-box glow">
+              <h5><span class="ui-nw">NDRP 名单标记<i class="qm" tabindex="0" data-tip="会员当前的 NDRP 状态，和 KYC 审核结果分开记录，互不覆盖。共四种：命中、疑似、过期、正常。">?</i></span></h5>
+              <div class="md-kv" data-dev="D22">
+                <span class="ui-nw">状态<i class="qm" tabindex="0" data-tip="命中＝姓、名与名单一致，中间名一致（含都为空），且生日、电话、邮箱至少两项一致；疑似＝姓、名、中间名一致但生日、电话、邮箱不足两项一致，或中间名一边为空，或名单记录只有全名且整体一致，或会员没有姓名时电话或邮箱一致；中间名两边都有值但不同的为正常；命中、疑似在「开启 NDRP」开启时拦截。过期＝比中的名单记录禁入结束日期都已过，不拦截。正常＝没有比中名单，或已取消标记。">?</i></span><b id="ndJudge" data-dev="D26"><span class="md-tag in" id="ndTag">命中</span></b>
+                <span class="ui-nw">禁入结束日期<i class="qm" tabindex="0" data-tip="状态为过期时，显示比中名单记录的禁入结束日期（MM/DD/YYYY）；当天仍有效，次日起过期。其他状态显示「-」。">?</i></span><b id="ndEnd">-</b>
+                <span class="ui-nw">最近变化时间<i class="qm" tabindex="0" data-tip="最近一次状态变化的时间，YYYY-MM-DD HH:mm:ss，GMT+8。从未比中过名单的显示「-」。">?</i></span><b id="ndAt">2026-12-05 09:28:33</b>
+                <span class="ui-nw">变化来源<i class="qm" tabindex="0" data-tip="最近一次状态变化是怎么来的：名单更新扫描、KYC、后台建号、另一站同步、上线初始化、人工核实取消、名单审核修改、到期检查。">?</i></span><b id="ndSrc">名单更新扫描</b>
+              </div>
+              <div style="padding:0 12px 12px" id="cxWrap" hidden><span class="ui-nw"><button class="bo-btn n" type="button" id="btnCx" data-dev="D27">取消疑似标记</button><i class="qm" tabindex="0" data-tip="核实确认不是名单内人员时取消，须填写核实说明：至少比对 KYC 证件全名和生日，无法区分的不取消，转合规负责人。只改本站，后台不能恢复（有误的由合规负责人提请技术恢复）；之后没有新的一致项时不再变回疑似，名单更新后出现新的一致项时按规则重新判为疑似或命中。操作留痕，不能修改、删除。">?</i></span></div>
+            </div>
+          </div>
+          <p style="font-size:12px;color:#909399;margin:10px 0 0">示例数据均为虚构。会员详情其他页签和信息沿用现有，原型只画与本需求有关的部分。</p>
+        </section>
+
+        <!-- ============ 会员列表 ============ -->
+        <section class="bo-content" id="vList" hidden>
+          <div class="bo-filter"><span>账号</span><input class="bo-inp" style="width:160px" placeholder="请输入" aria-label="账号"><button class="bo-btn q" type="button">查询</button></div>
+          <table id="tbMem">
+            <tr><th>会员信息</th><th>状态</th><th>KYC 状态</th><th>会员标签</th><th>操作</th></tr>
+            <tr><td><div class="md-cell"><b>user_a01</b><span class="glow" style="justify-self:start"><span class="md-tag ndrp" data-dev="D23">NDRP名单内</span></span><small>Juan Santos Dela Cruz</small></div></td><td>正常</td><td>完全认证</td><td>-</td><td><button class="bo-btn link" type="button">详情</button></td></tr>
+            <tr><td><div class="md-cell"><b>user_b07</b><span class="glow" style="justify-self:start"><span class="md-tag ndrp">NDRP名单内</span></span><small>Rosa Reyes Garcia</small></div></td><td>正常</td><td>未认证</td><td>-</td><td><button class="bo-btn link" type="button">详情</button></td></tr>
+            <tr><td><div class="md-cell"><b>user_c12</b><small>Mark Joy Ramos</small></div></td><td>正常</td><td>完全认证</td><td>Frequent Depositor</td><td><button class="bo-btn link" type="button">详情</button></td></tr>
+            <tr><td><div class="md-cell"><b>user_d05</b><span class="glow" style="justify-self:start"><span class="md-tag ndrp">NDRP名单内</span></span><small>Ana Cruz Lopez</small></div></td><td>正常</td><td>完全认证</td><td>-</td><td><button class="bo-btn link" type="button">详情</button></td></tr>
+          </table>
+          <p style="font-size:12px;color:#909399;margin:10px 0 0">示例数据均为虚构（user_d05 为 NDRP 状态过期的会员，同样显示标识；user_c12 为正常会员，不显示）。会员列表的筛选、其他列、分页和导出沿用现有，原型只画与本需求有关的列；「NDRP名单内」对命中、疑似、过期显示；导出不含该标识。</p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 取消疑似标记弹窗 ============ -->
+  <div class="bo-mask" id="dCx" hidden>
+    <div class="bo-dlg" role="dialog" aria-label="取消疑似标记">
+      <h4>取消疑似标记</h4>
+      <p style="margin:0;color:#606266">取消后，该会员本站状态改为「正常」，不再拦截，另一站不变。后台不能恢复，请核实后再操作。</p>
+      <div class="frow" style="grid-template-columns:80px minmax(0,1fr);align-items:start"><label class="fl" for="cxNote"><span class="req">*</span>核实说明</label><div class="fctl"><textarea class="bo-inp" id="cxNote" rows="3" style="width:100%;height:auto;padding:6px 10px" placeholder="写明比对项和结论，不写证件号码"></textarea><div class="ferr" id="cxErr" hidden>请填写核实说明</div></div></div>
+      <div class="row2"><button class="bo-btn q" type="button" id="cxGo" data-dev="D28">确认取消</button><button class="bo-btn" type="button" id="cxBack">返回</button></div>
+    </div>
+  </div>
+
+  <aside class="notes adm-notes">
+    <h2>后台会员详情页</h2>
+    <p class="sub">【用户管理 › 会员】会员列表和会员详情，带淡色光晕的是本需求新增。新增「NDRP名单内」身份标识；会员详情新增「NDRP 名单标记」栏（状态：命中 / 疑似 / 过期 / 正常；疑似时有「取消疑似标记」），和现有「KYC 审核结果」分两栏显示。</p>
+    <h3>模拟场景</h3>
+    <div class="sim">
+      <button type="button" data-go="in"><span class="simtag">详情</span>命中 · KYC 完全认证</button>
+      <button type="button" data-go="sus"><span class="simtag">详情</span>疑似 · 有名单审核修改权限</button>
+      <button type="button" data-go="exp"><span class="simtag">详情</span>过期（命中 → 过期）</button>
+      <button type="button" data-go="exp-new"><span class="simtag">详情</span>过期（正常 → 过期）</button>
+      <button type="button" data-go="sus-cx"><span class="simtag">取消</span>取消疑似标记弹窗</button>
+      <button type="button" data-go="sus-cx-err"><span class="simtag">取消</span>未填核实说明</button>
+      <button type="button" data-go="sus-done"><span class="simtag">取消</span>取消后</button>
+      <button type="button" data-go="sus-noperm"><span class="simtag">权限</span>疑似 · 无名单审核修改权限</button>
+      <button type="button" data-go="never"><span class="simtag">详情</span>正常（从未比中）</button>
+      <button type="button" data-go="list"><span class="simtag">列表</span>会员列表</button>
+    </div>
+    <h3>规则批注</h3>
+    <ol>
+      <li><b>分开记录</b>：KYC 审核结果和 NDRP 名单标记分开记录、分开显示，互不覆盖；KYC 为「完全认证」的会员也可能是命中或疑似。<span class="ref">N5</span></li>
+      <li><b>状态</b>：四种之一——命中、疑似、过期、正常。从未比中过名单的显示「正常」，禁入结束日期、最近变化时间和变化来源显示「-」。<span class="ref">N5</span></li>
+      <li><b>命中、疑似</b>（需求方 2026-12-08）：姓、名与名单一致是前提。中间名一边为空为疑似，两边都有值但不同为正常；中间名一致（含都为空）时，生日、电话、邮箱至少两项一致为命中，否则为疑似。名单记录只有全名时，整体一致为疑似、不判命中；会员没有姓名时，电话或邮箱一致为疑似。每天 06:00（GMT+8）对全部会员扫描一次。两者处理相同：都停发营销，「开启 NDRP」（总开关）开启时都拦截；新加的疑似计入每天 10:00（GMT+8）的疑似汇总告警，发给运营和合规负责人，一天一条，不带姓名等明文。<span class="ref">N53、N56</span></li>
+      <li><b>过期</b>：比中的名单记录禁入结束日期都已过（GMT+8，当天仍有效，次日 00:00 起过期；为空的不过期）。每天 06:00 的全量扫描和每次即时扫描时检查是否到期，不单独设 00:00 的到期任务，所以变化时间在 06:00 或之后；改为过期前仍按原状态拦截。改为过期后来源「到期检查」；不拦截、营销照常；显示比中记录的禁入结束日期；照常显示身份标识「NDRP名单内」（需求方 2026-12-08）。之后再比中未过期的记录时改回命中或疑似，总开关开启时恢复拦截。<b>正常 → 过期</b>：从未被拦过（或已自动取消）的会员，扫描时只比中禁入结束日期都已过的记录的，直接判为过期，进入名单列表、显示「NDRP名单内」，不拦截；人工取消疑似或在名单审核页改为正常的，没有新的一致项时仍保持正常。名单只增不减；比中的名单记录被后台删除，且 PAGCOR 实时核对也未比中时，改为正常。<span class="ref">N60</span></li>
+      <li><b>取消疑似标记</b>（需求方 2026-12-08）：只对状态为疑似的会员显示，只有有 NDRP名单审核页修改权限的账号能看到和操作，不新开权限。本页不能取消命中；命中、疑似、正常之间的修改在【用户管理 › NDRP名单审核】名单列表的「修改」里做。核实说明必填，<b>核实依据下限</b>：至少把会员 KYC 证件上的全名和生日与名单记录比对，名单记录有生日且与证件生日不同的，可以取消；会员没做过 KYC，或名单记录没有生日、无法区分的，不取消，转合规负责人决定；核实说明写明比对了哪些项和结论，不写证件号码、完整电话和邮箱（操作口径，系统不校验内容）。确认后本站状态改为「正常」，来源「人工核实取消」，身份标识消失，会员移出名单列表；只改本站，不同步另一站；操作人、时间、核实说明由系统记录，不能改删。取消后，只要该会员没有出现新的一致项，就不再变回疑似；之后名单更新使该会员出现新的一致项（如名单记录补充的电话与注册手机号一致，或比中其他名单记录）时，按规则重新判为疑似或命中。同名普通会员被拦后联系客服的，客服核实后按本操作取消。取消时网络或系统异常：系统自动再试一次，仍失败不取消，提示「取消失败，请稍后重试」。<b>恢复</b>：本期没有恢复入口；取消有误的，由合规负责人按系统记录提请技术恢复；名单更新使该会员出现新的一致项时，系统按规则自动重新判定。<span class="ref">N57、第 9 章</span></li>
+      <li><b>谁会改状态</b>：名单更新后的扫描和每天 06:00 全量扫描（先比对疑似、命中、过期的会员）、到期检查（随每天 06:00 全量扫描和即时扫描进行）、KYC 通过后的比对、后台建号、另一站同步、上线初始化、人工核实取消疑似、NDRP名单审核页「修改」状态。<span class="ref">N6、N7、N11、N33、N57、N60、N61</span></li>
+      <li><b>身份标识</b>：状态为命中、疑似、过期时，会员列表的会员信息和会员详情的基本信息显示红色「NDRP名单内」；正常不显示（需求方 2026-12-08）。不受「开启 NDRP」影响，开关关闭时照常显示。<span class="ref">N8</span></li>
+      <li><b>会员数据标准</b>（需求方 2026-12-08）：会员资料来自会员手动填写、注册和登录时记录、KYC 时获取，以 KYC 获取的信息为准；KYC 获取到某项后，此前与 KYC 不一致的一律改为 KYC 的值（如「真实姓名」改为证件姓名，含中间名），KYC 没有获取的项保留原值；改动由系统记录改前改后。KYC 通过时按 KYC 信息更新真实信息，并立即比对 NDRP 名单。</li>
+      <li><b>不冻结</b>：系统不因 NDRP 标记冻结账号，账号状态沿用现有；名单人员的退款和封禁沿用运营现有手工处理。<span class="ref">N32</span></li>
+      <li><b>权限与导出</b>：标记和身份标识沿用会员列表和会员详情现有查看权限，「取消疑似标记」只对有 NDRP名单审核页修改权限的账号显示，不新开权限；会员列表导出不含「NDRP名单内」标识。<span class="ref">N50</span></li>
+      <li><b>不新增</b>：会员列表不新增 NDRP 筛选；标记变化历史由系统记录，后台不新增查看页面。<span class="ref">N48</span></li>
+    </ol>
+    <div class="pager"><a href="NDRP访问拦截与两站KYC同步-后台NDRP名单管理页.html">← 上一页：后台NDRP名单审核页</a><span></span></div>
+  </aside>
+</div>
+</div>
+<script>window.NAV_ROOT = "../../../";</script>
+<script src="../../../assets/v1.0/dev-notes.js"></script>
+<script src="../../../assets/nav-data.js"></script>
+<script src="../../../assets/nav.js"></script>
+<script src="../../../assets/proto.js"></script>
+<script>
+(function () {
+  /* [状态样式, NDRP 状态, 禁入结束日期, 最近变化时间, 变化来源, 是否显示身份标识, 账号状态, 是否显示「取消疑似标记」] */
+  var S = {
+    in: ["in", "命中", "-", "2026-12-05 09:28:33", "名单更新扫描", true, "正常", false],
+    sus: ["sus", "疑似", "-", "2026-12-05 09:28:33", "名单更新扫描", true, "正常", true],
+    "sus-cx": ["sus", "疑似", "-", "2026-12-05 09:28:33", "名单更新扫描", true, "正常", true],
+    "sus-cx-err": ["sus", "疑似", "-", "2026-12-05 09:28:33", "名单更新扫描", true, "正常", true],
+    "sus-done": ["out", "正常", "-", "2026-12-05 11:02:17", "人工核实取消", false, "正常", false],
+    "sus-noperm": ["sus", "疑似", "-", "2026-12-05 09:28:33", "名单更新扫描", true, "正常", false],
+    exp: ["exp", "过期", "12/04/2026", "2026-12-05 06:12:40", "到期检查", true, "正常", false],
+    "exp-new": ["exp", "过期", "08/15/2026", "2026-12-05 06:18:05", "到期检查", true, "正常", false],   /* 正常 → 过期：从未被拦过，扫描时只比中禁入结束日期都已过的记录（N60 ⑥） */
+    never: ["out", "正常", "-", "-", "-", false, "正常", false]
+  };
+  function $(id) { return document.getElementById(id); }
+  function msg(t, ok) { var m = document.createElement("div"); m.className = "bo-msg " + (ok ? "ok" : "err"); m.textContent = t; m.setAttribute("role", "status"); document.body.appendChild(m); setTimeout(function () { m.remove(); }, 2600); }
+  function show(view) {
+    if (view !== "list" && !S[view]) view = "in";
+    var isList = view === "list";
+    $("vDetail").hidden = isList; $("vList").hidden = !isList;
+    $("crumb").innerHTML = isList ? "位置 › 用户管理 › <b>会员</b>" : "位置 › 用户管理 › 会员 › <b>会员详情</b>";
+    $("dCx").hidden = !(view === "sus-cx" || view === "sus-cx-err");
+    if (!isList) {
+      var s = S[view], t = $("ndTag");
+      t.className = "md-tag " + s[0]; t.textContent = s[1];
+      $("ndEnd").textContent = s[2];
+      $("ndAt").textContent = s[3]; $("ndSrc").textContent = s[4];
+      $("idTag").innerHTML = s[5] ? '<span class="md-tag ndrp">NDRP名单内</span>' : "-";
+      $("acSt").textContent = s[6];
+      $("cxWrap").hidden = !s[7];
+      $("cxNote").value = view === "sus-cx-err" ? "" : $("cxNote").value; $("cxErr").hidden = view !== "sus-cx-err";
+    }
+    if (location.hash.slice(1) !== view) history.replaceState(null, "", "#" + view);
+    if (window.self !== window.top) window.parent.postMessage({ type: "proto-view", view: view }, "*");
+  }
+  $("btnCx").onclick = function () { $("cxNote").value = ""; show("sus-cx"); };
+  $("cxBack").onclick = function () { show("sus"); };
+  $("cxGo").onclick = function () {
+    if (!$("cxNote").value.trim()) { $("cxErr").hidden = false; return; }
+    show("sus-done"); msg("已取消疑似标记", true);
+  };
+  window.addEventListener("hashchange", function () { show(location.hash.slice(1) || "in"); });
+  document.addEventListener("click", function (e) { var b = e.target.closest("[data-go]"); if (b) { e.preventDefault(); show(b.dataset.go); } });
+  show(location.hash.slice(1) || "in");
+})();
+</script>
+</body>
+</html>

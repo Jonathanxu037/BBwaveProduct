@@ -56,7 +56,7 @@
           <div class="nc-row"><span class="nm">部分认证用户是否需要继续完全认证</span><button class="nc-sw" type="button" role="switch" aria-checked="true"><b></b>开启</button></div>
           <div class="nc-row"><span class="nm">添加银行卡需要人脸识别kyc开关(zoloz)</span><button class="nc-sw" type="button" role="switch" aria-checked="true"><b></b>开启</button></div>
           <div class="nc-row"><span class="nm">用户需要人脸识别kyc开关(zoloz)</span><button class="nc-sw" type="button" role="switch" aria-checked="true"><b></b>开启</button></div>
-          <div class="nc-row glow"><span class="nm"><span class="ui-nw">开启 NDRP<i class="qm" tabindex="0" data-tip="名单比对和 NDRP 标记不受本开关影响，开启或关闭都照常。开启：NDRP 状态为命中、疑似的会员打开 APP 或 H5、登录时，以及 KYC 通过后比中名单时，弹出「访问受限」弹窗并退出登录；从关闭改为开启时，本站已登录的有标记会员立即退出登录。关闭：有标记的会员和其他会员一样正常使用平台。">?</i></span></span><button class="nc-sw" type="button" role="switch" aria-checked="true" id="swNdrp" data-dev="D37"><b></b>开启</button></div>
+          <div class="nc-row glow"><span class="nm"><span class="ui-nw">开启 NDRP<i class="qm" tabindex="0" data-tip="名单比对和打标不受本开关影响，开启或关闭都照常。开启：NDRP 状态为命中的会员打开 APP 或 H5、登录时，以及 KYC 提交后比对为命中时，弹出「访问受限」弹窗并退出登录；从关闭改为开启时，本站已登录的命中会员立即退出登录。关闭：命中会员和其他会员一样正常使用平台。疑似会员不拦截。">?</i></span></span><button class="nc-sw" type="button" role="switch" aria-checked="true" id="swNdrp" data-dev="D37"><b></b>开启</button></div>
         </section>
         <p style="font-size:12px;color:#909399;margin:0 14px 14px">「KYC提交信息配置」等下方区块沿用现有，原型省略。示例数据均为虚构。</p>
       </div>
@@ -65,24 +65,24 @@
 
   <aside class="notes adm-notes">
     <h2>后台KYC配置页</h2>
-    <p class="sub">【系统管理 › 系统参数管理 › KYC配置】。本需求不新增配置项，只调整「开启 NDRP」（下称总开关，带淡色光晕的一行）的作用：只控制是否拦截有标记的会员，名单比对和标记不受它影响。其他配置项沿用现有。</p>
+    <p class="sub">【系统管理 › 系统参数管理 › KYC配置】。本需求不新增配置项，只调整「开启 NDRP」（下称总开关，带淡色光晕的一行）的作用：只控制是否拦截命中会员，名单比对和打标照常。其他配置项沿用现有。</p>
     <h3>模拟场景</h3>
     <div class="sim">
-      <button type="button" data-set="on"><span class="simtag">开关</span>「开启 NDRP」开启 · 拦截有标记会员</button>
-      <button type="button" data-set="off"><span class="simtag">开关</span>「开启 NDRP」关闭 · 有标记会员正常使用</button>
+      <button type="button" data-set="on"><span class="simtag">开关</span>「开启 NDRP」开启 · 拦截命中会员</button>
+      <button type="button" data-set="off"><span class="simtag">开关</span>「开启 NDRP」关闭 · 命中会员正常使用</button>
     </div>
     <h3>规则批注</h3>
     <ol>
-      <li><b>不新增配置项</b>：总开关的名称、位置、样式和切换即保存沿用现有；原「NDRP名单用户冻结」「NDRP名单用户弹窗」两个开关已去掉（需求方 2026-12-08）。系统不冻结任何账号，名单人员的退款和封禁沿用运营现有手工处理。<span class="ref">N40、N32</span></li>
-      <li><b>比对和标记不受影响</b>：不论总开关开启或关闭，以下都照常：KYC 通过后比对（KYC前姓名填写页点「下一步」仍不比对）、名单更新后扫描、两站同步、上线初始化、后台建号比对、人工取消疑似、「NDRP名单内」身份标识、在名单内会员停发营销和提醒类消息。<span class="ref">N41、N47</span></li>
-      <li><b>开启</b>：NDRP 状态为命中、疑似的会员打开 APP 或 H5、登录时，以及 KYC 通过后比中名单（命中或疑似）时，弹「访问受限」弹窗并退出登录。KYC 结果按 KYC 本身的审核结果记录，名单比对只决定会员的 NDRP 状态，不改变 KYC 结果（需求方 2026-12-08，原「KYC 比中时本次提交不生效、保持提交前状态」作废）。<span class="ref">N24、N34、N35</span></li>
-      <li><b>关闭</b>：有标记的会员和其他会员一样正常使用平台，不弹窗、不退出；KYC 按自身审核结果记录，比中只改 NDRP 状态；营销和提醒类消息仍停发。<span class="ref">N25、N34、N47</span></li>
-      <li><b>后台建号</b>：「新增会员」「批量导入用户」比对结果为命中或疑似时，总开关开启不建号（批量导入只跳过这些行），关闭照常建号并加标记；读取名单库失败照常建号。<span class="ref">N54</span></li>
-      <li><b>生效时间</b>：切换即保存，立即生效。从关闭改为开启时，本站已登录的有标记会员立即退出登录，下次登录时弹窗；从开启改为关闭时，已登录会话不受影响。<span class="ref">N42</span></li>
-      <li><b>上线与留痕</b>：上线前运营核对两站生产环境为开启；每次切换写后台操作日志（时间、操作人、改前、改后）；权限沿用本页。<span class="ref">N46</span></li>
+      <li><b>不新增配置项</b>：总开关的名称、位置、样式和切换即保存沿用现有；原「NDRP名单用户冻结」「NDRP名单用户弹窗」两个开关已去掉（需求方 2026-12-08）。系统不冻结任何账号，名单人员的余额沿用运营现有人工处理。<span class="ref">N40、N32</span></li>
+      <li><b>只控制拦截，比对和打标照常</b>：不论总开关开启或关闭，以下都照常：名单每日同步、上传；KYC 提交时比对并打标；存量比对；KYC 审核重比；疑似复核和禁入到期检查（含禁入到期记录自动删除）；NDRP 审核页签和解除命中；告警和日志。<span class="ref">N41</span></li>
+      <li><b>开启</b>：NDRP 状态为命中的会员打开 APP 或 H5（只判断当前登录账号，未登录不判断）、登录（所有登录方式）时，以及 KYC 提交后比对结果为命中时，弹「访问受限」弹窗并退出登录。打标为命中后，本站登录态立即失效。疑似只记录，不拦截。KYC 审核结果不因名单改变。<span class="ref">N21、N22、N24、N26、N34</span></li>
+      <li><b>关闭</b>：命中会员和其他会员一样正常使用平台，不弹窗、不退出；比对和打标照常。<span class="ref">N25</span></li>
+      <li><b>生效时间</b>：切换即保存，立即生效。从开启改为关闭时，已登录会话不受影响。<span class="ref">N42</span></li>
+      <li><b>从关闭改为开启</b>：本站已登录的命中会员立即退出登录，下次登录时弹窗（打开时为未登录，不弹）。<span class="ref">N42、P9</span></li>
+      <li><b>留痕</b>：每次切换写后台操作日志（时间、操作人、改前、改后），沿用现有；权限沿用本页。</li>
       <li><b>两站</b>：两站后台各自设置，只管本站账号，两站之间不同步。<span class="ref">N40</span></li>
     </ol>
-    <div class="pager"><a href="../front/NDRP访问拦截与两站KYC同步-访问受限弹窗.html">← 上一页：访问受限弹窗</a><a href="NDRP访问拦截与两站KYC同步-后台NDRP名单管理页.html">下一页：后台NDRP名单审核页 →</a></div>
+    <div class="pager"><a href="../front/NDRP访问拦截与两站KYC同步-访问受限弹窗.html">← 上一页：访问受限弹窗</a><a href="NDRP访问拦截与两站KYC同步-后台NDRP名单管理页.html">下一页：后台NDRP名单管理页 →</a></div>
   </aside>
 </div>
 </div>
@@ -101,7 +101,7 @@ document.querySelectorAll("[data-set]").forEach(function (b) {
   b.onclick = function () {
     var m = b.dataset.set;
     document.getElementById("swNdrp").setAttribute("aria-checked", m === "on" ? "true" : "false");
-    P.note(m === "on" ? "「开启 NDRP」已开启：有标记的会员打开、登录、KYC 通过后被弹窗拦截并退出；比对和标记照常" : "「开启 NDRP」已关闭：有标记的会员和其他会员一样正常使用；比对和标记照常", b);
+    P.note(m === "on" ? "「开启 NDRP」已开启：命中会员打开、登录、KYC 提交后比对为命中时被弹窗拦截并退出；本站已登录的命中会员立即退出；比对和打标照常" : "「开启 NDRP」已关闭：命中会员和其他会员一样正常使用；比对和打标照常", b);
   };
 });
 </script>

@@ -140,13 +140,18 @@
   /* 返回译文；null 表示不需要翻译（没有中文）；undefined 表示对照表里没有 */
   function tr(s) {
     var t = String(s).trim(); if (!t || !CJK.test(t) || DONE[t]) return null;   /* 已经换好的译文（可能带中文字符，如品牌名）不再当成漏翻 */
-    var out = exact[t];
+    var out = exact[t], part = null;
+    /* 带变量的条目：变量里的中文也必须有英文。某条模板匹配上但变量仍是中文（如「每天 3 {p} 次」被「{p} 次」先匹配，得到「每天 3 eggs」）时，
+       继续试后面的模板；都不行时算漏翻（本地预览红框标出、计入条数；发布站点先显示这条半翻译结果）。2026-12-09 */
     if (out == null) for (var i = 0; i < pats.length; i++) {
       var m = pats[i].re.exec(t); if (!m) continue;
-      out = pats[i].v.replace(/\{(\w+)\}/g, function (all, n) { var j = pats[i].names.indexOf(n); if (j < 0) return all; var x = tr(m[j + 1]); return x == null ? m[j + 1] : x === undefined ? m[j + 1] : x; });
-      break;
+      var bad = false, keep = Object.assign({}, missing);
+      var res = pats[i].v.replace(/\{(\w+)\}/g, function (all, n) { var j = pats[i].names.indexOf(n); if (j < 0) return all; var x = tr(m[j + 1]); if (x === undefined) { bad = true; return m[j + 1]; } return x == null ? m[j + 1] : x; });
+      missing = keep;   /* 试模板时变量产生的漏翻记录不留，最后按整条统计 */
+      if (!bad) { out = res; break; }
+      if (part == null) part = res;
     }
-    if (out == null) { missing[t] = 1; return undefined; }
+    if (out == null) { missing[t] = 1; if (preview || part == null) return undefined; out = part; }
     out = clean(out); DONE[out] = 1;
     return String(s).replace(t, out);
   }

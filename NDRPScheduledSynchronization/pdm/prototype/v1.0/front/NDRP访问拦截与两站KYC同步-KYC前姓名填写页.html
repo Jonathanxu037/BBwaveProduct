@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NDRP访问拦截与两站KYC同步-v1.0-KYC前姓名填写页</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<style>.nr-sec{font-size:15px;font-weight:700;margin-top:4px}.nr-tip{font-size:11.5px;color:var(--app-muted);margin:-6px 0 0}.nr-mtip{margin:4px 0 0}.nr-exit{flex:1;display:grid;place-items:center;background:#000;margin:-12px -20px -22px;padding:20px}</style>
+</head>
+<body>
+<div class="with-nav">
+<div class="stage">
+  <div class="app" role="region" aria-label="手机画面">
+    <div class="sb"><span>9:41</span><span>●●● 5G</span></div>
+
+    <!-- ============ 默认：填写本人姓名（整页为本需求新增，进入现有 KYC 之前显示） ============ -->
+    <div class="view" id="vForm">
+      <div class="topline"><a class="back" href="#default" aria-label="返回">‹</a>身份认证</div>
+      <div class="nr-sec glow">填写本人姓名</div>
+      <p class="nr-tip glow">请与身份证件上的姓名一致</p>
+      <div class="field">
+        <label for="fn">名</label>
+        <div class="inp glow" id="iFn"><input id="fn" value="" data-dev="D34"></div>
+        <div class="err" id="eFn"></div>
+      </div>
+      <div class="field">
+        <label for="mn">中间名</label>
+        <div class="inp glow" id="iMn"><input id="mn" value=""></div>
+        <p class="nr-tip glow nr-mtip">没有中间名可不填</p>
+      </div>
+      <div class="field">
+        <label for="ln">姓</label>
+        <div class="inp glow" id="iLn"><input id="ln" value=""></div>
+        <div class="err" id="eLn"></div>
+      </div>
+      <button class="btn glow" type="button" id="sub" data-dev="D35">下一步</button>
+    </div>
+
+    <!-- ============ 点「下一步」后：进入平台现有 KYC 页面（现有 KYC 不改，原型不画） ============ -->
+    <div class="view" id="vKyc" hidden>
+      <div class="topline"><a class="back" href="#default" aria-label="返回">‹</a>身份认证</div>
+      <p class="ui-reqnote">已保存姓名，进入平台现有 KYC 页面（现有 KYC 不改，原型不画）。本页不比对名单；名单比对在 KYC 通过后做，见 PRD 第 6 章「KYC 通过后资料更新、比对与首页弹窗」。</p>
+    </div>
+    <div class="toast" id="toast" role="status" hidden></div>
+  </div>
+
+  <aside class="notes">
+    <h2>KYC前姓名填写页</h2>
+    <p class="sub">整页为本需求新增。会员从任一 KYC 入口进入 KYC 时先显示本页，填写本人姓名（名、中间名、姓）；点「下一步」只校验、保存姓名，不比对名单，直接进入现有 KYC 页面（现有 KYC 不改）。名单比对在 KYC 通过后做，见 PRD 第 6 章「KYC 通过后资料更新、比对与首页弹窗」（需求方 2026-12-07）。</p>
+    <h3>模拟场景</h3>
+    <div class="sim">
+      <button type="button" data-go="default"><span class="simtag">状态</span>首次进入 · 填写姓名</button>
+      <button type="button" data-go="empty"><span class="simtag">校验</span>名、姓未填 · 不进入 KYC</button>
+      <button type="button" data-go="nomid"><span class="simtag">状态</span>没有中间名 · 不填照常进入</button>
+      <button type="button" data-go="refill"><span class="simtag">状态</span>再次进入 · 显示上次姓名</button>
+      <button type="button" data-go="next"><span class="simtag">结果</span>点「下一步」· 进入现有 KYC</button>
+    </div>
+    <h3>规则批注</h3>
+    <ol>
+      <li><b>显示时机</b>：会员从任一 KYC 入口进入 KYC 时先显示本页，点「下一步」后才进入现有 KYC 流程。入口清单由技术列全。<span class="ref">N23、Q9</span></li>
+      <li><b>本人姓名</b>：名、中间名、姓三项。名、姓必填，为空时在该项下方提示，不进入 KYC；中间名选填，输入框下方提示「没有中间名可不填」（需求方 2026-12-08）；格式规则沿用现有 KYC 填写姓名规则。<span class="ref">N23、Q14</span></li>
+      <li><b>点「下一步」</b>：只做必填和格式校验、保存姓名，不比对名单、不弹窗、不加标记，直接进入平台现有 KYC 页面。保存失败时沿用现有网络异常提示，停留本页，已填姓名保留。<span class="ref">N23</span></li>
+      <li><b>名单比对</b>（需求方 2026-12-08）：本页不比对。KYC 通过时，先按 KYC 信息更新会员真实信息：本页填写的姓名与证件姓名（含中间名）不一致的，直接替换为证件姓名，证件没有中间名的清空中间名；再立即用更新后的信息比对 NDRP 名单，不等每日扫描，本页原来填写的姓名不再单独比对。KYC 未通过的，不更新、不比对。KYC 结果和名单结果分开记录。不论 KYC 结果如何，流程走完后都跳转首页。<span class="ref">N33、N35、N68</span></li>
+      <li><b>再次进入</b>（如 KYC 被拒后重新提交）：显示会员当前的姓名，可修改。KYC 未通过时会员姓名不更新，显示的仍是上次填写的姓名；会员曾经 KYC 通过的，显示证件姓名。再次 KYC 通过后，同样按证件姓名更新（需求方 2026-12-08）。<span class="ref">N23、Q22</span></li>
+      <li><b>姓名用途</b>：保存的姓名即「KYC 前填写的姓名」，后台会员资料显示在「真实姓名」；没有 KYC 证件姓名时，名单扫描用它比对。KYC 通过后，改为证件姓名（含中间名），以 KYC 为准，系统记录改前改后（需求方 2026-12-08）。<span class="ref">N4</span></li>
+    </ol>
+    <h3>评审待确认</h3>
+    <ol>
+      <li><b>英文文案</b>：本页标题、提示和按钮的英文已于 2026-12-09 定稿，见 PRD 附录 C。<span class="ref">PRD 13.1</span></li>
+    </ol>
+    <div class="pager"><span></span><a href="NDRP访问拦截与两站KYC同步-访问受限弹窗.html">下一页：访问受限弹窗 →</a></div>
+  </aside>
+</div>
+</div>
+<script>window.NAV_ROOT = "../../../";</script>
+<script src="../../../assets/v1.0/dev-notes.js"></script>
+<script src="../../../assets/nav-data.js"></script>
+<script src="../../../assets/nav.js"></script>
+<script src="../../../assets/v1.0/proto-en.js"></script>
+<script src="../../../assets/proto.js"></script>
+<script>
+P.init({ defaults: {} });
+function anchor() { return document.querySelector(".notes .sim button"); }
+function setName(f, m, l) { P.$("fn").value = f; P.$("mn").value = m; P.$("ln").value = l; }
+function clearErr() { ["Fn", "Ln"].forEach(function (k) { P.$("e" + k).textContent = ""; P.$("i" + k).classList.remove("bad"); }); }
+function check() {
+  var ok = true, map = { Fn: ["fn", "请输入名"], Ln: ["ln", "请输入姓"] };
+  clearErr();
+  Object.keys(map).forEach(function (k) { if (!P.$(map[k][0]).value.trim()) { P.$("e" + k).textContent = map[k][1]; P.$("i" + k).classList.add("bad"); ok = false; } });
+  return ok;
+}
+P.$("sub").onclick = function () {
+  if (!check()) return;
+  location.hash = "next";
+};
+(function () {
+  var VIEWS = { default: "vForm", empty: "vForm", nomid: "vForm", refill: "vForm", next: "vKyc" };
+  function show(view) {
+    if (!VIEWS[view]) view = "default";
+    ["vForm", "vKyc"].forEach(function (id) { P.$(id).hidden = id !== VIEWS[view]; });
+    clearErr();
+    if (view === "default") setName("", "", "");
+    if (view === "refill") { setName("Juan", "Santos", "Dela Cruz"); P.note("再次进入 KYC：显示上次填写的姓名，可修改；点「下一步」进入现有 KYC（虚构示例姓名）", anchor()); }
+    if (view === "empty") { setName("", "", ""); check(); }
+    if (view === "nomid") { setName("Maria", "", "Reyes"); P.note("没有中间名：中间名不填，点「下一步」不提示，照常进入现有 KYC（虚构示例姓名）", anchor()); }
+    if (view === "next") P.note("点「下一步」：保存姓名，不比对名单，进入现有 KYC 页面", anchor());
+    if (location.hash.slice(1) !== view) history.replaceState(null, "", "#" + view);
+    if (window.self !== window.top) window.parent.postMessage({ type: "proto-view", view: view }, "*");
+  }
+  window.addEventListener("hashchange", function () { show(location.hash.slice(1) || "default"); });
+  document.addEventListener("click", function (e) { var b = e.target.closest("[data-go]"); if (b) { e.preventDefault(); show(b.dataset.go); } });
+  show(location.hash.slice(1) || "default");
+})();
+</script>
+</body>
+</html>

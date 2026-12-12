@@ -972,6 +972,7 @@ body.pub-admin .adm-stage{grid-template-columns:minmax(0,1fr)}
 .paper table[data-fit],.mcard table[data-fit]{table-layout:fixed;width:100%;min-width:0}
 .paper table[data-fit] th,.paper table[data-fit] td,.mcard table[data-fit] th,.mcard table[data-fit] td{white-space:normal!important;word-break:break-word;overflow-wrap:anywhere;font-size:12px;line-height:1.5;padding:5px 6px;vertical-align:top}
 .paper table[data-fit] th{text-align:left}
+.paper table[data-fit] .ref-btn,.mcard table[data-fit] .ref-btn,.paper .ref-btn{white-space:nowrap!important;word-break:keep-all;overflow-wrap:normal}   /* 编号标签（如 N34）整体不折行：表格强制换行时只在标签之间换行（2026-12-10，「需求-提现转盘小任务（绑定+分享）」工作空间提出） */
 /* 可编辑的确认页表格（运营需求确认的版本表、文案确认）：内容由页面脚本反复重画、含输入框，不用 data-fit；单元格强制换行，手机宽度改为每条一张卡片，同样不出现水平滚动（生成内容规范第五章第 2 节） */
 .mcard td,.oc-vt td,.cc-t td{word-break:break-word;overflow-wrap:anywhere}
 @media (max-width:640px){.oc-vt,.oc-vt thead,.oc-vt tbody,.oc-vt tr,.oc-vt td,.cc-t,.cc-t thead,.cc-t tbody,.cc-t tr,.cc-t td{display:block;width:auto!important;min-width:0!important}.oc-vt thead,.cc-t thead{display:none}.oc-vt tr,.cc-t tr{border:1px solid var(--line);border-radius:8px;margin-bottom:10px;padding:6px}.oc-vt td,.cc-t td{border:0!important;padding:4px;text-align:left!important;white-space:normal!important}}

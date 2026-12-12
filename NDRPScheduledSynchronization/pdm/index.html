@@ -18,22 +18,24 @@
   </div>
 
   <section class="reqcard">
-    <div class="reqcard-h"><b>NDRP访问拦截与两站KYC同步 · 名单同步与审核、会员 NDRP 标记与访问受限弹窗 · v1.0</b><small>NDRP访问拦截与两站KYC同步功能需求</small></div>
+    <div class="reqcard-h"><b>NDRP访问拦截与两站KYC同步 · 名单同步与维护、会员 NDRP 比对与访问受限弹窗 · v1.1</b><small>NDRP访问拦截与两站KYC同步功能需求</small></div>
     <div class="reqcard-b">
       <div>
-        <p style="margin:0 0 6px">两站后台新增菜单【用户管理 › NDRP名单审核】（「KYC审核」下方）：名单库每日 04:00 同步、可手动同步或上传 PAGCOR 名单文件，只增不减，按同一人判定新增、补充或进入「新增待处理」由人工确认；每天 06:00 扫描全部会员（名单有变化时即时扫描），维护与 KYC 结果分开的 NDRP 状态（命中、疑似、过期、正常）并两站同步，非正常会员进入名单列表，可查询、导出、对比、修改；会员列表和详情显示「NDRP名单内」；KYC 结果按 KYC 本身记录，KYC 通过时按证件更新会员资料并立即比对名单；进入 KYC 前先填写本人姓名（不比对）；现有「开启 NDRP」只控制拦截：开启时命中、疑似的会员打开、登录或 KYC 通过后比中时弹「访问受限」弹窗并退出，关闭时正常使用，名单比对和标记不受它影响；系统不冻结账号。注册和人工封号沿用现有。</p>
+        <p style="margin:0 0 6px">两站后台菜单【用户管理 › NDRP名单管理】（「KYC审核」下方）分「名单管理」「NDRP 审核」两个页签：名单每天 04:00（GMT+8）从 PAGCOR 同步（新增，并更新已有的同一人，不删除），也可上传 PAGCOR 名单文件（优先级最高，可更新补充），后台可新增、删除名单记录（删除需谷歌身份认证）；会员 KYC 提交时实时比对，名单同步或上传成功后比对已完成 KYC 的会员，结果分命中、疑似、正常三种（疑似只记录、不拦截）；现有「开启 NDRP」只控制拦截：开启时命中会员在打开、登录或 KYC 提交后弹「访问受限」弹窗并退出，打标后登录态立即失效，老版本 App 按版本强制更新、更新后再拦截；禁入到期自动恢复，命中会员也可由名单管理岗位在「NDRP 审核」页签解除（需谷歌身份认证）。P1–P16 已确认，见 PRD 13.3。</p>
         <div class="facts">
-          <div><b>2</b><span>前台原型页面</span></div>
-          <div><b>3</b><span>后台原型页面</span></div>
-          <div><b>6</b><span>大功能点</span></div>
-          <div><b>17</b><span>子功能点</span></div>
-          <div><b>76</b><span>本需求规则</span></div>
-          <div><b>5</b><span>待确认事项</span></div>
+          <div><b>1</b><span>前台原型页面</span></div>
+          <div><b>2</b><span>后台原型页面</span></div>
+          <div><b>7</b><span>大功能点</span></div>
+          <div><b>13</b><span>子功能点</span></div>
+          <div><b>47</b><span>本需求规则</span></div>
+          <div><b>20</b><span>待确认事项</span></div>
         </div>
+        <p class="stats-note" style="margin:0 0 8px;font-size:12px;color:#888">统计口径：本需求规则不含整条已删除的编号；待确认事项 = PRD「待确认事项」一章里所有编号表（含技术待确认、改版待确认等，不含衍生方向和未定文案）中还没定下来的条目数。</p>
         <p style="margin:0"><span class="warn-2">※ 「开启 NDRP」关闭时，名单内人员和其他会员一样正常使用、只打标记（需求方确认、2026-12-08 再次确认，PRD 规则 N25）</span></p>
         <div class="tbl" style="margin-top:12px"><table class="mini">
           <tr><th>版本号</th><th>时间</th><th>修改人</th><th>概述</th></tr>
           <tr><td>v1.0</td><td>2026-12-04</td><td>产品</td><td>创建NDRP访问拦截与两站KYC同步 v1.0</td></tr>
+          <tr><td>v1.1</td><td>2026-12-12</td><td>产品</td><td>运营反馈结合版（P1–P16 和打包前检查已确认）</td></tr>
         </table></div>
       </div>
       <div class="ltree" id="tree"></div>

@@ -17,18 +17,19 @@ window.PROTO_EN = {
   "注册": "Register",
   "手机号": "Mobile Number",
   "密码": "Password",
-  /* KYC前姓名填写页（整页新增；英文 2026-12-09 打包第 ⑤ 步定稿） */
+  /* 原「KYC前姓名填写页」条目已移除（2026-12-12 运营反馈改版，整页移出需求包，不再显示）：填写本人姓名 / Enter Your Full Name、请与身份证件上的姓名一致、名、中间名、姓、请输入名、没有中间名可不填、请输入姓、下一步、身份认证。
+     原 KYC结束页的「提交」「网络异常，请稍后重试」「首页」已随页面去掉删除（2026-12-08 页面去掉，2026-12-09 删除对照） */
+  /* 历史版本 v1.0「KYC前姓名填写页」仍随历史版本发布（只给产品看），打包时恢复以下对照（2026-12-12） */
+  "身份认证": "Verify Identity",
   "填写本人姓名": "Enter Your Full Name",
-  "请与身份证件上的姓名一致": "Must match the name on your ID.",
+  "请与身份证件上的姓名一致": "Must match the name on your ID",
   "名": "First Name",
   "中间名": "Middle Name",
+  "没有中间名可不填": "Leave blank if none",
   "姓": "Last Name",
-  "请输入名": "Please enter your first name.",
-  "没有中间名可不填": "Leave blank if you have no middle name.",
-  "请输入姓": "Please enter your last name.",
+  "请输入名": "Enter first name",
+  "请输入姓": "Enter last name",
   "下一步": "Next",
-  "身份认证": "KYC Verification",
-  /* 页头「身份认证」英文 2026-12-09 定稿（PRD 13.1）。原 KYC结束页的「提交」「网络异常，请稍后重试」「首页」已随页面去掉删除（2026-12-08 页面去掉，2026-12-09 删除对照） */
   /* 访问受限弹窗 789Bingo 版占位（以弹窗设计稿为准，PRD N27、Q2） */
   "789Bingo 客服电话（待老站设计稿）": "789Bingo CS phone (TBD)（示意）",
   "789Bingo 客服邮箱（待老站设计稿）": "789Bingo CS email (TBD)（示意）",

@@ -6,68 +6,55 @@
 <title>NDRP访问拦截与两站KYC同步-后台NDRP名单管理页</title>
 <link rel="stylesheet" href="../../assets/style.css">
 <style>
+.nm-tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid #E4E7ED;padding:0 14px;background:#fff}
+.nm-tabs button{all:unset;cursor:pointer;padding:10px 16px;font-size:13px;color:#555;border-bottom:2px solid transparent;white-space:nowrap}
+.nm-tabs button[aria-selected="true"]{color:#409EFF;border-bottom-color:#409EFF;font-weight:700}
+.nm-tabs button:focus-visible{outline:2px solid #409EFF;outline-offset:-2px}
 .nm-sum{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;margin:14px 14px 0;padding:10px 14px;background:#F4F9FF;border:1px solid #D9ECFF;border-radius:4px}
 .nm-sum div{display:grid;gap:2px;font-size:12px;color:#909399}
 .nm-sum b{font-size:13.5px;color:#333}
-.nm-qry{flex-wrap:wrap;row-gap:10px}.nm-f{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
-.nm-acts{margin-left:auto;display:flex;gap:8px;align-items:center}
+.nm-f{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.nm-acts{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .nm-empty{text-align:center;color:#909399;padding:28px 0!important}
-.nm-spin{width:22px;height:22px;border:3px solid #DCDFE6;border-top-color:#409EFF;border-radius:50%;animation:nmsp 1s linear infinite;margin:6px auto}
-@keyframes nmsp{to{transform:rotate(360deg)}}
-.nm-dlg-wide{width:min(1240px,96vw)!important;max-height:86vh;overflow:auto}
-.nm-info{display:flex;flex-wrap:wrap;gap:4px 22px;background:#FAFBFC;border:1px solid #EBEEF5;padding:8px 10px;border-radius:3px;color:#606266}
-.nm-off{color:#C0C4CC}
-.nm-c small{display:block;color:#909399;font-size:12px;line-height:1.5;margin-top:2px}
-.nm-c b{font-weight:600;color:#333}
-.nm-exp{display:inline-block;margin-left:4px;padding:0 4px;border-radius:2px;background:#F4F4F5;color:#909399;border:1px solid #E9E9EB;font-size:11px;line-height:16px;white-space:nowrap}
-.nm-ph{all:unset;cursor:pointer;display:inline-block;width:34px;height:40px;border:1px solid #DCDFE6;border-radius:3px;background:#F2F3F5;line-height:0}
-.nm-ph:focus-visible{outline:2px solid #409EFF;outline-offset:2px}
-.nm-ph svg{width:100%;height:100%}
 .nm-dlg-mid{width:min(680px,96vw)!important;max-height:86vh;overflow:auto}
 .nm-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0 16px}
 .nm-form .frow{grid-template-columns:118px minmax(0,1fr)!important}
-.nm-big{width:min(240px,70vw);height:min(300px,60vh);margin:0 auto;border:1px solid #DCDFE6;background:#F2F3F5;border-radius:4px}
-.nm-big svg{width:100%;height:100%}
-#tbList th,#tbList td,#tbDiff th,#tbDiff td{white-space:normal;padding:7px 5px;font-size:12px}
-#tbList th,#tbDiff th{min-width:40px}
-#tbList td,#tbDiff td{overflow-wrap:normal}
-#tbList td:first-child{white-space:nowrap}
-#tbList td:last-child{white-space:nowrap}
-#tbList td:last-child .bo-btn{display:inline-block;white-space:nowrap;margin:0;padding:0 3px;line-height:18px}
-#tbList td,#tbDiff td{vertical-align:top}
-#tbList td{vertical-align:middle;padding:5px 5px;line-height:1.45}
-#tbList .nm-ph{width:26px;height:30px}
-#tbList .nm-c small{margin-top:0;line-height:1.35}
-#tbList td:nth-last-child(2) .nm-c{white-space:nowrap}
-.nm-nw,#tbList th.nm-nw,#tbDiff th.nm-nw{white-space:nowrap}
-#tbList td:last-child a.bo-btn{white-space:normal}
-/* 列表一行一条 + 对比弹窗（上下两行） */
+.nm-alert{margin:10px 14px 0;display:grid;gap:6px}
+.nm-alert div{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;padding:8px 12px;border:1px solid #FBC4C4;background:#FEF0F0;color:#C45656;border-radius:4px;font-size:12.5px;line-height:1.5}
+.nm-alert b{color:#F56C6C}
+.nm-alert time{color:#909399;font-size:12px}
+.nm-ga{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.nm-ro{min-height:32px;display:flex;align-items:center;color:#303133;word-break:break-all}
+.nm-ph{width:60px;height:75px;padding:0;border:1px solid #dcdfe6;border-radius:4px;background:#f5f7fa;cursor:zoom-in;overflow:hidden}
+.nm-ph svg,.nm-ph-big svg{display:block;width:100%;height:100%}
+.nm-ph-big{width:100%;aspect-ratio:4/5;border:1px solid #dcdfe6;border-radius:4px;background:#f5f7fa;overflow:hidden;-webkit-user-select:none;user-select:none}
+.nm-tbl td.op .bo-btn + .bo-btn{margin-left:4px}
+.nm-c small{display:block;color:#909399;font-size:12px;line-height:1.45;margin-top:1px}
+.nm-exp{display:inline-block;margin-left:4px;padding:0 4px;border-radius:2px;background:#F4F4F5;color:#909399;border:1px solid #E9E9EB;font-size:11px;line-height:16px;white-space:nowrap}
 .nm-src{display:inline-block;padding:0 4px;border-radius:2px;font-size:11px;line-height:16px;white-space:nowrap;border:1px solid #D9ECFF;background:#ECF5FF;color:#409EFF}
-.nm-src.mb{border-color:#E1F3D8;background:#F0F9EB;color:#67C23A}
-#tbCmp th,#tbCmp td{white-space:normal;padding:7px 5px;font-size:12px;vertical-align:top;overflow-wrap:normal;word-break:normal}
-#tbCmp th{min-width:40px}
-#tbCmp td:first-child,#tbCmp th:first-child{white-space:nowrap}
-#tbCmp tr.nm-mb td{background:#F7F9FC}
-#tbCmp td.nm-df,#tbCmp tr.nm-mb td.nm-df{background:#FDE2E2}
-#tbList tr.nm-unm td{background:#FAFAFA}
-.nm-cmpw{max-width:100%;overflow-x:hidden}
-#tbDup{width:100%;border-collapse:collapse;table-layout:auto}
-#tbDup th,#tbDup td{border:1px solid #EBEEF5;padding:7px 6px;font-size:12px;line-height:1.5;vertical-align:middle;white-space:normal;text-align:left}
-#tbDup thead th{background:#F5F7FA;color:#606266;font-weight:600;white-space:nowrap}
-#tbDup tbody.dg tr:first-child td{border-top:2px solid #C0C4CC}
-#tbDup tbody.dg tr.nm-mb td{background:#F7F9FC}
-#tbDup tbody.dg td.rs{background:#fff;text-align:center}
-#tbDup tbody.dg td.rs.op{text-align:left;white-space:nowrap}
-#tbDup td.nm-df,#tbDup tbody.dg tr.nm-mb td.nm-df{background:#FDE2E2}
-#tbDup td.nm-empty{text-align:center;color:#909399;padding:24px 0}
-.nm-st.no{color:#909399;background:#F4F4F5;border-color:#E9E9EB}
+.nm-src.pg{border-color:#F5DAB1;background:#FDF6EC;color:#B88230}
+.nm-src.man{border-color:#E1F3D8;background:#F0F9EB;color:#67C23A}
 .nm-st{display:inline-block;padding:0 5px;border-radius:2px;font-size:11px;line-height:17px;white-space:nowrap;border:1px solid}
 .nm-st.hit{color:#F56C6C;background:#FEF0F0;border-color:#FBC4C4}
 .nm-st.sus{color:#E6A23C;background:#FDF6EC;border-color:#F5DAB1}
-.nm-st.exp{color:#909399;background:#F4F4F5;border-color:#E9E9EB}
-.nm-mbi{display:grid;gap:2px}
-.nm-gone{display:inline-flex;align-items:center;gap:2px;margin-top:3px;padding:0 4px;border-radius:2px;font-size:11px;line-height:17px;white-space:nowrap;color:#E6A23C;background:#FDF6EC;border:1px solid #F5DAB1}
-.nm-gone .qm.on::after{left:auto;right:18px;top:-6px}   /* 靠右列，说明框向左展开，避免被裁切 */
+.nm-info{display:flex;flex-wrap:wrap;gap:4px 22px;background:#FAFBFC;border:1px solid #EBEEF5;padding:8px 10px;border-radius:3px;color:#606266;margin-bottom:8px}
+.bo-content{container-type:inline-size}
+.nm-tbl th,.nm-tbl td{white-space:normal!important;padding:7px 6px!important;font-size:12px;vertical-align:top;overflow-wrap:normal;word-break:normal}
+.nm-tbl th{white-space:nowrap!important}
+.nm-tbl td.op{white-space:nowrap!important}
+.nm-tbl td.op .bo-btn{padding:0 3px;line-height:18px}
+.nm-tbl .bo-btn.link:disabled{color:#C0C4CC;opacity:1}
+/* 内容区较窄（如手机、右侧开着批注）：表格每行改成卡片，避免横向滚动 */
+@container (max-width:900px){
+  .nm-tbl,.nm-tbl tbody,.nm-tbl tr,.nm-tbl td{display:block;width:100%;box-sizing:border-box}
+  .nm-tbl tr:first-child{display:none}
+  .nm-tbl tr{border:1px solid #EBEEF5;border-radius:4px;margin-bottom:10px}
+  .nm-tbl td,.nm-tbl td.op{border:0!important;border-bottom:1px dashed #EBEEF5!important;display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;overflow-wrap:anywhere}
+  .nm-tbl td::before{content:attr(data-l);color:#909399}
+  .nm-tbl td.nm-empty{display:block}
+  .nm-tbl td.nm-empty::before{content:none}
+}
+@media (max-width:760px){.nm-acts{margin-left:0}}
 </style>
 </head>
 <body>
@@ -80,42 +67,58 @@
       <nav class="bo-menu" aria-label="后台菜单">
         <div class="mt">菜单 ≡</div>
         <div class="g open">用户管理</div>
-        <div class="i">会员</div><div class="i">KYC审核</div><div class="i on glow">NDRP名单审核</div><div class="i">会员资料修改审核</div>
+        <div class="i">会员</div><div class="i">KYC审核</div><div class="i on glow">NDRP名单管理</div><div class="i">会员资料修改审核</div>
         <div class="g">财务管理</div><div class="g">系统管理</div>
       </nav>
       <div class="bo-main">
-        <div class="bo-crumb">位置 › 用户管理 › <b>NDRP名单审核</b></div>
+        <div class="bo-crumb">位置 › 用户管理 › <b>NDRP名单管理</b></div>
+        <div class="nm-alert glow" id="nmAlert" role="alert" data-dev="D58" hidden></div>
+        <div class="nm-tabs glow" role="tablist" aria-label="NDRP名单管理" data-dev="D53">
+          <button type="button" role="tab" id="tabList" aria-controls="vList" aria-selected="true">名单管理</button>
+          <button type="button" role="tab" id="tabAu" aria-controls="vAu" aria-selected="false">NDRP 审核</button>
+        </div>
 
-        <section id="vList">
+        <!-- ============ 页签一：名单管理 ============ -->
+        <section id="vList" role="tabpanel" aria-labelledby="tabList">
           <div class="nm-sum glow" data-dev="D13">
-            <div><span class="ui-nw">更新系统名单库时间<i class="qm" tabindex="0" data-tip="最近一次成功更新名单库的时间（GMT+8）：每日同步、手动同步、文件同步都算；后台手动新增、修改、删除不改变它。">?</i></span><b id="sDate">2026-12-05 04:00:12</b></div>
-            <div><span class="ui-nw">更新渠道<i class="qm" tabindex="0" data-tip="最近一次更新名单库的方式：每日同步、手动同步或文件同步。">?</i></span><b id="sSrc">每日同步</b></div>
-            <div><span>名单人数</span><b id="sCnt">1,562</b></div>
-            <div class="glow"><span class="ui-nw">NDRP名单库新增待处理<i class="qm" tabindex="0" data-tip="同步或上传时与名单里已有人员疑似同一人的数据，人工处理前不加入名单。点数字打开处理。">?</i></span><b><button class="bo-btn link" type="button" id="btnDup" style="padding:0;font-size:inherit;font-weight:700">4</button></b></div>
+            <div><span class="ui-nw">最近同步时间<i class="qm" tabindex="0" data-tip="最近一次每日同步或上传名单成功的时间（GMT+8）；后台人工新增、删除不改变它。">?</i></span><b id="sDate">2026-12-05 04:00:12</b></div>
+            <div><span>名单总数</span><b id="sCnt">1,562</b></div>
           </div>
-          <div class="bo-filter glow nm-qry">
-            <span class="nm-f"><span>状态</span><select class="bo-inp" id="fSt" style="width:88px" aria-label="状态"><option value="">全部</option><option value="hit">命中</option><option value="sus">疑似</option><option value="exp">过期</option></select></span>
-            <span class="nm-f"><span>会员账号</span><input class="bo-inp" id="fAcct" style="width:130px" placeholder="请输入" aria-label="会员账号"></span>
-            <span class="nm-f"><span>会员姓名</span><input class="bo-inp" id="fName" style="width:140px" placeholder="姓、中间名或名" aria-label="会员姓名"></span>
-            <span class="nm-f"><span>有效截止日期</span><input class="bo-inp" id="fFrom" type="date" style="width:128px" aria-label="有效截止日期起"><span>至</span><input class="bo-inp" id="fTo" type="date" style="width:128px" aria-label="有效截止日期止"></span>
+          <div class="bo-filter">
+            <span class="nm-f"><span>全名</span><input class="bo-inp" id="fName" style="width:160px" placeholder="请输入" aria-label="全名"></span>
             <button class="bo-btn q" type="button" id="btnQ">查询</button>
             <button class="bo-btn n" type="button" id="btnReset">重置</button>
           </div>
           <div class="bo-filter">
             <button class="bo-btn n" type="button" id="btnAdd">+ 新增</button>
-            <button class="bo-btn n glow" type="button" id="btnExp">导出</button>
             <span class="nm-acts">
-              <button class="bo-btn q glow" type="button" id="btnSync">手动同步线上NDRP名单</button>
               <button class="bo-btn n glow" type="button" id="btnUp" data-dev="D11">上传名单</button>
               <button class="bo-btn link glow" type="button" id="btnTpl" data-dev="D12">下载模板</button>
             </span>
           </div>
           <div class="bo-content">
-            <table id="tbList">
-              <tr><th class="glow" data-dev="D38">照片</th><th class="glow nm-nw">状态</th><th class="glow nm-nw">会员账号</th><th class="glow" data-dev="D40">姓</th><th class="glow nm-nw">中间名</th><th class="glow">名</th><th>生日</th><th class="glow" data-dev="D29">电话</th><th class="glow">邮箱</th><th class="glow"><span class="ui-nw">有效截止日期<i class="qm" tabindex="0" data-tip="本行名单记录的禁入结束日期；已过期的由状态列显示。">?</i></span></th><th>名单更新时间<small style="display:block;font-weight:400;color:#909399">更新渠道</small></th><th>操作</th></tr>
+            <table id="tbList" class="nm-tbl glow" data-dev="D52">
+              <tr><th>姓</th><th>中间名</th><th>名</th><th>生日</th><th data-dev="D29">电话</th><th>禁入开始日期</th><th>禁入结束日期</th><th>禁入类型</th><th><span class="ui-nw">来源<i class="qm" tabindex="0" data-tip="PAGCOR：每日同步新增的；上传：上传文件新增的；人工新增：后台新增的。所有记录都可手动删除；禁入到期的记录系统也自动删除；删除前，系统先把被这条记录比中的会员改为正常；来源为 PAGCOR 的记录删除后，同步再次推送此人且禁入未过期时会重新入库。">?</i></span></th><th>操作</th></tr>
             </table>
-            <div class="bo-page" role="navigation" aria-label="分页" data-pg="list"></div>
-            <p style="font-size:12px;color:#909399;margin:10px 0 0">示例数据、照片均为虚构占位。会员账号完整显示，不脱敏（需求方 2026-12-08）；电话、邮箱脱敏显示。一行 ＝ 一个会员 × 一条比中的名单记录，显示该会员在平台上的数据；只列命中、疑似、过期的会员，正常状态（未比中名单）的会员不出现；没有本站名单记录的命中、疑似会员（另一站同步、PAGCOR 实时核对）单列一行，只有「查看会员」「修改」。照片优先 KYC 人脸照，没有的为证件照。名单日期为 MM/DD/YYYY，时间为 YYYY-MM-DD HH:mm:ss（GMT+8）。点「对比」弹窗上下两行对照名单与会员资料。名单列表的分页、删除沿用现有，查询条件按本需求调整。</p>
+            <div class="bo-page" role="navigation" aria-label="名单分页" data-pg="list"></div>
+            <p style="font-size:12px;color:#909399;margin:10px 0 0">示例数据均为虚构。一行 ＝ 一条名单记录；电话脱敏显示。日期为 MM/DD/YYYY。全名查询、分页沿用现有。</p>
+          </div>
+        </section>
+
+        <!-- ============ 页签二：NDRP 审核 ============ -->
+        <section id="vAu" role="tabpanel" aria-labelledby="tabAu" hidden>
+          <div class="bo-filter glow" data-dev="D55">
+            <span class="nm-f"><span>状态</span><select class="bo-inp" id="aSt" style="width:88px" aria-label="状态"><option value="">全部</option><option value="hit">命中</option><option value="sus">疑似</option></select></span>
+            <span class="nm-f"><span>会员账号</span><input class="bo-inp" id="aAcct" style="width:140px" placeholder="请输入" aria-label="会员账号"></span>
+            <button class="bo-btn q" type="button" id="btnAQ">查询</button>
+            <button class="bo-btn n" type="button" id="btnAR">重置</button>
+          </div>
+          <div class="bo-content">
+            <table id="tbAu" class="nm-tbl glow" data-dev="D54">
+              <tr><th>会员账号</th><th>状态</th><th><span class="ui-nw">判定依据<i class="qm" tabindex="0" data-tip="命中＝姓名相同，且名单没有生日或生日相同；疑似＝姓名相同、名单有生日，但生日不同或会员 KYC 没有识别出生日；或姓名不同，但手机号相同。姓名比较前去空格、去特殊字符、不分大小写。疑似只记录、不拦截。">?</i></span></th><th>会员 KYC 姓名</th><th>会员 KYC 生日</th><th>注册手机号</th><th>比中的名单记录</th><th>最近变化时间</th><th>变化来源</th><th>操作</th></tr>
+            </table>
+            <div class="bo-page" role="navigation" aria-label="审核分页" data-pg="au"></div>
+            <p style="font-size:12px;color:#909399;margin:10px 0 0">会员账号完整显示，手机号脱敏显示；生日只显示日期（MM/DD/YYYY），没有的显示「-」</p>
           </div>
         </section>
       </div>
@@ -128,34 +131,27 @@
       <h4>上传名单</h4>
       <div class="frow" style="grid-template-columns:80px minmax(0,1fr)"><span class="fl">名单文件</span><div class="fctl"><button class="bo-btn" type="button">选择文件</button><span id="upName">NDRP名单-20261205.xlsx</span></div></div>
       <div class="ferr" id="upErr" hidden></div>
-      <p style="margin:0;color:#606266">只上传 PAGCOR 下发的全量名单文件，列名和顺序与模板一致（按 PAGCOR 原文件英文表头识别，不用改表头）。姓、名必填，其余可空；日期为 MM/DD/YYYY。电话、邮箱只填 PAGCOR 名单资料里原有的。上传后只增不减：新人员新增；已在名单里的人员以文件数据为准，文件里有值的项覆盖现有的值。<button class="bo-btn link" type="button" data-tpl>下载模板</button></p>
+      <p style="margin:0;color:#606266">只上传 PAGCOR 下发的名单文件，列名和顺序与模板一致（按 PAGCOR 原文件英文表头识别，不用改表头；原文件带邮箱列的，上传时忽略该列，不导入）。姓、名必填，其余可空；日期为 MM/DD/YYYY，禁入结束日期不能早于开始日期；禁入结束日期已过的人员不新增，计为未入库；已在名单里的同一人照常更新（含禁入日期）。电话只填 PAGCOR 名单资料里原有的。已在名单里的人员：按文件数据更新和补充。<button class="bo-btn link" type="button" data-tpl>下载模板</button></p>
       <div class="row2"><button class="bo-btn q" type="button" id="upGo" data-dev="D16">上传</button><button class="bo-btn" type="button" data-go="list">取消</button></div>
     </div>
   </div>
 
-  <!-- ============ 新增 / 修改名单人员 ============ -->
+  <!-- ============ 新增名单记录（名单记录没有修改功能） ============ -->
   <div class="bo-mask" id="dNm" hidden>
     <div class="bo-dlg nm-dlg-mid" role="dialog" aria-labelledby="nmTitle">
       <h4 id="nmTitle">新增</h4>
-      <div id="nmStBox" class="glow" hidden style="display:grid;gap:8px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px dashed #DCDFE6">
-        <div class="nm-info"><span>会员账号：<b id="stAcct">-</b></span><span>当前状态：<span id="stCur"></span></span></div>
-        <div class="frow"><span class="fl">NDRP 状态</span><div class="fctl" id="stOpts"></div></div>
-        <div class="frow"><label class="fl" for="stNote">说明</label><div class="fctl"><textarea class="bo-inp" id="stNote" style="width:100%;height:56px;padding:6px 8px" maxlength="200" placeholder="修改状态或把禁入结束日期改为已过日期时必填，最多 200 字"></textarea><div class="ferr" id="stErr" hidden>修改状态时请填写说明</div></div></div>
-      </div>
-      <div class="frow glow" id="nmFullRow" hidden><span class="fl">全名</span><div class="fctl"><b id="nmFull">-</b><small style="display:block;color:#909399">线上同步，只有全名（只读）；只改其他项时姓、名可不填，填了姓、名的按拆分后的姓名保存和比对</small></div></div>
-      <div class="nm-form glow" id="nmInfo">
+      <div class="nm-form" id="nmInfo" data-dev="D32">
         <div class="frow"><label class="fl" for="nmLast"><span class="req">*</span>姓</label><div class="fctl"><input class="bo-inp" id="nmLast" style="width:100%" placeholder="请输入"></div></div>
         <div class="frow"><label class="fl" for="nmMid">中间名</label><div class="fctl"><input class="bo-inp" id="nmMid" style="width:100%" placeholder="选填"></div></div>
         <div class="frow"><label class="fl" for="nmFirst"><span class="req">*</span>名</label><div class="fctl"><input class="bo-inp" id="nmFirst" style="width:100%" placeholder="请输入"></div></div>
         <div class="frow"><label class="fl" for="nmBirth">生日</label><div class="fctl"><input class="bo-inp" id="nmBirth" style="width:100%" placeholder="MM/DD/YYYY"></div></div>
-        <div class="frow" data-dev="D32"><label class="fl ui-nw" for="nmTel">电话1<i class="qm" tabindex="0" data-tip="电话1–电话5 选填，只填 PAGCOR 名单资料里原有的；任一个与会员注册手机号一致即算电话一致；保存后脱敏显示。">?</i></label><div class="fctl"><input class="bo-inp nmTel" id="nmTel" style="width:100%" placeholder="选填"><div class="ferr" id="nmTelErr" hidden>电话格式不正确</div></div></div>
+        <div class="frow"><label class="fl ui-nw" for="nmTel">电话1<i class="qm" tabindex="0" data-tip="电话1–电话5 选填，只填 PAGCOR 名单资料里原有的；任一个与会员注册手机号一致即算手机号相同；保存后脱敏显示。">?</i></label><div class="fctl"><input class="bo-inp nmTel" id="nmTel" style="width:100%" placeholder="选填"><div class="ferr" id="nmTelErr" hidden>电话格式不正确</div></div></div>
         <div class="frow"><label class="fl" for="nmTel2">电话2</label><div class="fctl"><input class="bo-inp nmTel" id="nmTel2" style="width:100%" placeholder="选填"></div></div>
         <div class="frow"><label class="fl" for="nmTel3">电话3</label><div class="fctl"><input class="bo-inp nmTel" id="nmTel3" style="width:100%" placeholder="选填"></div></div>
         <div class="frow"><label class="fl" for="nmTel4">电话4</label><div class="fctl"><input class="bo-inp nmTel" id="nmTel4" style="width:100%" placeholder="选填"></div></div>
         <div class="frow"><label class="fl" for="nmTel5">电话5</label><div class="fctl"><input class="bo-inp nmTel" id="nmTel5" style="width:100%" placeholder="选填"></div></div>
-        <div class="frow"><label class="fl" for="nmMail">邮箱</label><div class="fctl"><input class="bo-inp" id="nmMail" style="width:100%" placeholder="选填"><div class="ferr" id="nmMailErr" hidden>邮箱格式不正确</div></div></div>
         <div class="frow"><label class="fl" for="nmExS">禁入开始日期</label><div class="fctl"><input class="bo-inp" id="nmExS" style="width:100%" placeholder="MM/DD/YYYY，选填"></div></div>
-        <div class="frow"><label class="fl" for="nmExE">禁入结束日期</label><div class="fctl"><input class="bo-inp" id="nmExE" style="width:100%" placeholder="MM/DD/YYYY，选填"></div></div>
+        <div class="frow"><label class="fl" for="nmExE">禁入结束日期</label><div class="fctl"><input class="bo-inp" id="nmExE" style="width:100%" placeholder="MM/DD/YYYY，选填"><div class="ferr" id="nmExErr" hidden>禁入结束日期早于开始日期</div></div></div>
         <div class="frow"><label class="fl" for="nmExT">禁入类型</label><div class="fctl"><input class="bo-inp" id="nmExT" style="width:100%" placeholder="选填"></div></div>
         <div class="frow"><label class="fl" for="nmRef">参考编号</label><div class="fctl"><input class="bo-inp" id="nmRef" style="width:100%" placeholder="选填"></div></div>
         <div class="frow"><label class="fl" for="nmApp">申请编号</label><div class="fctl"><input class="bo-inp" id="nmApp" style="width:100%" placeholder="选填"></div></div>
@@ -165,140 +161,123 @@
     </div>
   </div>
 
-  <!-- ============ 删除确认（沿用现有，加删除原因） ============ -->
+  <!-- ============ 名单记录详情（只读，有本页权限即可查看） ============ -->
+  <div class="bo-mask" id="dView" hidden>
+    <div class="bo-dlg glow" role="dialog" aria-labelledby="vwTitle" data-dev="D59" style="width:min(420px,92vw)">
+      <h4 id="vwTitle">名单记录详情</h4>
+      <div class="frow" style="grid-template-columns:80px minmax(0,1fr)"><span class="fl">照片</span><div class="fctl nm-ro" id="vwPhoto">-</div></div>
+      <div class="frow" style="grid-template-columns:80px minmax(0,1fr)"><span class="fl">参考编号</span><div class="fctl nm-ro" id="vwRef">-</div></div>
+      <div class="frow" style="grid-template-columns:80px minmax(0,1fr)"><span class="fl">申请编号</span><div class="fctl nm-ro" id="vwApp">-</div></div>
+      <div class="row2"><button class="bo-btn" type="button" data-go="list">关闭</button></div>
+    </div>
+  </div>
+
+  <!-- ============ 照片放大查看（不提供下载） ============ -->
+  <div class="bo-mask" id="dPh" hidden style="z-index:1100">
+    <div class="bo-dlg" role="dialog" aria-labelledby="phTitle" style="width:min(360px,92vw)">
+      <h4 id="phTitle">照片</h4>
+      <div class="nm-ph-big" id="phBig"></div>
+      <div class="row2"><button class="bo-btn" type="button" id="phClose">关闭</button></div>
+    </div>
+  </div>
+
+  <!-- ============ 删除、解除命中前谷歌身份认证（沿用后台现有弹窗） ============ -->
+  <div class="bo-mask" id="dGa" hidden>
+    <div class="bo-dlg glow" role="dialog" aria-labelledby="gaTitle" style="width:min(380px,92vw)">
+      <h4 id="gaTitle">谷歌验证</h4>
+      <div class="frow" style="grid-template-columns:80px minmax(0,1fr)"><label class="fl" for="gaCode"><span class="req">*</span>验证码</label><div class="fctl"><input class="bo-inp" id="gaCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" style="width:100%" placeholder="请输入 6 位谷歌验证码"><div class="ferr" id="gaErr" hidden></div></div></div>
+      <div class="row2"><button class="bo-btn q" type="button" id="gaGo" data-dev="D51">确认</button><button class="bo-btn" type="button" id="gaCancel">取消</button></div>
+    </div>
+  </div>
+
+  <!-- ============ 删除确认 ============ -->
   <div class="bo-mask" id="dDel" hidden>
-    <div class="bo-dlg glow" role="dialog" aria-labelledby="delTitle">
+    <div class="bo-dlg" role="dialog" aria-labelledby="delTitle">
       <h4 id="delTitle">删除</h4>
-      <p style="margin:0;color:#606266">确认删除这条名单记录？<span id="delWho"></span></p>
-      <div class="frow" style="grid-template-columns:80px minmax(0,1fr);align-items:start"><label class="fl" for="delNote"><span class="req">*</span>删除原因</label><div class="fctl"><textarea class="bo-inp" id="delNote" rows="3" maxlength="200" style="width:100%;height:auto;padding:6px 10px" placeholder="写明删除原因"></textarea><div class="ferr" id="delErr" hidden>请填写删除原因</div></div></div>
+      <p style="margin:0;color:#606266">确认删除这条名单记录？<span id="delWho"></span>删除后不能恢复，被这条记录比中的会员改为正常。来源为 PAGCOR 的记录，同步再次推送此人且禁入未过期时会重新入库。</p>
       <div class="row2"><button class="bo-btn q" type="button" id="delGo" data-dev="D51">确定</button><button class="bo-btn" type="button" data-go="list">取消</button></div>
     </div>
   </div>
 
-  <!-- ============ 批量作为新人员加入：二次确认 ============ -->
-  <div class="bo-mask" id="dBatch" hidden style="z-index:91">
-    <div class="bo-dlg" role="dialog" aria-labelledby="batchTitle">
-      <h4 id="batchTitle">批量作为新人员加入</h4>
-      <p style="margin:0;color:#606266" id="batchTxt">确认将选中的 0 条作为新人员加入名单？加入后不能撤销。</p>
-      <div class="row2"><button class="bo-btn q" type="button" id="batchGo">确认</button><button class="bo-btn" type="button" id="batchNo">取消</button></div>
-    </div>
-  </div>
-
-  <!-- ============ 对比：NDRP 名单 / 平台会员 上下两行 ============ -->
-  <div class="bo-mask" id="dCmp" hidden>
-    <div class="bo-dlg nm-dlg-wide glow" role="dialog" aria-labelledby="cmpTitle">
-      <h4 id="cmpTitle">对比</h4>
-      <div class="nm-info"><span>会员账号：<b id="cmpAcct">-</b></span><span>状态：<span id="cmpSt"></span></span></div>
-      <div class="nm-cmpw">
-        <table id="tbCmp">
-          <tr><th></th><th>创建日期</th><th>姓</th><th class="nm-nw">中间名</th><th>名</th><th>生日</th><th>电话1–电话5</th><th>邮箱</th><th>禁入开始日期</th><th>禁入结束日期</th><th>禁入类型</th><th>参考编号</th><th>申请编号</th><th>照片</th></tr>
-        </table>
-      </div>
-      <p style="margin:0;color:#909399;font-size:12px">浅红底为两行同列不一致的值；任一方为空的列不比较。平台会员的姓名为 KYC 证件姓名（没有时为 KYC 前填写的姓名，小字注明），生日为 KYC 生日，电话为注册手机号，邮箱为绑定邮箱，照片优先 KYC 人脸照、没有的为证件照；名单独有的列显示「-」。</p>
-      <div class="row2"><button class="bo-btn q" type="button" id="cmpClose">关闭</button></div>
-    </div>
-  </div>
-
-  <!-- ============ NDRP名单库新增待处理 ============ -->
-  <div class="bo-mask" id="dDup" hidden>
-    <div class="bo-dlg nm-dlg-wide glow" role="dialog" aria-labelledby="dupTitle">
-      <h4 id="dupTitle">NDRP名单库新增待处理</h4>
-      <p style="margin:0;color:#606266">下列数据与名单里已有人员疑似同一人，确认前不加入名单。请逐条核对后选择：「合并到已有记录」按同一人处理，不新增，名单信息按最新数据更新；「作为新人员加入」新增一条记录。</p>
-      <div style="margin:10px 0 0"><button class="bo-btn q glow" type="button" id="btnBatch" data-dev="D50" disabled>批量作为新人员加入</button></div>
-      <div class="nm-cmpw">
-        <table id="tbDup">
-          <thead><tr><th><input type="checkbox" id="dupAll" aria-label="勾选当前页全部"></th><th>序号</th><th>对比项</th><th>姓</th><th class="nm-nw">中间名</th><th>名</th><th>生日</th><th>电话</th><th>邮箱</th><th>禁入结束日期</th><th>来源 / 入库时间</th><th>疑似原因</th><th>操作</th></tr></thead>
-        </table>
-      </div>
-      <div class="bo-page" role="navigation" aria-label="待处理分页" data-pg="dup"></div>
-      <p style="margin:0;color:#909399;font-size:12px">按入库时间排序，最早的在最上面，入库时间相同的按同步数据里的原始顺序；条数多时分页，规则同后台通用列表。浅红底为两边都有值但不一致的项。电话、邮箱已脱敏。勾选框只勾当前页；「合并到已有记录」不支持批量。</p>
-      <div class="row2"><button class="bo-btn q" type="button" data-go="list">关闭</button></div>
-    </div>
-  </div>
-
-  <!-- ============ 查看照片 ============ -->
-  <div class="bo-mask" id="dPhoto" hidden>
-    <div class="bo-dlg" role="dialog" aria-labelledby="phTitle">
-      <h4 id="phTitle">照片</h4>
-      <div class="nm-big" aria-hidden="true"><svg viewBox="0 0 34 40"><rect width="34" height="40" fill="#F2F3F5"/><circle cx="17" cy="15" r="7" fill="#C0C4CC"/><path d="M4 40c1-9 7-13 13-13s12 4 13 13z" fill="#C0C4CC"/></svg></div>
-      <p style="margin:0;color:#909399;font-size:12px;text-align:center" id="phName">占位图，不是真实照片</p>
-      <div class="row2"><button class="bo-btn q" type="button" id="phClose">关闭</button></div>
+  <!-- ============ 解除命中 ============ -->
+  <div class="bo-mask" id="dRel" hidden>
+    <div class="bo-dlg glow" role="dialog" aria-labelledby="relTitle">
+      <h4 id="relTitle">解除命中</h4>
+      <div class="nm-info"><span>会员账号：<b id="relAcct">-</b></span><span>比中的名单记录：<b id="relRec">-</b></span></div>
+      <p style="margin:0 0 6px;color:#606266">解除后，该会员本站状态改为正常，可正常使用平台。</p>
+      <div class="frow" style="grid-template-columns:80px minmax(0,1fr);align-items:start"><label class="fl" for="relNote"><span class="req">*</span>核实说明</label><div class="fctl"><textarea class="bo-inp" id="relNote" rows="3" maxlength="200" style="width:100%;height:auto;padding:6px 10px" placeholder="写明核实依据和结论，不写证件号码、完整电话"></textarea><div class="ferr" id="relErr" hidden>请填写核实说明</div></div></div>
+      <div class="row2"><button class="bo-btn q" type="button" id="relGo" data-dev="D56">确认解除</button><button class="bo-btn" type="button" data-go="au">取消</button></div>
     </div>
   </div>
 
   <aside class="notes adm-notes">
-    <h2>后台NDRP名单审核页</h2>
-    <p class="sub">【用户管理 › NDRP名单审核】，带淡色光晕的是本需求新增。① 现有名单列表上方新增顶部信息（更新系统名单库时间、更新渠道、名单人数、NDRP名单库新增待处理）和「导出」「手动同步线上NDRP名单」「上传名单」「下载模板」。② 名单列表一行 ＝ 一个会员 × 一条比中的名单记录，只列命中、疑似、过期的会员，显示会员在平台上的数据；正常状态的会员不出现。③ 新增上传、对比、查看照片弹窗；新增和修改弹窗的字段按 PAGCOR 名单文件（上传模板）的列设计。④ 名单库每天定时同步，也可手动同步或上传文件，三种方式都只增不减，不删除名单人员（规则见批注第 1–4 条）。⑤ 分页、删除沿用现有，查询条件按本需求调整；【用户管理 › KYC审核】的「同步NDRP名单」保留，按本页「手动同步」规则处理（需求方 2026-12-08）。⑥ 连续 3 次成功的每日同步都没有出现的记录，列表行上提示「线上名单已不含」；待处理每小时检查，入库超过 4 小时未处理时告警，每天 10:00 汇总提醒；待处理可勾选多条批量作为新人员加入（需求方 2026-12-09）。⑦ 没有本站名单记录的命中、疑似会员单列一行；删除名单记录须填删除原因。</p>
+    <h2>后台NDRP名单管理页</h2>
+    <p class="sub">【用户管理 › NDRP名单管理】，在「KYC审核」下方，带淡色光晕的是本需求新增。页面分两个页签：①「名单管理」：顶部最近同步时间、名单总数；名单列表一行一条名单记录；下载模板、上传名单；新增、查看、删除（名单记录没有修改功能）。②「NDRP 审核」：只读列出本站状态为命中、疑似的会员，命中可「解除命中」，没有删除。页签上方按需显示告警提示条。两站后台各自维护本站名单，互不影响。</p>
     <h3>模拟场景</h3>
     <div class="sim">
-      <button type="button" data-go="list"><span class="simtag">名单列表</span>正常（多页）</button>
-      <button type="button" data-go="list-empty"><span class="simtag">名单列表</span>空列表</button>
-      <button type="button" data-go="photo"><span class="simtag">名单列表</span>点照片缩略图查看大图</button>
-      <button type="button" data-go="cmp-1-0"><span class="simtag">对比</span>命中 · 各列一致</button>
-      <button type="button" data-go="cmp-3-0"><span class="simtag">对比</span>疑似 · 电话邮箱不一致</button>
-      <button type="button" data-go="cmp-5-0"><span class="simtag">对比</span>过期 · 禁入结束日期已过</button>
-      <button type="button" data-go="cmp-7-1"><span class="simtag">对比</span>一条记录比中 2 个会员 · 第 2 个</button>
+      <button type="button" data-go="list"><span class="simtag">名单管理</span>名单列表（多页）</button>
+      <button type="button" data-go="list-empty"><span class="simtag">名单管理</span>空列表</button>
       <button type="button" data-go="nm-add"><span class="simtag">新增</span>按模板列填写</button>
-      <button type="button" data-go="nm-same"><span class="simtag">新增</span>与已有记录判为同一人</button>
-      <button type="button" data-go="st-1-0"><span class="simtag">修改</span>名单信息和状态（命中）</button>
-      <button type="button" data-go="st-3-0"><span class="simtag">修改</span>名单信息和状态（疑似）</button>
-      <button type="button" data-go="st-5-0"><span class="simtag">修改</span>过期会员 · 状态只能改为正常</button>
-      <button type="button" data-go="st-9-0"><span class="simtag">修改</span>只有全名的记录（全名只读）</button>
-      <button type="button" data-go="st-x-0"><span class="simtag">修改</span>没有本站名单记录 · 只改状态</button>
-      <button type="button" data-go="nm-bad"><span class="simtag">新增</span>邮箱格式不正确</button>
-      <button type="button" data-go="del-1"><span class="simtag">删除</span>删除确认 · 填删除原因</button>
-      <button type="button" data-go="exp-ok"><span class="simtag">导出</span>导出当前查询结果</button>
+      <button type="button" data-go="nm-same"><span class="simtag">新增</span>与已有记录同名同生日</button>
+      <button type="button" data-go="nm-bad"><span class="simtag">新增</span>电话格式不正确</button>
+      <button type="button" data-go="nm-range"><span class="simtag">新增</span>禁入结束日期早于开始日期</button>
+      <button type="button" data-go="nm-past"><span class="simtag">新增</span>禁入结束日期已过</button>
+      <button type="button" data-go="view-2"><span class="simtag">查看</span>有照片</button>
+      <button type="button" data-go="view-1"><span class="simtag">查看</span>无照片</button>
+      <button type="button" data-go="del-1"><span class="simtag">删除</span>上传来的记录</button>
+      <button type="button" data-go="del-3"><span class="simtag">删除</span>来源为 PAGCOR 的记录</button>
+      <button type="button" data-go="ga-err"><span class="simtag">删除</span>谷歌验证码错误</button>
       <button type="button" data-go="up-select"><span class="simtag">上传</span>选择文件</button>
-      <button type="button" data-go="up-ok"><span class="simtag">上传</span>上传成功 · 新增和更新</button>
-      <button type="button" data-go="up-none"><span class="simtag">上传</span>没有新增或更新</button>
-      <button type="button" data-go="dup"><span class="simtag">疑似同一人</span>新增待处理弹窗（可批量加入）</button>
-      <button type="button" id="simMerge"><span class="simtag">同步</span>同一人补充和文件更新示例</button>
-      <button type="button" data-go="up-badfmt"><span class="simtag">校验</span>文件格式错误</button>
+      <button type="button" data-go="up-ok"><span class="simtag">上传</span>上传成功</button>
+      <button type="button" data-go="up-none"><span class="simtag">上传</span>全部未入库</button>
+      <button type="button" data-go="up-badfmt"><span class="simtag">校验</span>列名或顺序不符</button>
       <button type="button" data-go="up-nodate"><span class="simtag">校验</span>日期格式不正确</button>
       <button type="button" data-go="up-empty"><span class="simtag">校验</span>空文件</button>
-      <button type="button" data-go="up-badrow"><span class="simtag">校验</span>有行缺必填项</button>
-      <button type="button" data-go="up-badct"><span class="simtag">校验</span>电话或邮箱格式不正确</button>
-      <button type="button" data-go="up-busy"><span class="simtag">校验</span>名单正在更新</button>
+      <button type="button" data-go="up-badrow"><span class="simtag">校验</span>有行缺姓或名</button>
+      <button type="button" data-go="up-badct"><span class="simtag">校验</span>电话格式不正确</button>
+      <button type="button" data-go="up-badrange"><span class="simtag">校验</span>禁入结束日期早于开始日期</button>
+      <button type="button" data-al="sync"><span class="simtag">告警</span>同步最终失败</button>
+      <button type="button" data-al="cmp"><span class="simtag">告警</span>存量比对失败</button>
+      <button type="button" data-al="read"><span class="simtag">告警</span>读取 NDRP 状态失败</button>
+      <button type="button" data-al="all"><span class="simtag">告警</span>三类同时出现</button>
+      <button type="button" data-al="none"><span class="simtag">告警</span>无告警</button>
+      <button type="button" data-go="au"><span class="simtag">NDRP 审核</span>命中、疑似会员列表</button>
+      <button type="button" data-go="au-hit"><span class="simtag">NDRP 审核</span>只查命中</button>
+      <button type="button" data-go="au-empty"><span class="simtag">NDRP 审核</span>空列表</button>
+      <button type="button" data-go="rg-0"><span class="simtag">解除命中</span>先做谷歌验证</button>
+      <button type="button" data-go="rg-err"><span class="simtag">解除命中</span>谷歌验证码错误</button>
+      <button type="button" data-go="rl-0"><span class="simtag">解除命中</span>验证通过后填写核实说明</button>
+      <button type="button" data-go="rl-err"><span class="simtag">解除命中</span>未填核实说明</button>
     </div>
     <h3>模拟操作</h3>
     <div class="sim" id="simPanel"></div>
-    <h3>规则批注</h3>
+
+    <h3>规则批注 · 名单管理</h3>
     <ol>
-      <li><b>名单更新的三种方式</b>（需求方 2026-12-08）：① <b>每日同步</b>：每天 04:00（GMT+8）调用线上 NDRP 名单接口同步一次，更新渠道「每日同步」；② <b>手动同步</b>：点「手动同步线上NDRP名单」，逻辑同每日同步，更新渠道「手动同步」；③ <b>文件同步</b>：上传 PAGCOR 名单文件，更新渠道「文件同步」。三种方式都按下面「同一人判定」「新增与补充」处理，只增不减：线上名单或文件里本次没有的人员照常保留，名单人员只能在本页手动删除；人数不会减少，不再做「人数减少超过 20% 不生效」的校验。</li>
-      <li><b>同一人判定</b>（需求方 2026-12-08）：本次数据里的每个人和名单库现有记录（含各来源和后台人工新增）逐条比对，结果为同一人、疑似同一人或不同人：① <b>姓、名</b>必须一致（不区分大小写，忽略首尾空格）；姓或名不一致的算不同人，作为新记录加入。② 姓、名一致时，<b>中间名</b>一边为空、一边有值的，判为「疑似同一人」；两边都有值但不同的，算不同人。③ 中间名一致（含两边都为空）时，<b>生日、电话、邮箱</b>三项中至少两项一致的判为「同一人」，否则判为「疑似同一人」。电话按电话1–电话5 任一相同算一致；一边为空的项不算一致，所以本次数据只是已有记录的一部分（如文件补全过的人员同步回来只有姓名和生日）、一致项不足两项的，进入新增待处理，由人工确认。例外：本次数据与某条已有记录各项完全相同的，视为已在名单，不新增、不改动、不进待处理；在待处理里人工确认过的同一份数据，再同步回来也按已在名单处理。另外：线上同步来的只有全名的记录，全名整体一致时按疑似同一人处理；同一批数据（同一次同步或同一个文件）里的重复人员也按本条合并；比中多条同一人记录时，补充到一致项最多的那一条，一样多时按疑似同一人处理，进入新增待处理。</li>
-      <li><b>NDRP名单库新增待处理</b>（需求方 2026-12-08）：判为疑似同一人的数据不加入名单，进入待处理，人工确认后再处理。顶部显示待处理条数，点数字打开同名弹窗：表格每条一组，上下两行对照「本次数据」和「已有记录」（姓、中间名、名、生日、电话、邮箱、禁入结束日期，脱敏规则同上），两边都有值但不一致的项标浅红底，并显示来源、入库时间和疑似原因；按入库时间升序排列，最早的在最上面，入库时间相同的按同步数据里的原始顺序；条数多时按后台常规分页（每页 10 / 20 / 50 / 100 条，默认 20 条）。确认前不参与会员比对。操作二选一：「合并到已有记录」→ 按同一人处理，不新增：已有记录是文件更新过的、本次数据来自线上同步（每日、手动）时，只补已有记录的空项，不覆盖已有值；其余情况本次数据有值的项覆盖已有值，本次有电话时电话1–电话5 整体改为本次的电话；本次为空的项都不清空已有值；名单更新时间改为确认时间；来自文件同步的数据合并后，这条记录算文件更新过。「作为新人员加入」→ 新增一条记录。<b>批量作为新人员加入</b>（需求方 2026-12-09 X05）：每条前有勾选框，表头勾选框勾当前页全部；没勾选时按钮置灰；点按钮弹二次确认「确认将选中的 {选中条数} 条作为新人员加入名单？加入后不能撤销。」，确认后每条各新增一条记录、逐条写系统记录，全部处理完后扫描一次会员，提示「已作为新人员加入 {加入条数} 条，已开始扫描会员」；提交时已被他人处理的条目跳过，条数按实际加入的算。「合并到已有记录」不支持批量。确认后这条移出待处理，开始扫描会员；操作人、时间、选择结果由系统记录，不能改删。待处理数据不会过期；待处理期间同一份数据再同步回来，不重复进入；人工确认过的同一份数据再同步回来，不再进入。没有待处理时顶部显示 0，弹窗显示「暂无待处理数据」。名单正在更新时点确认，提示「名单正在更新，请稍后再试」，本次不处理。</li>
-      <li><b>新增与补充</b>（需求方 2026-12-08）：判为不同人的，作为新记录加入名单；判为同一人的，不新增记录，按来源更新这条记录：<b>线上同步（每日、手动）</b>只补空着的项（如中间名、生日、邮箱、禁入类型、参考编号、申请编号、照片），已有的值不覆盖；禁入开始日期、禁入结束日期例外：线上有值时覆盖已有值，PAGCOR 延长或调整禁入期时按线上最新日期判断是否过期；电话：本次的号码不在电话1–电话5 里的，依次补进空位，5 个都有值时不再补。<b>文件同步</b>：文件数据最准确，文件里有值的项覆盖已有值，空着的项照常补；文件有电话时，电话1–电话5 整体改为文件里的电话。两种来源下，本次为空的项都不清空已有值。<b>文件更新过的记录</b>：之后的每日同步、手动同步不再修改这条记录的任何项（包括补空项、电话和禁入日期），只有再次文件同步、判为同一人时才按新文件修改；线上数据与它判为同一人的，按已在名单处理，不新增、不进待处理；判为疑似同一人、在待处理里人工合并的，只补这条记录的空项。来自文件同步的待处理数据合并到某条记录后，这条记录也算文件更新过；来自线上同步的合并不算。后台人工修改不受此限制，人工修改后仍按文件更新过的记录处理。有变化的记录，「名单更新时间」改为本次时间，「更新渠道」改为本次方式。手动同步、文件同步有新增或补充时立即扫描会员（补充的电话、邮箱可能让疑似变为命中）；每日同步后不立即扫描，由 06:00 的全量扫描处理（见「会员扫描」）。本次没有新增也没有补充时，名单不变，但仍算一次成功更新。</li>
-      <li><b>更新渠道</b>（需求方 2026-12-08）：「名单更新时间」下方原「操作人」改为「更新渠道」，显示这条名单记录最后一次更新的方式：每日同步、手动同步、文件同步、人工新增、人工修改，与「名单更新时间」是同一次更新。点「+ 新增」保存的记「人工新增」；点「修改」保存且改了名单信息的记「人工修改」；只改 NDRP 状态、没改名单信息的，不改更新时间和更新渠道，状态变化看会员详情的变化来源「名单审核修改」。新增或补充资料都算一次更新；本次没有任何变化的，不改更新时间和更新渠道。在新增待处理里合并或作为新人员加入的，渠道按这条待处理数据的来源。</li>
-      <li><b>更新系统名单库时间</b>（需求方 2026-12-08）：最近一次成功更新名单库的时间（GMT+8，精确到秒），每日同步、手动同步、文件同步都算，没有新增或补充也算；顶部「更新渠道」显示这次的方式。同步或上传失败不改变它（团队推断）；后台人工新增、修改、删除和待处理确认不改变它。</li>
-      <li><b>手动同步线上NDRP名单</b>（需求方 2026-12-08）：按钮在「上传名单」前；点击后通过接口获取线上 NDRP 名单库数据，按「同一人判定」「新增与补充」处理，逻辑同每日同步。同步中按钮置灰、显示「同步中…」，不能重复点。成功：提示新增人数和补充资料人数，更新系统名单库时间、更新渠道「手动同步」和名单人数；没有新增也没有补充：提示「同步成功，没有新增或补充的人员」；失败：提示原因，名单不变；名单正在更新（含每日同步进行中）：提示「名单正在更新，请稍后再试」，本次不处理。</li>
-      <li><b>入口与权限</b>：权限沿用本页现有权限，不新开权限；两站后台各自上传，只影响本站名单。只上传 PAGCOR 下发的名单文件。<span class="ref">N12</span></li>
-      <li><b>下载模板</b>：全量名单，列名和顺序沿用 PAGCOR 名单文件（表头为 PAGCOR 原文件英文表头；上传时按英文表头识别，运营不用改表头；后台一律显示中文列名），共 17 列：创建日期、姓、名、中间名、生日、电话1–电话5、邮箱、禁入开始日期、禁入结束日期、禁入类型、参考编号、申请编号、照片。每行一人；只有姓、名必填，其余可空（生日、创建日期为空的行照常导入）；日期为 MM/DD/YYYY。大小和行数上限由技术确定。<span class="ref">N13、N52</span></li>
-      <li><b>文件校验</b>：上传出错时直接报错提示、要求重新上传，整个文件都不导入。列名或顺序与模板不符、有行日期格式不正确（日期为空不算）、没有名单人员、有行缺姓或名、有行电话或邮箱格式不正确，都按上传出错处理，弹窗内提示原因（坏行提示行号），可重新选择文件；校验通过后，文件里的重复人员和与现有名单相同的人员按「同一人判定」合并，不重复新增。<span class="ref">N14、N52</span></li>
-      <li><b>电话、邮箱的来源和用途</b>：只取线上 NDRP 名单、PAGCOR 名单文件或 PAGCOR 下发资料里原有的值，不从会员资料或其他来源补填；只用于 NDRP 名单比对。来自线上同步（同一人只补空项，已有的电话、邮箱不覆盖）、上传文件（同一人以文件为准，文件有值的覆盖已有值）和后台手动新增；名单人员被后台删除时一并删除。<span class="ref">N52</span></li>
-      <li><b>名单数据显示规则</b>（对比弹窗「NDRP 名单」行）：姓名分「姓」「中间名」「名」三列，不合并显示全名；电话1–电话5有几个显示几个，邮箱一个，都脱敏显示（电话保留前 3 位和后 4 位、中间 4 个星号，邮箱 @ 前保留首尾各 1 位、中间 3 个星号，@ 及域名完整显示）；禁入类型、禁入开始日期、禁入结束日期、参考编号、申请编号、创建日期原样显示，禁入结束日期已过（当天仍有效，次日起算）的在日期后标「已过期」，不新增列；照片显示缩略图，点击查看大图，有本页查询权限即可查看，不能下载、导出（需求方 2026-12-08）。没有的显示「-」（线上同步来的记录可能信息不全、可能没有中间名，后续同步或上传补充后显示补充的值）；只有全名、没有拆分的姓名时，全名横跨姓名三列显示。只对有本页权限的岗位可见，不提供查看完整号码的入口。<span class="ref">N52、N58、N59、N50</span></li>
-      <li><b>会员数据标准</b>（需求方 2026-12-08）：会员在平台上的数据来自三处——会员手动填写、注册和登录时记录、KYC 时获取，<b>以 KYC 获取的信息为准</b>。KYC 获取到某项信息后，此前会员填写或系统记录的同一项与 KYC 不一致的，一律改为 KYC 获取的值（如 KYC 前填写的姓名改为 KYC 证件姓名，名、中间名、姓三项都改，KYC 姓名比对名单时不再单独比对原来填写的姓名）；KYC 没有获取的项（如注册手机号、绑定邮箱）保留原值。改动由系统记录改前改后。KYC 通过时按 KYC 信息更新真实信息，并立即比对 NDRP 名单，不等每日扫描；KYC 未通过的不更新、不比对。KYC 之前，以会员填写和注册登录时记录的数据为准。</li>
-      <li><b>名单列表一行 ＝ 一个会员 × 一条比中的名单记录</b>（需求方 2026-12-08；行的对应关系为团队定）：列依次为照片、状态、会员账号、姓、中间名、名、生日、电话、邮箱、有效截止日期、名单更新时间 / 更新渠道、操作。有效截止日期 ＝ 本行名单记录的禁入结束日期，没有的显示「-」；结束日期已过（当天仍有效，次日起算）的由状态列显示「过期」，本列不重复标注；列头「?」说明。名单日期（生日、有效截止日期）按 MM/DD/YYYY，时间按 YYYY-MM-DD HH:mm:ss（GMT+8）。每行显示该会员在平台上的数据：照片 ＝ 优先 KYC 人脸照（自拍或活体照）缩略图，KYC 没有人脸照的显示证件照缩略图（点击看大图，查看权限同本页；KYC 是否保存人脸照待开发回复，TQ21），状态 ＝ NDRP 状态（命中红、疑似橙、过期灰），姓 / 中间名 / 名 ＝ KYC 证件姓名（会员还没做 KYC 时用 KYC 前填写的姓名，单元格内小字注明来源；做过 KYC 的按「会员数据标准」以 KYC 为准），生日 ＝ KYC 生日，电话 ＝ 注册手机号，邮箱 ＝ 绑定邮箱（都脱敏，规则同上）；名单更新时间为本行名单记录的更新时间。一个会员比中几条名单记录就显示几行，各行状态列都显示该会员的同一个状态；一条名单记录比中多个会员的，每个会员各一行。默认按名单更新时间倒序，相同时按会员账号升序（团队定）。列表只显示状态为命中、疑似、过期的会员，正常状态（未比中名单）的不出现：会员被判为命中、疑似或过期，不论来自扫描、同步、上传、KYC 比对还是后台修改，都自动进入本列表；改为正常的自动移出。只显示本站会员，不显示另一站的会员（两站各自管理本站名单）。<b>没有本站名单记录的命中、疑似会员</b>（另一站同步来、没有姓名的账号，判定沿用原站；KYC 时只靠 PAGCOR 实时核对比中的）：每个会员占一行，会员信息列照常显示；有效截止日期、名单更新时间显示「-」，下方小字注明来源「另一站同步」或「PAGCOR 实时核对」；只显示「查看会员」「修改」，「修改」只能改 NDRP 状态、不显示名单信息；不显示「对比」「删除」；不按本站名单转过期（演示：列表最后 2 行）。<span class="ref">N69、N60 ⑦</span></li>
-      <li><b>查询</b>（需求方 2026-12-08）：查询条件为状态、会员账号、会员姓名、有效截止日期，原「全名」条件由「会员姓名」代替。状态可选全部、命中、疑似、过期，默认全部；会员账号模糊查询，账号包含输入内容即命中，不区分大小写（需求方 2026-12-08）；会员姓名模糊查询，姓、中间名、名任一包含输入内容即命中，也可输入连续的全名，不区分大小写；有效截止日期选起止日期，含当天（GMT+8），没有有效截止日期的会员在按日期查询时不出现；条件可组合，同时满足才显示。开始日期晚于结束日期时提示「开始日期不能晚于结束日期」，不查询；没有结果时列表显示「暂无数据」。点「重置」清空全部条件并显示全部数据。查询后回到第 1 页，导出按当前查询条件导出。</li>
-      <li><b>导出</b>（需求方 2026-12-08）：按钮在「+ 新增」后；导出当前查询条件下的全部名单列表数据（不只当前页），列与列表一致，去掉照片和操作两列，状态导出为文字（命中、疑似、过期）；会员账号完整导出；电话、邮箱与页面一样脱敏导出，不提供完整号码；时间为 GMT+8。导出为 Excel 文件，文件名「NDRP名单-导出时间」，导出时间格式 YYYYMMDDHHmmss（GMT+8），如「NDRP名单-20261205091708」；文件第一行写「机密：NDRP 名单信息，仅限合规核实使用，不得外传」，第二行起为列名和数据。成功提示「导出成功：共 {导出条数} 条，文件 {文件名}」；没有数据时提示「暂无可导出的数据」，不生成文件；行数上限由技术确定。权限沿用本页；每次导出由系统记录操作人、时间、查询条件和导出条数（需求方 2026-12-08）。使用要求（操作口径）：只为合规核实导出，用完删除，不发到群聊或外部邮箱。<span class="ref">N71</span></li>
-      <li><b>操作：查看会员、对比、修改、删除</b>（需求方 2026-12-08）：「查看会员」跳转该会员的会员详情页（现有页面）；「对比」打开对比弹窗；「修改」打开修改弹窗，可修改名单人员的各项信息和该会员的 NDRP 状态（见下条）。「删除」沿用现有，作用于这一行对应的名单记录；删除确认弹窗加「删除原因」，必填，最多 200 字，输入提示「写明删除原因」，未填提示「请填写删除原因」，不删除；删除后立即扫描会员，告警合规负责人，原因写进系统记录。对比、修改名单信息、删除都按本行那条记录，修改 NDRP 状态作用于本行会员；一条记录比中多个会员时，在任一行修改名单信息或删除，都作用于同一条名单记录。没有本站名单记录的行只有「查看会员」「修改」。<span class="ref">N72</span></li>
-      <li><b>修改</b>（需求方 2026-12-08）：弹窗上方为会员账号、当前状态和「NDRP 状态」，下方为名单人员各项信息。<b>名单信息</b>：字段同新增，预填这一行对应的名单记录；姓、名必填，只改 NDRP 状态、没动名单信息时不校验名单信息；已存的电话、邮箱脱敏显示，不改就保持原值，清空后保存即删除该项；格式不正确时在该项下方提示，不保存；创建日期、照片不在这里改。<b>只有全名的记录</b>：全名只读显示；只改姓名以外的项时不校验姓、名；填了姓、名的，这条记录按拆分后的姓名保存和比对。<b>NDRP 状态</b>：默认「不修改」，可改为命中、疑似、正常中当前状态以外的一项；不能手动选「过期」；状态为过期的会员只给「正常」，要恢复拦截就把禁入结束日期改为未过的日期，保存后的扫描重新判定；要让会员变为过期，把名单信息里的禁入结束日期改为已过的日期，保存后的扫描改为过期。修改状态，或把禁入结束日期改为已过的日期时，说明必填，最多 200 字，未填分别提示「修改状态时请填写说明」「禁入结束日期改为已过日期时请填写说明」，不保存；改为已过日期的，保存后告警合规负责人。成功提示「修改成功，已开始扫描会员」，改了状态时写明新状态，如「修改成功，状态已改为命中，已开始扫描会员」。<b>锁定</b>：人工改为命中或疑似后，之后扫描、KYC、两站同步对这个会员和这条名单记录不再自动改变这个状态，只写系统记录；以下情况照常重新判定：这条名单记录被删除，或名单信息被修改（人工修改，或同步、上传更新了这条记录）；比中的记录禁入结束日期都已过（转为过期）；名单更新使会员出现新的一致项（人工改为命中的不会因此降为疑似）。同一次保存既改状态又改名单信息的，以本次选的状态为准。<b>没有本站名单记录的行</b>：弹窗只显示会员账号、当前状态和「NDRP 状态」，不显示名单信息。状态只改本站这个会员，不同步另一站，访问拦截按新状态执行；改为正常的会员移出列表，之后同一条名单记录不再自动把这个会员改回疑似或命中；名单更新后出现新的一致项时，按规则自动改为疑似或命中（需求方 2026-12-08，与会员详情页「取消疑似标记」同口径）。保存后开始扫描会员；改了名单信息的，更新渠道记「人工修改」；操作人、时间、改前改后（名单信息和状态）和说明由系统记录，不能改删。名单正在更新时提示「名单正在更新，请稍后再试」，本次不处理。</li>
-      <li><b>对比弹窗</b>（需求方 2026-12-08）：顶部显示会员账号和状态；表格上下两行、同一组列对齐，列为创建日期、姓、中间名、名、生日、电话1–电话5、邮箱、禁入开始日期、禁入结束日期、禁入类型、参考编号、申请编号、照片。第一行「NDRP 名单」为名单记录原有各列（显示规则同上）；第二行「平台会员」填会员在平台上的资料和 KYC 资料（取值同列表），名单独有的列（创建日期、禁入各列、参考编号、申请编号）显示「-」，照片为 KYC 证件照。两行同列值不一致的标浅红底，任一方为空时不比较。电话列：会员注册手机号与名单电话1–电话5任一相同即算一致。弹窗底部只有「关闭」。内容超宽时在弹窗内换行，不出现页面横向滚动条。</li>
-      <li><b>新增名单人员</b>：弹窗字段按模板列，姓名按「姓」「中间名」「名」顺序分三项填写；姓、名必填，其余选填；创建日期、照片只随上传文件带入，弹窗不填；电话、邮箱格式不正确时在该项下方提示，不保存；保存时按「同一人判定」：与已有记录判为同一人的，提示「名单里已有该人员，未新增」，不新增；判为疑似同一人或不同人的照常新增；保存成功后开始扫描会员；每次新增、修改、删除都记录操作人、时间和改前改后。<span class="ref">N58、N9、N48</span></li>
-      <li><b>会员扫描</b>（需求方 2026-12-08）：每天 06:00（GMT+8）对本站全部会员扫描一次，按「参与比对」的规则逐个判定，状态有变化的按新状态处理（拦截、停发营销、告警）。04:00 的同步到 06:00 还没结束时，等同步结束后再扫描；同步失败时照常按当前名单扫描。手动同步、文件同步有新增或补充时，后台新增 / 修改 / 删除名单、待处理确认后，立即扫描；会员 KYC 通过后立即比对这个会员。</li>
-      <li><b>参与比对</b>：姓、中间名、名分项比对（N53）；线上同步来的只有全名的记录，才用「名 + 中间名 + 姓」整体比对，整体一致判为「疑似」，不判命中（N3，需求方 2026-12-08）；电话1–电话5 任一与会员注册手机号一致即算电话一致，邮箱对会员绑定邮箱。禁入开始日期、禁入类型、参考编号、申请编号、创建日期和照片不参与比对；禁入结束日期只用于判断过期：比中的记录禁入结束日期都已过的会员改为「过期」，不拦截，之后再比中未过期的记录时改回命中或疑似。每次扫描先比对状态为疑似、命中、过期的会员。判定规则与「同一人判定」一致（需求方 2026-12-08）：① 会员的姓、名与名单记录必须一致，不一致为「正常」；② 中间名一边为空、一边有值为「疑似」，两边都有值但不同为「正常」；③ 中间名一致（含都为空）时，生日、电话、邮箱三项中至少两项一致为「命中」，否则为「疑似」；一边为空的项不算一致。会员没有姓名时电话或邮箱一致为「疑似」（需求方 2026-12-08）；会员有姓名但没比中、电话或邮箱一致只告警（沿用原规则）。<span class="ref">N53</span></li>
-      <li><b>名单正在更新</b>：同一时间只运行一个名单更新任务（每日同步、手动同步、文件同步共用）。名单正在同步或上传时，点「手动同步线上NDRP名单」「上传」、新增 / 修改 / 删除名单、待处理确认，都提示「名单正在更新，请稍后再试」，本次不处理。<span class="ref">N19</span></li>
-      <li><b>上传生效</b>（需求方 2026-12-08）：文件校验通过后按「同一人判定」「新增与补充」处理，只增不减；已有人员以文件数据为准，文件里有值的项覆盖已有值；不比较文件日期，不同步线上名单，不弹差异比对。成功后更新系统名单库时间改为本次上传时间、更新渠道「文件同步」，提示新增人数、更新资料人数和文件内合并的重复条数；没有新增也没有更新时提示「上传成功，没有新增或更新的人员」。<span class="ref">N16</span></li>
-      <li><b>记录</b>：每次上传（原始文件、校验结果、操作人）、名单手动新增修改删除（改前改后）由系统记录，保存 5 年后删除（监管调查或争议按合规负责人要求延长），后台不新增记录页面。<span class="ref">N48</span></li>
-      <li><b>线上名单已不含</b>（需求方 2026-12-09 纳入 X02）：名单记录曾出现在每日或手动同步里，之后连续 3 次成功的每日同步都没有出现的，在这条记录对应的每一行「名单更新时间」下方显示「线上名单已不含」和「?」说明（演示：名单更新时间为 2026-12-01 的 2 行，线上同步来的只有全名记录，12-02 至 12-04 连续 3 次每日同步都没有出现，按默认排序在第 2 页）。只提示、不删除，不改会员状态和拦截；运营核实后可用「删除」手动删除，也可不处理。失败的每日同步不计次数也不中断连续；手动同步没有出现的不计次数；进入待处理、未确认的不算出现。之后每日或手动同步再出现时提示自动消失、重新计次。只来自文件同步或人工新增、从未出现在线上同步里的记录不提示；人工修改不影响提示；导出列不变，查询栏不加条件。前提：每日同步返回完整名单（TQ01），否则不做。<span class="ref">N75</span></li>
-      <li><b>待处理积压告警</b>（需求方 2026-12-09 纳入 X03，时效方案 A）：每小时整点（GMT+8）检查一次「NDRP名单库新增待处理」，有入库超过 4 小时仍未处理的数据（正好 4 小时整的不算）时，告警运营（名单管理岗位）和合规负责人；同一条数据只在第一次超时时计入，没有新超时的不告警。之后每天 10:00（GMT+8）仍有超时未处理的，发一次汇总提醒，直到全部处理完。内容为站点、超时未处理条数和其中最早的入库时间，不带姓名、生日、电话、邮箱；告警渠道沿用现有。页面不新增控件。<span class="ref">N76、N10 ①</span></li>
-      <li><b>疑似汇总告警</b>（需求方 2026-12-09 X04）：每天 10:00（GMT+8）告警运营（名单管理岗位）和合规负责人一条：站点、上次汇总以来新加疑似标记的条数、有姓名没比中但电话或邮箱一致的条数和其中最早的发生时间，不带姓名等明文；没有的不发；同一会员和同一条名单记录只在第一次出现时计入。运营收到后在本页按状态「疑似」查询核实。页面不新增控件。<span class="ref">N56 ①、N53 ⑤</span></li>
-      <li><b>分页与排序</b>：名单列表沿用现有分页；默认按名单更新时间倒序，相同时按会员账号升序。<span class="ref">8.5 列表分页</span></li>
+      <li><b>名单更新方式</b>：① 每天 04:00（GMT+8）调用 PAGCOR 接口增量同步：名单里没有的人新增，来源记「PAGCOR」；已有同一人的，按同步数据更新这条记录（含禁入日期），算同一条名单记录，同步数据为空的项保留原值；禁入结束日期已过的人员：名单里没有的不新增，计为未入库，名单里已有同一人的照常更新（含禁入日期），之后由禁入到期检查处理会员并自动删除；同步不删除任何记录（没有对账删除）。失败每 10 分钟重试，最多 3 次；同步最终失败当天不因同步触发存量比对；当天上传成功的照常比对。② 后台上传 PAGCOR 名单文件，优先级最高：之后上传的文件可再覆盖同步更新的内容（见「下载模板、上传」）。③ 后台手动新增、删除。没有手动同步按钮。两站名单各自独立。<span class="ref">P15</span></li>
+      <li><b>告警提示条</b>：三类异常只在本页页签上方按告警内容显示，每类一句（文案以 T28 为准）：<br>「PAGCOR 名单同步失败（{站点}，{时间}，已重试 3 次），名单未更新，当日不因同步比对会员。可先上传 PAGCOR 名单文件，请联系技术处理。」<br>「存量比对失败（{站点}，{时间}），{条数} 名会员未比对，请联系技术处理。」<br>「读取会员 NDRP 状态失败（{站点}，{时间}，会员账号：{会员账号} 等），请联系技术处理。」<br>时间为 GMT+8；不写姓名、电话明文；多条按发生时间倒序；没有告警时不显示。不发送给任何人，不新增告警页面；显示方式由技术和设计确定。读取状态失败时拦还是放由开发决定。<span class="ref">N83、P11、P12</span></li>
+      <li><b>顶部信息</b>：「最近同步时间」取最近一次每日同步（含重试）或上传成功完成的时间（GMT+8，YYYY-MM-DD HH:mm:ss）；同步或上传失败、后台新增、删除不改变它（演示「同步最终失败」告警时，最近同步时间为前一天）。「名单总数」为本站名单记录条数（含尚未自动删除的已过期记录）。<span class="ref">N2</span></li>
+      <li><b>名单列表</b>：一行一条名单记录，列为姓、中间名、名、生日、电话、禁入开始日期、禁入结束日期、禁入类型、来源、操作（查看、删除）。电话1–电话5 有几个显示几个；电话保留前 3 位和后 4 位、中间 4 个星号；不提供查看完整号码的入口。PAGCOR 同步来的只有全名的记录，全名横跨姓名三列显示。日期只显示日期（MM/DD/YYYY），没有的项显示「-」。列表不显示照片、参考编号、申请编号，在「查看」里看。禁入结束日期已过（当天仍有效，次日起算）的在日期后标「已过期」，这条记录不参与比对，系统自动删除（见「删除」）。查询条件为全名（模糊）：姓、中间名、名任一包含输入内容或输入连续全名即命中，不区分大小写；查询、重置后回到第 1 页。默认按入库时间倒序（入库时间 ＝ 记录首次新增的时间，同步或上传更新不改变它；相同时按文件行序，同步按接口返回顺序），分页沿用现有。<span class="ref">N52、N69</span></li>
+      <li><b>同一人判定</b>（每日同步、上传、新增都按此）：规整后姓名相同，且生日相同或任一方没有生日，为同一人；姓名相同、生日不同的不是同一人。不需要人工确认。<span class="ref">P1</span></li>
+      <li><b>下载模板、上传</b>：模板列名和顺序沿用 PAGCOR 名单文件，去掉邮箱列（16 列：创建日期、姓、名、中间名、生日、电话1–电话5、禁入开始日期、禁入结束日期、禁入类型、参考编号、申请编号、照片；表头为 PAGCOR 原文件英文表头，后台显示中文列名）；姓、名必填，其余可空；日期为 MM/DD/YYYY。PAGCOR 原文件带邮箱列的，上传时忽略该列、不导入，不算列名或顺序不符（其余列按模板校验）。上传文件不设大小、行数上限。列名或顺序不符、日期格式不对、禁入结束日期早于开始日期（提示「第 {行号} 行禁入结束日期早于开始日期」）、空文件、有行缺姓或名、电话格式不对时，整份文件不导入，弹窗内提示原因，坏行提示行号，可重新选择文件。校验通过后：禁入结束日期已过（当天仍有效，次日起算）的行，名单里没有同一人的不新增，计为未入库；名单里已有同一人的照常按下面口径更新（含禁入日期），之后由禁入到期检查处理会员并自动删除。其余行，名单里没有的新增；已有同一人的（不论来源，含每日同步更新过的），以文件数据为准更新和补充这条记录，文件里为空的项不清空原值；上传文件里有值的列都和已有记录相同的计为未入库，有任一有值列不同的计为更新。每一行只计一次，新增 ＋ 更新 ＋ 未入库 ＝ 文件人员行数；同一文件内后一行与前一行是同一人的，后一行按上述口径计为更新或未入库。成功提示「上传成功：新增 X 条，更新 X 条，未入库 X 条，已开始比对会员」，三项都显示；成功后对已 KYC 的存量会员比对一次。更新后「来源」取哪个由开发决定。<span class="ref">N13、N14、N16、P15</span></li>
+      <li><b>新增</b>：点「+ 新增」，按模板列填写；姓、名必填，其余选填；创建日期、照片只随上传文件带入。电话格式不对时在该项下方提示「电话格式不正确」，禁入结束日期早于开始日期时在该项下方提示「禁入结束日期早于开始日期」，禁入结束日期已过（早于当天）时在该项下方提示「禁入结束日期已过，不能保存」，都不保存。名单里已有同一人的，提示「名单已有此人，未新增」，不新增；保存成功提示「保存成功」，来源记「人工新增」。保存后不立即比对，等下次同步或上传成功后的存量比对统一比对。名单记录没有修改功能，录错的删除后重新新增。<span class="ref">N58、P2、P5</span></li>
+      <li><b>查看</b>：操作列「查看」在「删除」前，所有记录都有。点后弹出只读弹窗「名单记录详情」：照片、参考编号、申请编号，没有的显示「-」；照片显示缩略图，点击放大查看，不提供下载；按钮「关闭」。有本页权限即可查看。<span class="ref">N59、Q25</span></li>
+      <li><b>删除</b>：所有记录（含来源为 PAGCOR）都可删除。点「删除」先做谷歌身份认证（沿用后台现有弹窗：输入 6 位验证码，「确认」「取消」），验证码为空或错误按后台现有提示，不进入下一步，错误次数限制沿用现有规则；验证通过后弹二次确认「确认删除这条名单记录？（全名）删除后不能恢复，被这条记录比中的会员改为正常。来源为 PAGCOR 的记录，同步再次推送此人且禁入未过期时会重新入库。」，按钮「确定」「取消」；点「确定」后，系统先把被这条记录比中的会员（命中、疑似）改为正常，变化来源记「名单删除」，移出「NDRP 审核」列表，再删除记录，提示「删除成功」，名单总数减 1。这是系统逻辑修改，不算人工「解除命中」，不受「解除命中后同一条记录不再改回」限制；仍被其他有效记录比中的会员，在之后的比对（如同步或上传成功后的存量比对）中照常判定。操作人未绑定谷歌验证时如何处理，待技术确认（TQ24）。<span class="ref">N72、P3、P6</span><br><b>禁入到期记录</b>：禁入结束日期已过的记录，可按上面步骤手动删除（同样先改会员再删）；系统每天禁入到期检查时也自动删除：先按禁入到期检查处理比中它的会员（没有其他有效记录比中的改回正常；仍比中其他有效记录的按那一条判定，剩疑似记录的改为疑似，见「NDRP 审核」批注 3），再删除这条记录（不需要谷歌验证，名单总数相应减少）。之后每日同步或上传再次带来此人且禁入未过期时，作为新记录重新加入名单。</li>
+      <li><b>留痕</b>：名单的人工新增、删除、上传、「解除命中」和禁入到期自动删除记入平台现有操作日志，不另做日志页面。到期自动删除的操作人记「系统」。操作内容最少包含：删除（含到期自动删除）——被删记录的全名、生日、禁入起止日期、来源；上传——文件名，新增、更新、未入库的条数，被更新记录的全名和禁入结束日期改前改后的值；新增——新增记录的全名、生日；解除命中——见「NDRP 审核」批注。都不写电话明文。<span class="ref">P4、N84</span></li>
+      <li><b>权限</b>：沿用本页现有权限，不新开权限；电话只脱敏显示。<span class="ref">N12</span></li>
     </ol>
-    <h3>评审待确认</h3>
+
+    <h3>规则批注 · NDRP 审核</h3>
     <ol>
-      <li><b>后台提示文案</b>：上传弹窗说明、上传校验提示和新增、修改弹窗说明按模板列改写，待文案重新定稿（文案确认 T10）；其他提示已定稿（PRD 8.2）。</li>
+      <li><b>列表</b>：只读列出本站状态为命中、疑似的会员，一个会员一行；正常的会员不出现。列依次为会员账号（完整显示）、状态（命中红、疑似橙）、判定依据（「姓名、生日相同」「姓名相同，名单无生日」「姓名相同，生日不同」「手机号相同」之一，列头「?」说明）、会员 KYC 姓名、会员 KYC 生日、注册手机号（脱敏）、比中的名单记录（名单姓名 · 名单生日）、最近变化时间、变化来源、操作。两列生日只显示日期（MM/DD/YYYY，会员 KYC 生日转换后显示），没有的显示「-」；最近变化时间为 GMT+8，YYYY-MM-DD HH:mm:ss。会员比中多条记录的，状态取最严的结果（命中 ＞ 疑似），显示决定当前状态的那一条。默认按最近变化时间倒序，相同时按会员账号升序；分页沿用现有。没有删除。<span class="ref">N79、P1</span></li>
+      <li><b>判定</b>：没有 KYC 的会员不比对。姓名相同，且名单无生日或生日相同 → 命中；姓名相同、名单有生日，但生日不同或会员 KYC 没有识别出生日 → 疑似（判定依据都显示「姓名相同，生日不同」）；姓名不同，但手机号相同 → 疑似。姓名比较前去空格、去特殊字符、不分大小写。疑似只记录，不拦截，不需要人工处理；每天复核一次：比中的名单记录已被删除、禁入已到期或已不再比中的，用其余有效记录重新判定，都不比中的改回正常，移出列表。复核和禁入到期检查每天照常执行，不依赖当天同步或存量比对是否成功；当天同步成功的，在它触发的存量比对完成后执行。</li>
+      <li><b>命中不自动降级，名单删除、禁入到期除外</b>：自动比对不把命中改回正常。例外一：任何删除名单记录都先改会员再删记录。人工删除时，系统先把被这条记录比中的会员改为正常，变化来源「名单删除」；不算人工解除命中，仍被其他有效记录比中的，之后的比对照常判定（见「名单管理」批注「删除」）。到期自动删除时按例外二先处理会员，再删记录。例外二：每天检查一次，名单记录禁入结束日期已过（GMT+8 次日起）后，先处理比中它的会员、再自动删除这条记录：比中它的命中会员如果没有其他有效记录比中，自动改回正常，变化来源记「禁入到期」，移出列表；仍比中其他有效记录的：那一条单看为命中的，保持命中，「比中的名单记录」改为那一条；单看为疑似的，改为疑似，变化来源「禁入到期」，判定依据按那一条显示。人工解除过的不动。<span class="ref">N87、P6、P15</span></li>
+      <li><b>查询</b>：状态（全部、命中、疑似，默认全部）、会员账号（模糊，包含即命中，不区分大小写），条件同时满足才显示；查询后回到第 1 页；没有结果显示「暂无数据」；「重置」清空条件。<span class="ref">N70、P14</span></li>
+      <li><b>解除命中</b>：只有状态为命中的行显示。点后先做谷歌身份认证（与删除相同，沿用后台现有弹窗：输入 6 位验证码，「确认」「取消」；为空或错误按后台现有提示，不进入下一步；操作人未绑定谷歌验证时如何处理，待技术确认（TQ24））。验证通过后弹窗，标题「解除命中」，说明「解除后，该会员本站状态改为正常，可正常使用平台。」；「核实说明」必填，最多 200 字，输入提示「写明核实依据和结论，不写证件号码、完整电话」，未填提示「请填写核实说明」，不提交；按钮「确认解除」「取消」。<br><b>核实口径</b>：解除前，至少把会员 KYC 证件上的全名、生日与比中的名单记录比对；名单记录有照片的，再对照照片。名单记录有生日且与证件生日不同，或照片明显不是同一人的，可以解除；分不清是否同一人的（如名单记录既没有生日也没有照片），不解除，转合规负责人确认后再决定。核实说明写清比对了哪几项、结论是什么。<br>确认后会员状态改为正常，变化来源「人工解除命中」，移出列表并停在当前页（当前页已空时回到上一页），提示「已解除命中」；会员下次登录时不再被拦截。解除记入平台现有操作日志：操作人、时间、站点、会员账号、核实说明、解除前比中的名单记录，不能修改、删除。同一条名单记录（含每日同步再次带来的同一人）不再把他自动改回命中或疑似，同步也不改他的 NDRP 状态；比中其他名单记录时照常判定。疑似行没有操作。<span class="ref">N80、P4</span></li>
+      <li><b>KYC 人工审核改资料</b>：人工审核改资料或拒绝 KYC 时，用审核后的资料重新比对，不再比中的改回正常并移出本列表。<span class="ref">P10</span></li>
+      <li><b>拦截</b>：命中会员按「开启 NDRP」拦截（见后台KYC配置页）；打标为命中后本站登录态立即失效。本页不控制拦截。</li>
     </ol>
-    <div class="pager"><a href="NDRP访问拦截与两站KYC同步-后台KYC配置页.html">← 上一页：后台KYC配置页</a><a href="NDRP访问拦截与两站KYC同步-后台会员详情页.html">下一页：后台会员详情页 →</a></div>
+    <div class="pager"><a href="NDRP访问拦截与两站KYC同步-后台KYC配置页.html">← 上一页：后台KYC配置页</a><span></span></div>
   </aside>
 </div>
 </div>
@@ -307,53 +286,47 @@
 <script src="../../assets/nav.js"></script>
 <script src="../../assets/proto.js"></script>
 <script>
-P.init({ defaults: { upFile: "ok", syncRes: "ok" } });
+P.init({ defaults: { upFile: "ok" } });
 P.panel(document.getElementById("simPanel"), [
-  { title: "点「手动同步线上NDRP名单」的结果", items: [{ type: "radio", key: "syncRes", tag: "同步", options: [["ok", "同步成功 · 有新增和补充"], ["none", "同步成功 · 没有新增或补充"], ["fail", "接口失败"], ["busy", "名单正在更新"]] }] },
-  { title: "点「上传」时文件的情况", items: [{ type: "radio", key: "upFile", tag: "文件", options: [["ok", "上传成功 · 有新增和更新"], ["none", "上传成功 · 没有新增或更新"], ["badfmt", "格式错误"], ["nodate", "日期格式不正确"], ["empty", "空文件"], ["badrow", "有行缺必填项"], ["badct", "电话或邮箱格式不正确"], ["busy", "名单正在更新"]] }] },
-  { title: "演示值说明", items: [{ type: "note", text: "人名、日期、人数、电话、邮箱均为虚构并已脱敏，只用于原型演示。名单人数 1,562 人；名单列表只列比中的会员，演示 37 条名单记录对应 38 行（1 条记录比中 2 个会员），另有 2 行没有本站名单记录，演示分页。演示日为 2026-12-05。" }] },
+  { title: "点「上传」时文件的情况", items: [{ type: "radio", key: "upFile", tag: "文件", options: [["ok", "上传成功 · 有新增和更新"], ["none", "上传成功 · 全部未入库"], ["badfmt", "列名或顺序不符"], ["nodate", "日期格式不正确"], ["empty", "空文件"], ["badrow", "有行缺姓或名"], ["badct", "电话格式不正确"], ["badrange", "禁入结束日期早于开始日期"]] }] },
+  { title: "演示值说明", items: [{ type: "note", text: "人名、日期、人数、电话均为虚构并已脱敏，只用于原型演示。名单总数 1,562 条，列表演示 46 条；NDRP 审核演示 24 个会员。演示日为 2026-12-05。" }] },
   { items: [{ type: "reset" }] }
 ]);
 function msg(t, ok) { var m = document.createElement("div"); m.className = "bo-msg " + (ok ? "ok" : "err"); m.textContent = t; m.setAttribute("role", "status"); document.body.appendChild(m); setTimeout(function () { m.remove(); }, 2600); }
 function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+function c2(a, b) { return '<div class="nm-c">' + a + (b ? "<small>" + b + "</small>" : "") + "</div>"; }
+function anchor() { return document.querySelector(".notes .sim button"); }
 
-/* ---------- 演示数据（虚构） ---------- */
+/* ---------- 名单记录（虚构、脱敏）：上传、人工新增的有模板各列；PAGCOR 同步来的只有全名、生日和禁入结束日期 ---------- */
 var FIRST = ["Juan", "Maria", "Jose", "Ana", "Pedro", "Rosa", "Carlo", "Liza", "Mark", "Joy"], LAST = ["Dela Cruz", "Santos", "Reyes", "Garcia", "Mendoza", "Bautista", "Ramos", "Villanueva"];
 var EXT = ["Self Exclusion (1 Year)", "Family Exclusion (5 Years)", "Self Exclusion (6 Months)"];
-var PH = '<svg viewBox="0 0 34 40" aria-hidden="true"><rect width="34" height="40" fill="#F2F3F5"/><circle cx="17" cy="15" r="7" fill="#C0C4CC"/><path d="M4 40c1-9 7-13 13-13s12 4 13 13z" fill="#C0C4CC"/></svg>';
-function c2(a, b) { return '<div class="nm-c">' + a + (b ? "<small>" + b + "</small>" : "") + "</div>"; }
-/* 姓名三列：姓、中间名、名；只有全名的同步记录横跨三列 */
-function nameCols(f, m, l) { return [esc(l), m ? esc(m) : "-", esc(f)]; }
-function fullName(r) { return [r.f, r.m, r.l].filter(Boolean).join(" ").toUpperCase(); }
-function fullOnly(n, tip) { return { span: 3, h: c2("<b>" + esc(n) + "</b>", tip) }; }
-function phCell(n) { return '<button class="nm-ph" type="button" data-ph="' + esc(n) + '" aria-label="查看照片">' + PH + "</button>"; }
-/* 名单记录（虚构）：文件上传来的有模板全部列；PAGCOR 同步来的只有全名和生日。电话、邮箱已脱敏：电话保留前 3 位和后 4 位，邮箱 @ 前保留首尾各 1 位 */
-/* 演示：奇数和 4 的倍数为文件上传记录（有模板全部列），其余为 PAGCOR 同步记录（只有全名和生日）；ONLINE 里的奇数记录也是线上同步记录 */
-var ONLINE = { 9: 1, 21: 1 };   /* 演示：线上同步来的只有全名记录，最后一次出现在 12-01 的每日同步，之后 12-02 至 12-04 连续 3 次没有出现 → 线上名单已不含 */
+function p2(n) { return (n < 10 ? "0" : "") + n; }
 function rec(i) {
-  var f = FIRST[i % 10], m = i % 4 === 0 ? "" : FIRST[(i * 3) % 10], l = LAST[i % 8], file = (i % 2 === 1 || i % 4 === 0) && !ONLINE[i];
-  var bd = "0" + (1 + i % 9) + "/1" + (i % 9) + "/19" + (60 + i % 35), upd = file ? "2026-12-04 15:20:41" : "2026-12-04 04:00:12", who = file ? "文件同步" : "每日同步";
-  /* 更新渠道：文件更新过的记录（有照片）线上同步不再修改，只会是「文件同步」或「人工修改」；线上同步记录为每日同步、手动同步或人工新增（N64、N66） */
-  if (ONLINE[i]) { upd = "2026-12-01 04:00:12"; who = "每日同步"; }
-  else if (file) { if (i % 3 === 0) { upd = "2026-12-05 08:41:26"; who = "人工修改"; } else if (i % 7 === 0) { upd = "2026-12-03 10:21:36"; who = "人工修改"; } }
-  else if (i % 3 === 0) { upd = "2026-12-05 04:00:12"; who = "每日同步"; } else if (i % 7 === 0) { upd = "2026-12-05 08:32:08"; who = "手动同步"; } else if (i % 11 === 0) { upd = "2026-12-03 10:21:36"; who = "人工新增"; }
-  var r = { i: i, f: f, m: m, l: l, file: file, bd: bd, upd: upd, who: who };
-  if (!file) return r;
-  r.tels = ["091****" + String(1000 + (i * 37) % 9000)]; if (i % 3 === 0) r.tels.push("092****" + String(1000 + (i * 53) % 9000));
-  r.mail = i % 5 === 0 ? "-" : f.charAt(0).toLowerCase() + "***" + f.slice(-1) + "@example.com";
-  /* 禁入结束日期已过（演示当天按 12/05/2026，GMT+8；当天仍有效）的在日期后标「已过期」，N58、N60 */
-  var y = 2025 + i % 2, mo = 1 + i % 9, six = i % 3 === 2, endM = six ? mo + 6 : mo;
-  if (six) y = y - 1; /* 6 个月的演示记录放在上一年，演示「已过期」 */
-  var endY = six ? y : y + (i % 3 === 1 ? 5 : 1), p2 = function (n) { return (n < 10 ? "0" : "") + n; };
-  if (endM > 12) { endM -= 12; endY += 1; }   /* 月份超过 12 时顺延到下一年 */
-  r.expd = endY < 2026 || (endY === 2026 && endM < 12);
-  r.exS = p2(mo) + "/15/" + y; r.exE = p2(endM) + "/15/" + endY; r.ext = EXT[i % 3];
-  r.ref = "REF-" + y + "-00" + (1000 + i); r.app = "APP-" + (500000 + i * 7); r.ct = "11/2" + (i % 9) + "/2026";
+  var src = i % 3 === 0 ? "PAGCOR" : i % 5 === 0 ? "人工新增" : "上传";
+  var f = FIRST[i % 10], m = i % 4 === 0 ? "" : FIRST[(i * 3) % 10], l = LAST[i % 8];
+  var r = { i: i, src: src, f: f, m: m, l: l, bd: i % 7 === 0 ? "" : p2(1 + i % 9) + "/1" + (i % 9) + "/19" + (60 + i % 35) };
+  var y = 2025 + i % 2, mo = 1 + i % 9, six = i % 3 === 2, endM = six ? mo + 6 : mo; if (six) y -= 1;
+  var endY = six ? y : y + (i % 3 === 1 ? 5 : 1); if (endM > 12) { endM -= 12; endY += 1; }
+  r.exE = p2(endM) + "/15/" + endY; r.expd = endY < 2026 || (endY === 2026 && endM < 12);
+  /* 演示：禁入到期的记录系统会自动删除，列表里只留 2 条刚到期、尚未自动删除的「已过期」记录 */
+  if (i === 4 || i === 11) { r.exE = "12/04/2026"; r.expd = true; } else if (r.expd) { r.exE = p2(endM) + "/15/2027"; r.expd = false; }
+  if (src === "PAGCOR") { r.full = [f, m, l].filter(Boolean).join(" ").toUpperCase(); return r; }
+  r.tels = ["091****" + String(1000 + (i * 37) % 9000)]; if (i % 4 === 1) r.tels.push("092****" + String(1000 + (i * 53) % 9000));
+  r.exS = p2(mo) + "/15/" + y; r.ext = EXT[i % 3]; r.ref = "REF-" + y + "-00" + (1000 + i); r.app = "APP-" + (500000 + i * 7);
+  r.photo = src === "上传" && i % 2 === 0;   /* 演示：部分上传记录带照片；人工新增的没有照片 */
   return r;
 }
+var REC = []; for (var ii = 1; ii <= 46; ii++) REC.push(rec(ii));
+var DEL = {}, ADDN = 0;
+function recName(r) { return r.full || [r.f, r.m, r.l].filter(Boolean).join(" "); }
+function srcHtml(r) { var cls = r.src === "PAGCOR" ? "nm-src pg" : r.src === "人工新增" ? "nm-src man" : "nm-src"; return '<span class="' + cls + '">' + esc(r.src) + "</span>"; }
 function telsHtml(ts) { return ts && ts.length ? ts.map(function (t, k) { return (k + 1) + "：" + esc(t); }).join("<br>") : "-"; }
-function mailHtml(m) { return m && m !== "-" ? esc(m).replace("@", "<wbr>@") : "-"; }
+function listRow(r) {
+  var names = r.full ? [{ span: 3, h: c2("<b>" + esc(r.full) + "</b>", "PAGCOR 同步，只有全名") }] : [esc(r.l), r.m ? esc(r.m) : "-", esc(r.f)];
+  return names.concat([r.bd || "-", telsHtml(r.tels), r.exS || "-", r.exE ? esc(r.exE) + (r.expd ? '<span class="nm-exp">已过期</span>' : "") : "-", r.ext ? esc(r.ext) : "-", srcHtml(r),
+    { h: '<button class="bo-btn link nmView" type="button" data-i="' + r.i + '">查看</button><button class="bo-btn link nmDel" type="button" data-i="' + r.i + '">删除</button>', cls: "op" }]);
+}
 
 /* ---------- 分页条（模板写法） ---------- */
 var PG = {};
@@ -379,246 +352,125 @@ function pager(key, total, draw) {
   }
   render();
 }
+/* 填表：窄屏卡片显示时用表头文字做每格的小标题（data-l） */
 function fill(tb, rows, cols) {
   var t = $(tb); while (t.rows.length > 1) t.deleteRow(1);
-  if (!rows.length) { var r = t.insertRow(); var c = r.insertCell(); c.colSpan = cols; c.className = "nm-empty"; c.textContent = "暂无数据"; return; }
+  var heads = [].map.call(t.rows[0].cells, function (c) { return c.textContent.replace("?", "").replace("研发说明", "").trim(); });
+  if (!rows.length) { var r0 = t.insertRow(); var c0 = r0.insertCell(); c0.colSpan = cols; c0.className = "nm-empty"; c0.textContent = "暂无数据"; return; }
   rows.forEach(function (row) {
-    var r = t.insertRow(), cells = row; if (!Array.isArray(row)) { r.className = row.tr || ""; cells = row.c; }
-    cells.forEach(function (v) { var c = r.insertCell(); if (v && typeof v === "object") { c.colSpan = v.span || 1; c.innerHTML = v.h; if (v.cls) c.className = v.cls; } else c.innerHTML = v; });
-  });
-}
-
-/* ---------- 列表一行一条 + 对比弹窗（全部虚构、脱敏） ---------- */
-var ST = { hit: ["hit", "命中"], sus: ["sus", "疑似"], exp: ["exp", "过期"], out: ["out", "正常"] };
-/* 演示：1 命中各列一致；3 疑似（姓名一致、电话邮箱不一致）；5 过期（名单无邮箱，不比较）；7 一条记录比中 2 个会员；偶数编号的名单记录没比中会员，不进列表；其余奇数为命中 */
-function members(i) { return members0(i).map(function (b, k) { if (OVR[i + "-" + k]) b.st = OVR[i + "-" + k]; return b; }); }
-function members0(i) {
-  if (i % 2 === 0) return [];
-  if (i === 3) return [{ acct: "user860318", st: "sus", tel: "095****8821", mail: "r***o@example.com" }];
-  if (i === 5) return [{ acct: "user910505", st: "exp", mail: "p***o@example.com" }];
-  if (i === 7) return [{ acct: "user880707", st: "hit" }, { acct: "user952270", st: "sus", pre: true, tel: "096****3390", mail: "-" }];
-  if (ONLINE[i]) return [{ acct: "user" + (870000 + i * 131), st: "sus", tel: "09" + (i % 10) + "****" + String(2000 + i * 17), mail: "-" }];   /* 只有全名的记录整体一致为疑似（N3） */
-  return [{ acct: "user" + (870000 + i * 131), st: rec(i).expd ? "exp" : "hit" }];
-}
-/* 有效截止日期 = 所比中名单记录的禁入结束日期；没有的显示「-」；已过期的由状态列显示「过期」，本列不重复标注 */
-function validHtml(r) { return r.exE ? '<span class="nm-nw">' + esc(r.exE) + "</span>" : "-"; }
-function stHtml(st) { return '<span class="nm-st ' + ST[st][0] + '">' + ST[st][1] + "</span>"; }
-/* 会员在平台上的数据：姓名 = KYC 证件姓名（pre 为 KYC 前填写的姓名）；生日 = KYC 生日；电话 = 注册手机号；邮箱 = 绑定邮箱 */
-function mbData(r, b) { return { l: r.l, m: r.m, f: r.f, bd: r.bd, tel: b.tel || (r.tels ? r.tels[0] : "-"), mail: b.mail || (r.mail && r.mail !== "-" ? r.mail : "-"), pre: b.pre }; }
-function nameHtml(d) { return [c2(esc(d.l), d.pre ? "KYC 前填写的姓名" : ""), d.m ? esc(d.m) : "-", esc(d.f)]; }
-function kycPh(d, acct) { return '<button class="nm-ph" type="button" data-ph="' + esc(acct) + ' · KYC 人脸照" aria-label="查看 KYC 人脸照">' + PH + "</button>"; }
-function opsEd(key) { return '<br><button class="bo-btn link nmSt" type="button" data-st="' + key + '">修改</button><button class="bo-btn link nmDel" type="button" data-del="' + key.split("-")[0] + '">删除</button>'; }
-var DEL = {};   /* 演示：已删除的名单记录 { 记录号: 1 } */
-/* 没有本站名单记录的命中、疑似会员（N69 ⑤）：另一站同步来、没有姓名的账号（判定沿用原站）；KYC 时只靠 PAGCOR 实时核对比中的。全部虚构、脱敏 */
-var XROWS = [
-  { acct: "user963410", st: "hit", src: "另一站同步", noName: true, tel: "097****2214", mail: "-" },
-  { acct: "user978852", st: "sus", src: "PAGCOR 实时核对", l: "Villanueva", m: "Cruz", f: "Mark", bd: "02/18/1988", tel: "098****6630", mail: "m***k@example.com" }
-];
-function getMember(i, k) { if (i === "x") { var x = XROWS[+k]; if (x && OVR["x-" + k]) x = Object.assign({}, x, { st: OVR["x-" + k] }); return x; } if (DEL[i]) return null; return members(+i)[+k]; }
-function xRow(x, k) {
-  return [x.noName ? "-" : kycPh(null, x.acct), stHtml(x.st), '<b class="nm-nw">' + x.acct + "</b>", x.noName ? "-" : esc(x.l), x.noName ? "-" : (x.m ? esc(x.m) : "-"), x.noName ? "-" : esc(x.f), x.bd || "-", esc(x.tel), mailHtml(x.mail),
-    "-", c2("-", esc(x.src)),
-    '<a class="bo-btn link" href="NDRP访问拦截与两站KYC同步-后台会员详情页.html?acct=' + encodeURIComponent(x.acct) + '">查看会员</a><br><button class="bo-btn link nmSt" type="button" data-st="x-' + k + '">修改</button>'];
-}
-var CHG = {};   /* 演示：后台修改过的名单记录 { 记录号: [更新时间, 更新渠道] } */
-var OVR = {};   /* 演示：后台修改过状态的会员 { "记录号-序号": 新状态 } */
-/* 列表一行 = 一个会员 × 一条比中的名单记录：只列命中、疑似、过期的会员（显示会员在平台上的数据）；正常状态（未比中名单）的会员不出现 */
-/* 演示：记录 9、21 曾出现在线上同步、之后连续 3 次成功的每日同步都没有出现 → 显示「线上名单已不含」（N75），只提示不删除 */
-var GONE = { 9: 1, 21: 1 };
-var GONE_TIP = "这条名单记录以前出现在线上 NDRP 名单里，最近连续 3 次每日同步都没有出现，可能已被 PAGCOR 移出。系统不会自动删除，请核实后决定是否删除；线上同步再出现时提示自动消失。";
-function rowsFor(i) {
-  var r = rec(i), ms = members(i), cg = CHG[i], upd = cg ? c2(cg[0], cg[1]) : c2(r.upd, r.who);
-  if (GONE[i]) upd += '<span class="nm-gone glow" data-dev="D49">线上名单已不含<i class="qm" tabindex="0" data-tip="' + GONE_TIP + '">?</i></span>';
-  return ms.map(function (b, k) {
-    if (OVR[i + "-" + k] === "out") return null;   /* 改为正常的会员移出列表 */
-    var d = mbData(r, b);
-    return [kycPh(d, b.acct), stHtml(b.st), '<b class="nm-nw">' + b.acct + "</b>"].concat(nameHtml(d), [d.bd, d.tel === "-" ? "-" : esc(d.tel), mailHtml(d.mail), validHtml(r), upd,
-      '<a class="bo-btn link" href="NDRP访问拦截与两站KYC同步-后台会员详情页.html?acct=' + encodeURIComponent(b.acct) + '">查看会员</a><button class="bo-btn link nmCmp" type="button" data-cmp="' + i + "-" + k + '">对比</button>' + opsEd(i + "-" + k)]);
-  }).filter(Boolean);
-}
-/* 对比弹窗：上下两行；同列值不一致标浅红底，任一方为空不比较；电话：注册手机号与名单电话1–电话5任一相同即一致 */
-function openCmp(i, k) {
-  var r = rec(i), b = getMember(i, k); if (!b) return false;
-  var d = mbData(r, b), no = function (v) { return !v || v === "-"; };
-  function df(a, c) { return !no(a) && !no(c) && String(a).toLowerCase() !== String(c).toLowerCase(); }
-  function cell(h, bad) { return { h: h, cls: bad ? "nm-df" : "" }; }
-  var nd = ['<span class="nm-src">NDRP 名单</span>', r.ct || "-"].concat(r.file ? nameCols(r.f, r.m, r.l) : [fullOnly(fullName(r), "线上同步，只有全名")],
-    [r.bd, telsHtml(r.tels), mailHtml(r.mail), r.exS || "-", r.exE ? esc(r.exE) + (r.expd ? '<span class="nm-exp">已过期</span>' : "") : "-", r.ext ? esc(r.ext) : "-", r.ref || "-", r.app || "-", r.file ? phCell(r.f + " " + r.l + " · 名单照片") : "-"]);
-  var telBad = !no(d.tel) && r.tels && r.tels.length && r.tels.indexOf(d.tel) < 0;
-  var nh = nameHtml(d);
-  var mb = { tr: "nm-mb", c: ['<span class="nm-src mb">平台会员</span>', "-",
-    cell(nh[0], r.file && df(r.l, d.l)), cell(nh[1], r.file && df(r.m, d.m)), cell(nh[2], r.file && df(r.f, d.f)), cell(d.bd, df(r.bd, d.bd)),
-    cell(no(d.tel) ? "-" : esc(d.tel), telBad), cell(mailHtml(d.mail), df(r.mail, d.mail)), "-", "-", "-", "-", "-", kycPh(d, b.acct)] };
-  $("cmpAcct").textContent = b.acct; $("cmpSt").innerHTML = stHtml(b.st);
-  fill("tbCmp", [nd, mb], 14); $("dCmp").hidden = false; $("cmpClose").focus();
-  return true;
-}
-$("cmpClose").onclick = function () { location.hash = "list"; };
-
-/* ---------- 名单列表 ---------- */
-var listEmpty = false, SUM = { mode: "", add: 0 };   /* 名单库最近一次更新方式和累计新增人数（演示） */
-function drawList() {
-  if (listEmpty) { fill("tbList", [], 12); pager("list", 0); return; }
-  /* 列表只显示命中、疑似、过期的会员，正常（未比中）的不出现在列表（需求方 2026-12-08）；演示取奇数编号的名单记录，共 37 位会员 */
-  var all = listRows();
-  pager("list", all.length, function (st) {
-    var s = (st.page - 1) * st.size;
-    fill("tbList", all.slice(s, s + st.size), 12);
-  });
-}
-/* 查询：状态、会员账号（模糊，不区分大小写）、会员姓名（模糊，姓、中间名、名任一包含即可，不区分大小写）、有效截止日期（起止含当天）；多个条件同时满足 */
-var Q = { st: "", acct: "", name: "", from: "", to: "" };
-function ymd(s) { var m = /^(\d\d)\/(\d\d)\/(\d{4})$/.exec(s || ""); return m ? m[3] + "-" + m[1] + "-" + m[2] : ""; }
-function listRows() {
-  var out = [];
-  for (var j = 1; j <= 37; j++) {
-    var i = 2 * j - 1; if (DEL[i]) continue;
-    var r = rec(i), rs = rowsFor(i), ms = members(i), n = 0;
-    ms.forEach(function (b, k) {
-      if (OVR[i + "-" + k] === "out") return;
-      var row = rs[n++], d = mbData(r, b), ed = ymd(r.exE);
-      if (Q.st && b.st !== Q.st) return;
-      if (Q.acct && b.acct.toLowerCase().indexOf(Q.acct.toLowerCase()) < 0) return;
-      if (Q.name) {
-        var kw = Q.name.toLowerCase().replace(/\s+/g, " "), full = [d.l, d.m, d.f].filter(Boolean).join(" ").toLowerCase(), full2 = [d.f, d.m, d.l].filter(Boolean).join(" ").toLowerCase();
-        if (full.indexOf(kw) < 0 && full2.indexOf(kw) < 0) return;
-      }
-      if ((Q.from || Q.to) && (!ed || (Q.from && ed < Q.from) || (Q.to && ed > Q.to))) return;
-      out.push({ row: row, u: CHG[i] ? CHG[i][0] : r.upd, a: b.acct });
+    var r = t.insertRow(), k = 0;
+    row.forEach(function (v) {
+      var c = r.insertCell();
+      if (v && typeof v === "object") { c.colSpan = v.span || 1; c.innerHTML = "<div>" + v.h + "</div>"; if (v.cls) c.className = v.cls; c.dataset.l = v.span === 3 ? "姓名" : heads[k]; k += v.span || 1; }
+      else { c.innerHTML = "<div>" + v + "</div>"; c.dataset.l = heads[k]; k++; }
     });
-  }
-  /* 没有本站名单记录的行：名单更新时间为「-」，默认排序排在最后；按日期查询时不出现 */
-  XROWS.forEach(function (x0, k) {
-    var x = getMember("x", k); if (OVR["x-" + k] === "out") return;
-    if (Q.st && x.st !== Q.st) return;
-    if (Q.acct && x.acct.toLowerCase().indexOf(Q.acct.toLowerCase()) < 0) return;
-    if (Q.name) { if (x.noName) return; var kw = Q.name.toLowerCase().replace(/\s+/g, " "); if ([x.l, x.m, x.f].join(" ").toLowerCase().indexOf(kw) < 0 && [x.f, x.m, x.l].join(" ").toLowerCase().indexOf(kw) < 0) return; }
-    if (Q.from || Q.to) return;
-    out.push({ row: xRow(x, k), u: "", a: x.acct });
   });
-  /* 默认排序：名单更新时间倒序，相同时按会员账号升序 */
-  out.sort(function (x, y) { return x.u !== y.u ? (x.u < y.u ? 1 : -1) : (x.a < y.a ? -1 : x.a > y.a ? 1 : 0); });
-  return out.map(function (o) { return o.row; });
 }
-$("btnQ").onclick = function () {
-  var f = $("fFrom").value, t = $("fTo").value;
-  if (f && t && f > t) { msg("开始日期不能晚于结束日期", false); return; }
-  Q = { st: $("fSt").value, acct: $("fAcct").value.trim(), name: $("fName").value.trim(), from: f, to: t };
-  (PG.list = PG.list || { size: 20 }).page = 1; drawList();
-};
-$("btnReset").onclick = function () {
-  ["fSt", "fAcct", "fName", "fFrom", "fTo"].forEach(function (id) { $(id).value = ""; });
-  Q = { st: "", acct: "", name: "", from: "", to: "" }; (PG.list = PG.list || { size: 20 }).page = 1; drawList();
-};
+
+/* ---------- 名单管理 ---------- */
+var listEmpty = false, QN = "";
+function listRows() {
+  return REC.filter(function (r) {
+    if (DEL[r.i]) return false;
+    if (QN) { var kw = QN.toLowerCase().replace(/\s+/g, " "); if (recName(r).toLowerCase().indexOf(kw) < 0 && [r.l, r.m, r.f].filter(Boolean).join(" ").toLowerCase().indexOf(kw) < 0) return false; }
+    return true;
+  }).map(listRow);
+}
+function drawList() {
+  if (listEmpty) { fill("tbList", [], 10); pager("list", 0); return; }
+  var all = listRows();
+  pager("list", all.length, function (st) { var s = (st.page - 1) * st.size; fill("tbList", all.slice(s, s + st.size), 10); });
+}
+function setSum(t) { if (t) { SYNC_SHOWN = t; $("sDate").textContent = t; } var n = 1562 + ADDN - Object.keys(DEL).length; $("sCnt").textContent = n.toLocaleString("en-US"); }
+$("btnQ").onclick = function () { QN = $("fName").value.trim(); (PG.list = PG.list || { size: 20 }).page = 1; drawList(); };
+$("btnReset").onclick = function () { $("fName").value = ""; QN = ""; (PG.list = PG.list || { size: 20 }).page = 1; drawList(); };
 $("btnAdd").onclick = function () { location.hash = "nm-add"; };
-/* 导出：当前查询条件下的全部数据；没有数据时不生成文件 */
-$("btnExp").onclick = function () {
-  var cnt = listEmpty ? 0 : listRows().length;
-  if (!cnt) { msg("暂无可导出的数据", false); return; }
-  msg("导出成功：共 " + cnt + " 条，文件 NDRP名单-20261205091708", true);
-  P.note("已模拟导出 Excel：文件第一行「机密：NDRP 名单信息，仅限合规核实使用，不得外传」，第二行起为列名和数据；列与列表一致，去掉照片和操作；电话、邮箱脱敏；时间 GMT+8。系统记录操作人、时间、查询条件和导出条数", document.querySelector(".notes .sim button"));
-};
+$("btnUp").onclick = function () { location.hash = "up-select"; };
+document.querySelectorAll("#btnTpl,[data-tpl]").forEach(function (b) { b.onclick = function () { P.note("已模拟下载模板（16 列，列名和顺序沿用 PAGCOR 名单文件，去掉邮箱列：创建日期、姓、名、中间名、生日、电话1–电话5、禁入开始日期、禁入结束日期、禁入类型、参考编号、申请编号、照片）", anchor()); }; });
 $("tbList").addEventListener("click", function (e) {
-  var s = e.target.closest(".nmSt"); if (s) location.hash = "st-" + s.dataset.st;
-  var c = e.target.closest(".nmCmp"); if (c) location.hash = "cmp-" + c.dataset.cmp;
-  var d = e.target.closest(".nmDel"); if (d) location.hash = "del-" + d.dataset.del;
+  var v = e.target.closest(".nmView"); if (v) location.hash = "view-" + v.dataset.i;
+  var x = e.target.closest(".nmDel"); if (x) location.hash = "del-" + x.dataset.i;
 });
-/* 删除确认：删除原因必填，最多 200 字（N72 ④） */
-var DEL_KEY = null;
-function openDel(i) { DEL_KEY = i; var r = rec(i); $("delWho").textContent = "（" + (r.file ? [r.l, r.m, r.f].filter(Boolean).join(" ") : fullName(r)) + "）"; $("delNote").value = ""; $("delErr").hidden = true; $("dDel").hidden = false; $("delNote").focus(); }
-$("delGo").onclick = function () {
-  if (!$("delNote").value.trim()) { $("delErr").hidden = false; return; }
-  DEL[DEL_KEY] = 1; location.hash = "list"; msg("删除成功", true);
-  P.note("已删除这条名单记录：删除原因写进系统记录，告警合规负责人，已开始扫描会员", document.querySelector(".notes .sim button"));
-};
-/* 照片：缩略图点击看大图（演示为占位图） */
-document.addEventListener("click", function (e) { var b = e.target.closest("[data-ph]"); if (!b) return; $("phName").textContent = b.dataset.ph + " · 占位图，不是真实照片"; $("dPhoto").hidden = false; $("phClose").focus(); });
-$("phClose").onclick = function () { $("dPhoto").hidden = true; if (location.hash === "#photo") history.replaceState(null, "", "#list"); };
-/* 新增 / 修改：姓、名必填（修改时只改 NDRP 状态、没动名单信息的不校验）；电话、邮箱格式不正确时在该项下方提示，不保存；修改时已存的值脱敏显示，不改保持原值 */
-var NM_MASK = { tel: "091****4521", mail: "j***n@example.com" };
-var NM_IDS = ["nmLast", "nmFirst", "nmMid", "nmBirth", "nmTel", "nmTel2", "nmTel3", "nmTel4", "nmTel5", "nmMail", "nmExS", "nmExE", "nmExT", "nmRef", "nmApp"];
-var NM_EDIT = { nmLast: "Dela Cruz", nmFirst: "Juan", nmMid: "Jose", nmBirth: "04/12/1975", nmTel: NM_MASK.tel, nmMail: NM_MASK.mail, nmExS: "01/15/2025", nmExE: "01/15/2030", nmExT: "Family Exclusion (5 Years)", nmRef: "REF-2025-001001", nmApp: "APP-500007" };
-var NM_BAD = { nmLast: "Garcia", nmFirst: "Ana", nmMid: "Rosa", nmBirth: "03/14/1981", nmMail: "ana.garcia@example" };
-var NM_TIP_ADD = "只填 PAGCOR 名单资料里原有的值。创建日期、照片只随上传文件带入，这里不填。";
-var NM_TIP_EDIT = "可修改名单人员的各项信息和该会员的 NDRP 状态。已存的电话、邮箱脱敏显示，不改就保持原值，清空后保存即删除该项。创建日期、照片只随上传文件带入，这里不改。";
-/* 演示：与已有记录判为同一人的新增数据（虚构）——姓、名一致，中间名都为空，生日、电话两项一致（N58 ⑦） */
-var NM_SAME = { nmLast: "Dela Cruz", nmFirst: "Juan", nmBirth: "04/12/1975", nmTel: "09170004521", nmMail: "juan.dc@example.com" };
-var NM_MODE = "";   /* 修改弹窗类型：""＝普通；"full"＝只有全名的记录；"x"＝没有本站名单记录 */
-function showInfo(on) { $("nmInfo").hidden = !on; $("nmTip").hidden = !on; }
-function openNm(view) {
-  var src = view === "nm-bad" ? NM_BAD : view === "nm-same" ? NM_SAME : {};
-  ST_KEY = null; NM_MODE = ""; NM_PRE = {}; $("nmTitle").textContent = "新增"; $("nmStBox").hidden = true; $("nmTip").textContent = NM_TIP_ADD; showInfo(true); $("nmFullRow").hidden = true;
-  NM_IDS.forEach(function (id) { $(id).value = src[id] || ""; });
-  $("nmTelErr").hidden = true; $("nmMailErr").hidden = view !== "nm-bad";
-  $("dNm").hidden = false;
+
+/* 查看：只读详情（照片、参考编号、申请编号），照片可放大，不提供下载 */
+var PH_SVG = '<svg viewBox="0 0 80 100" aria-hidden="true"><rect width="80" height="100" fill="#e4e7ed"/><circle cx="40" cy="38" r="17" fill="#b1b7c1"/><path d="M10 100c2-22 14-32 30-32s28 10 30 32z" fill="#b1b7c1"/></svg>';
+function openView(i) {
+  var r = REC[i - 1];
+  $("vwPhoto").innerHTML = r.photo ? '<button class="nm-ph" type="button" id="vwPh" title="点击放大查看" aria-label="放大查看照片">' + PH_SVG + "</button>" : "-";
+  $("vwRef").textContent = r.ref || "-"; $("vwApp").textContent = r.app || "-";
+  $("dView").hidden = false;
 }
-/* 修改：名单人员各项信息（预填这一行对应的名单记录，电话、邮箱脱敏）+ 该会员的 NDRP 状态（默认不修改；修改状态时说明必填） */
-function openSt(i, k) {
-  var b = getMember(i, k); ST_KEY = i + "-" + k;
-  $("nmTitle").textContent = "修改"; $("nmTip").textContent = NM_TIP_EDIT; $("nmStBox").hidden = false;
-  var v = {};
-  if (i === "x") { NM_MODE = "x"; showInfo(false); $("nmFullRow").hidden = true; }   /* 没有本站名单记录：只改 NDRP 状态（N73 ⑦） */
-  else {
-    var r = rec(i); NM_MODE = r.file ? "" : "full"; showInfo(true);
-    /* 只有全名的记录：全名只读显示，姓、中间名、名留空（N58 ⑧） */
-    $("nmFullRow").hidden = r.file; $("nmFull").textContent = fullName(r);
-    v = r.file ? { nmLast: r.l, nmFirst: r.f, nmMid: r.m, nmBirth: r.bd, nmMail: r.mail && r.mail !== "-" ? r.mail : "", nmExS: r.exS, nmExE: r.exE, nmExT: r.ext, nmRef: r.ref, nmApp: r.app } : { nmBirth: r.bd };
-    (r.tels || []).forEach(function (t, j) { v[["nmTel", "nmTel2", "nmTel3", "nmTel4", "nmTel5"][j]] = t; });
-  }
-  NM_IDS.forEach(function (id) { $(id).value = v[id] || ""; });
-  NM_PRE = v;
-  $("stAcct").textContent = b.acct; $("stCur").innerHTML = stHtml(b.st);
-  /* 过期会员只给「正常」（N73 ①） */
-  $("stOpts").innerHTML = '<label class="ui-nw" style="margin-right:16px"><input type="radio" name="stNew" value="" checked> 不修改</label>' + (b.st === "exp" ? ["out"] : ["hit", "sus", "out"]).filter(function (x) { return x !== b.st; }).map(function (x) { return '<label class="ui-nw" style="margin-right:16px"><input type="radio" name="stNew" value="' + x + '"> ' + ST[x][1] + "</label>"; }).join("");
-  $("stNote").value = ""; $("stErr").hidden = true; $("nmTelErr").hidden = true; $("nmMailErr").hidden = true;
+$("dView").addEventListener("click", function (e) { if (e.target.closest(".nm-ph")) { $("phBig").innerHTML = PH_SVG; $("dPh").hidden = false; $("phClose").focus(); } });
+$("phClose").onclick = function () { $("dPh").hidden = true; };
+$("dPh").addEventListener("contextmenu", function (e) { e.preventDefault(); });
+
+/* 删除、解除命中：先谷歌身份认证（沿用后台现有弹窗），通过后再进入删除确认或解除命中弹窗。演示：000000 为错误验证码，其余 6 位数字视为通过 */
+var DEL_I = null, GA_MODE = "del", GA_K = null;
+function openGa(i, err) {
+  GA_MODE = "del"; DEL_I = i; $("gaCode").value = err ? "000000" : ""; $("gaErr").hidden = !err; $("gaErr").textContent = err ? "谷歌验证码错误，请重新输入" : "";
+  $("dGa").hidden = false; $("gaCode").focus();
+}
+$("gaGo").onclick = function () {
+  var v = $("gaCode").value.trim();
+  if (!/^\d{6}$/.test(v)) { $("gaErr").textContent = "请输入 6 位谷歌验证码"; $("gaErr").hidden = false; return; }
+  if (v === "000000") { $("gaErr").textContent = "谷歌验证码错误，请重新输入"; $("gaErr").hidden = false; return; }
+  $("dGa").hidden = true;
+  if (GA_MODE === "rel") { location.hash = "rl-" + GA_K; return; }
+  openDel(DEL_I);
+};
+function openGaRel(k, err) { openGa(null, err); GA_MODE = "rel"; GA_K = k; }
+$("gaCancel").onclick = function () { location.hash = GA_MODE === "rel" ? "au" : "list"; };
+function openDel(i) { DEL_I = i; $("delWho").textContent = "（" + recName(REC[i - 1]) + "）"; $("dDel").hidden = false; $("delGo").focus(); }
+$("delGo").onclick = function () {
+  DEL[DEL_I] = 1; location.hash = "list"; setSum(); msg("删除成功", true);
+  P.note("删除前，系统已把被这条记录比中的会员改为正常（变化来源「名单删除」，不算人工解除命中），移出「NDRP 审核」列表；仍被其他有效记录比中的，之后的比对照常判定。删除记入平台现有操作日志。（禁入到期由系统自动删除时，先按禁入到期检查处理会员再删除，操作人记「系统」）", anchor());
+};
+
+/* 告警提示条：只在本页显示，每类一句（文案以 T28 为准），不带姓名、电话明文（演示内容） */
+var ALERTS = {
+  sync: { t: "2026-12-05 04:30:15", h: "PAGCOR 名单同步失败", d: "（789Bingo，{t}，已重试 3 次），名单未更新，当日不因同步比对会员。可先上传 PAGCOR 名单文件，请联系技术处理。" },
+  cmp: { t: "2026-12-04 15:40:02", h: "存量比对失败", d: "（789Bingo，{t}），126 名会员未比对，请联系技术处理。" },
+  read: { t: "2026-12-05 08:55:41", h: "读取会员 NDRP 状态失败", d: "（789Bingo，{t}，会员账号：user870131 等），请联系技术处理。" }
+};
+var SYNC_OK = "2026-12-05 04:00:12", SYNC_SHOWN = SYNC_OK, SYNC_PREV = "2026-12-04 04:00:12";
+function setAlert(k) {
+  var ks = k === "all" ? ["read", "sync", "cmp"] : ALERTS[k] ? [k] : [];
+  $("nmAlert").innerHTML = ks.map(function (x) { var a = ALERTS[x]; return "<div><span><b>" + a.h + "</b>" + a.d.replace("{t}", "<time>" + a.t + "</time>") + "</span></div>"; }).join("");
+  $("nmAlert").hidden = !ks.length;
+  /* 同步最终失败时，最近同步时间停在前一天的成功时间（之后上传成功的显示上传时间） */
+  $("sDate").textContent = ks.indexOf("sync") >= 0 && SYNC_SHOWN === SYNC_OK ? SYNC_PREV : SYNC_SHOWN;
+}
+document.querySelectorAll("[data-al]").forEach(function (b) { b.onclick = function () { setAlert(b.dataset.al); }; });
+
+/* 新增：名单记录没有修改功能，录错的删除后重新新增 */
+var NM_IDS = ["nmLast", "nmFirst", "nmMid", "nmBirth", "nmTel", "nmTel2", "nmTel3", "nmTel4", "nmTel5", "nmExS", "nmExE", "nmExT", "nmRef", "nmApp"];
+var NM_SAME = { nmLast: "Dela Cruz", nmFirst: "Juan", nmMid: "Jose", nmBirth: "04/12/1975" };   /* 演示：与已有记录同名同生日 */
+var NM_BAD = { nmLast: "Garcia", nmFirst: "Ana", nmMid: "Rosa", nmBirth: "03/14/1981", nmTel: "0917-ABC" };
+var NM_RANGE = { nmLast: "Reyes", nmFirst: "Mark", nmBirth: "08/21/1986", nmExS: "12/01/2026", nmExE: "06/01/2026" };   /* 演示：禁入结束日期早于开始日期 */
+var NM_PAST = { nmLast: "Santos", nmFirst: "Joy", nmBirth: "05/09/1979", nmExS: "06/04/2026", nmExE: "12/04/2026" };   /* 演示：禁入结束日期已过（演示日 2026-12-05，当天仍有效，次日起算） */
+var TODAY = "20261205";
+var EX_MSG = { range: "禁入结束日期早于开始日期", past: "禁入结束日期已过，不能保存" };
+function mdy(s) { var m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s || ""); return m ? m[3] + m[1] + m[2] : ""; }
+function openNm(view) {
+  var src = view === "nm-bad" ? NM_BAD : view === "nm-same" ? NM_SAME : view === "nm-range" ? NM_RANGE : view === "nm-past" ? NM_PAST : {};
+  NM_IDS.forEach(function (id) { $(id).value = src[id] || ""; });
+  $("nmTelErr").hidden = view !== "nm-bad"; $("nmExErr").hidden = view !== "nm-range" && view !== "nm-past";
+  $("nmExErr").textContent = view === "nm-past" ? EX_MSG.past : EX_MSG.range;
   $("dNm").hidden = false;
 }
 $("nmSave").onclick = function () {
-  var tels = [].map.call(document.querySelectorAll(".nmTel"), function (x) { return x.value.trim(); }), mail = $("nmMail").value.trim();
-  /* 修改时名单信息有没有改动：没改动的只改状态，不校验名单信息、不改更新渠道 */
-  var infoChg = NM_MODE !== "x" && (!ST_KEY || NM_IDS.some(function (id) { return ($(id).value || "") !== (NM_PRE[id] || ""); }));
-  var ln = $("nmLast").value.trim(), fn = $("nmFirst").value.trim();
-  /* 只有全名的记录：只改姓名以外的项时不校验姓、名；填了姓、名的按拆分后的姓名保存（N58 ⑧） */
-  var nameBad = NM_MODE === "full" ? (ln || fn) && !(ln && fn) : !ln || !fn;
-  if (infoChg && nameBad) { msg("请填写姓、名", false); return; }
-  /* 含 * 的为未改动的脱敏原值，不校验格式 */
-  var telBad = infoChg && tels.some(function (t) { return t && t.indexOf("*") < 0 && !/^\+?[0-9 ]{7,15}$/.test(t); }), mailBad = infoChg && mail && mail.indexOf("*") < 0 && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail);
-  $("nmTelErr").hidden = !telBad; $("nmMailErr").hidden = !mailBad;
-  var sv = ST_KEY ? (document.querySelector('input[name="stNew"]:checked') || {}).value : "", note = $("stNote").value.trim();
-  /* 禁入结束日期改为已过的日期（早于演示日 12/05/2026）时说明也必填（N73 ①） */
-  var exE = $("nmExE").value.trim(), pastChg = !!ST_KEY && infoChg && exE !== (NM_PRE.nmExE || "") && ymd(exE) !== "" && ymd(exE) < "2026-12-05";
-  var noteErr = !note && (sv ? "修改状态时请填写说明" : pastChg ? "禁入结束日期改为已过日期时请填写说明" : "");
-  $("stErr").hidden = !noteErr; if (noteErr) $("stErr").textContent = noteErr;
-  if (telBad || mailBad || noteErr) return;
-  /* 新增时按同一人判定：判为同一人的不新增（N58 ⑦） */
-  if (!ST_KEY && NM_IDS.every(function (id) { return ($(id).value || "") === (NM_SAME[id] || ""); })) { msg("名单里已有该人员，未新增", false); return; }
-  if (sv) OVR[ST_KEY] = sv;
-  if (ST_KEY && infoChg) CHG[ST_KEY.split("-")[0]] = ["2026-12-05 09:15:00", "人工修改"];   /* 演示：改了名单信息才把更新渠道改为人工修改 */
-  var edit = !!ST_KEY; location.hash = "list";
-  msg(edit ? "修改成功" + (sv ? "，状态已改为" + ST[sv][1] : "") + "，已开始扫描会员" : "保存成功", true);
-  P.note((edit ? (infoChg ? "已修改名单信息" : "已修改 NDRP 状态") : "已新增名单人员") + "；已开始扫描会员，系统记录操作人、时间和改前改后" + (sv === "out" ? "；改为正常的会员已移出列表" : "") + (sv === "hit" || sv === "sus" ? "；人工改为命中或疑似后锁定，扫描不再自动改回（N73 ⑥）" : "") + (pastChg ? "；禁入结束日期改为已过日期，已告警合规负责人，扫描后改为过期" : ""), document.querySelector(".notes .sim button"));
+  var tels = [].map.call(document.querySelectorAll(".nmTel"), function (x) { return x.value.trim(); });
+  if (!$("nmLast").value.trim() || !$("nmFirst").value.trim()) { msg("请填写姓、名", false); return; }
+  var telBad = tels.some(function (t) { return t && !/^\+?[0-9 ]{7,15}$/.test(t); });
+  var s0 = mdy($("nmExS").value.trim()), e0 = mdy($("nmExE").value.trim()), rangeBad = !!(s0 && e0 && e0 < s0), pastBad = !rangeBad && !!(e0 && e0 < TODAY);
+  $("nmTelErr").hidden = !telBad; $("nmExErr").hidden = !(rangeBad || pastBad); $("nmExErr").textContent = pastBad ? EX_MSG.past : EX_MSG.range;
+  if (telBad || rangeBad || pastBad) return;
+  /* 同一人：规整后姓名相同，且生日相同或任一方没有生日 */
+  if (["nmLast", "nmFirst", "nmMid", "nmBirth"].every(function (id) { return ($(id).value || "").trim().toLowerCase() === (NM_SAME[id] || "").toLowerCase(); })) { msg("名单已有此人，未新增", false); return; }
+  ADDN += 1; location.hash = "list"; setSum();
+  msg("保存成功", true);
+  P.note("已新增名单记录，来源记「人工新增」；不立即比对，等下次同步或上传成功后的存量比对统一比对；记入平台现有操作日志", anchor());
 };
-/* 更新系统名单库时间：最近一次成功更新名单库的时间（每日同步、手动同步、文件同步），没有新增人员也算。名单只增不删：人数 = 1,562 + 新增人数 */
-function setSum(mode) {
-  $("sDate").textContent = mode === "file" ? "2026-12-05 09:15:20" : mode === "manual" ? "2026-12-05 09:15:40" : "2026-12-05 04:00:12";
-  $("sSrc").textContent = mode === "file" ? "文件同步" : mode === "manual" ? "手动同步" : "每日同步";
-  $("sCnt").textContent = (1562 + SUM.add).toLocaleString("en-US");
-}
-$("btnUp").onclick = function () { location.hash = "up-select"; };
-/* 手动同步线上NDRP名单：点击后通过接口获取线上 NDRP 名单库数据，与现有名单去重累加，只增不删；同步中按钮置灰显示「同步中…」 */
-$("btnSync").onclick = function () {
-  var b = this, r = P.get("syncRes");
-  if (r === "busy") { msg("名单正在更新，请稍后再试", false); return; }
-  b.disabled = true; b.textContent = "同步中…";
-  setTimeout(function () {
-    b.disabled = false; b.textContent = "手动同步线上NDRP名单";
-    if (r === "fail") { msg("同步失败，名单未变化，请稍后重试", false); return; }
-    SUM.mode = "manual";
-    if (r === "none") { setSum("manual"); msg("同步成功，没有新增或补充的人员", true); return; }
-    SUM.add += 4; setSum("manual"); if (DUP_NEW) { DUP.unshift(DUP_NEW); DUP_NEW = null; dupCnt(); } msg("同步成功：新增 4 人，补充资料 6 人，1 人进入新增待处理，已开始扫描会员", true);
-  }, 1500);
-};
-document.querySelectorAll("#btnTpl,[data-tpl]").forEach(function (b) { b.onclick = function () { P.note("已模拟下载模板（17 列，列名和顺序沿用 PAGCOR 名单文件：创建日期、姓、名、中间名、生日、电话1–电话5、邮箱、禁入开始日期、禁入结束日期、禁入类型、参考编号、申请编号、照片）", document.querySelector(".notes .sim button")); }; });
 
 /* ---------- 上传 ---------- */
 var UPERR = {
@@ -626,118 +478,109 @@ var UPERR = {
   nodate: "第 5 行日期格式不正确，请按 MM/DD/YYYY 填写后重新上传",
   empty: "文件里没有名单人员，请检查后重新上传",
   badrow: "第 12、57 行缺少必填项（姓、名），请补全后重新上传",
-  badct: "第 8 行电话或邮箱格式不正确，请修正后重新上传",
-  busy: "名单正在更新，请稍后再试"
+  badct: "第 8 行电话格式不正确，请修正后重新上传",
+  badrange: "第 9 行禁入结束日期早于开始日期，请修正后重新上传"
 };
-var UPFILE = { badfmt: "名单.pdf", nodate: "NDRP名单.xlsx", empty: "NDRP名单-空.xlsx", badrow: "NDRP名单-20261205.xlsx", badct: "NDRP名单-20261205.xlsx", busy: "NDRP名单-20261205.xlsx" };
-$("upGo").onclick = function () {
-  var f = P.get("upFile");
-  location.hash = UPERR[f] ? "up-" + f : f === "none" ? "up-none" : "up-ok";
-};
-/* 同一人补充示例（虚构）：第二次同步的数据与已有记录判定为同一人，只补空着的项，不新增记录 */
-$("simMerge").onclick = function () {
-  P.note("第 1 次同步：Juan Dela Cruz，生日 04/12/1975，电话 091****4521 → 新增 1 条记录。第 2 次同步：Juan Dela Cruz，生日 04/12/1975，电话 091****4521，邮箱 j***n@example.com → 姓、名一致，中间名两边都为空，生日、电话两项一致 → 同一人，补充邮箱，不新增记录。第 3 次同步：Juan Jose Dela Cruz，生日 04/12/1975 → 中间名一边为空、一边有值 → 疑似同一人，不加入名单，进入新增待处理，人工确认后再合并或新增。第 4 次同步：Juan Dela Cruz，生日 04/12/1975（没有电话、邮箱）→ 电话、邮箱一边为空不算一致，只有生日一致 → 疑似同一人，进入新增待处理，由人工确认。第 3、4 次进入待处理的数据人工确认后，再同步回来 → 已在名单里，不再进待处理。之后上传文件：Juan Dela Cruz，生日 04/12/1975，电话 093****7788，邮箱 j***n@example.com，禁入结束日期 05/20/2031 → 生日、邮箱两项一致 → 同一人，以文件为准：电话改为文件里的电话，禁入结束日期改为 05/20/2031。", this);
-};
-var ST_KEY = null;   /* 正在修改的会员（记录号-序号）；新增时为 null */
-var NM_PRE = {};     /* 修改弹窗打开时预填的名单信息，用于判断名单信息有没有改动 */
+var UPFILE = { badfmt: "名单.pdf", nodate: "NDRP名单.xlsx", empty: "NDRP名单-空.xlsx", badrow: "NDRP名单-20261205.xlsx", badct: "NDRP名单-20261205.xlsx", badrange: "NDRP名单-20261205.xlsx" };
+$("upGo").onclick = function () { var f = P.get("upFile"); location.hash = UPERR[f] ? "up-" + f : f === "none" ? "up-none" : "up-ok"; };
 
-/* ---------- NDRP名单库新增待处理（全部虚构、脱敏）：[姓, 中间名, 名, 生日, 电话, 邮箱, 禁入结束日期] ---------- */
-var DUP = [
-  { src: "每日同步", t: "2026-12-05 04:00:12", why: "中间名一边为空", n: ["Dela Cruz", "Jose", "Juan", "04/12/1975", "-", "-", "-"], o: ["Dela Cruz", "-", "Juan", "04/12/1975", "091****4521", "j***n@example.com", "01/15/2030"] },
-  { src: "每日同步", t: "2026-12-05 04:00:12", why: "生日、电话、邮箱一致不到两项", n: ["Santos", "-", "Maria", "-", "-", "m***a@example.com", "11/25/2027"], o: ["Santos", "-", "Maria", "07/02/1975", "092****1188", "-", "11/25/2027"] },
-  { src: "文件同步", t: "2026-12-04 15:20:41", why: "生日、电话、邮箱一致不到两项", n: ["Reyes", "-", "Pedro", "11/23/1990", "093****5521", "-", "06/30/2028"], o: ["Reyes", "-", "Pedro", "11/23/1990", "094****7781", "p***o@example.com", "06/30/2028"] },
-  /* 与上面「Santos Maria」同一次每日同步入库，入库时间相同，按同步数据里的原始顺序排在它后面 */
-  { src: "每日同步", t: "2026-12-05 04:00:12", why: "只有全名且整体一致", full: "ROSA JOY BAUTISTA", n: ["", "", "", "05/15/1982", "-", "-", "-"], o: ["Bautista", "Joy", "Rosa", "-", "090****6612", "r***a@example.com", "03/31/2029"] }
+/* ---------- NDRP 审核（虚构、脱敏）：只读，命中、疑似会员；比中多条的只显示决定当前状态的那一条（N79） ---------- */
+/* why：判定依据；rec：比中的名单记录（名单姓名 · 名单生日）；t：最近变化时间；src：变化来源（N5） */
+var AU0 = [
+  { acct: "user870131", st: "hit", why: "姓名、生日相同", n: "Juan Jose Dela Cruz", bd: "04/12/1975", tel: "091****4521", rec: "JUAN JOSE DELA CRUZ · 04/12/1975", t: "2026-12-05 08:42:10", src: "KYC 提交比对" },
+  { acct: "user880707", st: "hit", why: "姓名相同，名单无生日", n: "Maria Santos", bd: "07/02/1975", tel: "092****1188", rec: "MARIA SANTOS · -", t: "2026-12-05 04:12:33", src: "存量比对" },
+  { acct: "user860318", st: "sus", why: "姓名相同，生日不同", n: "Pedro Reyes", bd: "11/23/1990", tel: "094****7781", rec: "PEDRO REYES · 11/23/1991", t: "2026-12-05 04:12:33", src: "存量比对" },
+  { acct: "user952270", st: "sus", why: "手机号相同", n: "Ana Garcia", bd: "03/14/1981", tel: "090****0001", rec: "ROSA MENDOZA · 09/12/1979", t: "2026-12-04 15:31:02", src: "存量比对" },
+  { acct: "user910505", st: "sus", why: "姓名相同，生日不同", n: "Carlo Ramos", bd: "-", tel: "095****4410", rec: "CARLO RAMOS · 02/18/1988", t: "2026-12-04 15:31:05", src: "存量比对" },
+  { acct: "user963410", st: "hit", why: "姓名、生日相同", n: "Liza Villanueva", bd: "06/16/1984", tel: "097****2214", rec: "LIZA VILLANUEVA · 06/16/1984", t: "2026-12-03 10:21:36", src: "KYC 审核重比" }
 ];
-DUP.forEach(function (d, k) { d.seq = k; });   /* 入库时间相同时按同步数据里的原始顺序（N65 ②） */
-var DUP_NEW = { src: "手动同步", t: "2026-12-05 09:15:40", why: "中间名一边为空", n: ["Garcia", "Rosa", "Ana", "03/14/1981", "-", "-", "-"], o: ["Garcia", "-", "Ana", "03/14/1981", "090****0001", "a***a@example.com", "11/20/2031"], seq: 100 };
-/* 上传成功演示里「1 人进入新增待处理」对应的这一条（虚构） */
-var DUP_UP = { src: "文件同步", t: "2026-12-05 09:15:20", why: "与多条已有记录一致项一样多", n: ["Mendoza", "-", "Carlo", "09/12/1979", "095****4410", "-", "12/31/2027"], o: ["Mendoza", "-", "Carlo", "09/12/1979", "-", "c***o@example.com", "12/31/2027"], seq: 101 };
-var DUP_SEL = [];   /* 当前勾选的待处理条目 */
-function dupCnt() { $("btnDup").textContent = DUP.length; }
-function selSync() { $("btnBatch").disabled = !DUP_SEL.length; }
-function drawDup() {
-  /* 每条待确认一组：上下两行（本次数据 / 已有记录）放在同一区域；勾选框、序号、来源 / 入库时间、疑似原因、操作两行合并 */
-  var no = function (v) { return !v || v === "-"; }, t = $("tbDup");
-  DUP_SEL = DUP_SEL.filter(function (d) { return DUP.indexOf(d) >= 0; });
-  [].slice.call(t.tBodies).forEach(function (b) { b.remove(); });
-  $("dupAll").checked = false; $("dupAll").disabled = !DUP.length;
-  if (!DUP.length) { DUP_SEL = []; selSync(); pager("dup", 0); t.insertAdjacentHTML("beforeend", '<tbody><tr><td class="nm-empty" colspan="13">暂无待处理数据</td></tr></tbody>'); $("dDup").hidden = false; return; }
-  /* 按入库时间升序，最早的在最上面（需求方 2026-12-08）；入库时间相同的按原始顺序；常规分页 */
-  DUP.sort(function (a, b) { return a.t < b.t ? -1 : a.t > b.t ? 1 : a.seq - b.seq; });
-  pager("dup", DUP.length, function (st) { [].slice.call(t.tBodies).forEach(function (b) { b.remove(); }); var s = (st.page - 1) * st.size;
-  DUP_SEL = []; $("dupAll").checked = false;   /* 翻页后勾选清空，只勾当前页 */
-  DUP.slice(s, s + st.size).forEach(function (d, j) { var k = s + j;
-    var bad = function (j) { return !d.full && !no(d.n[j]) && !no(d.o[j]) && String(d.n[j]).toLowerCase() !== String(d.o[j]).toLowerCase(); };
-    var cells = function (arr, isNew) {
-      return arr.map(function (v, j) {
-        if (isNew && d.full && j < 3) return j === 0 ? '<td colspan="3">' + c2("<b>" + esc(d.full) + "</b>", "线上同步，只有全名") + "</td>" : "";
-        return '<td' + (bad(j) ? ' class="nm-df"' : "") + ">" + esc(v) + "</td>";
-      }).join("");
-    };
-    var act = '<button class="bo-btn link dupAct" type="button" data-k="' + k + '" data-a="merge">合并到已有记录</button><br><button class="bo-btn link dupAct" type="button" data-k="' + k + '" data-a="new">作为新人员加入</button>';
-    t.insertAdjacentHTML("beforeend", '<tbody class="dg"><tr><td class="rs" rowspan="2"><input type="checkbox" class="dupChk" data-k="' + k + '" aria-label="勾选第 ' + (k + 1) + ' 条"></td><td class="rs" rowspan="2">' + (k + 1) + '</td><td><span class="nm-src">本次数据</span></td>' + cells(d.n, true)
-      + '<td class="rs" rowspan="2">' + c2(esc(d.src), esc(d.t)) + '</td><td class="rs" rowspan="2">' + esc(d.why) + '</td><td class="rs op" rowspan="2">' + act + "</td></tr>"
-      + '<tr class="nm-mb"><td><span class="nm-src mb">已有记录</span></td>' + cells(d.o, false) + "</tr></tbody>");
-  }); selSync(); });
-  $("dDup").hidden = false;
+for (var a = 0; a < 18; a++) {
+  var f = FIRST[(a + 3) % 10], l = LAST[(a + 5) % 8], hit = a % 3 !== 1, bd = p2(1 + a % 9) + "/2" + (a % 8) + "/19" + (70 + a);
+  AU0.push({ acct: "user" + (900100 + a * 173), st: hit ? "hit" : "sus", why: hit ? "姓名、生日相同" : "姓名相同，生日不同", n: f + " " + l, bd: bd, tel: "09" + (a % 10) + "****" + String(3000 + a * 41),
+    rec: (f + " " + l).toUpperCase() + " · " + (hit ? bd : "01/01/1960"), t: "2026-12-0" + (1 + a % 3) + " 0" + (4 + a % 5) + ":1" + (a % 6) + ":2" + (a % 10), src: a % 2 ? "存量比对" : "KYC 提交比对" });
 }
-$("btnDup").onclick = function () { location.hash = "dup"; };
-$("tbDup").addEventListener("change", function (e) {
-  if (e.target.id === "dupAll") { var on = e.target.checked; DUP_SEL = []; [].forEach.call(document.querySelectorAll(".dupChk"), function (c) { c.checked = on; if (on) DUP_SEL.push(DUP[+c.dataset.k]); }); selSync(); return; }
-  var c = e.target.closest(".dupChk"); if (!c) return;
-  var d = DUP[+c.dataset.k]; DUP_SEL = DUP_SEL.filter(function (x) { return x !== d; }); if (c.checked) DUP_SEL.push(d);
-  var all = document.querySelectorAll(".dupChk"); $("dupAll").checked = all.length > 0 && DUP_SEL.length === all.length; selSync();
-});
-$("tbDup").addEventListener("click", function (e) {
-  var b = e.target.closest(".dupAct"); if (!b) return;
-  var d = DUP.splice(+b.dataset.k, 1)[0]; dupCnt();
-  if (b.dataset.a === "new") { SUM.add += 1; setSum(SUM.mode); }
-  msg(b.dataset.a === "merge" ? "已合并，名单信息已按最新数据更新，已开始扫描会员" : "已作为新人员加入名单，已开始扫描会员", true);
-  drawDup();
-});
-/* 批量作为新人员加入（N65 ⑦）：二次确认；确认后每条各新增一条记录，全部处理完后扫描一次会员 */
-$("btnBatch").onclick = function () { if (!DUP_SEL.length) return; $("batchTxt").textContent = "确认将选中的 " + DUP_SEL.length + " 条作为新人员加入名单？加入后不能撤销。"; $("dBatch").hidden = false; $("batchGo").focus(); };
-$("batchNo").onclick = function () { $("dBatch").hidden = true; };
-$("batchGo").onclick = function () {
-  var n = 0; DUP_SEL.forEach(function (d) { var k = DUP.indexOf(d); if (k >= 0) { DUP.splice(k, 1); n++; } });   /* 已被他人处理的条目跳过，按实际加入条数提示 */
-  DUP_SEL = []; $("dBatch").hidden = true; SUM.add += n; setSum(SUM.mode); dupCnt();
-  msg("已作为新人员加入 " + n + " 条，已开始扫描会员", true);
-  P.note("批量加入：每条各新增一条记录，逐条写系统记录（操作人、时间、选择结果），全部处理完后扫描一次会员；「合并到已有记录」不支持批量", document.querySelector(".notes .sim button"));
-  drawDup();
+var REL = {}, AUQ = { st: "", acct: "" }, auEmpty = false;
+function stHtml(st) { return '<span class="nm-st ' + st + '">' + (st === "hit" ? "命中" : "疑似") + "</span>"; }
+function auRows() {
+  return AU0.map(function (m, k) { m.k = k; return m; }).filter(function (m) {
+    if (REL[m.k]) return false;
+    if (AUQ.st && m.st !== AUQ.st) return false;
+    if (AUQ.acct && m.acct.toLowerCase().indexOf(AUQ.acct.toLowerCase()) < 0) return false;
+    return true;
+  }).sort(function (x, y) { return x.t !== y.t ? (x.t < y.t ? 1 : -1) : (x.acct < y.acct ? -1 : x.acct > y.acct ? 1 : 0); }).map(function (m) {
+    /* 列顺序同 PRD N79：会员账号、状态、判定依据、会员 KYC 姓名、会员 KYC 生日、注册手机号、比中的名单记录、最近变化时间、变化来源、操作 */
+    return ['<b class="ui-nw">' + esc(m.acct) + "</b>", stHtml(m.st), esc(m.why), esc(m.n), m.bd || "-", esc(m.tel),
+      esc(m.rec), esc(m.t), esc(m.src),
+      { h: m.st === "hit" ? '<button class="bo-btn link auRel" type="button" data-k="' + m.k + '">解除命中</button>' : "-", cls: "op" }];
+  });
+}
+function drawAu() {
+  if (auEmpty) { fill("tbAu", [], 10); pager("au", 0); return; }
+  var all = auRows();
+  pager("au", all.length, function (st) { var s = (st.page - 1) * st.size; fill("tbAu", all.slice(s, s + st.size), 10); });
+}
+$("btnAQ").onclick = function () { AUQ = { st: $("aSt").value, acct: $("aAcct").value.trim() }; (PG.au = PG.au || { size: 20 }).page = 1; drawAu(); };
+$("btnAR").onclick = function () { $("aSt").value = ""; $("aAcct").value = ""; AUQ = { st: "", acct: "" }; (PG.au = PG.au || { size: 20 }).page = 1; drawAu(); };
+$("tbAu").addEventListener("click", function (e) { var b = e.target.closest(".auRel"); if (b) location.hash = "rg-" + b.dataset.k; });   /* 解除命中前先做谷歌身份认证 */
+var REL_K = null;
+function openRel(k, err) {
+  var m = AU0[k]; REL_K = k;
+  $("relAcct").textContent = m.acct; $("relRec").textContent = m.rec;
+  $("relNote").value = ""; $("relErr").hidden = !err; $("dRel").hidden = false; $("relNote").focus();
+}
+$("relGo").onclick = function () {
+  if (!$("relNote").value.trim()) { $("relErr").hidden = false; return; }
+  REL[REL_K] = 1; location.hash = "au"; msg("已解除命中", true);
+  P.note("会员状态改为正常，变化来源「人工解除命中」，已移出列表，停在当前页；下次登录不再拦截；记入平台现有操作日志（操作人、时间、站点、会员账号、核实说明、解除前比中的名单记录）；同一条名单记录不再把他自动改回命中或疑似，同步也不改他的 NDRP 状态；比中其他名单记录时照常判定", anchor());
 };
 
-/* ---------- 视图切换 ---------- */
+/* ---------- 页签与视图切换 ---------- */
+$("tabList").onclick = function () { location.hash = "list"; };
+$("tabAu").onclick = function () { location.hash = "au"; };
+document.querySelector(".nm-tabs").addEventListener("keydown", function (e) {
+  if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+  var to = document.activeElement === $("tabList") ? $("tabAu") : $("tabList"); to.focus(); to.click();
+});
 (function () {
-  var VIEWS = ["list", "list-empty", "photo", "nm-add", "nm-bad", "nm-same", "up-select", "up-ok", "up-none", "dup", "exp-ok"].concat(Object.keys(UPERR).map(function (k) { return "up-" + k; }));
+  var VIEWS = ["list", "list-empty", "nm-add", "nm-bad", "nm-same", "nm-range", "nm-past", "ga-err", "up-select", "up-ok", "up-none", "au", "au-hit", "au-empty", "rl-err", "rg-err"].concat(Object.keys(UPERR).map(function (k) { return "up-" + k; }));
+  var upDone = false;
   function show(view) {
-    var cm = /^cmp-(\d+)-(\d+)$/.exec(view);
-    if (cm && !getMember(+cm[1], +cm[2])) cm = null;
-    var sm = /^st-(\d+|x)-(\d+)$/.exec(view);
-    if (sm) { sm = [sm[0], sm[1] === "x" ? "x" : +sm[1], +sm[2]]; if (!getMember(sm[1], sm[2]) || OVR[sm[1] + "-" + sm[2]] === "out") sm = null; }
-    var dm = /^del-(\d+)$/.exec(view);
-    if (dm && (DEL[+dm[1]] || !members(+dm[1]).length)) dm = null;
-    if (VIEWS.indexOf(view) < 0 && !cm && !sm && !dm) view = "list";
-    ["dUpload", "dNm", "dPhoto", "dCmp", "dDup", "dDel", "dBatch"].forEach(function (id) { $(id).hidden = true; });
-    listEmpty = view === "list-empty";
-    if (view === "up-ok" || view === "up-none") SUM.mode = "file";
-    if (view === "up-ok" && !SUM.up) { SUM.add += 3; SUM.up = true; DUP.push(DUP_UP); dupCnt(); }   /* 演示：一次上传新增 3 人，累加到名单人数；1 人进入新增待处理 */
-    setSum(SUM.mode); drawList();
-    if (view.indexOf("nm-") === 0) openNm(view);
-    if (dm) openDel(+dm[1]);
-    if (view === "exp-ok") $("btnExp").click();
-    if (view === "photo") { $("phName").textContent = "Juan Dela Cruz · 占位图，不是真实照片"; $("dPhoto").hidden = false; }
-    if (cm) openCmp(+cm[1], +cm[2]);
-    if (sm) openSt(sm[1], sm[2]);
-    if (view === "dup") drawDup();
-    var k = view.slice(3);
-    if (view === "up-select" || UPERR[k]) {
-      $("dUpload").hidden = false;
-      $("upErr").hidden = !UPERR[k]; $("upErr").textContent = UPERR[k] || "";
-      $("upName").textContent = UPFILE[k] || "NDRP名单-20261205.xlsx";
+   var dm = /^del-(\d+)$/.exec(view); if (dm && (!REC[+dm[1] - 1] || DEL[+dm[1]])) dm = null;
+    var rm = /^rl-(\d+)$/.exec(view); if (rm && (!AU0[+rm[1]] || REL[+rm[1]] || AU0[+rm[1]].st !== "hit")) rm = null;
+    var gm = /^rg-(\d+)$/.exec(view); if (gm && (!AU0[+gm[1]] || REL[+gm[1]] || AU0[+gm[1]].st !== "hit")) gm = null;
+    var vm = /^view-(\d+)$/.exec(view); if (vm && (!REC[+vm[1] - 1] || DEL[+vm[1]])) vm = null;
+    if (VIEWS.indexOf(view) < 0 && !dm && !rm && !vm && !gm) view = "list";
+    ["dUpload", "dNm", "dView", "dPh", "dGa", "dDel", "dRel"].forEach(function (id) { $(id).hidden = true; });
+    var au = view.indexOf("au") === 0 || view.indexOf("rl-") === 0 || view.indexOf("rg-") === 0;
+    $("vList").hidden = au; $("vAu").hidden = !au;
+    $("tabList").setAttribute("aria-selected", String(!au)); $("tabAu").setAttribute("aria-selected", String(au));
+    $("tabList").tabIndex = au ? -1 : 0; $("tabAu").tabIndex = au ? 0 : -1;
+    if (au) {
+      auEmpty = view === "au-empty";
+      if (view === "au-hit") { $("aSt").value = "hit"; AUQ = { st: "hit", acct: $("aAcct").value.trim() }; }
+      drawAu();
+      if (rm) openRel(+rm[1], false);
+      if (gm) openGaRel(+gm[1], false);
+      if (view === "rg-err") { var g = AU0.findIndex(function (m, j) { return m.st === "hit" && !REL[j]; }); if (g >= 0) openGaRel(g, true); }
+      if (view === "rl-err") { var k = AU0.findIndex(function (m, j) { return m.st === "hit" && !REL[j]; }); if (k >= 0) openRel(k, true); }
+    } else {
+      listEmpty = view === "list-empty";
+      if (view === "up-ok" && !upDone) { upDone = true; ADDN += 3; setSum("2026-12-05 09:15:20"); }
+      if (view === "up-none") setSum("2026-12-05 09:15:20");
+      setSum(); drawList();
+      if (view.indexOf("nm-") === 0) openNm(view);
+      if (vm) openView(+vm[1]);
+      if (dm) openGa(+dm[1], false);
+      if (view === "ga-err") openGa(1, true);
+      var uk = view.slice(3);
+      if (view === "up-select" || UPERR[uk]) {
+        $("dUpload").hidden = false;
+        $("upErr").hidden = !UPERR[uk]; $("upErr").textContent = UPERR[uk] || "";
+        $("upName").textContent = UPFILE[uk] || "NDRP名单-20261205.xlsx";
+      }
+      if (view === "up-ok") { msg("上传成功：新增 3 条，更新 2 条，未入库 4 条，已开始比对会员", true); P.note("同一人＝规整后姓名相同，且生日相同或任一方没有生日。禁入结束日期已过的行：名单里没有同一人的不新增，计为未入库；已有同一人的照常更新（含禁入日期），之后由禁入到期检查处理会员并自动删除。原文件带邮箱列的忽略该列、不导入。其余行，名单里没有的新增；已有同一人的以文件数据为准更新和补充（文件为空的项不清空原值）；上传文件里有值的列都和已有记录相同的计为未入库，有任一有值列不同的计为更新；每行只计一次，三项之和＝文件人员行数。成功后对已 KYC 的存量会员比对一次", anchor()); }
+      if (view === "up-none") { msg("上传成功：新增 0 条，更新 0 条，未入库 5 条，已开始比对会员", true); P.note("文件里的人员都已在名单，且上传文件里有值的列都和已有记录相同，全部计为未入库；名单不变，最近同步时间改为本次上传时间，照常比对会员", anchor()); }
     }
-    if (view === "up-ok") msg("上传成功：新增 3 人，更新资料 5 人，1 人进入新增待处理，合并文件内重复 2 条，已开始扫描会员", true);
-    if (view === "up-none") msg("上传成功，没有新增或更新的人员", true);
     if (location.hash.slice(1) !== view) history.replaceState(null, "", "#" + view);
     if (window.self !== window.top) window.parent.postMessage({ type: "proto-view", view: view }, "*");
   }
