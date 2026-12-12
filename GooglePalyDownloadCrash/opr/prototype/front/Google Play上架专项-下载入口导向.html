@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Google Play上架专项-下载入口导向</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+/* 本页类名统一加 gp- 前缀。样式只作参考，最终以 UI 设计稿为准 */
+.gp-logo{text-align:center;font-size:30px;font-weight:900;color:var(--app-gold);margin-top:12px}
+.gp-sub{text-align:center;color:var(--app-muted);font-size:13px;margin:0}
+.gp-shot{height:150px;border-radius:12px;background:linear-gradient(135deg,#2a2f45,#3b2f1a);display:grid;place-items:center;color:var(--app-muted);font-size:12px}
+.gp-dev{text-align:center;font-size:11.5px;color:var(--app-muted)}
+.gp-store{background:#fff;color:#202124;border-radius:12px;padding:14px;display:grid;gap:10px}
+.gp-store .gp-row{display:flex;gap:12px;align-items:center}
+.gp-store i{width:56px;height:56px;border-radius:12px;background:#F2A81C;display:grid;place-items:center;font-style:normal;font-weight:900;color:#5a3500;flex:none}
+.gp-store b{display:block;font-size:16px}
+.gp-store small{color:#5f6368}
+.gp-store .gp-inst{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;background:#01875f;color:#fff;border-radius:8px;padding:10px;font-weight:700}
+.gp-file{background:var(--app-card);border:1px solid var(--app-line);border-radius:12px;padding:12px;display:grid;gap:6px;font-size:13px}
+.gp-upd{display:grid;gap:10px;text-align:center}
+.gp-upd h3{margin:0}
+.gp-upd p{margin:0;color:var(--app-muted);font-size:13px}
+.gp-bar{display:flex;align-items:center;gap:10px;background:var(--app-card);border:1px solid var(--app-gold);border-radius:12px;padding:10px 12px}
+.gp-bar span{flex:1;min-width:0;font-size:12.5px}
+.gp-bar .btn{width:auto;padding:0 14px;flex:none}
+.gp-menu{display:grid;gap:8px}
+.gp-mi{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:var(--app-card);border:1px solid var(--app-line);border-radius:10px;padding:12px;font-size:13.5px}
+.gp-mi.gp-dim{cursor:default;color:var(--app-muted)}
+</style>
+</head>
+<body>
+<div class="with-nav">
+<div class="stage">
+  <div class="app" role="region" aria-label="手机画面">
+    <div class="sb"><span>9:41</span><span>●●● 5G</span></div>
+
+    <!-- ============ H5 下载页 ============ -->
+    <div class="view" id="vDl">
+      <div class="gp-logo">789</div>
+      <p class="gp-sub">安全下载官方 App</p>
+      <div class="gp-shot">下载页宣传图（沿用现有）</div>
+      <button type="button" class="btn glow" id="dlBtn" data-act="dl" data-dev="D30">下载 App</button>
+      <div class="ui-reqnote" id="devHint"></div>
+    </div>
+
+    <!-- ============ H5 底部引导栏 ============ -->
+    <div class="view" id="vBar" hidden>
+      <div class="topline">首页</div>
+      <div class="gp-shot">H5 首页内容（沿用现有）</div>
+      <div class="gp-bar glow"><span>App 体验更好（沿用现有）</span><button type="button" class="btn" data-act="dl" data-dev="D30">下载 App</button></div>
+      <div class="ui-reqnote" id="barHint"></div>
+    </div>
+
+    <!-- ============ 安装引导（新用户首充后 / 强制下载） ============ -->
+    <div class="view" id="vGuide" hidden>
+      <div class="topline">安装引导</div>
+      <div class="gp-shot">首充成功，去 App 投注（沿用现有）</div>
+      <button type="button" class="btn glow" data-act="dl" data-dev="D30">下载 App</button>
+      <button type="button" class="btn ghost" id="guideLater" data-act="back">稍后</button>
+      <div class="ui-reqnote" id="guideHint"></div>
+    </div>
+
+    <!-- ============ 侧边菜单 / 个人中心 App Download ============ -->
+    <div class="view" id="vSide" hidden>
+      <div class="topline">菜单</div>
+      <div class="gp-menu">
+        <div class="gp-mi gp-dim">其他菜单（沿用现有）<span>›</span></div>
+        <button type="button" class="gp-mi glow" data-act="dl" data-dev="D30">App Download<span>›</span></button>
+        <div class="gp-mi gp-dim">其他菜单（沿用现有）<span>›</span></div>
+      </div>
+      <div class="ui-reqnote" id="sideHint"></div>
+    </div>
+    <div class="view" id="vMe" hidden>
+      <div class="topline">个人中心</div>
+      <div class="gp-shot">个人中心内容（沿用现有）</div>
+      <div class="gp-menu"><button type="button" class="gp-mi glow" data-act="dl" data-dev="D30">App Download<span>›</span></button></div>
+      <div class="ui-reqnote" id="meHint"></div>
+    </div>
+
+    <!-- ============ 官方线路包 App 内下载入口 ============ -->
+    <div class="view" id="vOff" hidden>
+      <div class="topline">789</div>
+      <div class="gp-shot">官方线路包页面（沿用现有）</div>
+      <button type="button" class="btn glow" data-act="dl" data-dev="D30">下载 App</button>
+      <div class="ui-reqnote" id="offHint"></div>
+    </div>
+
+    <!-- ============ Google Play 商店页（示意） ============ -->
+    <div class="view" id="vPlay" hidden>
+      <div class="topline"><button type="button" class="back" data-act="back" aria-label="返回">‹</button>Google Play</div>
+      <div class="gp-store">
+        <div class="gp-row"><i>789</i><div><b>789（示意）</b><small>商店页名称和素材以上架为准</small></div></div>
+        <button type="button" class="gp-inst" data-act="back">安装</button>
+      </div>
+    </div>
+
+    <!-- ============ APK 下载（沿用现有） ============ -->
+    <div class="view" id="vApk" hidden>
+      <div class="topline"><button type="button" class="back" data-act="back" aria-label="返回">‹</button>下载</div>
+      <div class="gp-file"><b>789.apk</b><span>正在下载官方 App…</span><span style="color:var(--app-muted)">沿用现有 APK 下载和安装流程</span></div>
+    </div>
+
+    <!-- ============ App Store（沿用现有） ============ -->
+    <div class="view" id="vIos" hidden>
+      <div class="topline"><button type="button" class="back" data-act="back" aria-label="返回">‹</button>iOS</div>
+      <div class="ui-reqnote">iOS 画面为现有示意；点下载的去向按下载导向配置（默认官渠下载，跳苹果商店）。</div>
+    </div>
+
+    <!-- ============ 谷歌包内更新提示 ============ -->
+    <div class="view" id="vApp" hidden>
+      <div class="topline">789</div>
+      <div class="ui-reqnote" id="appHint">谷歌包首页（沿用现有）；下方为现有的新版本更新提示。</div>
+    </div>
+    <div class="ov" id="ovUpd" hidden>
+      <div class="dlg gp-upd glow" role="dialog" aria-label="发现新版本" id="updDlg" data-dev="D59">
+        <h3>发现新版本</h3>
+        <p>更新后体验更好</p>
+        <button type="button" class="btn" data-act="upd" data-dev="D31">更新</button>
+        <button type="button" class="btn ghost" id="updLater" data-act="later">稍后</button>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status" hidden></div>
+  </div>
+
+  <aside class="notes">
+    <h2>下载入口导向</h2>
+    <p class="sub">两站各下载入口和官方线路包更新提示，点下载或「更新」后的去向按后台【营销管理 › 引导下载 › 下载导向】逐项配置的「下载方式」和「兜底方案」执行。本页按默认配置演示：官渠下载（安卓跳谷歌包的 Google Play 页面，苹果手机跳苹果商店），走不通时兜底 APK 下载。谷歌包内的更新提示固定跳 Google Play；OEM 包不受影响。页面样式和文案沿用现有，带淡色光晕的是改动去向的按钮。</p>
+    <h3>模拟场景</h3>
+    <div class="sim">
+      <button type="button" data-go="dl" data-preset="gms"><span class="simtag">状态</span>上架后 · 安卓有 Google 服务</button>
+      <button type="button" data-go="dl" data-preset="nogms"><span class="simtag">状态</span>上架后 · 安卓无 Google 服务</button>
+      <button type="button" data-go="dl" data-preset="fail"><span class="simtag">状态</span>上架后 · 有 Google 服务但打不开商店</button>
+      <button type="button" data-go="dl" data-preset="ios"><span class="simtag">状态</span>iOS</button>
+      <button type="button" data-go="dl" data-preset="before"><span class="simtag">状态</span>上架前（对比：沿用现有 APK）</button>
+      <button type="button" data-go="bar" data-preset="gms"><span class="simtag">入口</span>H5 底部引导栏</button>
+      <button type="button" data-go="guide" data-preset="gms"><span class="simtag">入口</span>安装引导 · 新用户首充后（强制下载）</button>
+      <button type="button" data-go="guide" data-preset="white"><span class="simtag">入口</span>安装引导 · 白名单会员（不强制）</button>
+      <button type="button" data-go="side" data-preset="gms"><span class="simtag">入口</span>侧边菜单 App Download</button>
+      <button type="button" data-go="me" data-preset="gms"><span class="simtag">入口</span>个人中心 App Download</button>
+      <button type="button" data-go="off" data-preset="nogms"><span class="simtag">入口</span>官方线路包内下载入口（无 Google 服务）</button>
+      <button type="button" data-go="app" data-preset="gpUpd"><span class="simtag">更新提示</span>谷歌包 · 现有更新提示</button>
+      <button type="button" data-go="app" data-preset="offUpd"><span class="simtag">更新提示</span>官方线路包 · 有 Google 服务（跳 Google Play）</button>
+      <button type="button" data-go="app" data-preset="offUpdNo"><span class="simtag">更新提示</span>官方线路包 · 无 Google 服务（下载 APK）</button>
+      <button type="button" data-go="app" data-preset="offUpdBefore"><span class="simtag">更新提示</span>官方线路包 · 谷歌包上架前（沿用现有 APK）</button>
+    </div>
+    <h3>模拟操作</h3>
+    <div class="sim" id="simPanel"></div>
+    <h3>规则批注</h3>
+    <ol>
+      <li><b>按配置导向</b>：每个入口的去向按后台下载导向配置。官渠下载：安卓跳谷歌包的 Google Play 页面，苹果手机跳苹果商店。APK 下载：从平台直接下载安装包，只对安卓；苹果手机遇到 APK 下载或兜底 APK 时按现网 iOS 下载方式处理。走不通（无 Google 服务、打不开商店等）时按兜底方案：官渠下载 / APK 下载 / 空（只轻提示「暂时无法打开，请稍后再试。」）；网页端判断不了商店是否打开的，先尝试打开，规定时间内未离开页面即按兜底。iOS 场景为现有画面示意。<span class="ref">PRD 规则 N30 · F04-01 下载入口导向配置</span></li>
+      <li><b>适用入口</b>：H5 底部引导栏；安装引导（含新用户首充后强制下载）；下载落地页、下载宣传页；侧边菜单、个人中心 App Download；官方线路包 App 内下载入口；更新提示。各入口的样式、文案、出现时机沿用现有，只改点下载后的去向；白名单会员免强制下载沿用现有。<span class="ref">PRD 规则 N30 · F04-01</span></li>
+      <li><b>OEM 不变</b>：OEM 包的下载渠道和更新方式不受下载导向配置影响。<span class="ref">PRD 规则 N30</span></li>
+      <li><b>谷歌包内</b>：谷歌包内不出现 APK 下载、APK 自更新入口；现有更新提示的「更新」固定跳 Google Play，打不开只轻提示「请在 Google Play 更新 App。」，不受下载导向配置影响；是否强制更新沿用现有。<span class="ref">PRD 规则 N31、N32 · F04-02 更新提示与谷歌包内入口</span></li>
+      <li><b>官方线路包更新提示</b>：现有普通 / 强制更新提示（App更新配置）的「更新」按下载导向「更新提示」一行执行；默认有 Google 服务跳谷歌包的 Google Play 页面，无 Google 服务或打不开时下载 APK。何时弹、是否强制沿用现有。<span class="ref">PRD 规则 N31 · F04-02</span></li>
+      <li><b>更新提示文案红线</b>：两种包的更新提示沿用现有中性写法（发现新版本 / 更新后体验更好）；不写奖励、活动、免费旋转、砸金蛋、「只有 Google Play 版才能领」类说法，不写评分、好评引导和排名；可以如实写「前往 Google Play 更新」。<span class="ref">PRD 规则 N31 · F04-02</span></li>
+      <li><b>上线时间</b>：随本需求上线即按默认值（官渠下载 + 兜底 APK 下载）生效。谷歌包上架前，系统参数里谷歌商店链接为空，安卓按兜底仍下载 APK，与现有一致（对比场景「上架前」）；上架后填好链接即导向 Google Play。「官方线路包 App 内下载入口」「更新提示」只对能读取配置的新版本生效，旧版沿用现有去向。<span class="ref">PRD 规则 N30 · 第 11 章 · 待确认 Q2</span></li>
+    </ol>
+    <h3>评审待确认</h3>
+    <ol>
+      <li><b>设备识别</b>：如何判断有无 Google 服务、是否打得开商店，由技术确定。<span class="ref">PRD 待确认 Q2</span></li>
+      <li><b>【待技术确认】更新包能否互用</b>：谷歌包与官方线路包能否用对方的更新包覆盖更新，决定「更新提示」一行对哪些包生效、兜底能否选 APK 下载。<span class="ref">PRD 待确认 Q3</span></li>
+    </ol>
+    <div class="pager"><a href="Google Play上架专项-活动触发页.html">← 上一页：活动触发页</a><a href="../admin/Google Play上架专项-引导下载.html">下一页：引导下载 →</a></div>
+  </aside>
+</div>
+</div>
+<script>window.NAV_ROOT = "../../";</script>
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script src="../../assets/proto-en.js"></script>
+<script src="../../assets/proto.js"></script>
+<script>
+(function () {
+  P.init({ key: "gp-dl", defaults: { os: "android", gms: "yes", playOk: true, listed: true, forceUpd: false, pkg: "gp", white: false } });
+  var $ = function (id) { return document.getElementById(id); };
+  var VIEWS = { dl: "vDl", bar: "vBar", guide: "vGuide", side: "vSide", me: "vMe", off: "vOff", play: "vPlay", apk: "vApk", ios: "vIos", app: "vApp" };
+  var cur = "dl", from = "dl";
+  function hint() {
+    if (P.get("os") === "ios") return "当前设备：iOS，点下载按下载导向配置（官渠下载跳苹果商店）";
+    if (!P.get("listed")) return "当前设备：安卓；谷歌包上架前，点下载沿用现有 APK 下载";
+    if (P.get("gms") !== "yes") return "当前设备：安卓，无 Google 服务，点下载下载现有 APK";
+    return P.get("playOk") ? "当前设备：安卓，有 Google 服务，点下载跳谷歌包的 Google Play 页面" : "当前设备：安卓，有 Google 服务但打不开 Google Play，点下载改为下载现有 APK";
+  }
+  function show(v) {
+    if (!VIEWS[v]) v = "dl";
+    if (["dl", "bar", "guide", "side", "me", "off", "app"].indexOf(v) >= 0) from = v;
+    cur = v;
+    Object.keys(VIEWS).forEach(function (k) { $(VIEWS[k]).hidden = k !== v; });
+    var h = hint();
+    ["devHint", "barHint", "sideHint", "meHint", "offHint"].forEach(function (id) { $(id).textContent = h; });
+    $("guideHint").textContent = (P.get("white") ? "白名单会员：沿用现有，不强制下载，可点「稍后」。" : "新用户首充后引导到 App 投注（强制下载规则沿用现有）。") + h;
+    $("guideLater").hidden = !P.get("white");
+    var gp = P.get("pkg") === "gp";
+    $("appHint").textContent = gp ? "谷歌包首页（沿用现有）；下方为现有的新版本更新提示，「更新」一律跳 Google Play，不下载 APK。"
+      : !P.get("listed") ? "官方线路包首页（沿用现有）；谷歌包上架前，现有更新提示的「更新」沿用现有，下载 APK。"
+      : P.get("gms") === "yes" && P.get("playOk") ? "官方线路包首页（沿用现有）；谷歌包已上架、设备有 Google 服务：现有更新提示的「更新」跳谷歌包的 Google Play 页面。"
+      : "官方线路包首页（沿用现有）；设备无 Google 服务或打不开 Google Play：现有更新提示的「更新」仍下载 APK（App更新配置的 APK 最新下载地址）。";
+    $("ovUpd").hidden = v !== "app";
+    $("updLater").hidden = !!P.get("forceUpd");
+    if (location.hash.slice(1) !== v) history.replaceState(null, "", "#" + v);
+    if (window.self !== window.top) window.parent.postMessage({ type: "proto-view", view: v }, "*");
+  }
+  var ACT = {
+    dl: function () {
+      if (P.get("os") === "ios") { show("ios"); return; }
+      if (!P.get("listed") || P.get("gms") !== "yes" || !P.get("playOk")) { show("apk"); return; }
+      show("play");
+    },
+    back: function () { show(from === cur ? "dl" : from); },
+    upd: function () {
+      if (P.get("pkg") === "gp") { if (P.get("gms") === "yes" && P.get("playOk")) show("play"); else P.toast("请在 Google Play 更新 App。"); return; }   /* 谷歌包：一律 Google Play，不下载 APK（N32） */
+      if (P.get("listed") && P.get("gms") === "yes" && P.get("playOk")) show("play"); else show("apk");   /* 官方线路包（N31） */
+    },
+    later: function () { $("ovUpd").hidden = true; }
+  };
+  document.querySelector(".app").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-act]"); if (!b) return; e.preventDefault(); ACT[b.getAttribute("data-act")](b);
+  });
+  var PRESET = {
+    gms: { os: "android", gms: "yes", playOk: true, listed: true, white: false },
+    white: { os: "android", gms: "yes", playOk: true, listed: true, white: true },
+    nogms: { os: "android", gms: "no", playOk: true, listed: true, white: false },
+    fail: { os: "android", gms: "yes", playOk: false, listed: true },
+    ios: { os: "ios", listed: true },
+    before: { os: "android", gms: "yes", playOk: true, listed: false },
+    gpUpd: { os: "android", gms: "yes", playOk: true, listed: true, pkg: "gp" },
+    offUpd: { os: "android", gms: "yes", playOk: true, listed: true, pkg: "off" },
+    offUpdNo: { os: "android", gms: "no", playOk: true, listed: true, pkg: "off" },
+    offUpdBefore: { os: "android", gms: "yes", playOk: true, listed: false, pkg: "off" }
+  };
+  document.querySelector(".notes").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-go]"); if (!b) return; e.preventDefault();
+    var p = PRESET[b.getAttribute("data-preset")]; if (p) Object.keys(p).forEach(function (k) { P.set(k, p[k]); });
+    build(); show(b.getAttribute("data-go"));
+  });
+  function build() {
+    P.panel($("simPanel"), [
+      { title: "设备", items: [
+        { type: "radio", key: "os", tag: "系统", options: [["android", "安卓"], ["ios", "iOS"]] },
+        { type: "radio", key: "gms", tag: "Google 服务", options: [["yes", "有"], ["no", "无"]] },
+        { type: "check", key: "playOk", label: "能正常打开 Google Play 商店页" }
+      ] },
+      { title: "上线状态", items: [
+        { type: "check", key: "listed", label: "谷歌包已上架、导向已切换" }
+      ] },
+      { title: "App 内更新提示", items: [
+        { type: "radio", key: "pkg", tag: "当前 App 包", options: [["gp", "谷歌包"], ["off", "官方线路包"]] },
+        { type: "check", key: "forceUpd", label: "更新提示为强制更新（沿用现有设置）" },
+        { type: "button", label: "弹出现有更新提示", run: function () { show("app"); } }
+      ] },
+      { title: "会员", items: [{ type: "check", key: "white", label: "白名单会员（免强制下载，沿用现有）" }] },
+      { title: "演示值说明", items: [{ type: "note", text: "商店页名称、图标、文件名、各入口画面均为示意，样式和文案沿用现有。" }] },
+      { items: [{ type: "reset" }] }
+    ]);
+  }
+  build();
+  window.addEventListener("proto-change", function (e) { if (e.detail && e.detail.key === "*") return; show(cur); });
+  window.addEventListener("hashchange", function () { show(location.hash.slice(1) || "dl"); });
+  show(location.hash.slice(1) || "dl");
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Google Play上架专项-开发自查清单</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="with-nav">
+  <header class="ck-head" id="ckhead">
+    <div class="ck-top">
+      <div>
+        <div class="k"><span data-site-tag>789BINGO</span> · 功能自查</div>
+        <h1>Google Play上架专项 · 开发自查清单 · <span id="hdVer">v1.0</span></h1>
+        <div class="d">勾选状态保存在本机浏览器，按角色分别保存；换电脑或换浏览器后看不到，留档请导出 CSV。</div>
+      </div>
+      <div class="ck-total"><b id="tp">0%</b><span id="tn">0 / 0 项</span><div class="pbar"><i id="tb" style="width:0"></i></div></div>
+    </div>
+    <div class="filters">
+      <div class="fgroup" data-g="role"><span class="gl">角色</span></div>
+      <div class="fgroup" data-g="type"><span class="gl">类型</span></div>
+      <div class="fgroup" data-g="state"><span class="gl">状态</span></div>
+      <div class="fgroup"><button class="pill" type="button" id="exall">全部展开</button><button class="pill" type="button" id="coall">全部收起</button><button class="pill" type="button" id="csv">导出 CSV</button><button class="pill" type="button" id="prt">打印</button></div>
+      <button class="clearbtn" type="button" id="clear">清空勾选</button>
+    </div>
+  </header>
+  <div class="split" id="split">
+    <div class="ck-left" id="list"></div>
+    <div class="divider" id="divider" role="separator" aria-label="拖动调整宽度"></div>
+    <div class="ck-right">
+      <div class="rhead">PRD 需求文档 <button type="button" id="up" aria-label="上一处标注">↑</button><button type="button" id="dn" aria-label="下一处标注">↓</button><span class="cnt2" id="hitn"></span></div>
+      <iframe id="prd" src="Google Play上架专项-需求开发PRD文档.html" title="PRD 需求文档"></iframe>
+    </div>
+  </div>
+</div>
+
+<script>
+/* 顶栏右侧「在新标签页打开」。左侧目录栏默认始终显示，方便跳到其他页面；
+   需要更宽的两栏时，点目录栏右上角「隐藏」，再点顶栏「展开目录」恢复（需求包框架规范第 3.1.5 节） */
+window.NAV_NEWWIN_TEXT = "在新标签页打开";
+window.addEventListener("navtoggle", function () { setTimeout(fitHead, 0); });
+</script>
+<script>window.NAV_ROOT = "../";</script>
+<script src="../assets/nav-data.js"></script>
+<script src="../assets/nav.js"></script>
+<script>
+/* 自查项：[类型, 适用角色, 关键, 检查什么, 预期结果, 新增或修改的版本]。新自查项只追加在各组末尾，保证已有编号不变。
+   类型 fn 功能 / bd 边界值 / ex 异常 / un 非常规；角色 d 设计 / f 前端 / b 后端 / q 测试。功能点名称与 PRD 保持一致。
+   预期结果写用户或运营看到的业务结果，不写字段值、接口返回、状态码和测试工具（生成内容规范第五章第 0 节「只写产品层面」）。 */
+var DATA = [
+ { c: "F01", n: "引导下载活动配置", s: [
+  { c: "F01-01", n: "基础配置与关联活动", i: [
+   ["fn", "fbq", 1, "两站分别打开后台【营销管理 › 引导下载】，各自填写并保存活动配置", "两站配置互不影响；保存成功提示「保存成功」并立即生效，后台操作日志新增一条"],
+   ["ex", "fbq", 1, "必填项未填全（如未选尾号）时拨动活动开关", "打开时校验：开关回到关闭，缺的字段标红；补齐后可打开"],
+   ["fn", "fbq", 1, "打开「关联活动」下拉", "只列已创建、未结束的活动；新用户转盘、砸金蛋活动可选，其他置灰「后续开放」"],
+   ["fn", "fbq", 1, "选一个有按期多个同类活动的活动；再选一个只有一个的活动", "前者右侧出现二级下拉，只列未结束的具体活动，不选时保存提示「请选择具体活动」；后者不出现二级下拉"],
+   ["fn", "bq", 1, "关联某活动的某一期后，会员看到待领取弹窗", "待领取弹窗和领取成功提示都不显示活动名称和期次；领取和统计归到所选的具体活动下"],
+   ["fn", "bq", 1, "关联活动 12-15 开始，本页开关 12-18 第一次打开；另一配置开关 12-10 打开、关联活动 12-15 开始", "前者活动开始时间为 12-18，后者为 12-15；首次登录用户和尾号锁定都以这个时间为准"],
+   ["fn", "bq", 1, "活动进行中关闭开关；之后到关联活动的结束时间", "关闭前二次确认；关闭后不弹窗，已弹出的点「去领取」提示「活动暂停」；到结束时间后提示「活动已结束」；已到账的照常可用，有效期不顺延"],
+   ["un", "bq", 1, "关联活动在它自己的配置页被提前关闭；或本页开关已打开、关联活动未开始", "前者已弹出的点「去领取」提示「活动已结束」，之后不再弹；后者进入首页不弹"],
+   ["fn", "bq", 1, "同一手机号在 789Bingo 领了第 1 期后到 789Games 进入首页", "789Games 仍可领第 1 期，两站数据统计各计 1 人"],
+   ["fn", "fbq", 1, "活动开始后逐项尝试修改", "关联活动两个下拉框、奖励总数量、领取频率置灰（直接提交也被拒）；已选尾号不能取消、可追加；其他项可改，对之后生效"],
+   ["ex", "bq", 0, "绕过页面直接提交不合规的配置", "同样被拒绝，配置不变"],
+   ["fn", "dfbq", 1, "按 PRD 附录 D 核对活动开关、关联活动、保存按钮（D82、D83、D90）", "实现与说明一致"]
+  ]},
+  { c: "F01-02", n: "奖励总数量与领取频率", i: [
+   ["fn", "fbq", 1, "总数量 100，配置每 1 天、10 期、每期相同 10 次", "合计 100，可以保存，摘要显示领取频率"],
+   ["bd", "fbq", 1, "奖励总数量填 1 和 9,999、10,000；每 N 天填 30、31；发放期数填 60、61", "1、9,999、30、60 可以确定；超出的提示「X 须在 a–b 之间」（如「发放期数须在 1–60 之间」），点「确定」或保存都不生效"],
+   ["ex", "fbq", 1, "按期自定义时某一期填 0", "点「确定」不生效，提示每期至少为 1"],
+   ["fn", "fq", 1, "关联活动剩余 15 天时，配置每 2 天一期、10 期（共 20 天）", "弹窗显示「共 20 天」并提示「超过关联活动剩余天数时，后面的期会作废」，仍可确定和保存"],
+   ["bd", "fbq", 1, "总数量 100，配置 10 期 × 9 次；总数量 30，按期自定义 3 期分别 5、10、15", "前者不能保存，提示「请点『配置领取频率』配置完整，各期合计须等于奖励总数量」；后者可以保存"],
+   ["bd", "fbq", 0, "奖励总数量填 0、小数、空", "不能保存，提示「请填写奖励总数量（正整数）」"],
+   ["fn", "bq", 1, "会员已是活动对象，12-20 第一次在达标版本的 App 内登录（取得领取资格，不要求弹出或领取），每 3 天一期", "12-20 至 12-22 为第 1 期，12-23 起为第 2 期"],
+   ["fn", "dfbq", 1, "按 PRD 附录 D 核对 D84", "实现与说明一致"]
+  ]},
+  { c: "F01-03", n: "参与范围", i: [
+   ["fn", "bq", 1, "用户身份只勾注册用户、尾号选 0、3，尾号 0、3、5 的会员用 Android App 进入首页", "尾号 0、3 弹窗，尾号 5 不弹"],
+   ["ex", "fbq", 1, "不勾用户身份；勾参与名单用户但不上传名单", "分别提示「至少勾选 1 种用户身份」「已勾选参与名单用户，请上传用户名单」，不保存"],
+   ["bd", "fbq", 0, "上传超过 5 MB、超过 50,000 行或 .txt 名单；上传含 3 行不存在、2 行相同、1 行空的名单", "分别提示「文件超过 5 MB，请拆分后上传。」「超过 50,000 行，请拆分后上传。」「文件格式不支持，请上传 .xlsx、.xls 或 .csv。」；含无效行的显示有效条数和跳过 5 行（相同用户名只保留 1 行）"],
+   ["fn", "bq", 1, "只勾参与名单用户，名单内、名单外的会员（尾号都命中）进入首页", "名单内的弹窗，名单外的不弹"],
+   ["ex", "fbq", 1, "勾选覆盖端 iOS 但不选去向", "提示「请为 iOS 选择去向」，不保存"],
+   ["fn", "bq", 1, "覆盖端只勾 Android，尾号命中的会员用 iOS App、H5 进入首页", "都不弹窗"],
+   ["ex", "bq", 1, "OEM 包会员（尾号命中、覆盖端全勾）进入首页", "不弹窗"],
+   ["fn", "bq", 1, "「安卓低于」填 3.2.0、「iOS 低于」留空，安卓 3.1.9 和 3.2.0 的会员、iOS 任意版本的会员进入首页；安卓 3.1.9 的会员之后升级到 3.3.0", "安卓 3.1.9 弹窗、3.2.0 不弹，iOS 不限版本照常弹；升级后仍是活动对象"],
+   ["fn", "bq", 1, "勾注册用户和首次登录用户，「安卓低于」填 3.2.0，活动开始后第一次登录的账号用安卓 3.3.0 进入首页", "按首次登录用户身份参与，不受版本号限制，弹窗"],
+   ["bd", "fbq", 0, "「安卓低于」填 3.2、高于 Google Play 已上线版本的版本号；「iOS 低于」填高于苹果商店已上线版本的版本号；两个都留空", "各自标红不保存；两个都留空可保存，摘要显示不限版本"],
+   ["un", "bq", 1, "活动开始后会员改绑手机号：原号尾号已选、新号未选；活动开始前已注册、开始时未绑定、之后绑定已选尾号", "按活动开始时绑定的手机号判定：第一种仍是活动对象；第二种不参与"],
+   ["un", "bq", 1, "尾号选 3，活动开始后新注册两个账号：注册时绑定尾号 3、注册时绑定尾号 5（之后改绑尾号 3）", "前者按注册时绑定的号码判定为活动对象，后者不参与"],
+   ["fn", "bq", 1, "只勾首次登录用户：活动前在 App 登录过的老账号；活动前只在 H5 登录过、活动后第一次登 App 的账号", "前者不弹；后者弹窗"],
+   ["un", "bq", 1, "只勾首次登录用户：平台查不到 App 登录记录的账号在活动开始后登录 App", "视为首次登录用户，弹窗"],
+   ["fn", "bq", 1, "OEM 代理线账号（尾号命中）用官方线路包进入首页", "弹窗（按当前打开的包判定，与代理线无关）"],
+   ["fn", "fbq", 1, "查看前端数据和埋点里与尾号有关的内容", "只出现尾号这一位数字，不出现完整手机号"],
+   ["fn", "dfbq", 1, "按 PRD 附录 D 核对 D85–D88", "实现与说明一致"]
+  ]},
+  { c: "F01-04", n: "弹出位置", i: [
+   ["fn", "fbq", 1, "弹出位置只勾钱包，活动对象先进首页再进钱包", "首页不弹，钱包弹出"],
+   ["fn", "fq", 1, "勾选「所有页面」，再取消", "勾选时其他选项自动勾上并置灰；取消后恢复可选"],
+   ["ex", "fbq", 0, "弹出位置全部不勾", "提示「至少勾选 1 个弹出位置」，不保存"],
+   ["ex", "fbq", 1, "勾「所有页面」，活动对象进入负责任博彩说明、投注限额设置、自我排除、冷静期、账号注销页和客服、投诉页", "这些页面都不弹"],
+   ["ex", "fbq", 1, "勾「所有页面」，活动对象在支付、KYC、安全验证流程中或游戏内", "不弹；回到其他勾选的页面再按规则判定"],
+   ["fn", "fbq", 1, "新建配置查看「弹出规则 › 是否强制升级」；活动进行中改为「否」并保存", "默认「是」，摘要显示「强制升级：是」；改后摘要显示「强制升级：否」，之后弹出的安卓升级弹窗有 ×、可关闭"],
+   ["fn", "dfbq", 1, "按 PRD 附录 D 核对 D89、D95","实现与说明一致"]
+  ]},
+  { c: "F01-05", n: "触发漏斗与数据统计", i: [
+   ["fn", "bq", 1, "造一组会员：10 人看到弹窗、6 人点去领取、4 人版本过旧、3 人点升级、2 人升级完成、2 人升级后弹出并领取、2 人直接领取", "漏斗依次为 ① 10 / 100.0%；② 6 / 60.0% / 60.0%；③ 4 / 40.0% / 66.7%；④ 3 / 30.0% / 75.0%；⑤ 2 / 20.0% / 66.7%；⑥ 2 / 20.0% / 100.0%；⑦ 2 / 20.0% / 100.0%；直接领取成功 2 / 20.0% / 33.3%（相对 ②）；上一层为 0 时显示「—」；测试和机器人账号不计"],
+   ["fn", "bq", 1, "漏斗按 App 包选谷歌包后点「下载表格」；A 第 1 期走 ⑦、第 2 期直接领取，查看弹窗领取转化率", "只算谷歌包内人数，表格与页面一致；A 在转化率里只算一次"],
+   ["fn", "bq", 1, "查看数据统计汇总和领取记录", "汇总各项与领取记录一致；金额 3 位小数；领取记录显示第几期、有效期至本期末；使用状态按未转、转了部分、转完、期末未用完分别为未使用、使用中、已用完、已过期"],
+   ["fn", "bq", 1, "会员 12-20 领取、12-22 转出彩金到账，按 12-20、12-22 分别筛选", "12-20 计入领取人数和累计发放，12-22 计入实际派发；剩余预算 / 次数不随筛选变化"],
+   ["fn", "bq", 1, "同一会员在谷歌包和官方线路包各领过一次", "「谷歌包领取人数」计 1 人"],
+   ["bd", "fq", 0, "领取记录超过 20 条时改筛选；页码输入 0 或大于总页数", "改筛选回第 1 页；页码越界到首页或末页"],
+   ["fn", "fbq", 0, "领取记录、抽取记录点「下载表格」；筛选结果为空；加载失败", "导出全部符合筛选条件的记录，不受分页限制；空时显示「暂无数据」；失败提示「加载失败，请重试」"],
+   ["fn", "dfbq", 1, "按 PRD 附录 D 核对 D92、D93", "实现与说明一致"]
+  ]}
+ ]},
+ { c: "F02", n: "待领取弹窗与领取", s: [
+  { c: "F02-01", n: "待领取弹窗", i: [
+   ["fn", "dfbq", 1, "活动对象进入勾选的弹出位置、21+ 已确认", "合规置顶组和资格通知弹窗之后弹「奖励待领取」，正文为「{n} 次转盘待领取」（本期可领数量，不写「今日」）和「去领取」，不显示活动名称和期次"],
+   ["ex", "fbq", 1, "活动对象通过链接直接进入钱包，本次访问未在首页确认 21+", "不弹"],
+   ["fn", "fbq", 1, "弹出后点 ×，再次进入弹出位置；本期领取后再进入（含换设备、换包）", "前者再次弹出；后者不再弹"],
+   ["un", "fbq", 1, "在版本过旧的 App 上弹过、本期未领，升级后登录进入弹出位置", "照常弹出，点「去领取」可领取"],
+   ["ex", "fbq", 1, "21+ 弹窗点 ×；本期已领；名额已发完；已达自设投注限额；活动暂停；拿不到服务端判定（逐个场景单独验）", "都不弹，不显示空弹窗或报错"],
+   ["un", "fbq", 1, "进入时拿不到服务端判定、没弹，之后再进入首页拿到判定", "弹出"],
+   ["un", "fbq", 1, "判定为不弹（尾号未命中或活动暂停）后，运营追加该尾号或重新打开开关，会员再次进入弹出位置", "弹出，不因之前不弹的结果被跳过"],
+   ["un", "fbq", 1, "按期自定义 5 / 10 / 15，旧版 App 会员（未取得资格）进入首页", "弹「5 次转盘待领取」；升级当天领到第 1 期 5 次"],
+   ["fn", "bq", 1, "每 3 天一期，本期第 1 天已领，第 2、3、4 天进入首页", "第 2、3 天不弹，第 4 天（下一期）弹"],
+   ["fn", "dq", 1, "检查弹窗文案", "不出现合计、Google Play、下载或更新、倒计时、中奖和催促语"],
+   ["fn", "dfbq", 1, "按 PRD 附录 D 核对 D11", "实现与说明一致"]
+  ]},
+  { c: "F02-02", n: "按期领取", i: [
+   ["fn", "fbq", 1, "达标版本的谷歌包会员在弹窗点「去领取」", "不跳页，弹领取成功：到账数量、有效期至本期末 23:59（GMT+8）、「去玩」「关闭」"],
+   ["fn", "fbq", 1, "点「去玩」", "在当前页面弹出所关联的新用户转盘，显示剩余次数，结果写「本次获得 ₱X」（2 位小数），不写「中奖」；次数用完显示「转盘次数已用完」"],
+   ["un", "bq", 1, "关联新用户转盘，领取成功后回到首页、重新打开 App", "不额外弹出新用户转盘原有的首页转盘，本功能的转盘次数不重复增加"],
+   ["bd", "bq", 1, "每天一期，23:59:59 点击、00:00:01 服务端确认成功；最后一期最后一天同样操作；手机时区设为 GMT+0", "记入后一期；最后一期的不发放、提示「活动已结束」；期按 GMT+8 判定"],
+   ["ex", "bq", 1, "上一期没领，本期进入首页", "弹本期份额；上一期作废，不补发、不累计"],
+   ["un", "bq", 1, "A、B 两台设备都弹出待领取弹窗，A 领取成功后 B 点「去领取」", "B 提示「本期已领取」，账户只多一份"],
+   ["fn", "bq", 1, "本期领到的份额到本期末未用完", "剩余已过期，不带到下一期；关联活动自身有效期（如 12 小时）不生效，22:00 仍可用"],
+   ["un", "bq", 1, "每天一期，12-21 全天活动暂停（或名额已发完、已达投注限额），12-22 恢复后进入首页", "弹 12-22 的份额，12-21 那期作废不补"],
+   ["ex", "bq", 1, "关联砸金蛋、剩余 12 次，本期 10 次的会员 A 和本期 15 次的会员 B 分别点「去领取」；之后调高次数上限", "A 领取成功，B 提示「名额已发完」；调高后 B 本期可领"],
+   ["ex", "fbq", 1, "已达自设投注限额时点「去领取」或「去玩」", "提示「已达投注限额」，不发放、不打开转盘，不弹升级弹窗"],
+   ["fn", "bq", 0, "转盘彩金到账 ₱0.50 和 ₱5.00", "前者只发 push，后者短信和 push 都发（以消息通知配置的区间为准）"],
+   ["fn", "dfbq", 1, "按 PRD 附录 D 核对 D08、D12", "实现与说明一致"]
+  ]},
+  { c: "F02-03", n: "版本校验与升级", i: [
+   ["fn", "fbq", 1, "版本过旧的会员点「去领取」", "先轻提示「版本过旧，需要更新版本。」，再弹升级弹窗「版本过旧」「升级后才能领取」+「升级」，不发放"],
+   ["bd", "fbq", 1, "「安卓低于」填 3.2.0，App 3.2.0 和 3.1.9 的会员分别点「去领取」；「安卓低于」留空时 App 3.2.0 的会员点「去领取」", "填 3.2.0 时：3.2.0 直接领取，3.1.9 先轻提示版本过旧、再弹升级弹窗；留空时：3.2.0 直接领取，不判断版本过旧"],
+   ["ex", "fq", 1, "「是否强制升级」为是：安卓升级弹窗弹出后点返回键、点弹窗外，点「升级」去商店后未更新就返回；iOS 升级弹窗弹出后点 ×", "安卓都不关闭，弹窗没有 ×，返回后升级弹窗仍显示；iOS 弹窗有 ×，点 × 关闭、不发放"],
+   ["fn", "fq", 1, "「是否强制升级」为否：升级弹窗弹出后点 ×，再点「去领取」", "弹窗有 ×，点 × 关闭、不发放；再点「去领取」时再弹升级弹窗"],
+   ["fn", "fq", 1, "Android 去向为 Google Play：官方线路包能打开、无 Google 服务、APK 下载失败；谷歌包打不开 Google Play", "官方线路包分别打开 Google Play、下载新版 APK、轻提示「暂时无法打开，请稍后再试。」（不发放；强制升级为是时升级弹窗仍显示，为否时可点 × 关闭）；谷歌包只轻提示「请在 Google Play 更新 App。」，升级弹窗仍显示，不下载 APK"],
+   ["fn", "fq", 0, "Android 去向改为平台下载落地页后，官方线路包和谷歌包分别点「升级」", "官方线路包打开平台下载落地页；谷歌包仍打开 Google Play"],
+   ["fn", "fq", 0, "iOS 去向分别为苹果商店、平台下载落地页，版本过旧的 iOS 会员点「升级」", "分别打开苹果商店、平台下载落地页"],
+   ["fn", "dq", 1, "检查升级弹窗文案", "不出现奖励、数量和 Google Play 字样"],
+   ["fn", "dfbq", 1, "按 PRD 附录 D 核对 D06、D07、D13", "实现与说明一致"]
+  ]},
+  { c: "F02-04", n: "资格与异常", i: [
+   ["ex", "bq", 1, "尾号命中但处于自我排除、冷静期、冻结或 NDRP 名单内，进入首页", "不弹窗"],
+   ["ex", "bq", 1, "待领取弹窗已弹出，会员随后被标为自我排除且 App 版本过旧，点「去领取」", "提示「暂时无法领取，请联系客服。」，不出现版本过旧提示和升级弹窗"],
+   ["ex", "bq", 1, "校验顺序组合：已达投注限额且版本过旧；负责任博彩人群且活动已暂停；网页会员弹窗后被标为负责任博彩人群；版本过旧且名额已发完", "分别只提示「已达投注限额」、提示「活动暂停」、提示「暂时无法领取，请联系客服。」、走版本过旧流程"],
+   ["un", "bq", 1, "会员领过第 1 期后进入冷静期，冷静期结束", "冷静期内不弹窗、不发放；结束后作废的期不补，当前期可领"],
+   ["ex", "bq", 1, "同设备或同 IP 达活动限制管理上限时点「去领取」", "不发放，提示与老站现网一致"],
+   ["ex", "fbq", 1, "点「去领取」时网络超时，然后重试", "提示「网络异常，请重试。」；重试先查询结果，已到账的不重复发放"]
+  ]},
+  { c: "F02-05", n: "H5 / 网页", i: [
+   ["fn", "fbq", 1, "已登录活动对象用 H5、PWA 访问并点「去领取」", "轻提示「Warning 010: Please try again in the app」，不发放、不弹对话框、不跳转；到 App 内登录后照常弹出，可领取"],
+   ["ex", "fbq", 1, "未登录访客在 App、H5 进入首页（用户身份任意勾选）", "不弹待领取弹窗"],
+   ["fn", "dfbq", 1, "按 PRD 附录 D 核对 D94", "实现与说明一致"]
+  ]}
+ ]},
+ { c: "F03", n: "砸金蛋奖励", s: [
+  { c: "F03-01", n: "砸金蛋奖励", i: [
+   ["fn", "fbq", 1, "关联砸金蛋活动，活动对象领取成功后点「去砸金蛋」", "领取成功显示「已到账 {n} 次砸金蛋」；进入所关联的砸金蛋活动"],
+   ["fn", "bq", 1, "会员同时有原有次数和本功能次数时砸蛋", "先扣本功能次数"],
+   ["fn", "bq", 1, "会员用本功能次数砸 3 次、用原有次数砸 1 次后查看抽取记录页签", "只列 3 条，次数来源为本功能"],
+   ["ex", "bq", 1, "所关联砸金蛋活动提前结束时会员还有未用的本功能次数", "这些次数作废"],
+   ["fn", "fq", 0, "关联新用户转盘时查看后台页签", "不显示抽取记录页签"]
+  ]}
+ ]},
+ { c: "F04", n: "下载入口导向", s: [
+  { c: "F04-01", n: "下载入口导向配置", i: [
+   ["fn", "fbq", 1, "默认配置下，有 Google 服务的安卓、无 Google 服务的安卓、苹果手机在各下载入口点下载", "分别打开 Google Play、下载 APK、打开苹果商店"],
+   ["ex", "fq", 1, "默认配置下苹果手机打不开苹果商店；某入口为 APK 下载、兜底官渠，安卓 APK 下载失败", "苹果手机按现网 iOS 的下载方式处理，不下载 APK；安卓打开 Google Play"],
+   ["ex", "fq", 1, "某入口为官渠下载、兜底为空，无 Google 服务的安卓点下载", "只轻提示「暂时无法打开，请稍后再试。」"],
+   ["ex", "fbq", 1, "某行下载方式和兜底方案选同一项后保存", "该行标红「兜底方案不能与下载方式相同」，不保存"],
+   ["fn", "fbq", 1, "改几行后点「恢复默认」再保存", "全部恢复为官渠下载 + 兜底 APK 下载并生效，操作日志新增一条"],
+   ["fn", "fbq", 1, "系统参数里谷歌商店下载链接为空（谷歌包上架前），默认配置下有 Google 服务的安卓点各下载入口", "按兜底方案下载 APK，和现有效果一致"],
+   ["un", "fbq", 1, "「官方线路包 App 内下载入口」「更新提示」改为 APK 下载后，在不能读取配置的旧版官方线路包里点下载和更新", "旧版沿用现有去向；新版按配置"],
+   ["fn", "bq", 0, "OEM 包用户点下载", "去向不变"],
+   ["fn", "dfbq", 1, "按 PRD 附录 D 核对 D30、D91", "实现与说明一致"]
+  ]},
+  { c: "F04-02", n: "更新提示与谷歌包内入口", i: [
+   ["fn", "fbq", 1, "「更新提示」一行为官渠 + 兜底 APK，官方线路包弹出更新提示，有、无 Google 服务的设备点「更新」", "分别打开 Google Play、下载 APK"],
+   ["fn", "fbq", 1, "「更新提示」一行改为 APK 下载后，谷歌包弹出更新提示点「更新」", "仍打开 Google Play，不下载 APK"],
+   ["fn", "fq", 1, "在谷歌包内全局查找下载和更新入口", "没有任何 APK 下载或 APK 自更新入口"],
+   ["fn", "dq", 0, "检查两种包的更新提示文案", "沿用现有中性写法，不写奖励、活动、评分和排名"],
+   ["fn", "dfbq", 1, "按 PRD 附录 D 核对 D31、D59", "实现与说明一致"]
+  ]}
+ ]},
+ { c: "F05", n: "全站报表接入", s: [
+  { c: "F05-01", n: "全站报表接入", i: [
+   ["fn", "bq", 1, "会员用本功能转盘次数转出彩金 ₱5.000 并到账后查看活动费用报表", "关联活动的「活动费用」含这 ₱5.000 一次，活动目的为该活动的设置"],
+   ["fn", "bq", 1, "同上，查看活动报表、监控大盘「活动金额」、平台报表「活动费用」、财务数据「活动总额」、会员和代理报表", "活动报表中关联活动的「领取总额」含这笔 ₱5.000；各报表都只计入一次"],
+   ["ex", "bq", 1, "砸金蛋砸出实物奖品", "不计入活动费用金额，数据统计另列件数"],
+   ["ex", "bq", 1, "测试账号、机器人账号领取", "全站报表和本页数据统计都不计"]
+  ]}
+ ]}
+];
+/* VER：文档版本号（如 v1.3，和 PRD 需求版本管理表一致），不是迭代名。
+   ITER：多迭代需求包的迭代名（如 "v1.0"、"完整需求"，需求包框架规范第 3 节），单版本需求留空。
+   勾选状态按「需求 + 迭代 + 文档版本」分开保存；升版本后第一次打开时，自动找本机保存过的、版本号比 VER 小的最近一版，
+   沿用其中没有改动的自查项的勾选（本版新增或修改的项，即 it.v === VER 的项，清空重查）。不需要手工填写上一版本。 */
+var VER = "v1.0", ITER = "", BASE = "Google Play上架专项功能需求-" + (ITER ? ITER + "-" : ""), KEY = BASE + VER + "-checklist";
+document.getElementById("hdVer").textContent = VER;   /* 标题版本号跟着 VER 显示，升版本只改 VER */
+var PREV = (function () {
+  function vn(v) { var m = /^v(\d+)\.(\d+)$/.exec(v || ""); return m ? (+m[1]) * 1000 + (+m[2]) : -1; }
+  var best = "", bestN = -1, cur = vn(VER);
+  try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k.indexOf(BASE) !== 0 || !/-checklist$/.test(k)) continue;
+    var v = k.slice(BASE.length, -"-checklist".length), n = vn(v); if (n >= 0 && n < cur && n > bestN) { best = k; bestN = n; } } } catch (e) {}
+  return best;
+})();
+var RN = { d: "设计", f: "前端", b: "后端", q: "测试" }, TN = { fn: "功能", bd: "边界值", ex: "异常", un: "非常规" };
+var F = { role: "all", type: "all", state: "all" };
+var store = {};
+try { store = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { store = null; }
+try { var sv = JSON.parse(localStorage.getItem(KEY + "-filters") || "{}"); if (sv.role) F = sv; } catch (e) {}
+/* 新版本首次打开：沿用上一版未改动自查项的勾选；本版新增或修改的自查项清空 */
+var MIGRATE = store === null; if (MIGRATE) store = {};
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); localStorage.setItem(KEY + "-filters", JSON.stringify(F)); } catch (e) {} }
+function done(it, role) {
+  var rs = role === "all" ? it.r.split("") : [role];
+  return rs.every(function (r) { return store[r + ":" + it.id]; });
+}
+function setDone(it, on) { (F.role === "all" ? it.r.split("") : [F.role]).forEach(function (r) { if (on) store[r + ":" + it.id] = 1; else delete store[r + ":" + it.id]; }); }
+/* 展开数据 */
+var ITEMS = [];
+DATA.forEach(function (fp) { fp.s.forEach(function (s) { s.i.forEach(function (x, k) {
+  var it = { id: s.c + "-" + (k + 1), fp: fp, sub: s, t: x[0], r: x[1], key: !!x[2], q: x[3], e: x[4], v: x[5] || "" }; ITEMS.push(it); s.items = (s.items || []).concat(it);
+}); }); });
+function inRole(it) { return F.role === "all" || it.r.indexOf(F.role) >= 0; }
+function visible(it) {
+  if (!inRole(it)) return false;
+  if (F.type === "fn" && it.t !== "fn") return false;
+  if (F.type === "bd" && it.t !== "bd") return false;
+  if (F.type === "ex" && it.t !== "ex" && it.t !== "un") return false;
+  var d = done(it, F.role);
+  if (F.state === "todo" && d) return false;
+  if (F.state === "done" && !d) return false;
+  if (F.state === "key" && !it.key) return false;
+  return true;
+}
+function stat(list) { var n = list.length, c = list.filter(function (it) { return done(it, F.role); }).length; return { n: n, c: c, p: n ? Math.round(c * 100 / n) : 0 }; }
+var closed = {};
+function render() {
+  var html = "";
+  DATA.forEach(function (fp) {
+    var all = []; fp.s.forEach(function (s) { all = all.concat(s.items.filter(inRole)); });
+    var vis = all.filter(visible); if (!vis.length) return;
+    var st = stat(all), tag = st.c === 0 ? '<span class="stt">未开始</span>' : st.c === st.n ? '<span class="stt done">已完成</span>' : '<span class="stt ing">进行中</span>';
+    html += '<section class="fpc' + (closed[fp.c] ? " closed" : "") + '" data-fp="' + fp.c + '"><div class="fpc-h">' +
+      '<button class="tri" type="button" data-tog="' + fp.c + '" aria-label="展开或收起">▼</button><span class="code">' + fp.c + '</span><span class="nm">' + fp.n + "</span>" + tag +
+      '<span class="mbar"><i style="width:' + st.p + '%"></i></span><span class="num">' + st.c + " / " + st.n + "</span>" +
+      '<button class="selall" type="button" data-sel="' + fp.c + '">全选本组</button><button class="gopr" type="button" data-pr="' + fp.c + '">查看 PRD ›</button></div><div class="fpc-b">';
+    fp.s.forEach(function (s) {
+      var sv = s.items.filter(visible); if (!sv.length) return;
+      var ss = stat(s.items.filter(inRole));
+      html += '<div class="sub-h"><span class="code2">' + s.c + '</span><span class="nm">' + s.n + '</span><span class="mbar"><i style="width:' + ss.p + '%"></i></span><span class="num">' + ss.c + " / " + ss.n + '</span><button class="gopr" type="button" data-pr="' + s.c + '">查看 PRD ›</button></div><ul class="items">';
+      sv.forEach(function (it) {
+        var d = done(it, F.role);
+        html += '<li class="' + (d ? "done" : "") + (it.v ? " vmark" + (it.v === VER ? "" : " old") : "") + '"><input type="checkbox" data-id="' + it.id + '"' + (d ? " checked" : "") + ' aria-label="' + it.q.replace(/"/g, "&quot;") + '"><div><span class="tx">' + it.q +
+          '<span class="tags"><span class="lb t-' + it.t + '">' + TN[it.t] + "</span>" + it.r.split("").map(function (r) { return '<span class="lb r-' + r + '">' + RN[r] + "</span>"; }).join("") + (it.key ? '<span class="lb key">关键</span>' : "") +
+          (it.v ? '<sup class="vtag' + (it.v === VER ? "" : " old") + '" title="' + it.v + '">' + it.v + "</sup>" : "") +
+          '</span></span><span class="ex">预期：' + it.e + "</span></div></li>";
+      });
+      html += "</ul>";
+    });
+    html += "</div></section>";
+  });
+  document.getElementById("list").innerHTML = html || '<div class="empty">当前筛选下没有检查项</div>';
+  var t = stat(ITEMS.filter(inRole));
+  document.getElementById("tp").textContent = t.p + "%";
+  document.getElementById("tn").textContent = t.c + " / " + t.n + " 项";
+  document.getElementById("tb").style.width = t.p + "%";
+}
+var byId = {}; ITEMS.forEach(function (it) { byId[it.id] = it; });
+if (MIGRATE && PREV) { try { var old = JSON.parse(localStorage.getItem(PREV) || "{}"); Object.keys(old).forEach(function (k) { var it = byId[k.split(":")[1]]; if (it && it.v !== VER) store[k] = old[k]; }); } catch (e) {} save(); }
+var list = document.getElementById("list");
+list.addEventListener("change", function (e) { var id = e.target.dataset.id; if (!id) return; setDone(byId[id], e.target.checked); save(); render(); });
+list.addEventListener("click", function (e) {
+  var b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.tog) { closed[b.dataset.tog] = !closed[b.dataset.tog]; b.closest(".fpc").classList.toggle("closed"); }
+  if (b.dataset.sel) {
+    var its = ITEMS.filter(function (it) { return it.fp.c === b.dataset.sel && visible(it); });
+    var allOn = its.every(function (it) { return done(it, F.role); });
+    its.forEach(function (it) { setDone(it, !allOn); }); save(); render();
+  }
+  if (b.dataset.pr) showPRD(b.dataset.pr);
+});
+/* 查看 PRD：宽屏在右栏定位并标荧光蓝；窄屏在新页面打开 */
+var frame = document.getElementById("prd"), ready = false, pending = null;
+frame.addEventListener("load", function () { ready = true; if (pending) { frame.contentWindow.postMessage({ type: "prd-show", code: pending }, "*"); pending = null; } });
+function showPRD(code) {
+  if (window.matchMedia("(max-width:699px)").matches) { window.open("Google Play上架专项-需求开发PRD文档.html#" + code, "_blank"); return; }
+  if (!ready) { pending = code; return; }   /* PRD 还没加载完：加载完成后再定位 */
+  frame.contentWindow.postMessage({ type: "prd-show", code: code }, "*");
+}
+document.getElementById("up").onclick = function () { frame.contentWindow.postMessage({ type: "prd-step", dir: -1 }, "*"); };
+document.getElementById("dn").onclick = function () { frame.contentWindow.postMessage({ type: "prd-step", dir: 1 }, "*"); };
+window.addEventListener("message", function (e) {
+  var d = e.data || {}; if (d.type !== "prd-hits") return;
+  document.getElementById("hitn").textContent = d.total ? "第 " + (d.pos + 1) + " / " + d.total + " 处标注" : "";
+});
+/* 筛选 */
+var GROUPS = { role: [["all", "全部"], ["d", "设计"], ["f", "前端"], ["b", "后端"], ["q", "测试"]], type: [["all", "全部"], ["fn", "功能"], ["bd", "边界值"], ["ex", "异常与非常规操作"]], state: [["all", "全部"], ["todo", "未完成"], ["done", "已完成"], ["key", "仅关键项"]] };
+Object.keys(GROUPS).forEach(function (g) {
+  var box = document.querySelector('[data-g="' + g + '"]');
+  GROUPS[g].forEach(function (o) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "pill"; b.textContent = o[1]; b.setAttribute("aria-pressed", F[g] === o[0]);
+    b.onclick = function () { F[g] = o[0]; box.querySelectorAll(".pill").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); save(); render(); };
+    box.appendChild(b);
+  });
+});
+document.getElementById("exall").onclick = function () { closed = {}; render(); };
+document.getElementById("coall").onclick = function () { DATA.forEach(function (fp) { closed[fp.c] = true; }); render(); };
+document.getElementById("prt").onclick = function () { window.print(); };
+document.getElementById("clear").onclick = function () {
+  var m = document.createElement("div"); m.className = "cfm";
+  m.innerHTML = '<div role="dialog" aria-modal="true"><p><b>清空勾选</b></p><p>将清空本需求 ' + VER + ' 在本浏览器里所有角色的勾选，不能撤销。</p><div class="row2"><button class="obtn" type="button" data-x="0">取消</button><button class="obtn" type="button" data-x="1" style="border-color:#C00000;color:#C00000">确认清空</button></div></div>';
+  m.onclick = function (e) { var x = e.target.dataset.x; if (x === undefined) return; if (x === "1") { store = {}; save(); render(); } m.remove(); };
+  document.body.appendChild(m);
+};
+document.getElementById("csv").onclick = function () {
+  var rows = [["大功能点", "子功能点", "编号", "类型", "适用角色", "关键", "检查什么", "预期结果", "设计", "前端", "后端", "测试"]];
+  ITEMS.forEach(function (it) {
+    rows.push([it.fp.c + " " + it.fp.n, it.sub.c + " " + it.sub.n, it.id, TN[it.t], it.r.split("").map(function (r) { return RN[r]; }).join("/"), it.key ? "是" : "",
+      it.q, it.e].concat(["d", "f", "b", "q"].map(function (r) { return it.r.indexOf(r) < 0 ? "-" : store[r + ":" + it.id] ? "已勾" : "未勾"; })));
+  });
+  var csv = "﻿" + rows.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(","); }).join("\r\n");
+  var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); a.download = "Google Play上架专项-开发自查清单-" + VER + ".csv";
+  document.body.appendChild(a); a.click(); a.remove();
+};
+/* 分隔条拖动 */
+(function () {
+  var split = document.getElementById("split"), dv = document.getElementById("divider"), drag = false;
+  dv.addEventListener("mousedown", function (e) { drag = true; frame.style.pointerEvents = "none"; e.preventDefault(); });
+  window.addEventListener("mouseup", function () { drag = false; frame.style.pointerEvents = ""; });
+  window.addEventListener("mousemove", function (e) {
+    if (!drag) return;
+    var r = split.getBoundingClientRect(), p = Math.min(70, Math.max(25, (e.clientX - r.left) * 100 / r.width));
+    split.style.setProperty("--lw", p + "%");
+  });
+})();
+/* 分栏高度 = 视口 - 顶栏 - 头图 */
+function fitHead() { document.getElementById("split").style.setProperty("--headh", document.getElementById("ckhead").offsetHeight + "px"); }
+window.addEventListener("resize", fitHead);
+render(); setTimeout(fitHead, 0);
+</script>
+</body>
+</html>

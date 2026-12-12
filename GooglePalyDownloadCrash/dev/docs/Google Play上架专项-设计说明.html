@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Google Play上架专项-设计说明</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<!-- 设计说明：给 UI 设计（含菲律宾籍设计人员）看，中英双语（需求包框架规范第 6.5 节）。
+     每段写两份：中文 class="zh"，紧跟英文 class="en"；只写产品层面的设计要求，不出视觉稿。内容以 PRD 和原型为准，冲突时改 PRD 后同步这里。 -->
+<div class="with-nav">
+<div class="desk"><article class="paper">
+
+<h1 class="doc-title"><span class="zh">Google Play上架专项 · 设计说明 · v1.0</span><span class="en">Google Play Listing · Design Notes · v1.0</span></h1>
+<div class="doc-meta">
+  <span><span class="zh">版本：v1.0</span><span class="en">Version: v1.0</span></span>
+  <span><span class="zh">端：App（安卓官方线路包、谷歌包、iOS）、H5、PWA；管理后台；站点：789Bingo、789Games（两站共用一套设计）</span><span class="en">Platforms: App (Android official package, Google Play package, iOS), H5, PWA; admin back office. Sites: 789Bingo and 789Games (both sites share one design)</span></span>
+  <span><span class="zh">依据：</span><span class="en">Source: </span><a href="Google Play上架专项-需求开发PRD文档.html"><span class="zh">需求开发 PRD 文档</span><span class="en">PRD (Chinese)</span></a></span>
+</div>
+<hr class="doc-rule">
+
+<h2 id="d1"><span class="zh">1. 设计范围</span><span class="en">1. Design scope</span></h2>
+<p class="zh">本次需要设计或修改的页面如下，点页面名称打开可交互原型。原型只表达布局、信息层级和交互，不代表最终视觉。不设活动领取列表页，前台只新增弹窗和轻提示。</p>
+<p class="en">Pages to design or update are listed below. Click a page name to open the interactive prototype. The prototype shows layout, information hierarchy and interaction only, not the final visuals. There is no promotion claim list page. The front end only adds pop-ups and toasts.</p>
+<div class="tbl"><table data-fit>
+<thead><tr><th><span class="zh">页面</span><span class="en">Page</span></th><th><span class="zh">端</span><span class="en">Platform</span></th><th><span class="zh">新增 / 修改</span><span class="en">New / Updated</span></th><th><span class="zh">设计要点</span><span class="en">Key points</span></th></tr></thead>
+<tbody>
+<tr><td><a href="../prototype/front/Google Play上架专项-活动触发页.html"><span class="zh">活动触发页</span><span class="en">Promotion trigger page</span></a></td><td><span class="zh">App、H5、PWA</span><span class="en">App, H5, PWA</span></td><td><span class="zh">新增弹窗</span><span class="en">New pop-ups</span></td><td><span class="zh">在运营勾选的页面（原型以首页演示）弹出。新增：待领取弹窗、版本过旧轻提示、升级弹窗、领取成功弹窗、转盘弹窗、各类领取结果轻提示；奖励为转盘次数和砸金蛋次数时各出一套</span><span class="en">Pops up on the pages selected by Operations (the prototype uses the home page as the example). New: Rewards to Claim pop-up, outdated-version toast, update pop-up, claim success pop-up, Spin Wheel pop-up and claim result toasts. Make one set for spins and one set for Golden Egg chances.</span></td></tr>
+<tr><td><a href="../prototype/front/Google Play上架专项-下载入口导向.html"><span class="zh">下载入口导向</span><span class="en">Download entry redirect</span></a></td><td><span class="zh">H5、下载页、官方线路包、谷歌包</span><span class="en">H5, download page, official package, Google Play package</span></td><td><span class="zh">只改去向</span><span class="en">Redirect only</span></td><td><span class="zh">只改下载按钮和更新提示「更新」按钮的去向，页面样式和文案不变，不需要新设计；谷歌包内去掉所有 APK 下载入口</span><span class="en">Only the destination of the download buttons and of the "Update" button in the update prompt changes. Page style and copy stay the same, so no new design is needed. Remove all APK download entries from the Google Play package.</span></td></tr>
+<tr><td><a href="../prototype/admin/Google Play上架专项-引导下载.html"><span class="zh">引导下载（后台）</span><span class="en">Download Guide (admin)</span></a></td><td><span class="zh">管理后台</span><span class="en">Admin back office</span></td><td><span class="zh">新增页面</span><span class="en">New page</span></td><td><span class="zh">【营销管理 › 引导下载】：活动配置、下载导向、触发漏斗、数据统计、抽取记录（只在关联砸金蛋活动时显示）；沿用后台现有组件，后台界面为中文</span><span class="en">"Marketing › Download Guide": Promotion settings, Download redirect, Trigger funnel, Statistics, Draw records (shown only when linked to a Golden Egg promotion). Use existing admin components. The admin UI is in Chinese.</span></td></tr>
+</tbody></table></div>
+
+<h2 id="d2"><span class="zh">2. 设计依据</span><span class="en">2. Design references</span></h2>
+<ul>
+<li><span class="zh">沿用两站现有设计规范和组件（颜色、字体、按钮、弹窗、图标），不另起风格。待领取弹窗、领取成功弹窗、转盘弹窗参考 App 首页现有转盘弹窗（深绿底、金色描边）；升级弹窗参考现有 21+ 弹层。</span><span class="en">Use the existing design system and components of both sites (colors, fonts, buttons, pop-ups, icons). Do not create a new style. The Rewards to Claim pop-up, claim success pop-up and Spin Wheel pop-up follow the existing spin wheel pop-up on the App home page (dark green background, gold border). The update pop-up follows the existing 21+ overlay.</span></li>
+<li><span class="zh">转盘弹窗沿用所关联新用户转盘的玩法；砸金蛋次数在所关联的砸金蛋活动里使用，不重新设计砸金蛋页面。</span><span class="en">The Spin Wheel pop-up uses the gameplay of the linked New Player Wheel. Golden Egg chances are used in the linked Golden Egg promotion. Do not redesign the Golden Egg page.</span></li>
+<li><span class="zh">前台画面文案以 PRD 附录 C「前台文案中英对照」为准；发布站点的原型已显示英文。</span><span class="en">On-screen copy follows PRD Appendix C (Chinese–English copy list). The published prototype already shows the English copy.</span></li>
+<li><span class="zh">后台沿用管理后台现有的表单、表格、弹窗、标红校验和帮助提示样式。</span><span class="en">Admin pages use the existing admin forms, tables, dialogs, red validation highlights and help tip styles.</span></li>
+</ul>
+
+<h2 id="d3"><span class="zh">3. 页面与状态</span><span class="en">3. Pages and states</span></h2>
+<p class="zh">每个页面都要出齐下表的状态；没有某个状态时写「无」。</p>
+<p class="en">Design every state listed for each page. Write "None" if a state does not apply.</p>
+<div class="tbl"><table data-fit>
+<thead><tr><th><span class="zh">页面</span><span class="en">Page</span></th><th><span class="zh">状态</span><span class="en">State</span></th><th><span class="zh">出现条件</span><span class="en">When it appears</span></th><th><span class="zh">画面要求</span><span class="en">What to show</span></th></tr></thead>
+<tbody>
+<tr><td><span class="zh">待领取弹窗</span><span class="en">Rewards to Claim pop-up</span></td><td><span class="zh">默认</span><span class="en">Default</span></td><td><span class="zh">活动对象进入勾选的页面、本期未领；排在合规置顶组（含 21+）之后、其他活动弹窗之前</span><span class="en">An eligible member opens a selected page and has not claimed for this period. Shown after the pinned compliance group (incl. 21+) and before other promotion pop-ups.</span></td><td><span class="zh">标题「奖励待领取」，正文「{n} 次转盘待领取」或「{n} 次砸金蛋待领取」，按钮「去领取」，右上角 ×。只放本期份额，不放活动名称、期次、合计、倒计时和 Google Play 字样</span><span class="en">Title "Rewards to Claim", body "{n} spins to claim" or "{n} Golden Egg chances to claim", button "Claim Now", × at top right. Show only this period's amount. No promotion name, period, total, countdown or "Google Play".</span></td></tr>
+<tr><td><span class="zh">待领取弹窗</span><span class="en">Rewards to Claim pop-up</span></td><td><span class="zh">加载中 / 加载失败 / 空数据</span><span class="en">Loading / Load failed / No data</span></td><td><span class="zh">拿不到判定结果或数据，或会员不满足条件</span><span class="en">The eligibility result or data cannot be loaded, or the member is not eligible</span></td><td><span class="zh">无：不弹，不出空弹窗、加载框或报错弹窗</span><span class="en">None: do not show the pop-up. No empty pop-up, loading box or error pop-up.</span></td></tr>
+<tr><td><span class="zh">版本过旧轻提示</span><span class="en">Outdated-version toast</span></td><td><span class="zh">默认</span><span class="en">Default</span></td><td><span class="zh">App 内点「去领取」时版本低于后台填写的版本号限制</span><span class="en">In the App, the member taps "Claim Now" and the App version is lower than the minimum version set in admin</span></td><td><span class="zh">轻提示「版本过旧，需要更新版本。」，不带按钮；紧接着弹升级弹窗，两步不合并</span><span class="en">Toast "Your App version is outdated. Please update." with no button. The update pop-up shows right after. Keep them as two separate steps.</span></td></tr>
+<tr><td><span class="zh">升级弹窗</span><span class="en">Update pop-up</span></td><td><span class="zh">不可关闭</span><span class="en">Cannot be closed</span></td><td><span class="zh">安卓，后台「是否强制升级」为是（默认）</span><span class="en">Android, and "Force update" in admin is Yes (default)</span></td><td><span class="zh">标题「版本过旧」，正文「升级后才能领取」，按钮「升级」；没有 ×。不写奖励、数量和「Google Play」</span><span class="en">Title "Outdated Version", body "Update to claim.", button "Update". No ×. Do not show the reward, quantity or "Google Play".</span></td></tr>
+<tr><td><span class="zh">升级弹窗</span><span class="en">Update pop-up</span></td><td><span class="zh">可关闭</span><span class="en">Can be closed</span></td><td><span class="zh">安卓「是否强制升级」为否；iOS 固定为此状态</span><span class="en">Android with "Force update" set to No; always this state on iOS</span></td><td><span class="zh">同上，右上角有 ×</span><span class="en">Same as above, with × at top right</span></td></tr>
+<tr><td><span class="zh">领取成功弹窗</span><span class="en">Claim success pop-up</span></td><td><span class="zh">成功（转盘次数 / 砸金蛋各一套）</span><span class="en">Success (one set for spins, one for Golden Egg)</span></td><td><span class="zh">点「去领取」后领取成功</span><span class="en">Claim succeeds after tapping "Claim Now"</span></td><td><span class="zh">「领取成功」「已到账 {n} 次转盘」或「已到账 {n} 次砸金蛋」「有效期至 YYYY-MM-DD HH:mm（GMT+8）」；按钮「去玩」或「去砸金蛋」和「关闭」；不显示活动名称和期次</span><span class="en">"Claimed Successfully", "{n} spins credited" or "{n} Golden Egg chances credited", "Valid until YYYY-MM-DD HH:mm (GMT+8)". Buttons: "Play" or "Smash Eggs", and "Close". Do not show the promotion name or period.</span></td></tr>
+<tr><td><span class="zh">转盘弹窗</span><span class="en">Spin Wheel pop-up</span></td><td><span class="zh">默认 / 转动中 / 结果 / 次数已用完</span><span class="en">Default / Spinning / Result / No spins left</span></td><td><span class="zh">领取成功后点「去玩」，在当前页面弹出</span><span class="en">After claiming, the member taps "Play"; it pops up on the current page</span></td><td><span class="zh">显示剩余次数和「转」按钮，右上角 ×；结果写「本次获得 ₱X」（2 位小数），不写「中奖」；用完显示「转盘次数已用完」；底部固定「博彩不是谋生手段。」</span><span class="en">Show spins left and the "Spin" button, × at top right. Result: "You got ₱X" (2 decimals); do not use the word "win". When spins are used up, show "No spins left". Always show "Gambling is not a way to make a living." at the bottom.</span></td></tr>
+<tr><td><span class="zh">领取结果轻提示</span><span class="en">Claim result toast</span></td><td><span class="zh">报错 / 不可领</span><span class="en">Error / Not claimable</span></td><td><span class="zh">点「去领取」或「去玩」时不能发放</span><span class="en">The reward cannot be given when the member taps "Claim Now" or "Play"</span></td><td><span class="zh">只用轻提示，不弹对话框：名额已发完、已达投注限额、活动已结束、活动暂停、本期已领取、暂时无法领取，请联系客服。、网络异常，请重试。、暂时无法打开，请稍后再试。、请在 Google Play 更新 App。；同设备 / 同 IP 超限沿用老站现网提示</span><span class="en">Toasts only, no dialogs: "No slots left", "Betting limit reached", "Promotion ended", "Promotion paused", "Already claimed for this period", "Unable to claim now. Please contact Customer Service.", "Network error. Please try again.", "Unable to open right now. Please try again later.", "Please update the App on Google Play." For the same device / same IP limit, use the current live message of the 789Bingo site.</span></td></tr>
+<tr><td><span class="zh">网页（H5 / PWA）点「去领取」</span><span class="en">Tapping "Claim Now" on web (H5 / PWA)</span></td><td><span class="zh">不可领</span><span class="en">Not claimable</span></td><td><span class="zh">已登录会员在 H5、PWA 或电脑浏览器点「去领取」</span><span class="en">A logged-in member taps "Claim Now" on H5, PWA or a computer browser</span></td><td><span class="zh">关闭弹窗，轻提示「Warning 010: Please try again in the app」；中文界面也显示这句英文；不弹对话框、不跳转</span><span class="en">Close the pop-up and show the toast "Warning 010: Please try again in the app". The Chinese UI also shows this English text. No dialog, no redirect.</span></td></tr>
+<tr><td><span class="zh">下载入口、更新提示</span><span class="en">Download entries, update prompt</span></td><td><span class="zh">无新状态</span><span class="en">No new state</span></td><td><span class="zh">-</span><span class="en">-</span></td><td><span class="zh">样式和文案不变；去向走不通且兜底方案为空时轻提示「暂时无法打开，请稍后再试。」</span><span class="en">Style and copy stay the same. If the destination cannot open and no fallback is set, show the toast "Unable to open right now. Please try again later."</span></td></tr>
+<tr><td><span class="zh">后台 · 活动配置</span><span class="en">Admin · Promotion settings</span></td><td><span class="zh">默认 / 校验失败 / 进行中锁定 / 关闭确认</span><span class="en">Default / Validation failed / Locked after start / Turn-off confirmation</span></td><td><span class="zh">新建或编辑；保存或打开开关时校验不通过；活动已开始；关闭开关</span><span class="en">Create or edit; validation fails on save or when turning the switch on; the promotion has started; turning the switch off</span></td><td><span class="zh">配置摘要；缺的字段标红并显示提示；活动开始后关联活动、奖励总数量、「配置领取频率」置灰，已选尾号不能取消；关闭开关先弹二次确认。「是否强制升级」的帮助提示写明只对安卓生效、iOS 升级弹窗固定可关闭</span><span class="en">Settings summary. Missing fields are highlighted in red with a tip. After the promotion starts, the linked promotion, total reward quantity and "Set claim frequency" are grayed out, and selected ending digits cannot be unselected. Turning the switch off shows a confirmation first. The help tip of "Force update" says it applies to Android only and the iOS update pop-up can always be closed.</span></td></tr>
+<tr><td><span class="zh">后台 · 配置领取频率弹窗</span><span class="en">Admin · Set claim frequency pop-up</span></td><td><span class="zh">默认 / 校验失败 / 超过剩余天数提示</span><span class="en">Default / Validation failed / Exceeds remaining days tip</span></td><td><span class="zh">点「配置领取频率」</span><span class="en">Tap "Set claim frequency"</span></td><td><span class="zh">实时显示合计和「共 X 天」；超范围或合计不等于总数量时点确定不生效并提示；超过关联活动剩余天数只提示、不拦截</span><span class="en">Show the total and "X days in total" in real time. If a value is out of range or the total does not equal the total quantity, tapping OK does nothing and shows a tip. If it exceeds the remaining days of the linked promotion, only show a tip; do not block.</span></td></tr>
+<tr><td><span class="zh">后台 · 下载导向</span><span class="en">Admin · Download redirect</span></td><td><span class="zh">默认 / 校验失败</span><span class="en">Default / Validation failed</span></td><td><span class="zh">固定 6 行；某行兜底方案与下载方式相同</span><span class="en">Fixed 6 rows; a row's fallback is the same as its download method</span></td><td><span class="zh">该行标红「兜底方案不能与下载方式相同」；有「恢复默认」按钮</span><span class="en">Highlight that row in red with "Fallback cannot be the same as the download method". Include a "Restore default" button.</span></td></tr>
+<tr><td><span class="zh">后台 · 触发漏斗、数据统计、领取记录、抽取记录</span><span class="en">Admin · Trigger funnel, Statistics, Claim records, Draw records</span></td><td><span class="zh">默认 / 空数据 / 加载失败</span><span class="en">Default / No data / Load failed</span></td><td><span class="zh">查询结果为空；加载失败</span><span class="en">The query returns no results; loading fails</span></td><td><span class="zh">空数据显示「暂无数据」；加载失败提示「加载失败，请重试」；漏斗上一层为 0 时比例显示「—」；列表页码分页，默认每页 20 条</span><span class="en">No data: show "No data". Load failed: show "Load failed, please retry". If the previous funnel step is 0, the rate shows "—". Lists use page numbers, 20 rows per page by default.</span></td></tr>
+</tbody></table></div>
+
+<h2 id="d4"><span class="zh">4. 交互与动效</span><span class="en">4. Interaction and motion</span></h2>
+<ul>
+<li><span class="zh">待领取弹窗点 × 只关闭本次，停留在当前页面；本期未领时下次进入勾选的页面照常再弹。</span><span class="en">Tapping × on the Rewards to Claim pop-up closes it for this time only and stays on the current page. If not claimed for this period, it pops up again the next time the member opens a selected page.</span></li>
+<li><span class="zh">点「去领取」：关闭弹窗，在当前页面就地领取，不跳页；成功弹领取成功弹窗，不能领取时给轻提示。</span><span class="en">Tap "Claim Now": close the pop-up and claim on the current page, with no page change. On success, show the claim success pop-up. If the reward cannot be claimed, show a toast.</span></li>
+<li><span class="zh">版本过旧：先出轻提示，再弹升级弹窗。安卓「是否强制升级」为是时，点返回键、点弹窗外都不关闭，只能点「升级」；可关闭时点 × 回到当前页面。</span><span class="en">Outdated version: show the toast first, then the update pop-up. On Android with "Force update" set to Yes, the back key and tapping outside do not close the pop-up; only "Update" works. When it can be closed, tapping × returns to the current page.</span></li>
+<li><span class="zh">点「升级」离开 App 去商店或下载页；打不开时出轻提示，升级弹窗保留。</span><span class="en">Tapping "Update" leaves the App and opens the store or download page. If it cannot open, show a toast and keep the update pop-up.</span></li>
+<li><span class="zh">领取成功点「去玩」：在当前页面弹出转盘弹窗；点「去砸金蛋」：进入所关联的砸金蛋活动。转动中不能被打断。</span><span class="en">After claiming, tap "Play": the Spin Wheel pop-up opens on the current page. Tap "Smash Eggs": go to the linked Golden Egg promotion. A spin in progress cannot be interrupted.</span></li>
+<li><span class="zh">弹窗不做倒计时、不做催促类动效。</span><span class="en">Pop-ups have no countdown and no urging animation.</span></li>
+</ul>
+
+<h2 id="d5"><span class="zh">5. 文案与多语言</span><span class="en">5. Copy and localization</span></h2>
+<ul>
+<li><span class="zh">玩家看到的文字都是英文。英文通常比中文长 30%–50%，按钮、标签、标题要预留空间，长文案允许换行，不能被截断或重叠。</span><span class="en">All player-facing text is in English. English is usually 30–50% longer than Chinese, so leave room in buttons, labels and titles. Long copy may wrap but must not be cut off or overlap.</span></li>
+<li><span class="zh">不要把文字做进图片，方便以后改文案。</span><span class="en">Do not put text inside images, so copy can be changed later.</span></li>
+<li><span class="zh">{n}、{t} 是变量：{n} 为本期份额，可能是 1 到 4 位数；{t} 为日期时间。按最长情况留位置。</span><span class="en">{n} and {t} are variables: {n} is this period's amount and can be 1 to 4 digits; {t} is a date and time. Leave room for the longest case.</span></li>
+<li><span class="zh">合规要求：待领取弹窗和升级弹窗不出现「Google Play」、下载或更新引导、合计、倒计时、「中奖」和催促语；更新提示不写奖励、活动、评分和排名。</span><span class="en">Compliance: the Rewards to Claim pop-up and update pop-up must not show "Google Play", download or update guidance, totals, countdowns, "win" or urging words. The update prompt must not mention rewards, promotions, ratings or rankings.</span></li>
+<li><span class="zh">后台界面为中文，校验和帮助提示以 PRD 13.1 和 7.5 为准。</span><span class="en">The admin UI is in Chinese. Validation and help tips follow PRD 13.1 and 7.5.</span></li>
+</ul>
+
+<h2 id="d6"><span class="zh">6. 适配</span><span class="en">6. Screen sizes and devices</span></h2>
+<ul>
+<li><span class="zh">最小宽度和刘海屏、底部安全区沿用两站现有弹窗的适配规则；弹窗右上角 × 不能落进状态栏或刘海区。</span><span class="en">Minimum width, notch and bottom safe area follow the existing pop-up rules of both sites. The × at the top right of a pop-up must not fall into the status bar or notch area.</span></li>
+<li><span class="zh">安卓官方线路包、谷歌包、iOS App 用同一套弹窗；H5、PWA 也弹待领取弹窗，但点「去领取」只出轻提示；电脑浏览器按 H5 处理。</span><span class="en">The Android official package, Google Play package and iOS App use the same pop-ups. H5 and PWA also show the Rewards to Claim pop-up, but tapping "Claim Now" only shows a toast. Computer browsers are handled as H5.</span></li>
+<li><span class="zh">安卓有系统返回键：升级弹窗不可关闭时，返回键不关闭弹窗。</span><span class="en">Android has a system back key: when the update pop-up cannot be closed, the back key does not close it.</span></li>
+</ul>
+
+<h2 id="d7"><span class="zh">7. 交付物</span><span class="en">7. Deliverables</span></h2>
+<ul>
+<li><span class="zh">前台设计稿：待领取弹窗、升级弹窗（有 × / 无 × 两种）、领取成功弹窗、转盘弹窗（含次数已用完），转盘次数和砸金蛋各一套；轻提示样式；两站共用。</span><span class="en">Front-end designs: Rewards to Claim pop-up, update pop-up (with × and without ×), claim success pop-up, Spin Wheel pop-up (incl. No spins left), one set for spins and one for Golden Egg; toast style; shared by both sites.</span></li>
+<li><span class="zh">切图、标注和动效说明随设计稿一起交付；交付时间以项目排期为准。</span><span class="en">Deliver slices, specs and motion notes together with the designs. Delivery time follows the project schedule.</span></li>
+<li><span class="zh">后台沿用现有组件，有新样式时再出稿。</span><span class="en">Admin uses existing components. Make new designs only when there is a new style.</span></li>
+</ul>
+
+<h2 id="d8"><span class="zh">8. 待设计确认</span><span class="en">8. Open questions for design</span></h2>
+<ul>
+<li><span class="zh">同设备 / 同 IP 超限提示：沿用老站现网文案，原文待运营核对（PRD 13.1），设计按轻提示预留位置。</span><span class="en">Same device / same IP limit tip: use the current live copy of the 789Bingo site. The exact text is pending Operations check (PRD 13.1). Reserve space for it as a toast.</span></li>
+</ul>
+
+</article></div>
+</div>
+<script>window.NAV_ROOT = "../";</script>
+<script src="../assets/nav-data.js"></script>
+<script src="../assets/nav.js"></script>
+<script src="../assets/doc-lang.js"></script>
+</body>
+</html>

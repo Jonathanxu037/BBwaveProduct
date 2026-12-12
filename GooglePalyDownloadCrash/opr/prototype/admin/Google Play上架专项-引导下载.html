@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Google Play上架专项-引导下载</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+/* 本页类名统一加 gpd- 前缀，避免和模板通用样式重名；后台整体样式沿用现有后台原型 */
+.bo-tabs{flex-wrap:wrap}
+.bo-tabs span{cursor:pointer}.bo-tabs span:hover{color:#409EFF}
+.bo-main{position:relative}
+.bo-menu .i.gpd-dis{cursor:default;color:#909399}
+.bo-menu .i.gpd-dis:hover{background:none}
+.gpd-scroll{overflow-x:auto;max-width:100%}
+.gpd-banner{background:#FDF6EC;border:1px solid #FAECD8;color:#8A5A00;border-radius:4px;padding:10px 12px;font-size:12.5px;line-height:1.7;margin-bottom:12px}
+.gpd-wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start}
+.gpd-side{position:sticky;top:8px;display:grid;gap:10px}
+.gpd-sec{border:1px solid #EBEEF5;border-radius:4px;padding:6px 12px 10px;margin-bottom:12px;background:#fff}
+.gpd-sec>h5{margin:6px 0 4px;font-size:13.5px;color:#303133;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gpd-sec>h5 em{font-style:normal;background:#409EFF;color:#fff;border-radius:10px;padding:0 8px;font-size:12px;line-height:20px}
+.gpd-sec>h5 small{font-weight:400;color:#909399;font-size:12px}
+.gpd-sec .frow{grid-template-columns:150px minmax(0,1fr);align-items:start}.gpd-sec .frow>label,.gpd-sec .frow>.fl{padding-top:6px;line-height:20px}
+.gpd-vers{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:#606266;line-height:22px}.gpd-vers b{color:#303133;font-weight:600}
+.gpd-verlt{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.gpd-verlt>span{white-space:nowrap}
+.gpd-sw{all:unset;box-sizing:border-box;cursor:pointer;width:40px;height:20px;border-radius:10px;background:#DCDFE6;position:relative;flex:none;vertical-align:middle}
+.gpd-sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+.gpd-sw[aria-checked="true"]{background:#409EFF}
+.gpd-sw[aria-checked="true"]::after{left:22px}
+.gpd-sw:focus-visible{outline:2px solid #409EFF;outline-offset:2px}
+.gpd-swtxt{font-size:12.5px;color:#606266}
+.gpd-tails{display:flex;flex-wrap:wrap;gap:6px}
+.gpd-tail{all:unset;box-sizing:border-box;cursor:pointer;min-width:34px;height:28px;padding:0 8px;border:1px solid #DCDFE6;border-radius:3px;text-align:center;line-height:26px;color:#606266;background:#fff}
+.gpd-tail[aria-pressed="true"]{background:#ECF5FF;border-color:#409EFF;color:#409EFF;font-weight:700}
+.gpd-tail:disabled{cursor:not-allowed;background:#F5F7FA;color:#A8ABB2}
+.gpd-tail[aria-pressed="true"]:disabled{background:#D9ECFF;color:#409EFF}
+.gpd-tails.gpd-bad{outline:1px solid #F56C6C;outline-offset:3px;border-radius:3px}
+.gpd-ids{display:flex;flex-wrap:wrap;gap:6px 18px}
+#fEnds{flex-direction:column;gap:6px}.gpd-end{display:flex;align-items:center;gap:10px;min-height:30px}.gpd-end .gpd-chk{width:90px}.gpd-dest{width:260px;max-width:calc(100% - 100px)}
+.gpd-chk{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:#606266;cursor:pointer}
+.gpd-upl{margin-top:8px;padding:8px 10px;border:1px dashed #DCDFE6;border-radius:4px;background:#FAFAFA;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.gpd-upl .fhelp{flex-basis:100%;margin:0}
+.gpd-uplbtn{cursor:pointer}
+.gpd-link{all:unset;cursor:pointer;color:#409EFF;font-size:12.5px}
+.gpd-uplst{font-size:12.5px;color:#909399}
+.gpd-uplst.ok{color:#67C23A}
+.gpd-fix{display:inline-flex;align-items:center;gap:4px;background:#F4F4F5;border:1px solid #E9E9EB;color:#606266;border-radius:3px;padding:2px 8px;font-size:12.5px}
+.gpd-fix::before{content:"✓";color:#67C23A;font-weight:700}
+.gpd-no{display:inline-flex;align-items:center;gap:4px;background:#F4F4F5;border:1px solid #E9E9EB;color:#A8ABB2;border-radius:3px;padding:2px 8px;font-size:12.5px}
+.gpd-no::before{content:"✕";font-weight:700}
+.gpd-ro{color:#333}
+.bo .gpd-inp:disabled{background:#F5F7FA;color:#A8ABB2;cursor:not-allowed;border-color:#E4E7ED}
+.gpd-lock{font-size:12px;color:#E6A23C}
+.gpd-bad{border-color:#F56C6C!important}
+.gpd-sum{font-size:12.5px}
+.gpd-sum.bad{color:#F56C6C;font-weight:700}.gpd-sum.ok{color:#67C23A}
+.gpd-sumbox{border:1px solid #EBEEF5;border-radius:4px;padding:10px 12px;font-size:12.5px;line-height:1.75;background:#FAFBFC}
+.gpd-sumbox h6{margin:0 0 4px;font-size:13px;color:#303133}
+.gpd-sumbox .k{color:#909399}
+.gpd-sumbox .warn{color:#F56C6C}.gpd-sumbox .ok{color:#67C23A}
+.gpd-st{display:inline-block;font-size:12px;padding:0 6px;border-radius:3px;line-height:20px}
+.gpd-st.run{background:#F0F9EB;color:#67C23A}.gpd-st.wait{background:#ECF5FF;color:#409EFF}.gpd-st.off{background:#F4F4F5;color:#909399}
+.gpd-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:4px}
+.gpd-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.gpd-card{border:1px solid #EBEEF5;border-radius:4px;padding:10px 12px;background:#FAFBFC}
+.gpd-card small{display:flex;align-items:center;color:#909399;font-size:12px}
+.gpd-card b{display:block;font-size:18px;color:#303133;margin-top:4px}
+.gpd-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px;font-size:13px;color:#606266}
+.gpd-fbar{height:22px;border-radius:3px;background:#409EFF;color:#fff;font-size:12px;line-height:22px;padding:0 6px;box-sizing:border-box;min-width:34px}
+.gpd-small{font-size:12px;color:#909399;margin:10px 0 0;line-height:1.6}
+.bo td.w{white-space:normal;min-width:200px;line-height:1.6}
+.bo #vDl td,.bo #vDl th,.bo #vFunnel td,.bo #vFunnel th,.bo #vLog td,.bo #vDraw td{white-space:normal;min-width:0;line-height:1.6}
+.gpd-mask{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:90}
+.gpd-mask[hidden]{display:none}
+.gpd-dlg{background:#fff;border-radius:4px;width:min(440px,92vw);padding:18px 20px;display:grid;gap:12px;font-size:13px;color:#333}
+.gpd-dlg h4{margin:0;font-size:15px}
+.gpd-frdlg{width:min(560px,94vw)}
+.gpd-frrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gpd-frrow .fl{width:72px;flex:none;color:#606266}
+.gpd-frgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-height:220px;overflow:auto}
+.gpd-frgrid label{display:flex;flex-direction:column;font-size:12px;color:#909399;gap:2px}
+.gpd-frgrid input{width:100%;box-sizing:border-box}
+.gpd-dlg p{margin:0;line-height:1.7}
+.gpd-row2{display:flex;gap:8px;justify-content:flex-end}
+#bo[data-rt="fs"] .rt-egg,#bo[data-rt="egg"] .rt-fs{display:none!important}
+@media (max-width:1100px){.gpd-wrap{grid-template-columns:minmax(0,1fr)}.gpd-side{position:static}}
+@media (max-width:600px){.frow,.gpd-sec .frow{grid-template-columns:minmax(0,1fr);gap:4px}.gpd-inp{width:100%!important;max-width:100%}}
+</style>
+</head>
+<body>
+<div class="with-nav">
+<div class="adm-stage">
+  <div class="bo" id="bo" data-rt="fs">
+    <div class="bo-top1"><span>当前时间：2026/12/20 10:00:00</span><span class="sp">简体中文</span><span>运营账号A ▾</span></div>
+    <div class="bo-top2"><span>在线人数<b class="bo-n r">12</b></span><span>当日注册<b class="bo-n g">8</b></span><span>当日充值成功<b class="bo-n g">15</b></span><span>提款<b class="bo-n g">0</b></span><span>风控审核<b class="bo-n r">1</b></span></div>
+    <div class="bo-body">
+      <!-- 菜单：营销管理下的现有菜单照抄现有后台（789Bingo管理后台知识库 第 78 行、4.15 节），只作示意、不可点击；本需求新增「引导下载」 -->
+      <nav class="bo-menu" aria-label="后台菜单">
+        <div class="mt">菜单 ≡</div>
+        <div class="g">用户管理</div><div class="g">财务管理</div><div class="g">活动中心</div><div class="g">活动配置</div>
+        <div class="g open">营销管理</div>
+        <div class="i gpd-dis" aria-disabled="true">营销中心</div>
+        <div class="i gpd-dis" aria-disabled="true">促销活动</div>
+        <div class="i gpd-dis" aria-disabled="true">谷歌关键词管理</div>
+        <div class="i gpd-dis" aria-disabled="true">谷歌关键词 ROI</div>
+        <div class="i gpd-dis" aria-disabled="true">谷歌关键词排名</div>
+        <div class="i gpd-dis" aria-disabled="true">谷歌系列/组 ROI</div>
+        <div class="i gpd-dis" aria-disabled="true">谷歌访问同期群</div>
+        <div class="i gpd-dis" aria-disabled="true">谷歌用户画像</div>
+        <div class="i gpd-dis" aria-disabled="true">谷歌广告回传配置</div>
+        <div class="i gpd-dis" aria-disabled="true">首页引导方案验证</div>
+        <div class="i on glow" aria-current="page">引导下载</div>
+        <div class="g">系统管理</div>
+      </nav>
+      <div class="bo-main">
+        <div class="bo-crumb">位置 › 营销管理 › <b>引导下载</b></div>
+        <div class="bo-tabs" role="tablist">
+          <span role="tab" tabindex="0" data-go="cfg" id="tabCfg">活动配置</span>
+          <span role="tab" tabindex="0" data-go="dl" id="tabDl">下载导向</span>
+          <span role="tab" tabindex="0" data-go="funnel" id="tabFunnel">触发漏斗</span>
+          <span role="tab" tabindex="0" data-go="stat" id="tabStat">数据统计</span>
+          <span role="tab" tabindex="0" data-go="draw" id="tabDraw" class="rt-egg">抽取记录</span>
+        </div>
+
+        <!-- ============ 活动配置（一站一份配置） ============ -->
+        <section id="vCfg" class="bo-content">
+          <div class="gpd-banner">本页集中配置「引导下载」活动：活动对象在勾选的弹出位置看到「奖励待领取」弹窗，点「去领取」就地领取；版本过旧时先升级（谷歌包去 Google Play），升级后再进入弹出位置领取；本期未领时每次进入都弹。配置按「基本信息（开关、关联活动、奖励配置）→ ① 谁能参加 → ② 弹窗」排列。一站一份配置，不按批次分开配置；两站各自配置。</div>
+          <div class="gpd-wrap">
+            <div>
+              <div class="gpd-sec">
+                <h5>基本信息与开关</h5>
+                <div class="frow"><span class="fl">活动开关<i class="qm" tabindex="0" data-tip="默认关闭。打开时校验必填项（含至少 1 个尾号），缺项时开关回到关闭并标红缺的字段。开关即时生效，记入操作日志。">?</i></span>
+                  <div class="fctl"><button type="button" class="gpd-sw glow" id="sw" data-dev="D82" role="switch" aria-checked="false" aria-label="活动开关"></button><span class="gpd-swtxt" id="swTxt"></span></div></div>
+                <div class="frow"><label for="fName"><span class="req">*</span>关联活动<i class="qm" tabindex="0" data-tip="从已创建、未结束的活动中选一个。所选活动下有多个按期次创建的同类活动时，右侧再出现一个下拉框选具体活动（只列未结束的）。领取、统计归到最终选中的活动。活动时间和奖金条款（流水、有效游戏、提现条件等）以所选活动为准，本功能不单独展示条款。前台待领取弹窗和领取成功提示不显示活动名称和期次。活动开始后两个下拉框都不能更换。">?</i></label>
+                  <div class="fctl"><select class="bo-inp gpd-inp" id="fName" data-dev="D83" style="width:300px"><option value="">请选择已有活动</option><option value="新用户转盘（示意）">新用户转盘（示意）</option><option value="每日砸金蛋（示意）">每日砸金蛋 · 砸金蛋（示意）</option><option value="新春福利活动（示意）" disabled>新春福利活动（示意）· 后续开放</option><option value="周末回馈活动（示意）" disabled>周末回馈活动（示意）· 后续开放</option></select><select class="bo-inp gpd-inp" id="fSub" style="width:300px" aria-label="选择具体活动" hidden></select><span class="fhelp">活动时间和奖金条款沿用所选活动。本版只能选新用户转盘和砸金蛋活动，其他置灰</span><span class="ferr" id="eName" hidden></span><span class="ferr" id="eSub" hidden></span></div></div>
+                <div class="frow"><label for="fTotal"><span class="req">*</span>奖励配置<i class="qm" tabindex="0" data-tip="先填每个账号可得的奖励总数量（1–9,999，如转盘次数 100 次），再点「配置领取频率」设置期数和每期数量；各期合计须等于奖励总数量。建议总领取周期（期数 × 每期天数）在 5–20 天内。活动开始后不能改。">?</i></label>
+                  <div class="fctl"><span>奖励总数量</span><input class="bo-inp gpd-inp" id="fTotal" style="width:100px" inputmode="numeric" placeholder="如 100"><span id="totalUnit">次</span><button type="button" class="bo-btn q" id="btnFreq" data-dev="D84">配置领取频率</button><span class="gpd-sum" id="freqSum">未配置</span><span class="ferr" id="eTotal" hidden></span></div></div>
+                <div hidden><input id="fStart"><input id="fEnd"><span id="eTime"></span></div>
+
+
+              </div>
+
+              <div class="gpd-sec">
+                <h5><em>①</em>谁能参加<small>以下全部满足才是活动对象</small></h5>
+                <div class="frow"><span class="fl" data-dev="D85" data-dev-inline><span class="req">*</span>用户身份<i class="qm" tabindex="0" data-tip="可多选，满足任一勾选身份即可（还须满足尾号等其他条件）。首次登录用户：从未在 App 内登录过、活动开始时间（关联活动开始时间与本页开关首次打开时间中较晚者）之后第一次在 App 内登录的账号（含新注册和只在 H5 / PWA 登录过的；查不到 App 登录记录的视为首次登录用户），不受版本号限制。参与名单用户：只限上传名单里的用户名。未登录访客不在活动范围内，不弹窗。">?</i></span>
+                  <div class="fctl"><div class="gpd-ids" id="fIds">
+                    <label class="gpd-chk"><input type="checkbox" value="reg" checked> 注册用户</label>
+                    <label class="gpd-chk"><input type="checkbox" value="first"> 首次登录用户</label>
+                    <label class="gpd-chk"><input type="checkbox" value="list" id="idList"> 参与名单用户</label>
+                  </div><span class="ferr" id="eIds" hidden></span>
+                  <div class="gpd-upl" id="uplBox" hidden>
+                    <label class="bo-btn gpd-uplbtn"><input type="file" id="fList" accept=".xlsx,.xls,.csv" hidden>上传用户名单</label>
+                    <button type="button" class="gpd-link" id="tplBtn">下载名单模板</button>
+                    <span class="gpd-uplst" id="uplSt">未上传</span>
+                    <div class="fhelp">支持 .xlsx / .xls / .csv，单个文件不超过 5 MB；只有一列「用户名」，每行一个，最多 50,000 行；用户名不存在、格式不对、重复或为空的行跳过（重复的只保留一行），上传后显示有效条数和跳过条数。重新上传覆盖原名单。超过 5 MB、超过 50,000 行或格式不支持时提示原因。名单只有营销管理权限可见，操作日志只记文件名和条数。</div>
+                    <span class="ferr" id="eList" hidden></span>
+                  </div></div></div>
+                <div class="frow"><span class="fl" data-dev="D86" data-dev-inline><span class="req">*</span>覆盖端<i class="qm" tabindex="0" data-tip="可多选，至少 1 个。只在勾选的端弹待领取弹窗；只有 App 内能领取，H5、PWA 只弹窗，点「去领取」轻提示到 App 内再试，不选去向。勾选的 iOS、Android 须选升级去向。OEM 包任何端都不参与（固定逻辑）。">?</i></span>
+                  <div class="fctl"><div class="gpd-ids" id="fEnds">
+                    <div class="gpd-end"><label class="gpd-chk"><input type="checkbox" value="ios"> iOS</label><select class="bo-inp gpd-inp gpd-dest" data-end="ios" aria-label="iOS 升级去向" hidden><option value="">选择去向</option><option value="appstore" selected>苹果商店（App Store）</option><option value="land">平台下载落地页</option></select></div>
+                    <div class="gpd-end"><label class="gpd-chk"><input type="checkbox" value="android" checked> Android</label><select class="bo-inp gpd-inp gpd-dest" data-end="android" aria-label="Android 升级去向"><option value="">选择去向</option><option value="gp" selected>Google Play</option><option value="land">平台下载落地页</option></select></div>
+                    <div class="gpd-end"><label class="gpd-chk"><input type="checkbox" value="h5"> H5</label><span class="fhelp gpd-h5" hidden>只弹窗，不能领取</span></div>
+                    <div class="gpd-end"><label class="gpd-chk"><input type="checkbox" value="pwa"> PWA</label><span class="fhelp gpd-h5" hidden>只弹窗，不能领取</span></div>
+                  </div><span class="fhelp">勾选 iOS、Android 后在右侧选升级弹窗「升级」的去向：对应商店或平台下载落地页（Android 去向只对官方线路包，谷歌包一律去 Google Play）。H5、PWA 只弹窗、不能领取，点「去领取」只显示轻提示「Warning 010: Please try again in the app」，不选去向。iOS 升级去向建议选苹果商店；选平台下载落地页时，落地页在苹果手机上只能给苹果商店链接或 PWA 安装引导。</span><span class="ferr" id="eEnds" hidden></span></div></div>
+                <div class="frow"><span class="fl" data-dev="D87" data-dev-inline><span class="req">*</span>手机尾号<i class="qm" tabindex="0" data-tip="0–9 多选，至少 1 个。按会员在活动开始时（关联活动开始时间与本页开关首次打开时间中较晚者）绑定的手机号最后一位判定：开始后改绑不改变资格，开始时已注册但未绑定的不参与；活动开始后注册的账号按注册成功时绑定的手机号判定。活动开始后已选尾号不能取消，只能追加。只对官方线路包和谷歌包、「覆盖端」勾选的端生效；OEM 包、负责任博彩人群（自我排除、冷静期、冻结、NDRP）不参与（固定逻辑，本页不显示）。">?</i></span>
+                  <div class="fctl"><div class="gpd-tails" id="fTails"></div><span class="gpd-lock" id="tailLock" hidden>活动已开始，已选尾号不能取消，只能追加</span><span class="ferr" id="eTail" hidden></span></div></div>
+                <div class="frow"><label for="fVerA" data-dev="D88" data-dev-inline>版本号限制<i class="qm" tabindex="0" data-tip="选填，安卓、iOS 分开填。填写后该端只有 App 版本低于该版本的会员可以参与，留空表示该端不限。格式如 3.2.0，不能高于该端商店当前已上线版本（安卓按 Google Play，iOS 按苹果商店）。按会员第一次在 App 内被判定为活动对象时的 App 版本判断，之后升级不影响资格；H5 / 网页访问只判定是否弹窗，到 App 内第一次被判定时再按当时版本判断；按首次登录用户身份参与的账号不受此项限制。各端商店已上线版本和已发布最新版本只读，由系统读取（示意）。">?</i></label>
+                  <div class="fctl" style="flex-direction:column;align-items:flex-start;gap:8px">
+                    <div class="gpd-verlt"><span>安卓低于</span><input class="bo-inp gpd-inp" id="fVerA" style="width:110px" placeholder="如 3.2.0" aria-label="安卓低于该版本"><span>的会员可以参与</span></div>
+                    <div class="gpd-vers"><span>Google Play 已上线版本：<b id="verGp"></b></span><span>安卓已发布最新版本：<b id="verNewA"></b></span></div><span class="ferr" id="eVerA" hidden></span>
+                    <div class="gpd-verlt"><span>iOS 低于</span><input class="bo-inp gpd-inp" id="fVerI" style="width:110px" placeholder="如 3.1.8" aria-label="iOS 低于该版本"><span>的会员可以参与</span></div>
+                    <div class="gpd-vers"><span>苹果商店已上线版本：<b id="verAs"></b></span><span>iOS 已发布最新版本：<b id="verNewI"></b></span></div><span class="ferr" id="eVerI" hidden></span>
+                    <span class="fhelp">留空表示该端不限版本</span></div></div>
+              </div>
+
+              <div class="gpd-sec">
+                <h5><em>②</em>弹窗<small>弹出位置和弹出规则由运营设置；弹出次数、版本校验和升级去向为系统固定逻辑</small></h5>
+                <div class="frow"><span class="fl" data-dev="D89" data-dev-inline><span class="req">*</span>弹出位置<i class="qm" tabindex="0" data-tip="可多选，至少 1 项；会员进入勾选的页面时判定是否弹出。勾「所有页面」即全部页面都弹，其他选项自动勾上并置灰。页面清单为平台主要功能页面（示意，以现网为准）。负责任博彩相关页面（负责任博彩说明、投注限额设置、自我排除、冷静期、账号注销）、客服和投诉页，以及支付、KYC、安全验证等关键流程中、游戏内固定不弹，不受勾选影响。顺序：合规置顶组之后、其他活动弹窗之前。以下为固定逻辑，不在本页设置：本期未领时，每次进入勾选的弹出位置都弹，点 × 只关闭本次，直到本期领取。不弹：本期已领、已全部领取、名额已发完、已达自设投注限额、活动已结束或暂停、非活动对象、21+ 点 ×、拿不到服务端判定。">?</i></span>
+                  <div class="fctl"><div class="gpd-ids" id="fPos">
+                    <label class="gpd-chk"><input type="checkbox" value="all" id="posAll"> 所有页面</label>
+                    <label class="gpd-chk"><input type="checkbox" value="home" checked> 首页</label>
+                    <label class="gpd-chk"><input type="checkbox" value="lobby"> 游戏大厅（各游戏分类页）</label>
+                    <label class="gpd-chk"><input type="checkbox" value="rewards"> Rewards 活动页</label>
+                    <label class="gpd-chk"><input type="checkbox" value="promo"> 促销活动页</label>
+                    <label class="gpd-chk"><input type="checkbox" value="wallet"> 钱包（充值 / 提现）</label>
+                    <label class="gpd-chk"><input type="checkbox" value="account"> 个人中心</label>
+                    <label class="gpd-chk"><input type="checkbox" value="chat"> 聊天室</label>
+                  </div><span class="fhelp">负责任博彩相关页面、客服和投诉页，以及支付、KYC、安全验证等关键流程中、游戏内固定不弹</span><span class="ferr" id="ePos" hidden></span></div></div>
+                <div class="frow"><span class="fl" data-dev="D95" data-dev-inline><span class="req">*</span>弹出规则<i class="qm" tabindex="0" data-tip="是否强制升级：版本过旧的会员点「去领取」后弹出的升级弹窗能否关闭。是（默认）= 不显示 ×，只能点「升级」；否 = 显示 ×，可关闭，下次点「去领取」再弹。只对安卓生效；iOS 升级弹窗固定可关闭。活动开始后可改，保存后对之后弹出的升级弹窗生效。">?</i></span>
+                  <div class="fctl"><div class="gpd-ids" id="fForce"><span class="gpd-chk" style="cursor:default">是否强制升级：</span><label class="gpd-chk"><input type="radio" name="fForce" value="yes" checked> 是</label><label class="gpd-chk"><input type="radio" name="fForce" value="no"> 否</label></div><span class="fhelp">是：升级提示弹窗不能关闭；否：可以点 × 关闭。只对安卓生效；iOS 升级弹窗固定可关闭</span></div></div>
+                <div hidden><input id="fVer" value="3.2.0"><span id="fLive"></span><span id="eVer"></span></div>
+              </div>
+
+              <!-- 奖励类型、游戏、流水、预算、领取限制沿用关联活动和现有活动限制管理，本页不配置；以下隐藏元素仅供原型脚本使用 -->
+              <div hidden><button type="button" id="rtFs"></button><button type="button" id="rtEgg"></button><span id="rtLock"></span><input id="fGame"><b id="fBet"></b><span id="eGame"></span><input id="fWager"><span id="eWager"></span><input id="fEggAct"><span id="eEgg"></span><input id="fCap"><span id="eCap"></span></div>
+              <p class="ui-reqnote" style="margin:0 0 10px">活动开始后：关联活动（含具体活动）不能更换；奖励总数量和领取频率不能改；尾号只能追加。可改：活动开关、用户身份和参与名单、覆盖端和升级去向、版本号限制、弹出位置、弹出规则（是否强制升级）；保存后对之后的弹窗和领取生效。</p>
+              <div class="gpd-actions"><button class="bo-btn" type="button" id="btnReset">重置</button><button class="bo-btn q" type="button" id="btnSave" data-dev="D90">保存</button></div>
+            </div>
+            <div class="gpd-side">
+              <div class="gpd-sumbox" id="sumBox"></div>
+              <div class="gpd-sumbox"><h6>相关入口</h6><a href="#funnel" data-go="funnel">触发漏斗</a> · <a href="#stat" data-go="stat">数据统计</a><br><span class="k">前台效果见原型「活动触发页」</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 下载导向 ============ -->
+        <section id="vDl" class="bo-content" hidden>
+          <div class="gpd-banner">按入口逐项配置两站下载入口和更新提示的去向：先选下载方式（APK 下载或官渠下载），再选走不通时的兜底方案；保存后生效，记入操作日志。各入口的样式、文案、出现时机沿用现有，只改去向；OEM 包不受影响；谷歌商店地址沿用【系统管理 › 系统参数管理 › APP 参数】现有配置；链接为空时（如谷歌包上架前），「官渠下载」对安卓按兜底方案处理。「官方线路包 App 内下载入口」「更新提示」两行只对能读取本配置的新版本生效，旧版沿用现有去向。</div>
+          <div class="frow" style="margin-bottom:0"><span class="fl">下载入口导向配置<i class="qm" tabindex="0" data-tip="每个入口选两项：① 下载方式：APK 下载＝从平台直接下载安装包；官渠下载＝按手机系统跳转，安卓跳 Google Play，苹果手机跳苹果商店（App Store）。② 兜底方案：下载方式走不通时（无 Google 服务、打不开商店等）改用的方式；选「空」时不兜底，只轻提示「暂时无法打开，请稍后再试。」。兜底方案不能与下载方式相同。APK 下载和兜底 APK 只对安卓生效，苹果手机按现网 iOS 的下载方式处理。「更新提示」只作用于官方线路包；谷歌包内的更新提示固定跳 Google Play（Google Play 政策不允许商店上架的包从商店以外更新）。OEM 包不受本配置影响。">?</i></span><div class="fctl"><span class="fhelp">按入口所在位置逐项配置，保存后生效</span></div></div>
+          <div class="gpd-scroll" style="margin-top:6px"><table id="dlTbl">
+            <thead><tr><th>入口</th><th>下载方式</th><th>兜底方案（无 Google 服务 / 打不开时）</th></tr></thead>
+            <tbody>
+              <tr data-ent="h5"><td>H5 底部引导栏</td><td><select class="bo-inp gpd-inp dl-main" aria-label="H5 底部引导栏 下载方式" style="width:180px"><option value="apk">APK 下载</option><option value="official" selected>官渠下载</option></select></td><td><select class="bo-inp gpd-inp dl-fb" aria-label="H5 底部引导栏 兜底方案" style="width:180px"><option value="official">官渠下载</option><option value="apk" selected>APK 下载</option><option value="none">空</option></select><span class="ferr dl-err" hidden></span></td></tr>
+              <tr data-ent="guide"><td>安装引导（含新用户首充后强制下载）</td><td><select class="bo-inp gpd-inp dl-main" aria-label="安装引导（含新用户首充后强制下载） 下载方式" style="width:180px"><option value="apk">APK 下载</option><option value="official" selected>官渠下载</option></select></td><td><select class="bo-inp gpd-inp dl-fb" aria-label="安装引导（含新用户首充后强制下载） 兜底方案" style="width:180px"><option value="official">官渠下载</option><option value="apk" selected>APK 下载</option><option value="none">空</option></select><span class="ferr dl-err" hidden></span></td></tr>
+              <tr data-ent="land"><td>下载落地页、下载宣传页</td><td><select class="bo-inp gpd-inp dl-main" aria-label="下载落地页、下载宣传页 下载方式" style="width:180px"><option value="apk">APK 下载</option><option value="official" selected>官渠下载</option></select></td><td><select class="bo-inp gpd-inp dl-fb" aria-label="下载落地页、下载宣传页 兜底方案" style="width:180px"><option value="official">官渠下载</option><option value="apk" selected>APK 下载</option><option value="none">空</option></select><span class="ferr dl-err" hidden></span></td></tr>
+              <tr data-ent="menu"><td>侧边菜单、个人中心 App Download</td><td><select class="bo-inp gpd-inp dl-main" aria-label="侧边菜单、个人中心 App Download 下载方式" style="width:180px"><option value="apk">APK 下载</option><option value="official" selected>官渠下载</option></select></td><td><select class="bo-inp gpd-inp dl-fb" aria-label="侧边菜单、个人中心 App Download 兜底方案" style="width:180px"><option value="official">官渠下载</option><option value="apk" selected>APK 下载</option><option value="none">空</option></select><span class="ferr dl-err" hidden></span></td></tr>
+              <tr data-ent="inapp"><td>官方线路包 App 内下载入口</td><td><select class="bo-inp gpd-inp dl-main" aria-label="官方线路包 App 内下载入口 下载方式" style="width:180px"><option value="apk">APK 下载</option><option value="official" selected>官渠下载</option></select></td><td><select class="bo-inp gpd-inp dl-fb" aria-label="官方线路包 App 内下载入口 兜底方案" style="width:180px"><option value="official">官渠下载</option><option value="apk" selected>APK 下载</option><option value="none">空</option></select><span class="ferr dl-err" hidden></span></td></tr>
+              <tr data-ent="update"><td>更新提示<br><span class="fhelp">只作用于官方线路包；谷歌包内的更新提示固定跳 Google Play。谷歌包与官方线路包能否互用更新包，待技术确认</span></td><td><select class="bo-inp gpd-inp dl-main" aria-label="更新提示 下载方式" style="width:180px"><option value="apk">APK 下载</option><option value="official" selected>官渠下载</option></select></td><td><select class="bo-inp gpd-inp dl-fb" aria-label="更新提示 兜底方案" style="width:180px"><option value="official">官渠下载</option><option value="apk" selected>APK 下载</option><option value="none">空</option></select><span class="ferr dl-err" hidden></span></td></tr>
+            </tbody>
+          </table></div>
+          <div class="gpd-actions" style="margin-top:12px"><button class="bo-btn" type="button" id="dlReset">恢复默认</button><button class="bo-btn q" type="button" id="dlSave" data-dev="D91">保存</button></div>
+
+          <p class="gpd-small">更新提示何时弹、是否强制沿用【系统管理 › App更新配置】；更新提示文案沿用现有中性写法，不写奖励、活动和评分引导。</p>
+        </section>
+
+        <!-- ============ 触发漏斗 ============ -->
+        <section id="vFunnel" class="bo-content" hidden>
+          <div class="gpd-banner">按会员的状态转变分层，人数按会员去重，剔除测试账号和机器人；百分比保留 1 位小数，上一层为 0 时显示「—」；⑥ 只算升级完成后在达标版本上第一次弹出，网页会员到 App 内登录后的弹出不计入 ③–⑦。「版本过旧」只统计点「去领取」时版本过旧、被提示升级的会员；版本达标的会员点「去领取」就地领取成功，另列一行。</div>
+          <div class="gpd-bar"><span>日期</span><input class="bo-inp" style="width:120px" value="2026-12-14" aria-label="开始日期"><span>至</span><input class="bo-inp" style="width:120px" value="2026-12-20" aria-label="结束日期"><select class="bo-inp" aria-label="App 包"><option>全部 App 包</option><option>官方线路包</option><option>谷歌包</option></select><button class="bo-btn q" type="button" id="fnGo">查询</button><button class="bo-btn n" type="button" id="fnExp">下载表格</button></div>
+          <div class="gpd-scroll"><table>
+            <thead><tr><th style="width:150px" data-dev="D92" data-dev-inline>层级</th><th>状态转变</th><th>人数</th><th style="width:160px">占起始</th><th style="width:110px">相对上一层</th><th>转化标准</th></tr></thead>
+            <tbody id="fnRows"></tbody>
+          </table></div>
+          <p class="gpd-small">示例数据；统计口径由技术按埋点实现，数据延迟以技术答复为准；时间为 GMT+8。</p>
+        </section>
+
+        <!-- ============ 数据统计 ============ -->
+        <section id="vStat" class="bo-content" hidden>
+          <div class="gpd-cards">
+            <div class="gpd-card"><small>领取人数</small><b>1,286</b></div>
+            <div class="gpd-card"><small id="sCntL">累计发放次数</small><b id="sCnt">38,420</b></div>
+            <div class="gpd-card rt-fs"><small>实际派发<i class="qm" tabindex="0" data-tip="会员用本功能转盘次数转出、实际到账的彩金。">?</i></small><b>₱35,918.250</b></div>
+            <div class="gpd-card rt-egg"><small>实际派发</small><b>₱8,240.000</b></div>
+            <div class="gpd-card rt-egg"><small>实物件数<i class="qm" tabindex="0" data-tip="砸金蛋砸出的实物奖品件数；实物暂不计入活动费用金额。">?</i></small><b>实物 12 件</b></div>
+            <div class="gpd-card"><small>谷歌包领取人数<i class="qm" tabindex="0" data-tip="在谷歌包内领取过的会员数，用于看引导下载效果。">?</i></small><b>742</b></div>
+            <div class="gpd-card"><small id="sLeftL">剩余预算</small><b id="sLeft">₱4,580.000</b></div>
+          </div>
+          <div class="bo-filter"><input class="bo-inp" style="width:150px" placeholder="会员账号" aria-label="会员账号"><input class="bo-inp" style="width:160px" placeholder="领取开始时间" aria-label="领取开始时间"><span>至</span><input class="bo-inp" style="width:160px" placeholder="领取结束时间" aria-label="领取结束时间"><select class="bo-inp" aria-label="App 包"><option>全部 App 包</option><option>官方线路包</option><option>谷歌包</option></select><button class="bo-btn q" type="button" id="sGo">查询</button><button class="bo-btn n" type="button" id="sExp">下载表格</button></div>
+          <div class="gpd-scroll"><table>
+            <thead><tr><th data-dev="D93" data-dev-inline>领取时间</th><th>会员账号</th><th>App 包</th><th>第几期</th><th>发放</th><th>有效期至</th><th>使用状态</th><th>实际派发</th></tr></thead>
+            <tbody>
+              <tr><td>2026-12-20 09:12:05</td><td>user***01（示意）</td><td>谷歌包</td><td>3</td><td class="sPer">10 次</td><td>2026-12-20 23:59</td><td>已用完</td><td>₱9.500</td></tr>
+              <tr><td>2026-12-20 09:05:41</td><td>user***02（示意）</td><td>官方线路包</td><td>1</td><td class="sPer">10 次</td><td>2026-12-20 23:59</td><td>使用中</td><td>₱3.200</td></tr>
+              <tr><td>2026-12-19 21:40:18</td><td>user***03（示意）</td><td>谷歌包</td><td>2</td><td class="sPer">10 次</td><td>2026-12-19 23:59</td><td>已过期</td><td>₱0.000</td></tr>
+            </tbody>
+          </table></div>
+          <div class="gpd-banner" style="margin-top:12px">全站报表接入：经本功能的发放计入活动费用报表、活动报表、平台报表「活动费用」、财务数据「活动总额」，以及监控大盘、会员报表、代理报表的活动金额，同一笔只计一次；新用户转盘按转盘实际出奖到账的彩金计，砸金蛋按实际派发的金额类奖品计，实物暂不计入（等库存管理完善后再按库存成本计算）；剔除机器人和测试账号。</div>
+          <p class="gpd-small">示例数据均为虚构；金额保留 3 位小数；时间为 GMT+8。领取人数、累计发放次数按领取时间统计，实际派发按到账时间统计，都跟随筛选的时间范围；剩余预算 / 次数是关联活动当前的实时值，不跟随筛选。</p>
+        </section>
+
+        <!-- ============ 抽取记录（砸金蛋） ============ -->
+        <section id="vDraw" class="bo-content" hidden>
+          <div class="bo-filter"><input class="bo-inp" style="width:150px" placeholder="会员账号" aria-label="会员账号"><input class="bo-inp" style="width:160px" placeholder="抽取开始时间" aria-label="抽取开始时间"><span>至</span><input class="bo-inp" style="width:160px" placeholder="抽取结束时间" aria-label="抽取结束时间"><select class="bo-inp" aria-label="App 包"><option>全部 App 包</option><option>官方线路包</option><option>谷歌包</option></select><button class="bo-btn q" type="button" id="dGo">查询</button><button class="bo-btn n" type="button" id="dExp">下载表格</button></div>
+          <div class="gpd-scroll"><table>
+            <thead><tr><th>抽取时间</th><th>会员账号</th><th>App 包</th><th>关联砸金蛋活动</th><th>奖品</th><th>次数来源</th></tr></thead>
+            <tbody>
+              <tr><td>2026-12-20 09:20:11</td><td>user***05（示意）</td><td>谷歌包</td><td>砸金蛋活动A（示意）</td><td>₱5.000（示意）</td><td>引导下载活动</td></tr>
+              <tr><td>2026-12-20 08:47:52</td><td>user***06（示意）</td><td>官方线路包</td><td>砸金蛋活动A（示意）</td><td>₱1.000（示意）</td><td>引导下载活动</td></tr>
+            </tbody>
+          </table></div>
+          <p class="gpd-small">只列用本活动次数的抽取；会员用关联活动原有次数砸的不在这里。金额保留 3 位小数，实物写奖品名称。示例数据；时间为 GMT+8。</p>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes adm-notes">
+    <h2>引导下载</h2>
+    <p class="sub">【营销管理 › 引导下载】整页为本需求新增，本功能的全部配置集中在这一页：活动配置（开关、关联活动、奖励总数量与领取频率、用户身份、覆盖端、尾号、弹出位置）、下载导向（各下载入口的下载方式和兜底方案）、触发漏斗、数据统计、抽取记录（砸金蛋时）。配置变更记录沿用后台现有操作日志，本页不设操作日志页签。营销管理下的其他菜单照抄现有后台，只作示意、不可点击。规则以前台「活动触发页」为准。</p>
+    <h3>模拟场景</h3>
+    <div class="sim">
+      <button type="button" data-scene="draft"><span class="simtag">活动配置</span>新建 · 未配置（开关关闭）</button>
+      <button type="button" data-scene="ready"><span class="simtag">活动配置</span>已填好 · 未开始（新用户转盘）</button>
+      <button type="button" data-scene="swCheck"><span class="simtag">开关</span>必填项没填全时打开开关（拦截，回到关闭）</button>
+      <button type="button" data-scene="running"><span class="simtag">活动配置</span>进行中 · 字段锁定</button>
+      <button type="button" data-scene="close"><span class="simtag">开关</span>关闭进行中的活动（二次确认）</button>
+      <button type="button" data-scene="egg"><span class="simtag">活动配置</span>奖励类型：砸金蛋</button>
+      <button type="button" data-scene="invalid"><span class="simtag">保存校验</span>各期合计 ≠ 奖励总数量、未选具体活动等</button>
+
+      <button type="button" data-scene="dl"><span class="simtag">下载导向</span>下载入口导向配置（默认值）</button>
+      <button type="button" data-scene="dlSame"><span class="simtag">保存校验</span>兜底方案与下载方式相同（拦截）</button>
+
+      <button type="button" data-scene="funnel"><span class="simtag">触发漏斗</span>有数据</button>
+      <button type="button" data-scene="stat"><span class="simtag">数据统计</span>有数据</button>
+    </div>
+    <h3>规则批注</h3>
+    <ol>
+      <li><b>一份配置</b>：一站一份配置，不按批次分开配置；两站各自配置。配置按「基本信息（开关、关联活动、奖励配置）→ ① 谁能参加 → ② 弹窗」排列，右侧实时显示配置摘要。<span class="ref">PRD 规则 N35 · 7.1</span></li>
+      <li><b>活动开关</b>：默认关闭；打开时校验必填项（含至少 1 个尾号），缺项时开关回到关闭、标红缺的字段并提示，服务端同样校验。关闭进行中的活动先二次确认，关闭后前台显示「活动暂停」、不弹窗，已到账的照常可用。开关即时生效，记入操作日志。<span class="ref">PRD 规则 N21、N34 · 7.1</span></li>
+      <li><b>谁能参加</b>：同时满足——用户身份（注册用户 / 首次登录用户 / 参与名单用户，满足任一勾选身份；查不到 App 登录记录的视为首次登录用户；未登录访客不在活动范围内）、覆盖端（iOS / Android / H5 / PWA，只在勾选的端弹窗；只有 App 内能领取，H5、PWA 只弹窗，点「去领取」只轻提示）、手机尾号 0–9（按活动开始时绑定的号码判定，开始后注册的按注册成功时绑定的号码判定）、版本号限制（安卓、iOS 分开填，填了的端只限低于该版本的会员；网页访问只判定是否弹窗、到 App 内首次判定时再按版本判断，按首次登录用户身份参与的不受限）。活动开始时间取关联活动开始时间与本页开关首次打开时间中较晚者。OEM 包任何端都不参与，负责任博彩人群一律不参与（固定逻辑）。<span class="ref">PRD 规则 N1–N7</span></li>
+      <li><b>弹窗</b>：待领取弹窗在运营勾选的弹出位置弹出，本期未领时每次进入都弹，点 × 只关闭本次，直到本期领取；支付、KYC、安全验证等关键流程中、游戏内不弹（固定逻辑）。版本校验为固定逻辑：领取时 App 版本过旧先提示升级（只按当前填写的该端版本号限制判断，低于为过旧；留空不判断版本过旧），升级弹窗能否关闭按「弹出规则 › 是否强制升级」（默认是，不能关闭；只对安卓生效，iOS 固定可关闭），升级去向按「覆盖端」所选。<span class="ref">PRD 规则 N16、N17、N18、N25、N26</span></li>
+      <li><b>领取限制与奖励内容</b>：本页只配置奖励总数量和领取频率（每 N 天领 1 次，各期相同或按期自定义，合计须等于总数量）；取值范围：奖励总数量 1–9,999、N 1–30、期数 1–60、每期至少 1，超出提示「X 须在 a–b 之间」；建议总领取周期 5–20 天，「共 X 天」超过关联活动剩余天数时只提示、不拦截。奖励类型跟随关联活动（新用户转盘发转盘次数，砸金蛋活动发砸金蛋次数）；奖品和概率、流水倍数、预算或次数上限和奖金条款沿用关联活动；领到的份额本期末 23:59:59（GMT+8）前有效，不沿用关联活动的有效期；同设备、同 IP 等领取限制沿用【活动配置 › 活动限制管理】。<span class="ref">PRD 规则 N9、N10、N15、N19</span></li>
+      <li><b>进行中修改</b>：关联活动（含具体活动）不能更换；奖励总数量和领取频率不能改；尾号只能追加。可改：活动开关、用户身份和参与名单、覆盖端和升级去向、版本号限制、弹出位置、弹出规则（是否强制升级）；保存后对之后的弹窗和领取生效。<span class="ref">PRD 规则 N34</span></li>
+      <li><b>下载导向</b>：按入口位置逐项配置「下载方式」（APK 下载＝平台直接下载安装包；官渠下载＝按手机系统跳 Google Play 或苹果商店）和「兜底方案」（无 Google 服务、打不开时改用的方式：官渠下载 / APK 下载 / 空，空＝只轻提示不兜底）；兜底不能与下载方式相同；「更新提示」一行只作用于官方线路包；谷歌包内的更新提示固定跳 Google Play（Google Play 政策）。默认全部官渠下载、兜底 APK 下载，随本需求上线生效；谷歌商店链接为空时（如谷歌包上架前）「官渠下载」对安卓按兜底方案处理，所以上架前安卓仍下载 APK。「官方线路包 App 内下载入口」「更新提示」两行只对能读取本配置的新版本生效。保存后生效，记入操作日志；谷歌商店地址沿用系统参数管理现有配置；OEM 包不受影响。「恢复默认」恢复的是官渠下载，回滚要把相关入口改回 APK 下载并保存。<span class="ref">PRD 规则 N30、N31</span></li>
+      <li><b>漏斗、统计</b>：漏斗按状态转变分层，显示人数、占起始 % 和相对上一层 %（1 位小数，上一层为 0 显示「—」），可按日期和 App 包筛选、下载表格；弹窗领取转化率按 ⑦ 和直接领取成功的并集算（同一会员只算一次）；数据统计汇总领取人数、累计发放次数、实际派发和剩余预算（砸金蛋为剩余次数），剔除机器人和测试账号，金额 3 位小数，并写明全站报表接入（实物暂不计入，砸金蛋另列实物件数）；领取人数和累计发放按领取时间、实际派发按到账时间统计，剩余预算 / 次数为实时值。抽取记录可按会员账号、抽取时间、App 包筛选并下载表格。本页不设操作日志页签，配置变更记录沿用后台现有操作日志。<span class="ref">PRD 7.3、第 8 章、规则 N33</span></li>
+    </ol>
+    <h3>评审待确认（附建议答案）</h3>
+    <ol>
+      <li><b>【待技术确认】谷歌包与官方线路包能否互用更新包</b>：① 谷歌包能否用官方线路包 APK 的更新包覆盖更新；② 官方线路包能否用谷歌包的更新包覆盖更新。确认结果决定「更新提示」一行对哪些包生效、兜底能否选 APK 下载，以及老用户换谷歌包是否要先卸载（卸载是否丢登录状态和本地数据）。确认前，谷歌包内的更新提示固定跳 Google Play。<span class="ref">PRD 待确认 Q3</span></li>
+    </ol>
+    <div class="pager"><a href="../front/Google Play上架专项-下载入口导向.html">← 上一页：下载入口导向</a></div>
+  </aside>
+</div>
+</div>
+
+<!-- 二次确认 -->
+<div class="gpd-mask" id="frMask" hidden>
+  <div class="gpd-dlg gpd-frdlg" role="dialog" aria-modal="true" aria-labelledby="frT">
+    <h4 id="frT">配置领取频率</h4>
+    <p class="fhelp" style="margin:0">奖励总数量：<b id="frTotal">-</b>。领取资格为固定逻辑：满足本页配置的条件，下载或更新到达标版本并登录后才能领取，新用户另须注册成功；取得资格当天为第 1 期第 1 天。期内随时可在 App 内领取（H5 / 网页不能领），每期限领一次；期末（23:59:59，GMT+8）未领的作废，不能补领、不累计到下一期；领到的份额本期末前有效，未用完即已过期、不累计。建议总领取周期（期数 × 每期天数）在 5–20 天内。</p>
+    <div class="gpd-frrow"><label class="fl" for="fGap">领取频率</label><div><span>每</span><input class="bo-inp gpd-inp" id="fGap" style="width:70px" inputmode="numeric" value="1"><span>天领取 1 次</span><span class="fhelp">整数 1–30，1 即每天一期；每 N 天为一期，期内任意一天可领</span><span class="ferr" id="eGap" hidden></span></div></div>
+    <div class="gpd-frrow"><label class="fl" for="fDays">发放期数</label><div><input class="bo-inp gpd-inp" id="fDays" style="width:90px" inputmode="numeric"><span id="daysUnit">期</span><span class="fhelp">整数 1–60</span><span class="fhelp" id="daysSpan"></span><span class="gpd-sum bad" id="daysOver" hidden></span><span class="ferr" id="eDays" hidden></span></div></div>
+    <div class="gpd-frrow"><span class="fl">每期数量</span><div class="gpd-ids"><label class="gpd-chk"><input type="radio" name="frMode" value="avg" checked> 每期相同</label><label class="gpd-chk"><input type="radio" name="frMode" value="custom"> 按期自定义</label></div></div>
+    <div class="gpd-frrow" id="frAvg"><label class="fl" for="fPer"><span id="perLabel">每期次数</span></label><div><input class="bo-inp gpd-inp" id="fPer" style="width:90px" inputmode="numeric"><span id="perUnit">次</span><span class="ferr" id="ePer" hidden></span></div></div>
+    <div id="frCustom" hidden><div class="gpd-frgrid" id="frGrid"></div><span class="ferr" id="eCustom" hidden></span></div>
+    <p class="gpd-sum" id="fSum" style="margin:0"></p>
+    <div class="gpd-actions" style="margin:0"><button class="bo-btn" type="button" id="frNo">取消</button><button class="bo-btn q" type="button" id="frYes">确定</button></div>
+  </div>
+</div>
+<div class="gpd-mask" id="cfMask" hidden>
+  <div class="gpd-dlg" role="dialog" aria-modal="true" aria-labelledby="cfT">
+    <h4 id="cfT">关闭活动</h4>
+    <p>活动正在进行中。关闭后前台显示「活动暂停」、不再弹待领取弹窗，会员已到账的奖励照常可用。确定关闭吗？</p>
+    <div class="gpd-row2"><button class="bo-btn" type="button" id="cfNo">取消</button><button class="bo-btn q" type="button" id="cfYes">确定关闭</button></div>
+  </div>
+</div>
+
+<script>window.NAV_ROOT = "../../";</script>
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var VER_GP = "3.2.0", VER_AS = "3.1.8", VER_NEW_A = "3.3.0", VER_NEW_I = "3.1.9";   /* 演示：各端商店已上线版本和各端已发布最新版本，由系统读取（示意） */
+  var GP_LIVE = "3.2.0";   /* 演示：Google Play 已上线的谷歌包版本（来源由技术确定） */
+  var S = { on: false, started: false, rt: "fs", tails: [], startTails: [] };
+  var VIEWS = { cfg: "vCfg", dl: "vDl", funnel: "vFunnel", stat: "vStat", draw: "vDraw" };
+  function msg(text, ok) { var m = document.createElement("div"); m.className = "bo-msg " + (ok ? "ok" : "err"); m.textContent = text; m.setAttribute("role", "status"); document.body.appendChild(m); setTimeout(function () { m.remove(); }, 2200); }
+  function addLog() { /* 演示：配置变更记入后台现有操作日志，本页不展示 */ }
+  ["verGp", "verNewA", "verAs", "verNewI"].forEach(function (id, i) { $(id).textContent = [VER_GP, VER_NEW_A, VER_AS, VER_NEW_I][i] + "（示意）"; });
+  function verCmp(a, b) { var x = a.split("."), y = b.split("."); for (var i = 0; i < 3; i++) { var d = (+x[i] || 0) - (+y[i] || 0); if (d) return d; } return 0; }
+  function setErr(eid, inp, text) { var e = $(eid); e.textContent = text || ""; e.hidden = !text; if (inp) { var el = $(inp); if (el) el.classList.toggle(el.classList.contains("gpd-tails") ? "gpd-bad" : "gpd-bad", !!text); } return text ? 1 : 0; }
+  function clearErr() { document.querySelectorAll("#vCfg .ferr,#vDl .ferr").forEach(function (e) { e.hidden = true; }); document.querySelectorAll(".gpd-bad").forEach(function (e) { e.classList.remove("gpd-bad"); }); }
+
+  /* ---------- 尾号 ---------- */
+  function drawTails() {
+    var box = $("fTails"); box.textContent = "";
+    for (var i = 0; i <= 9; i++) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "gpd-tail"; b.textContent = i; b.setAttribute("data-tail", i);
+      var on = S.tails.indexOf(i) >= 0; b.setAttribute("aria-pressed", on);
+      if (S.started && S.startTails.indexOf(i) >= 0) b.disabled = true;   /* 开始后已选的不能取消，只能追加 */
+      box.appendChild(b);
+    }
+    $("tailLock").hidden = !S.started;
+  }
+  $("fTails").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-tail]"); if (!b || b.disabled) return;
+    var n = +b.getAttribute("data-tail"), i = S.tails.indexOf(n);
+    if (i >= 0) S.tails.splice(i, 1); else S.tails.push(n);
+    S.tails.sort(); drawTails(); sum();
+  });
+  /* ---------- 奖励类型 ---------- */
+  function setRt(rt) {
+    S.rt = rt; $("bo").setAttribute("data-rt", rt);
+    $("rtFs").setAttribute("aria-checked", rt === "fs"); $("rtFs").setAttribute("aria-pressed", rt === "fs");
+    $("rtEgg").setAttribute("aria-checked", rt === "egg"); $("rtEgg").setAttribute("aria-pressed", rt === "egg");
+    $("perUnit").textContent = "次"; $("totalUnit").textContent = "次"; frLabels();
+    $("sCntL").textContent = "累计发放次数"; $("sCnt").textContent = rt === "fs" ? "38,420" : "11,526";
+    document.querySelectorAll(".sPer").forEach(function (x) { x.textContent = rt === "fs" ? "10 次" : "3 次"; });   /* 发放：转盘每期 10 次，砸金蛋每期 3 次（示意） */
+    $("sLeftL").textContent = rt === "fs" ? "剩余预算" : "剩余次数"; $("sLeft").textContent = rt === "fs" ? "₱4,580.000" : "1,474";
+    sum();
+  }
+  $("rtFs").onclick = function () { if (!this.disabled) setRt("fs"); };
+  $("rtEgg").onclick = function () { if (!this.disabled) setRt("egg"); };
+  /* 演示：按期创建的同类活动（只列未结束的）；没有子项的活动不出二级下拉框 */
+  var SUBS = {
+    "新用户转盘（示意）": ["新用户转盘 2026年12月（12-15 至 01-14）", "新用户转盘 2027年1月（01-15 至 02-14）"]
+  };
+  /* 演示：关联活动的剩余天数（以 2026-12-20 计；未开始的按全程天数） */
+  var LEFT_DAYS = { "新用户转盘 2026年12月（12-15 至 01-14）": 26, "新用户转盘 2027年1月（01-15 至 02-14）": 31, "每日砸金蛋（示意）": 30 };
+  function leftDays() { return LEFT_DAYS[$("fSub").hidden ? $("fName").value : $("fSub").value] || 0; }
+  function drawSub() {
+    var list = SUBS[$("fName").value] || [], sel = $("fSub"), keep = sel.value;
+    sel.innerHTML = '<option value="">请选择具体活动</option>' + list.map(function (n) { return '<option value="' + n + '">' + n + "</option>"; }).join("");
+    sel.value = list.indexOf(keep) >= 0 ? keep : "";
+    sel.hidden = !list.length;
+  }
+  $("fName").addEventListener("change", function () { $("fSub").value = ""; drawSub(); setRt(/砸金蛋/.test(this.value) ? "egg" : "fs"); sum(); });
+  $("fGame").onchange = function () { $("fBet").textContent = this.value ? "₱1.00（示意）" : "-"; sum(); };
+
+  /* ---------- 奖励配置：领取频率弹窗 ---------- */
+  function frGapN() { var g = $("fGap").value.trim(); return /^[1-9]\d*$/.test(g) ? +g : 0; }
+  function frMode() { return document.querySelector('input[name="frMode"]:checked').value; }
+  function frLabels() {
+    var g = frGapN(), d = +$("fDays").value || 0, L = leftDays();
+    $("perLabel").textContent = "每期次数";
+    $("daysSpan").textContent = g && d ? "（共 " + g * d + " 天）" : "";
+    var over = g && d && L && g * d > L;   /* 只提示、不拦截 */
+    $("daysOver").hidden = !over; $("daysOver").textContent = over ? "超过关联活动剩余天数（" + L + " 天）时，后面的期会作废" : "";
+  }
+  /* 取值范围：总数量 1–9,999；N 1–30；期数 1–60；每期至少 1 */
+  var RANGE = { total: [1, 9999], gap: [1, 30], days: [1, 60] };
+  function inRange(v, r) { return /^\d+$/.test(v) && +v >= r[0] && +v <= r[1]; }
+  function rangeMsg(name, r) { return name + "须在 " + r[0] + "–" + r[1].toLocaleString() + " 之间"; }
+  function frRange() {
+    var g = $("fGap").value.trim(), d = $("fDays").value.trim(), e = [];
+    setErr("eGap", "fGap", g && !inRange(g, RANGE.gap) ? (e.push(1), rangeMsg("每 N 天", RANGE.gap)) : "");
+    setErr("eDays", "fDays", d && !inRange(d, RANGE.days) ? (e.push(1), rangeMsg("发放期数", RANGE.days)) : "");
+    var p = $("fPer").value.trim(), cv = frCustomVals();
+    setErr("ePer", "fPer", frMode() === "avg" && p && !/^[1-9]\d*$/.test(p) ? (e.push(1), "每期数量至少为 1") : "");
+    setErr("eCustom", null, frMode() === "custom" && cv.some(function (x) { return x !== "" && !/^[1-9]\d*$/.test(x); }) ? (e.push(1), "每期数量至少为 1") : "");
+    return !e.length;
+  }
+  function frCustomVals() { return [].slice.call(document.querySelectorAll("#frGrid input")).map(function (x) { return x.value.trim(); }); }
+  function frSum() {
+    var d = +$("fDays").value || 0;
+    if (frMode() === "custom") return frCustomVals().reduce(function (a, x) { return a + (+x || 0); }, 0);
+    return d * (+$("fPer").value || 0);
+  }
+  function frOk() {
+    var T = +$("fTotal").value || 0, d = $("fDays").value.trim();
+    if (!inRange($("fTotal").value.trim(), RANGE.total) || !inRange($("fGap").value.trim(), RANGE.gap) || !inRange(d, RANGE.days)) return false;
+    if (frMode() === "custom") { var v = frCustomVals(); if (v.length !== +d || v.some(function (x) { return !/^[1-9]\d*$/.test(x); })) return false; }
+    else if (!/^[1-9]\d*$/.test($("fPer").value.trim())) return false;
+    return frSum() === T;
+  }
+  function frText() {
+    var d = $("fDays").value.trim(); if (!d) return "未配置";
+    var g = frGapN(), u = " 次";
+    var head = (g ? (g === 1 ? "每天领取 1 次" : "每 " + g + " 天领取 1 次") : "每 ? 天领取 1 次") + "，共 " + d + " 期";
+    return frMode() === "custom" ? head + "，按期自定义（合计 " + frSum() + u + "）" : head + " × 每期 " + ($("fPer").value.trim() || "?") + u;
+  }
+  function frGrid() {
+    var n = Math.min(+$("fDays").value || 0, 60), g = frGapN() || 1, old = frCustomVals(), h = "";
+    for (var i = 0; i < n; i++) h += '<label>第 ' + (i + 1) + " 期" + (g > 1 ? "（第 " + (i * g + 1) + "–" + (i * g + g) + " 天）" : "") + '<input class="bo-inp gpd-inp" inputmode="numeric" value="' + (old[i] || "") + '"></label>';
+    $("frGrid").innerHTML = h || '<span class="fhelp">先填发放期数</span>';
+    $("frGrid").querySelectorAll("input").forEach(function (x) { x.addEventListener("input", sum); });
+  }
+  function frDraw() { var c = frMode() === "custom"; $("frAvg").hidden = c; $("frCustom").hidden = !c; if (c) frGrid(); frLabels(); frRange(); sum(); }
+  function frReset() { $("fGap").value = "1"; document.querySelector('input[name="frMode"][value="avg"]').checked = true; $("frGrid").innerHTML = ""; frDraw(); }
+  var frSnap = null;
+  $("btnFreq").onclick = function () {
+    frSnap = { u: $("fGap").value, m: frMode(), d: $("fDays").value, p: $("fPer").value, c: frCustomVals() };
+    $("frTotal").textContent = $("fTotal").value.trim() ? $("fTotal").value.trim() + " 次" : "未填（请先在页面上填写）";
+    $("frMask").hidden = false; frDraw(); $("fDays").focus();
+  };
+  $("frNo").onclick = function () {
+    if (frSnap) { $("fGap").value = frSnap.u; document.querySelector('input[name="frMode"][value="' + frSnap.m + '"]').checked = true; $("fDays").value = frSnap.d; $("fPer").value = frSnap.p; frDraw(); frGrid(); frSnap.c.forEach(function (v, i) { var x = $("frGrid").querySelectorAll("input")[i]; if (x) x.value = v; }); }
+    $("frMask").hidden = true; sum();
+  };
+  $("frYes").onclick = function () {
+    if (!frRange() || !frOk()) { $("fSum").textContent = ($("fSum").textContent || "请填写完整") + "，请修改后再点确定"; $("fSum").className = "gpd-sum bad"; return; }
+    $("frMask").hidden = true; $("eTotal").hidden = true; sum();
+  };
+  document.querySelectorAll('input[name="frMode"]').forEach(function (x) { x.addEventListener("change", frDraw); });
+  $("fGap").addEventListener("input", frDraw);
+  $("fDays").addEventListener("input", function () { if (frMode() === "custom") frGrid(); frLabels(); sum(); });
+  $("fPer").addEventListener("input", sum);
+  $("frMask").addEventListener("input", function () { frRange(); });
+  $("fTotal").addEventListener("input", sum);
+
+  /* ---------- 摘要 ---------- */
+  function sum() {
+    var fs = S.rt === "fs", T = +$("fTotal").value || 0, d = +$("fDays").value || 0, t = frSum(), s = $("fSum"), u = " 次";
+    if (d && t) { s.textContent = "各期合计 " + t + u + (T ? (t === T ? "（= 奖励总数量 " + T + "）" : "，须等于奖励总数量 " + T) : "，请先填奖励总数量"); s.className = "gpd-sum " + (T && t === T ? "ok" : "bad"); }
+    else { s.textContent = ""; s.className = "gpd-sum"; }
+    $("freqSum").textContent = frText(); $("freqSum").className = "gpd-sum " + (frOk() ? "ok" : (d ? "bad" : ""));
+
+    var st = S.on ? (S.started ? '<span class="gpd-st run">进行中</span>' : '<span class="gpd-st wait">已开启 · 未开始</span>') : '<span class="gpd-st off">已关闭</span>';
+    var tails = S.tails.length ? S.tails.join("、") : '<span class="warn">未选</span>';
+    var v = function (id) { var x = $(id).value.trim(); return x ? x.replace(/</g, "&lt;") : '<span class="warn">未填</span>'; };
+    var rew = fs ? "新用户转盘 · 转盘次数"
+                 : "砸金蛋 · " + ($("fEggAct").value ? "砸金蛋活动A（示意）" : '<span class="warn">未选关联活动</span>');
+    $("sumBox").innerHTML = "<h6>配置摘要</h6>" +
+      '<span class="k">状态：</span>' + st + "<br>" +
+
+      '<span class="k">关联活动：</span>' + v("fName") + ($("fSub").hidden ? "" : " › " + ($("fSub").value ? v("fSub") : '<span class="warn">未选具体活动</span>')) + "<br>" +
+      '<span class="k">用户身份：</span>' + idTxt() + "<br>" +
+      '<span class="k">覆盖端：</span>' + endTxt() + "<br>" +
+      '<span class="k">谁能参加：</span>尾号 ' + tails + "；" + ($("fVerA").value.trim() ? "安卓低于 " + v("fVerA") : "安卓不限版本") + "、" + ($("fVerI").value.trim() ? "iOS 低于 " + v("fVerI") : "iOS 不限版本") + "<br>" +
+      '<span class="k">弹窗：</span>' + posTxt() + "；强制升级：" + forceTxt() + "<br>" +
+
+      '<span class="k">奖励：</span>' + (fs ? "转盘次数" : "砸金蛋次数") + "（跟随关联活动）<br>" +
+      '<span class="k">发放：</span>总数量 ' + v("fTotal") + u + "；" + (frText() === "未配置" ? '<span class="warn">未配置领取频率</span>' : frText());
+    $("swTxt").textContent = S.on ? (S.started ? "已开启（进行中）" : "已开启（未到开始时间）") : "已关闭";
+  }
+  /* ---------- 用户身份与参与名单 ---------- */
+  var ID_NAME = { reg: "注册用户", first: "首次登录用户", list: "参与名单用户" };
+  var POS_NAME = { all: "所有页面", home: "首页", lobby: "游戏大厅", rewards: "Rewards 活动页", promo: "促销活动页", wallet: "钱包", account: "个人中心", chat: "聊天室" };
+  function forceTxt() { var x = document.querySelector('#fForce input:checked'); return x && x.value === "no" ? "否" : "是"; }
+  document.querySelectorAll("#fForce input").forEach(function (x) { x.addEventListener("change", function () { sum(); }); });
+  function posVals() { if ($("posAll").checked) return ["all"]; return [].slice.call(document.querySelectorAll("#fPos input:checked")).map(function (x) { return x.value; }); }
+  function posTxt() { var a = posVals(); return a.length ? a.map(function (k) { return POS_NAME[k]; }).join("、") : '<span class="warn">未选位置</span>'; }
+  function drawPos() { var all = $("posAll").checked; document.querySelectorAll("#fPos input").forEach(function (x) { if (x.value === "all") return; if (all) { x.dataset.prev = x.dataset.prev || (x.checked ? "1" : "0"); x.checked = true; x.disabled = true; } else if (x.disabled) { x.disabled = false; x.checked = x.dataset.prev === "1"; delete x.dataset.prev; } }); }
+  document.querySelectorAll("#fPos input").forEach(function (x) { x.addEventListener("change", function () { drawPos(); sum(); }); });
+  var END_NAME = { ios: "iOS", android: "Android", h5: "H5", pwa: "PWA" };
+  function endVals() { return [].slice.call(document.querySelectorAll("#fEnds input:checked")).map(function (x) { return x.value; }); }
+  var DEST_NAME = { gp: "Google Play", appstore: "苹果商店", land: "平台下载落地页" };
+  function destOf(k) { var d = document.querySelector('.gpd-dest[data-end="' + k + '"]'); return d ? d.value : null; }   /* H5、PWA 不选去向：返回 null */
+  function endTxt() { var a = endVals(); return a.length ? a.map(function (k) { var d = destOf(k); return d === null ? END_NAME[k] + "（只弹窗）" : END_NAME[k] + " → " + (d ? DEST_NAME[d] : '<span class="warn">未选去向</span>'); }).join("；") : '<span class="warn">未选</span>'; }
+  function drawEnds() { document.querySelectorAll("#fEnds input").forEach(function (x) { var w = x.closest(".gpd-end"), d = w.querySelector(".gpd-dest"), h = w.querySelector(".gpd-h5"); if (d) d.hidden = !x.checked; if (h) h.hidden = !x.checked; }); }
+  document.querySelectorAll("#fEnds input").forEach(function (x) { x.addEventListener("change", function () { drawEnds(); sum(); }); });
+  document.querySelectorAll(".gpd-dest").forEach(function (x) { x.addEventListener("change", function () { drawEnds(); sum(); }); });
+  drawEnds();
+  function idVals() { return [].slice.call(document.querySelectorAll("#fIds input:checked")).map(function (x) { return x.value; }); }
+  function idTxt() {
+    var a = idVals(); if (!a.length) return '<span class="warn">未选</span>';
+    return a.map(function (k) { return k === "list" ? ID_NAME[k] + (S.listFile ? "（" + S.listFile.replace(/</g, "&lt;") + "，有效 1,280 个，示意）" : '（<span class="warn">未上传名单</span>）') : ID_NAME[k]; }).join("、");
+  }
+  function drawList() {
+    $("uplBox").hidden = !$("idList").checked;
+    $("uplSt").textContent = S.listFile ? "已上传：" + S.listFile + " · 有效 1,280 个，跳过 12 行（示意）" : "未上传";
+    $("uplSt").classList.toggle("ok", !!S.listFile);
+  }
+  document.querySelectorAll("#fIds input").forEach(function (x) { x.addEventListener("change", function () { drawList(); sum(); }); });
+  $("fList").addEventListener("change", function () { var f = this.files && this.files[0]; if (f) { S.listFile = f.name; drawList(); sum(); } });
+  $("tplBtn").addEventListener("click", function () { $("uplSt").textContent = "（演示）模板为一列「用户名」，每行一个用户名"; });
+  drawList();
+  document.querySelectorAll("#vCfg input,#vCfg select").forEach(function (el) { el.addEventListener("input", sum); el.addEventListener("change", sum); });
+
+  /* ---------- 校验 ---------- */
+  var DT = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/;
+  function validate() {
+    clearErr(); var bad = [], fs = S.rt === "fs";
+    function chk(cond, eid, inp, text, name) { if (cond) { setErr(eid, inp, text); bad.push(name); } }
+    var name = $("fName").value.trim();
+    chk(!name, "eName", "fName", "请选择关联活动", "关联活动");
+    chk(name && !$("fSub").hidden && !$("fSub").value, "eSub", "fSub", "请选择具体活动", "具体活动");
+    var a = $("fStart").value.trim(), b = $("fEnd").value.trim();
+    /* 活动时间沿用所选关联活动，本页不配置 */
+
+    var ids = idVals();
+    chk(!ids.length, "eIds", null, "至少勾选 1 种用户身份", "用户身份");
+    chk(ids.indexOf("list") >= 0 && !S.listFile, "eList", null, "已勾选参与名单用户，请上传用户名单", "用户名单");
+    chk(!posVals().length, "ePos", null, "至少勾选 1 个弹出位置", "弹出位置");
+    chk(!endVals().length, "eEnds", null, "至少勾选 1 个覆盖端", "覆盖端");
+    var noDest = endVals().filter(function (k) { return destOf(k) === ""; });
+    chk(endVals().length && noDest.length, "eEnds", null, "请为 " + noDest.map(function (k) { return END_NAME[k]; }).join("、") + " 选择去向", "覆盖端去向");
+    chk(!S.tails.length, "eTail", "fTails", "至少选 1 个尾号", "手机尾号");
+    [["fVerA", "eVerA", VER_GP, "安卓", " Google Play "], ["fVerI", "eVerI", VER_AS, "iOS", "苹果商店"]].forEach(function (r) {   /* 两端各自校验，留空不限；上限为该端商店当前已上线版本 */
+      var vl = $(r[0]).value.trim();
+      if (vl && !/^\d+\.\d+\.\d+$/.test(vl)) chk(true, r[1], r[0], "版本号格式为 x.y.z，如 3.2.0", "版本号限制（" + r[3] + "）");
+      else if (vl && verCmp(vl, r[2]) > 0) chk(true, r[1], r[0], "不能高于" + r[4] + "已上线版本 " + r[2], "版本号限制（" + r[3] + "）");
+    });
+    var T = $("fTotal").value.trim();
+    if (!/^[1-9]\d*$/.test(T)) chk(true, "eTotal", "fTotal", "请填写奖励总数量（正整数）", "奖励总数量");
+    else if (!inRange(T, RANGE.total)) chk(true, "eTotal", "fTotal", rangeMsg("奖励总数量", RANGE.total), "奖励总数量");
+    else if (!inRange($("fGap").value.trim(), RANGE.gap) || ($("fDays").value.trim() && !inRange($("fDays").value.trim(), RANGE.days))) chk(true, "eTotal", null, !inRange($("fGap").value.trim(), RANGE.gap) ? rangeMsg("每 N 天", RANGE.gap) : rangeMsg("发放期数", RANGE.days), "领取频率");
+    else if (!frOk()) chk(true, "eTotal", null, "请点『配置领取频率』配置完整，各期合计须等于奖励总数量", "领取频率");
+    var seen = {}; return bad.filter(function (x) { if (seen[x]) return false; seen[x] = 1; return true; });
+  }
+
+  /* ---------- 开关：打开时就校验必填项（PRD N34） ---------- */
+  $("sw").onclick = function () {
+    if (!S.on) {
+      var bad = validate();
+      if (bad.length) { S.on = false; this.setAttribute("aria-checked", "false"); msg("以下必填项未完成，不能开启：" + bad.join("、")); sum(); return; }
+      S.on = true; this.setAttribute("aria-checked", "true"); addLog("开关", "打开活动开关"); msg("已开启", true); sum(); return;
+    }
+    if (S.started) { $("cfMask").hidden = false; $("cfNo").focus(); return; }   /* 进行中关闭先二次确认 */
+    S.on = false; this.setAttribute("aria-checked", "false"); addLog("开关", "关闭活动开关"); msg("已关闭", true); sum();
+  };
+  $("cfNo").onclick = function () { $("cfMask").hidden = true; };
+  $("cfYes").onclick = function () { $("cfMask").hidden = true; S.on = false; $("sw").setAttribute("aria-checked", "false"); addLog("开关", "关闭活动开关（进行中，前台显示活动暂停）"); msg("已关闭，前台显示「活动暂停」", true); sum(); };
+  $("btnSave").onclick = function () {
+    var bad = validate();
+    if (bad.length) { msg("保存失败，请按提示修改：" + bad.join("、")); return; }
+    addLog("修改配置", "保存活动配置"); msg("保存成功", true);
+  };
+  $("btnReset").onclick = function () { scene(S.started ? "running" : "ready"); msg("已恢复为上次保存的配置", true); };
+
+  /* ---------- 进行中锁定 ---------- */
+  function lock(started) {
+    S.started = started; S.startTails = started ? S.tails.slice() : [];
+    ["fName", "fSub", "fStart", "fGame", "fEggAct", "fDays", "fPer", "fWager", "fTotal", "btnFreq"].forEach(function (id) { $(id).disabled = started; });
+    $("rtFs").disabled = $("rtEgg").disabled = started; $("rtLock").hidden = !started;
+    drawTails();
+  }
+
+  /* ---------- 下载入口导向配置 ---------- */
+  var DL_DEF = {};
+  document.querySelectorAll("#dlTbl tr[data-ent]").forEach(function (tr) { DL_DEF[tr.dataset.ent] = [tr.querySelector(".dl-main").value, tr.querySelector(".dl-fb").value]; });
+  var DL_NAME = { apk: "APK 下载", official: "官渠下载", none: "空" };
+  function dlCheck() {
+    var bad = 0;
+    document.querySelectorAll("#dlTbl tr[data-ent]").forEach(function (tr) {
+      var a = tr.querySelector(".dl-main"), f = tr.querySelector(".dl-fb"), e = tr.querySelector(".dl-err"), same = a.value === f.value;
+      e.hidden = !same; e.textContent = same ? "兜底方案不能与下载方式相同" : ""; f.classList.toggle("gpd-bad", same); if (same) bad++;
+    });
+    return bad;
+  }
+  document.querySelectorAll("#dlTbl select").forEach(function (x) { x.addEventListener("change", dlCheck); });
+  $("dlSave").onclick = function () {
+    if (dlCheck()) { msg("保存失败，请按提示修改"); return; }
+    var t = []; document.querySelectorAll("#dlTbl tr[data-ent]").forEach(function (tr) { var d = DL_DEF[tr.dataset.ent], a = tr.querySelector(".dl-main").value, f = tr.querySelector(".dl-fb").value; if (a !== d[0] || f !== d[1]) t.push(tr.cells[0].textContent + "：" + DL_NAME[a] + " / 兜底 " + DL_NAME[f]); });
+    addLog("下载导向", t.length ? "修改下载入口导向配置：" + t.join("；") : "保存下载入口导向配置（无变化）"); msg("保存成功", true);
+  };
+  function dlDefault() { document.querySelectorAll("#dlTbl tr[data-ent]").forEach(function (tr) { var d = DL_DEF[tr.dataset.ent]; tr.querySelector(".dl-main").value = d[0]; tr.querySelector(".dl-fb").value = d[1]; }); dlCheck(); }
+  $("dlReset").onclick = dlDefault;
+
+  /* ---------- 漏斗 ---------- */
+  var FN = [
+    ["① 弹出待领取弹窗", "活动对象 → 看到弹窗", 2400, "服务端判定可弹、弹窗实际展示的会员（去重）"],
+    ["② 点「去领取」", "看到弹窗 → 发起领取", 1980, "在弹窗里点「去领取」"],
+    ["③ 版本过旧", "发起领取 → 被提示升级", 1150, "点「去领取」时 App 版本过旧"],
+    ["④ 点「升级」", "被提示升级 → 去升级", 860, "在升级弹窗点「升级」（去 Google Play 或下载 APK）"],
+    ["⑤ 升级完成", "去升级 → 版本达标", 610, "之后在版本达标的 App 上登录"],
+    ["⑥ 升级后弹出", "版本达标 → 再次看到弹窗", 590, "升级完成后在达标版本上第一次弹出（网页会员到 App 内登录后的弹出不计入）"],
+    ["⑦ 领取成功", "再次看到弹窗 → 已领取", 545, "升级后领取成功"],
+    ["直接领取成功", "版本达标 → 已领取", 790, "版本达标，点「去领取」就地领取成功", 1]
+  ];
+  function drawFunnel() {
+    var tb = $("fnRows"); tb.textContent = "";
+    FN.forEach(function (r, i) {
+      var tr = document.createElement("tr"), pct = FN[0][2] ? (r[2] / FN[0][2] * 100).toFixed(1) : null;   /* 百分比保留 1 位小数，四舍五入；分母为 0 显示「—」 */
+      [r[0], r[1]].forEach(function (x) { var td = document.createElement("td"); td.textContent = x; tr.appendChild(td); });
+      var tdN = document.createElement("td"); tdN.textContent = r[2].toLocaleString(); tr.appendChild(tdN);
+      var tdB = document.createElement("td"); var bar = document.createElement("div"); bar.className = "gpd-fbar"; bar.style.width = Math.max(+pct || 0, 18) + "%"; bar.textContent = pct == null ? "—" : pct + "%"; tdB.appendChild(bar); tr.appendChild(tdB);
+      var up = r[4] != null ? FN[r[4]] : FN[i - 1], tdU = document.createElement("td"); tdU.textContent = i === 0 || !up[2] ? "—" : (r[2] / up[2] * 100).toFixed(1) + "%" + (r[4] != null ? "（较②）" : ""); tr.appendChild(tdU);
+      var tdS = document.createElement("td"); tdS.className = "w"; tdS.textContent = r[3]; tr.appendChild(tdS);
+      tb.appendChild(tr);
+    });
+  }
+
+  /* ---------- 页签 ---------- */
+  function show(v) {
+    if (!VIEWS[v] || (v === "draw" && S.rt !== "egg")) v = "cfg";
+    Object.keys(VIEWS).forEach(function (k) { $(VIEWS[k]).hidden = k !== v; var t = $("tab" + k.charAt(0).toUpperCase() + k.slice(1)); t.classList.toggle("on", k === v); t.setAttribute("aria-selected", k === v); });
+    if (v === "funnel") drawFunnel(); if (v === "cfg") sum();
+    if (location.hash.slice(1) !== v) history.replaceState(null, "", "#" + v);
+    if (window.self !== window.top) window.parent.postMessage({ type: "proto-view", view: v }, "*");
+  }
+  function fill(o) { if ("fName" in o) { $("fName").value = o.fName; drawSub(); } Object.keys(o).forEach(function (k) { if (k !== "fName") $(k).value = o[k]; }); $("fBet").textContent = $("fGame").value ? "₱1.00（示意）" : "-"; }
+  var READY = { fVerA: "3.2.0", fVerI: "", fName: "新用户转盘（示意）", fSub: "新用户转盘 2026年12月（12-15 至 01-14）", fStart: "2026-12-20 00:00:00", fEnd: "2027-01-19 23:59:59", fVer: "3.2.0", fGame: "wheel", fWager: "1", fEggAct: "", fTotal: "100", fDays: "10", fPer: "10", fCap: "" };
+  function scene(k) {
+    clearErr(); $("cfMask").hidden = true; lock(false);
+    document.querySelectorAll("#fIds input").forEach(function (x) { x.checked = x.value === "reg"; }); document.querySelectorAll("#fEnds input").forEach(function (x) { x.checked = x.value === "android"; }); drawEnds(); document.querySelectorAll("#fPos input").forEach(function (x) { x.disabled = false; delete x.dataset.prev; x.checked = x.value === "home"; }); document.querySelectorAll("#fForce input").forEach(function (x) { x.checked = x.value === "yes"; }); S.listFile = ""; $("fList").value = ""; drawList(); frReset(); S.on = false; $("sw").setAttribute("aria-checked", "false");
+    if (k === "draft" || k === "swCheck") { fill({ fVerA: "", fVerI: "", fName: k === "swCheck" ? "新用户转盘（示意）" : "", fStart: "", fEnd: "", fVer: "", fGame: "", fWager: "1", fEggAct: "", fTotal: "", fDays: "", fPer: "", fCap: "" }); S.tails = []; setRt("fs"); show("cfg"); if (k === "swCheck") $("sw").click(); return; }
+    fill(READY); S.tails = [0, 1, 2, 3, 4]; setRt("fs");
+    if (k === "egg") { setRt("egg"); fill({ fName: "每日砸金蛋（示意）", fEggAct: "A", fTotal: "30", fDays: "10", fPer: "3", fCap: "30000" }); }
+    if (k === "running" || k === "close") { S.on = true; $("sw").setAttribute("aria-checked", "true"); fill({ fStart: "2026-12-14 00:00:00" }); lock(true); }
+    if (k === "invalid") { fill({ fDays: "10", fPer: "12", fSub: "" }); show("cfg"); $("btnSave").click(); return; }
+
+    if (k === "dl" || k === "dlSame") { dlDefault(); show("dl"); if (k === "dlSame") { var r = document.querySelector('#dlTbl tr[data-ent="h5"]'); r.querySelector(".dl-main").value = "apk"; r.querySelector(".dl-fb").value = "apk"; $("dlSave").click(); } return; }
+    if (k === "funnel" || k === "stat") { show(k); return; }
+    show("cfg");
+    if (k === "close") $("sw").click();
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-go]"); if (t) { e.preventDefault(); show(t.getAttribute("data-go")); return; }
+    var s = e.target.closest("[data-scene]"); if (s) { e.preventDefault(); scene(s.getAttribute("data-scene")); }
+  });
+  document.querySelector(".bo-tabs").addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { var t = e.target.closest("[data-go]"); if (t) { e.preventDefault(); show(t.getAttribute("data-go")); } } });
+  $("fnGo").onclick = $("sGo").onclick = $("dGo").onclick = function () { msg("已查询", true); };
+  $("fnExp").onclick = $("sExp").onclick = $("dExp").onclick = function () { msg("已开始下载表格（示意）", true); };
+  window.addEventListener("hashchange", function () { show(location.hash.slice(1)); });
+  /* 默认：已填好、未开始的新用户转盘配置 */
+  var h0 = location.hash.slice(1);
+  scene("ready");
+  if (h0 && h0 !== "cfg") show(h0);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Google Play上架专项-活动触发页</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+/* 本页类名统一加 gp- 前缀，避免和模板通用样式重名。样式只作参考，最终以 UI 设计稿为准 */
+.gp-list{display:grid;gap:10px}
+.gp-card{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--app-card);border:1px solid var(--app-line);border-radius:12px;padding:12px}
+.gp-card.gp-dim{cursor:default;opacity:.55}
+.gp-ico{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:20px;background:linear-gradient(135deg,#6D28D9,#F2B632);color:#fff}
+.gp-card.gp-dim .gp-ico{background:#2c3447;color:#8b94a8}
+.gp-card b{display:block;font-size:14px}
+.gp-card small{display:block;color:var(--app-muted);font-size:11.5px}
+.gp-arrow{color:var(--app-muted);font-size:18px}
+.gp-head{border-radius:12px;padding:14px;background:linear-gradient(135deg,#3b1d72,#1a2030);display:grid;gap:4px}
+.gp-head h3{margin:0;font-size:18px}
+.gp-head small{color:#c9c3dc;font-size:11.5px}
+.gp-kv{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:#e6e0f5}
+.gp-kv span b{color:var(--app-gold)}
+html[data-proto-lang="en"] .gp-kv span b{margin-left:4px}
+.gp-prog{display:grid;gap:8px}
+.gp-prog .gp-ptitle{display:flex;justify-content:space-between;font-size:13px}
+.gp-days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.gp-day{border-radius:8px;border:1px solid var(--app-line);padding:6px 2px;text-align:center;font-size:11px;line-height:1.3;color:var(--app-muted)}
+.gp-day i{display:block;font-style:normal;font-size:10.5px}
+.gp-day.gp-ok{border-color:#2f7d5b;color:var(--app-ok)}
+.gp-day.gp-void{border-style:dashed;color:#6b7386;text-decoration:line-through}
+.gp-day.gp-today{border-color:var(--app-gold);color:var(--app-gold);font-weight:700}
+.gp-day.gp-can{border-color:var(--app-gold);background:rgba(242,182,50,.12);color:var(--app-gold);font-weight:700}
+.gp-day.gp-void i,.gp-day.gp-void em{text-decoration:line-through}
+.gp-day em{display:block;font-style:normal;font-size:10px;opacity:.85}
+html[data-proto-lang="en"] .gp-day{padding:6px 1px}
+html[data-proto-lang="en"] .gp-day i{font-size:9px;letter-spacing:-.2px;white-space:nowrap}
+.gp-sub{font-size:12px;color:var(--app-muted);text-align:center;min-height:16px}
+.gp-rules{background:var(--app-card);border:1px solid var(--app-line);border-radius:12px;padding:12px 14px}
+.gp-rules h4{margin:0 0 6px;font-size:14px}
+.gp-rules ol{margin:0;padding-left:18px;display:grid;gap:4px;font-size:11.5px;color:#c4cad8}
+.gp-rg{font-size:11px;color:var(--app-muted);border-top:1px solid var(--app-line);margin-top:8px;padding-top:8px}
+.gp-rg a{color:var(--app-gold)}
+html[data-proto-lang="en"] .gp-rg a{margin-left:4px}
+.gp-center{display:grid;place-items:center;gap:10px;text-align:center;padding-top:80px;color:var(--app-muted)}
+.gp-skel{height:16px;border-radius:6px;background:linear-gradient(90deg,#1a2030,#2c3447,#1a2030);background-size:200% 100%;animation:gpsk 1.2s linear infinite}
+@keyframes gpsk{0%{background-position:200% 0}100%{background-position:0 0}}
+.gp-store{background:#fff;color:#202124;border-radius:12px;padding:16px;display:grid;gap:10px}
+.gp-store .gp-sh{display:flex;gap:12px;align-items:center}
+.gp-store .gp-sh i{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#6D28D9,#F2B632);display:block}
+.gp-store b{font-size:16px}
+.gp-store small{color:#5f6368;font-size:12px}
+.gp-store button{all:unset;cursor:pointer;text-align:center;background:#01875f;color:#fff;border-radius:8px;height:40px;line-height:40px;font-weight:700}
+.gp-dlg-t{font-size:17px;font-weight:700;text-align:center;margin:0}
+.gp-dlg-p{margin:0;text-align:center;color:var(--app-muted);font-size:13px}
+.gp-big{font-size:28px;font-weight:800;color:var(--app-gold);text-align:center;line-height:1.2}
+.gp-row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gp-home{border-radius:12px;background:var(--app-card);border:1px solid var(--app-line);height:120px;display:grid;place-items:center;color:var(--app-muted);font-size:12px}
+.gp-pend-ico{width:64px;height:64px;margin:0 auto;border-radius:16px;display:grid;place-items:center;font-weight:800;font-size:18px;background:linear-gradient(135deg,#6D28D9,#F2B632);color:#fff}
+.gp-pend-n{font-size:15px;font-weight:700;text-align:center;color:var(--app-gold);margin:0;line-height:1.4}
+/* ---------- 首页：按 789Games 现网手机首页日常样式模拟（青绿渐变顶栏、白底分类条选中绿块、白底公告条、白卡游戏格、白色底部导航加凸起绿色按钮；色值为目测近似，以 UI 设计稿为准） ---------- */
+.app.gp-light .sb{background:#0b8f6f;color:#fff}
+.app.gp-play .sb{background:#fff;color:#333}
+#vHome{padding:0;gap:0;background:#eef5f2;color:#22302b;font-family:Inter,"Segoe UI",Roboto,var(--app-font)}
+#vHome>*,#vPlay>*{flex:none}
+.bh-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:8px 12px;background:linear-gradient(90deg,#0b8f6f,#22b892)}
+.bh-menu{display:grid;gap:4px;width:20px}
+.bh-menu i{display:block;height:2.5px;border-radius:2px;background:#fff}
+.bh-menu i:nth-child(2){width:70%}
+.bh-logo{display:inline-grid;justify-items:center;line-height:1}
+.bh-d b{display:inline-grid;place-items:center;width:17px;height:19px;border-radius:9px 9px 3px 9px;font-size:15px;font-weight:900;font-style:normal;color:#fff;margin-right:-2px}
+.bh-d .c7{background:#1fbf8f}.bh-d .c8{background:#f26a3d}.bh-d .c9{background:#9b5cf0}
+.bh-w{font-size:10px;font-weight:900;letter-spacing:.5px;color:#fff;margin-top:1px}
+.bh-bal{margin-left:auto;font-size:12px;font-weight:700;color:#22302b;background:#fff;border-radius:16px;padding:5px 6px 5px 12px;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.bh-bal::after{content:"+";display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#22b892;color:#fff;font-weight:800}
+.bh-cats{display:flex;gap:4px;overflow-x:auto;padding:8px;scrollbar-width:none;background:#fff;box-shadow:0 1px 0 #e1ebe7}
+.bh-cats::-webkit-scrollbar{display:none}
+.bh-cats span{flex:0 0 54px;display:grid;justify-items:center;gap:3px;font-size:11.5px;font-weight:600;color:#55645e;padding:5px 0;border-radius:10px}
+.bh-cats span.on{background:#22b892;color:#fff}
+.bh-cats i{width:30px;height:30px;border-radius:50%;display:block}
+.bh-cats .k1{background:linear-gradient(135deg,#ffb347,#ff5f3d)}.bh-cats .k2{background:linear-gradient(135deg,#ffd54a,#f08a24)}.bh-cats .k3{background:linear-gradient(135deg,#7fd3ff,#2a6fb0)}
+.bh-cats .k4{background:linear-gradient(135deg,#c79cff,#7b3fe4)}.bh-cats .k5{background:linear-gradient(135deg,#9be7c4,#1f9d74)}.bh-cats .k6{background:linear-gradient(135deg,#ffcf6b,#e07a1f)}
+.bh-body{display:grid;gap:10px;padding:10px 12px 12px}
+.bh-banner{height:118px;border-radius:10px;background:linear-gradient(135deg,#0b6f58,#22b892 55%,#9b5cf0);color:#fff;display:grid;place-content:center;justify-items:center;gap:2px}
+.bh-banner b{font-size:16px}.bh-banner small{font-size:11px;opacity:.85}
+.bh-notice{display:flex;align-items:center;gap:8px;height:28px;border-radius:14px;background:#fff;border:1px solid #d9e8e2;padding:0 10px;font-size:12px;color:#55645e}
+.bh-notice i{width:14px;height:14px;border-radius:50% 50% 3px 3px;background:#22b892;flex:none}
+.bh-sec{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;color:#22302b}
+.bh-sec i{width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#ffb347,#ff5f3d)}
+.bh-games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bh-games span{border-radius:10px;overflow:hidden;background:#fff;display:grid;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.bh-games i{aspect-ratio:1/1;display:block}
+.bh-games .g1{background:linear-gradient(135deg,#3d7a3a,#c9a227)}.bh-games .g2{background:linear-gradient(135deg,#6b2fa8,#ff7ac0)}.bh-games .g3{background:linear-gradient(135deg,#d96a1f,#ffd36b)}
+.bh-games .g4{background:linear-gradient(135deg,#8a0f1f,#ff5f6d)}.bh-games .g5{background:linear-gradient(135deg,#2a6fb0,#7fd3ff)}.bh-games .g6{background:linear-gradient(135deg,#b0451f,#ffb36b)}
+.bh-games em{font-style:normal;font-size:11px;font-weight:700;color:#22302b;text-align:center;padding:4px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bh-nav{position:sticky;bottom:0;margin-top:auto;z-index:2;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;background:#fff;box-shadow:0 -1px 6px rgba(0,0,0,.08);padding:6px 0 8px;font-size:11px;color:#8a948f;text-align:center}
+.bh-nav span{display:grid;justify-items:center;gap:3px}
+.bh-nav span.on{color:#0b8f6f;font-weight:700}
+.bh-nav i{width:22px;height:22px;border-radius:6px;background:#cfd8d4;display:block}
+.bh-nav span.on i{background:#22b892}
+.bh-mid{all:unset;cursor:pointer;display:grid;justify-items:center;gap:3px;color:#22302b;font-weight:700;position:relative}
+.bh-mid i{width:46px;height:46px;margin-top:-24px;border-radius:50%;background:linear-gradient(180deg,#5fe0a8,#119a6f);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.18);display:block;position:relative}
+.bh-mid::after{content:"";position:absolute;top:-22px;right:calc(50% - 23px);width:8px;height:8px;border-radius:50%;background:#ff2d2d;border:1.5px solid #fff}
+/* 弹窗风格：参考 789Games 首页转盘活动弹窗（深色遮罩、居中、深绿底金色描边外框、金色标题、绿金渐变胶囊主按钮）和 21+ 弹层（白卡、灰色 ×、绿色渐变按钮）；以 UI 设计稿为准 */
+.ov.bh-ov{background:rgba(0,0,0,.6)}
+#ovPend.bh-ov{place-items:center;padding:16px}
+.dlg.glow.bh-sheet,.dlg.glow.bh-card{border:0;font-family:Inter,"Segoe UI",Roboto,var(--app-font)}
+.dlg.glow.bh-sheet{background:radial-gradient(circle at 50% 0,#1f8f6a,#0a4a3a 70%);color:#fff;border-radius:20px;padding:22px 16px 20px;gap:12px;max-width:310px;justify-self:center;box-shadow:0 0 0 3px #f4c542,0 0 0 6px rgba(244,197,66,.35),0 10px 30px rgba(0,0,0,.4)}
+.dlg.glow.bh-card{background:#fff;color:#22302b;border-radius:16px;padding:22px 18px 18px;gap:10px;max-width:320px;justify-self:center}
+.bh-sheet .x-close{color:#fff;top:10px;right:10px;background:rgba(0,0,0,.25);border-radius:50%;width:26px;height:26px;line-height:26px}
+.bh-card .x-close{color:#555;top:12px;right:12px}
+.bh-logo-c{justify-self:center}
+.bh-logo-c .bh-d b{width:28px;height:31px;font-size:24px;border-radius:14px 14px 5px 14px}.bh-logo-c .bh-w{font-size:15px}
+.bh-box{background:rgba(255,255,255,.1);border:1px solid rgba(244,197,66,.45);border-radius:12px;padding:16px 12px;display:grid;gap:8px}
+.bh-sheet .gp-dlg-t{color:#f4c542;text-shadow:0 1px 0 rgba(0,0,0,.3)}
+.bh-sheet .gp-pend-ico{background:radial-gradient(circle at 35% 30%,#fff3b0,#f4c542 45%,#c98a10);color:#5a3a00;box-shadow:0 0 16px rgba(244,197,66,.6)}
+.bh-sheet .gp-pend-n{color:#fff}
+.bh-card .gp-dlg-p{color:#666}
+.bh-btn{all:unset;box-sizing:border-box;cursor:pointer;display:block;text-align:center;height:46px;line-height:46px;border-radius:23px;background:linear-gradient(180deg,#8fe86f,#2fae45 55%,#1f8f3a);color:#fff;font-weight:800;font-size:16px;text-shadow:0 1px 0 rgba(0,0,0,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 3px 0 #17702d}
+.bh-sheet .bh-btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 3px 0 #17702d,0 0 0 2px #f4c542}
+#ovOk.bh-ov{place-items:center;padding:16px}
+.bh-sheet .gp-big{color:#f4c542;font-size:24px}
+.bh-sheet .gp-dlg-p{color:rgba(255,255,255,.8)}
+.bh-btn.gp-btn-ghost,.bh-sheet .bh-btn.gp-btn-ghost{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);text-shadow:none}
+.bh-btn:focus-visible{outline:2px solid #f4c542;outline-offset:3px}
+.bh-upico{justify-self:center;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:800;color:#fff;background:linear-gradient(180deg,#5fe0a8,#119a6f)}/* Google Play 商店详情页示意（白底、绿色按钮；不写促销、评分和排名） */
+#vPlay{background:#fff;color:#202124;font-family:Roboto,"Segoe UI",var(--app-font);gap:14px}
+.ps-bar{display:flex;align-items:center;gap:12px;margin:-4px -4px 0}
+.ps-back{all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;font-size:20px;color:#444}
+.ps-back:hover{background:#f1f3f4}
+.ps-mark{display:flex;align-items:center;gap:6px;font-size:15px;color:#5f6368;font-weight:500}
+.ps-mark i{width:16px;height:18px;display:block;background:linear-gradient(135deg,#00c3ff 0 33%,#ffce00 33% 55%,#ff3a44 55% 78%,#00e676 78%);clip-path:polygon(0 0,100% 50%,0 100%)}
+.ps-app{display:flex;gap:16px;align-items:center}
+.ps-ico{width:72px;height:72px;border-radius:16px;flex:none;display:block;box-shadow:0 1px 3px rgba(0,0,0,.25);background:linear-gradient(135deg,#1fbf8f,#ef4f5f 50%,#8b5cf6)}
+.ps-app b{display:block;font-size:20px;font-weight:500}
+.ps-app small{display:block;font-size:13px;color:#01875f;font-weight:500}
+.ps-meta{display:flex;gap:0;border-top:1px solid #eee;border-bottom:1px solid #eee;padding:8px 0}
+.ps-meta span{flex:1;display:grid;justify-items:center;gap:2px;font-size:11px;color:#5f6368;text-align:center}
+.ps-meta span+span{border-left:1px solid #eee}
+.ps-meta b{font-size:13px;color:#202124}
+.ps-btn{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;background:#01875f;color:#fff;border-radius:8px;height:40px;line-height:40px;font-weight:500;font-size:14px}
+.ps-btn:focus-visible{outline:2px solid #01875f;outline-offset:2px}
+.ps-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ps-shots i{aspect-ratio:9/16;border-radius:8px;background:#eef0f2;display:block}
+.ps-about b{font-size:16px;font-weight:500}
+.ps-about p{margin:6px 0 0;font-size:13px;color:#5f6368}
+/* 下载页、砸金蛋页、转盘弹窗：按 789Games 日常样式示意（青绿顶栏、浅色底；转盘参考首页转盘弹窗） */
+.app.gp-light .sb{background:#0b8f6f;color:#fff}
+.view.gp-lv{padding:0;gap:0;background:#eef5f2;color:#22302b;font-family:Inter,"Segoe UI",Roboto,var(--app-font)}
+.gp-lv>*{flex:none}
+.gp-top{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:32px minmax(0,1fr) 32px;align-items:center;padding:8px 10px;background:linear-gradient(90deg,#0b8f6f,#22b892);color:#fff}
+.gp-top b{text-align:center;font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gp-back{all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;font-size:24px;line-height:1;color:#fff}
+.gp-back:focus-visible{outline:2px solid #f4c542}
+.view.gp-wv{background:radial-gradient(circle at 50% 25%,#1f8f6a,#0a4a3a 75%);color:#fff}
+.gp-wbody{display:grid;justify-items:center;gap:14px;padding:18px 12px 16px}
+.gp-left{background:linear-gradient(180deg,#8fe86f,#2fae45 55%,#1f8f3a);border-radius:20px;padding:8px 18px;font-weight:800;font-size:14px;text-shadow:0 1px 0 rgba(0,0,0,.25);box-shadow:0 0 0 2px #f4c542}
+.gp-wrap{position:relative;width:250px;height:250px;margin-top:8px}
+.gp-wheel{position:relative;width:100%;height:100%;border-radius:50%;background:conic-gradient(#1fbf8f 0 45deg,#f4c542 45deg 90deg,#1fbf8f 90deg 135deg,#f4c542 135deg 180deg,#1fbf8f 180deg 225deg,#f4c542 225deg 270deg,#1fbf8f 270deg 315deg,#f4c542 315deg 360deg);box-shadow:0 0 0 6px #f4c542,0 0 0 11px #0b6f58,0 8px 20px rgba(0,0,0,.4);transition:transform 3s cubic-bezier(.17,.67,.2,1)}
+.gp-seg{position:absolute;left:50%;top:50%;width:0;height:0}
+.gp-seg b{position:absolute;left:0;top:-102px;transform:translateX(-50%);font-size:14px;font-weight:900;color:#0a4a3a;white-space:nowrap}
+.gp-ptr{position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:30px solid #ff4d3d;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35));z-index:2}
+.gp-go{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#f4c542 50%,#c98a10);color:#5a3a00;font-weight:900;font-size:20px;display:grid;place-items:center;box-shadow:0 0 0 4px #fff,0 4px 10px rgba(0,0,0,.35);z-index:2}
+.gp-go:disabled{cursor:default;filter:grayscale(.8);opacity:.7}
+.gp-go:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.gp-res{min-height:26px;font-size:18px;font-weight:800;color:#f4c542;text-align:center}
+.gp-wrg{font-size:11px;color:rgba(255,255,255,.75)}
+.gp-wv .ui-reqnote{justify-self:stretch}
+#ovSpin.bh-ov{place-items:center;padding:16px}
+.dlg.glow.bh-sheet.gp-spin{justify-items:center;padding-top:18px}
+.gp-spin .gp-wrap{width:230px;height:230px;margin:18px 0 8px}
+.gp-spin .gp-seg b{top:-94px;font-size:13px}
+.gp-spin .gp-left{justify-self:center}
+@media (prefers-reduced-motion: reduce){.gp-skel{animation:none}.gp-wheel{transition-duration:.3s}}
+</style>
+</head>
+<body>
+<!-- 前台原型：左边是手机画面，右边是批注。制作时手机画面和批注都用中文；手机画面里的中文和对应英文写在 assets/proto-en.js，发布站点显示英文（批注和模拟不翻译）。
+     本需求新增的控件加 glow 淡色光晕。 -->
+<div class="with-nav">
+<div class="stage">
+  <div class="app" role="region" aria-label="手机画面">
+    <div class="sb"><span>9:41</span><span>●●● 5G</span></div>
+
+    <!-- ============ 首页（弹出位置示例） ============ -->
+    <div class="view" id="vHome" hidden>
+      <!-- 按 789Games 现网手机首页日常样式模拟（青绿顶栏、分类条、Banner、公告条、热门游戏格、白色底部导航加凸起按钮）；两站共用这套示意，内容均为示意，不用真实推广图和玩家数据 -->
+      <div class="bh-top">
+        <span class="bh-menu" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="bh-logo" aria-label="789 GAMES"><span class="bh-d"><b class="c7">7</b><b class="c8">8</b><b class="c9">9</b></span><span class="bh-w">GAMES</span></span>
+        <span class="bh-bal" id="homeBal">₱0.00（示意）</span>
+      </div>
+      <div class="bh-cats">
+        <span class="on"><i class="k1"></i>热门</span><span><i class="k2"></i>老虎机</span><span><i class="k3"></i>真人</span><span><i class="k4"></i>街机</span><span><i class="k5"></i>扑克</span><span><i class="k6"></i>捕鱼</span>
+      </div>
+      <div class="bh-body">
+        <div class="bh-banner"><b>活动 Banner（示意）</b><small>沿用现有</small></div>
+        <div class="bh-notice"><i aria-hidden="true"></i><span>公告滚动条（沿用现有）</span></div>
+        <div class="bh-sec"><i aria-hidden="true"></i>热门游戏</div>
+        <div class="bh-games">
+          <span><i class="g1"></i><em>游戏名称（示意）</em></span><span><i class="g2"></i><em>游戏名称（示意）</em></span><span><i class="g3"></i><em>游戏名称（示意）</em></span>
+          <span><i class="g4"></i><em>游戏名称（示意）</em></span><span><i class="g5"></i><em>游戏名称（示意）</em></span><span><i class="g6"></i><em>游戏名称（示意）</em></span>
+        </div>
+        <div class="ui-reqnote" id="homeNote">合规置顶组（强制更新、21+、协议、责任博彩、KYC 提示）正常处理完、资格通知弹窗（上线后）之后，才由服务端判断是否弹「奖励待领取」；21+ 点 × 时本次不弹。</div>
+      </div>
+      <nav class="bh-nav" aria-label="底部导航">
+        <span class="on"><i class="n1"></i>首页</span>
+        <span><i class="n2"></i>聊天</span>
+        <button type="button" class="bh-mid" data-act="toList"><i></i>Rewards</button>
+        <span><i class="n4"></i>钱包</span>
+        <span><i class="n5"></i>我的</span>
+      </nav>
+    </div>
+
+    <!-- ============ 升级去向示意：Google Play / 下载 APK / 所选游戏 ============ -->
+    <div class="view" id="vPlay" hidden>
+      <!-- Google Play 商店详情页示意：只画 App 名、图标占位、开发者、基本信息和「安装 / 更新」按钮；不写促销、评分和排名用语 -->
+      <div class="ps-bar"><button type="button" class="ps-back" data-act="toPage" aria-label="返回">←</button><span class="ps-mark"><i aria-hidden="true"></i>Google Play</span></div>
+      <div class="ps-app">
+        <i class="ps-ico" aria-hidden="true"></i>
+        <div><b>789（示意）</b><small>开发者名称（以上架为准）</small></div>
+      </div>
+      <div class="ps-meta"><span><b>AO</b>内容分级（以上架为准）</span><span><b>PH</b>仅限菲律宾</span></div>
+      <button type="button" class="ps-btn" id="psBtn" data-act="installGp" data-dev="D13">安装</button>
+      <div class="ps-shots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="ps-about"><b>关于此应用</b><p>应用简介和负责任博彩信息（以上架为准）</p></div>
+      <div class="ui-reqnote" id="playNote">点「升级」打开谷歌包的 Google Play 详情页（示意，以上架为准；不写促销、评分和排名用语），安装或更新由 Google Play 完成，不属于本需求。官方线路包用户看到「安装」，谷歌包旧版看到「更新」。点按钮演示：装好谷歌包、原账号登录后进入首页；本期未领且满足条件时弹「奖励待领取」，点「去领取」领取成功。</div>
+    </div>
+    <div class="view gp-lv" id="vApk" hidden>
+      <div class="gp-top"><button type="button" class="gp-back" data-act="toPage" aria-label="返回">‹</button><b>下载</b><span></span></div>
+      <div class="gp-center"><div>正在下载新版 App…</div><button type="button" class="bh-btn" style="width:200px" data-act="installApk">安装完成</button></div>
+      <div class="ui-reqnote" style="margin:0 12px">无 Google 服务或打不开 Google Play 时，点「升级」下载新版 APK（App更新配置的 APK 最新下载地址）。点「安装完成」演示：装好新版官方线路包并登录后进入首页；本期未领且满足条件时弹「奖励待领取」，点「去领取」领取成功。</div>
+    </div>
+    <div class="view gp-lv" id="vEgg" hidden>
+      <div class="gp-top"><button type="button" class="gp-back" data-act="toPage" aria-label="返回">‹</button><b>砸金蛋活动A（示意）</b><span></span></div>
+      <div class="ui-reqnote" style="margin:12px">点「去砸金蛋」进入所关联的砸金蛋活动，使用本功能发放的次数；玩法、奖品和公示沿用该活动（只公示奖项、不写概率，奖品由系统随机抽取）。有原有次数时先扣本功能次数；本功能次数的每次抽取都留记录，后台可查。该活动提前结束或关闭后，未用的本功能次数作废。</div>
+    </div>
+
+    <!-- ============ 奖励待领取弹窗（会员当前所在页面弹出，原型以首页演示） ============ -->
+    <!-- 样式参考 789Games 首页转盘活动弹窗：深色遮罩、居中深绿底金色描边外框、金色标题、绿金渐变胶囊主按钮 -->
+    <div class="ov bh-ov" id="ovPend" hidden>
+      <div class="dlg glow bh-sheet" role="dialog" aria-label="奖励待领取" data-dev="D11">
+        <button type="button" class="x-close" data-act="closePend" aria-label="关闭" title="关闭">×</button>
+        <span class="bh-logo bh-logo-c" aria-hidden="true"><span class="bh-d"><b class="c7">7</b><b class="c8">8</b><b class="c9">9</b></span><span class="bh-w">GAMES</span></span>
+        <div class="bh-box">
+          <div class="gp-pend-ico" id="pendIco">FS</div>
+          <h3 class="gp-dlg-t">奖励待领取</h3>
+          <p class="gp-pend-n" id="pendText">10 次转盘待领取</p>
+        </div>
+        <button type="button" class="bh-btn" data-act="goClaim" data-dev="D12">去领取</button>
+      </div>
+    </div>
+
+    <!-- ============ 升级弹窗（版本过旧）：同首页弹窗风格，居中白卡；后台「是否强制升级」= 是：没有 ×，只能点「升级」；= 否：显示 ×，可以关闭 ============ -->
+    <div class="ov bh-ov" id="ovUp" hidden>
+      <div class="dlg glow bh-card" role="dialog" aria-label="版本过旧" data-dev="D07">
+        <button type="button" class="x-close" id="upX" data-act="closeUp" aria-label="关闭" title="关闭" hidden>×</button>
+        <span class="bh-upico" aria-hidden="true">↑</span>
+        <h3 class="gp-dlg-t">版本过旧</h3>
+        <p class="gp-dlg-p">升级后才能领取</p>
+        <button type="button" class="bh-btn" data-act="upgrade" data-dev="D06">升级</button>
+      </div>
+    </div>
+
+
+    <!-- ============ 领取成功：同待领取弹窗风格（深绿底金色描边、绿金胶囊按钮） ============ -->
+    <div class="ov bh-ov" id="ovOk" hidden>
+      <div class="dlg glow bh-sheet" role="dialog" aria-label="领取成功">
+        <button type="button" class="x-close" data-act="closeOk" aria-label="关闭" title="关闭">×</button>
+        <div class="bh-box">
+          <h3 class="gp-dlg-t">领取成功</h3>
+          <div class="gp-big" id="okCount">已到账 10 次转盘</div>
+          <p class="gp-dlg-p" id="okExp">有效期至 2026-12-20 23:59（GMT+8）</p>
+        </div>
+        <div class="gp-row2"><button type="button" class="bh-btn gp-btn-ghost" data-act="closeOk" data-dev="D08">关闭</button><button type="button" class="bh-btn" data-act="play" data-dev="D08" id="okPlay">去玩</button></div>
+      </div>
+    </div>
+    <!-- ============ 新用户转盘弹窗（示意）：领取成功点「去玩」后在当前页面弹出；样式参考 789Games 首页转盘弹窗（深绿底金色描边、金色外圈转盘、红色指针、中心金色「转」、绿色剩余次数胶囊） ============ -->
+    <div class="ov bh-ov" id="ovSpin" hidden>
+      <div class="dlg glow bh-sheet gp-spin" role="dialog" aria-label="新用户转盘（示意）">
+        <button type="button" class="x-close" data-act="closeSpin" aria-label="关闭" title="关闭">×</button>
+        <h3 class="gp-dlg-t">新用户转盘（示意）</h3>
+        <div class="gp-wrap">
+          <i class="gp-ptr" aria-hidden="true"></i>
+          <div class="gp-wheel" id="wheel" aria-hidden="true"></div>
+          <button type="button" class="gp-go" id="wGo" data-act="spin">转</button>
+        </div>
+        <div class="gp-left" id="wLeft">剩余次数：10</div>
+        <div class="gp-res" id="wRes" role="status"></div>
+        <div class="gp-wrg">博彩不是谋生手段。</div>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status" hidden></div>  </div>
+
+  <aside class="notes">
+    <h2>活动触发页</h2>
+    <p class="sub">演示全流程：待领取弹窗 → 去领取 → 版本过旧轻提示 → 升级弹窗 → Google Play 更新 → 回到 App 再弹 → 领取成功 → 去玩（当前页面弹转盘，示意）。待领取弹窗在后台勾选的弹出位置弹出（原型以首页演示），是唯一领取入口，就地领取、不跳页，不设活动领取列表页。只能在 App 内领取；H5 / PWA 点「去领取」只显示轻提示「Warning 010: Please try again in the app」。本期未领时每次进入弹出位置都弹，点 × 只关闭本次。升级弹窗能否关闭：安卓按后台「是否强制升级」（默认是，不能关闭）；iOS 固定有 ×、可关闭（原型只演示安卓）。领取频率按后台配置（原型按每天一期演示）：期内随时可领、每期一次，期满未领作废、不累计。未登录访客不弹。奖励类型、是否强制升级分别用模拟操作「奖励类型」「后台弹出规则」切换。新增弹窗：待领取、升级、领取成功、转盘（带淡色光晕）。首页和弹窗按 789Games 现网样式示意（待领取、领取成功、转盘参考首页转盘弹窗，升级弹窗参考 21+ 弹层），两站共用，以 UI 设计稿为准；Google Play 商店页为示意。演示值：奖励总数量 100 次，默认 10 期（可切 5 / 10 / 20 期），每期 = 100 ÷ 期数，砸金蛋每期 3 次，份额本期末 23:59:59 前有效；以后台配置为准（PRD 3.3）。底部导航 Rewards 进入现有 Rewards 页，本需求不改。</p>
+    <h3>模拟场景</h3>
+    <div class="sim">
+      <button type="button" data-go="home" data-preset="popOld"><span class="simtag">状态</span>首页 · 进入弹出位置（待领取弹窗，旧版）</button>
+      <button type="button" data-go="home" data-preset="flowGp"><span class="simtag">状态</span>完整流程 · 谷歌包旧版（首页弹窗 → 去领取 → 版本过旧 → 升级弹窗 → Google Play 更新 → 回来弹出 → 领取成功）</button>
+      <button type="button" data-go="home" data-preset="popGp"><span class="simtag">状态</span>首页 · 进入弹出位置（谷歌包已达标）</button>
+      <button type="button" data-go="home" data-preset="repop"><span class="simtag">状态</span>首页 · 点 × 后再次进入（本期未领，照常弹）</button>
+      <button type="button" data-go="home" data-preset="newVer"><span class="simtag">状态</span>首页 · 谷歌包领过后版本又过旧（本期未领，照常弹）</button>
+      <button type="button" data-go="home" data-preset="popEgg"><span class="simtag">状态</span>首页 · 待领取弹窗（砸金蛋）</button>
+      <button type="button" data-go="home" data-preset="claimed"><span class="simtag">状态</span>首页 · 本期已领（不弹）</button>
+      <button type="button" data-go="home" data-preset="rgHome"><span class="simtag">状态</span>首页 · 负责任博彩人群（不弹）</button>
+      <button type="button" data-go="home" data-preset="betHome"><span class="simtag">状态</span>首页 · 已达自设投注限额（不弹）</button>
+      <button type="button" data-go="home" data-preset="age21x"><span class="simtag">状态</span>首页 · 21+ 点 ×（不弹）</button>
+      <button type="button" data-go="home" data-preset="srvFail"><span class="simtag">状态</span>首页 · 拿不到服务端判定（不弹）</button>
+      <button type="button" data-go="home" data-preset="h5Login"><span class="simtag">状态</span>已登录 · H5 / PWA 网页访问（待领取弹窗 → 去领取 → 轻提示「Warning 010: Please try again in the app」，不发放）</button>
+      <button type="button" data-go="home" data-preset="missed"><span class="simtag">状态</span>首页 · 上一期没领（已作废，本期照常弹；演示每天一期）</button>
+      <button type="button" data-go="ok" data-preset="claimed"><span class="simtag">状态</span>点「去领取」时本期已在另一台设备领过（轻提示「本期已领取」）</button>
+      <button type="button" data-go="game" data-preset="claimed"><span class="simtag">状态</span>去玩 · 转盘弹窗（本期已领，剩余 10 次转盘）</button>
+      <button type="button" data-go="up" data-preset="old"><span class="simtag">状态</span>升级弹窗（按后台「是否强制升级」显示或隐藏 ×）</button>
+      <button type="button" data-go="up" data-preset="oldNoGms"><span class="simtag">状态</span>官方线路包 · 无 Google 服务（升级下载 APK）</button>
+      <button type="button" data-go="up" data-preset="gpold"><span class="simtag">状态</span>谷歌包 · 升级时打不开 Google Play（轻提示）</button>
+      <button type="button" data-go="ok" data-preset="fresh"><span class="simtag">状态</span>领取成功（转盘次数 → 去玩）</button>
+      <button type="button" data-go="ok" data-preset="eggFresh"><span class="simtag">状态</span>领取成功（砸金蛋 → 去砸金蛋）</button>
+    </div>
+    <h3>模拟操作</h3>
+    <div class="sim" id="simPanel"></div>
+    <h3>规则批注</h3>
+    <ol>
+      <li><b>待领取弹窗 · 在哪弹、何时弹</b>：活动对象进入后台勾选的弹出位置（原型以首页演示），合规置顶组处理完（本次访问已在首页确认 21+）、资格通知弹窗（上线后）之后，本期有份额可领时弹，排在其他活动弹窗之前；21+ 点 ×（不确认）时本次不弹。以下页面固定不弹，不受后台勾选影响：负责任博彩相关页（说明、投注限额设置、自我排除、冷静期、账号注销）、客服和投诉页、支付 / KYC / 安全验证等关键流程、游戏内。服务端每次进入时实时判定，拿不到判定（含旧版读不到）不弹；请求频率的性能优化由技术确定，但不得导致条件变化后（追加尾号、升级到达标版本、开关重新打开）仍看不到弹窗。本期未领时每次进入都弹，点 × 只关闭本次；本期领取后各设备都不再弹；升级过的会员照常判定。不弹：本期已领、已全部领取、名额已发完、已达自设投注限额、活动已结束、活动暂停（运营关闭开关）、非活动对象（含负责任博彩人群、OEM 包、未登录访客）；版本过旧照常弹。<span class="ref">PRD 规则 N8、N25、N26 · F02-01 待领取弹窗</span></li>
+      <li><b>待领取弹窗 · 内容和点击</b>：只写「奖励待领取」、本期可领数量（「N 次转盘待领取」/「N 次砸金蛋待领取」；未取得领取资格的按第 1 期份额）和「去领取」。不写时间词、活动名称、期次、合计、Google Play、中奖、催促语，也不写「升级成功」「感谢更新」等把升级和奖励连在一起的话（升级后弹出时同样）。点「去领取」关闭弹窗、就地校验，不跳页：旧版先轻提示、再弹升级弹窗，按覆盖端去向升级（官方线路包打不开 Google Play 时下载新版 APK），升级后再进入弹出位置领取；达标版本（含谷歌包）直接领取成功；资格、投注限额、名额等不满足时就地提示。<span class="ref">PRD 规则 N14、N22、N27 · F02-01 待领取弹窗</span></li>
+      <li><b>领取规则 · 按期在 App 内领</b>：每 N 天一期（后台配置，原型按每天一期演示）。取得领取资格（满足配置条件 + 下载或更新 App + 登录；新用户另须注册成功）的当天为第 1 期第 1 天。每期从第一天 00:00:00 到最后一天 23:59:59（GMT+8），期内随时可在 App 内领一次；H5 / 网页不能领。期满未领作废，不能补领、不累计；领到的份额本期末 23:59:59 前有效，未用完即过期、不累计；关联活动自身的有效期不生效。<span class="ref">PRD 规则 N11、N12、N13 · F02-02 按期领取</span></li>
+      <li><b>奖励类型</b>：跟随所关联的活动。新用户转盘发转盘次数：领取成功点「去玩」，在当前页面弹出新用户转盘，显示剩余次数。砸金蛋活动发砸金蛋次数：点「去砸金蛋」进入该活动，玩法和奖品沿用该活动，只公示奖项、不写概率；有原有次数时先扣本功能次数；该活动提前结束或关闭的，未用次数作废。奖品、概率、流水、预算和奖金条款（含提现条件）以关联活动为准，本功能不单独展示条款。<span class="ref">PRD 规则 N9、N23、N24 · F03-01 砸金蛋奖励</span></li>
+      <li><b>谁能看到</b>：同时满足才是活动对象：活动开关打开且在关联活动的活动时间内；满足任一勾选身份（注册用户 / 首次登录用户 / 参与名单用户；查不到 App 登录记录的视为首次登录用户）；当前端在覆盖端内；尾号命中；版本号限制（安卓、iOS 分开配置，填了的端须 App 版本低于该值；按首次登录用户身份参与的不受限；H5 / 网页只判定是否弹窗，到 App 内第一次被判定时再按当时版本判断）；不属于负责任博彩人群。OEM 包任何端都不参与，未登录访客不参与。尾号按活动开始时绑定的手机号判定，之后改绑不影响；活动开始时已注册但未绑定的不参与；活动开始后注册的按注册成功时绑定的手机号判定。活动开始时间 = 关联活动开始时间与后台开关首次打开时间中较晚者。H5 / 网页能看到弹窗但不能领取。活动已结束或暂停时不弹。<span class="ref">PRD 规则 N1–N7 · F01-03 参与范围</span></li>
+      <li><b>H5 / 网页（已登录）</b>：活动对象用 H5 或 PWA 访问照常弹窗，但不能领取：点「去领取」关闭弹窗，只显示轻提示「Warning 010: Please try again in the app」（固定英文），不发放、不弹对话框、不跳转；到 App 内登录后照常弹出、领取。<span class="ref">PRD 规则 N29 · F02-05 H5 / 网页</span></li>
+      <li><b>校验顺序</b>：活动状态（已结束 / 暂停）→ 资格 → 端（H5 / PWA 轻提示）→ 自设投注限额 → 版本 → 本期是否已领（已领轻提示「本期已领取」）→ 名额 → 同设备 / 同 IP。资格不满足提示「暂时无法领取，请联系客服。」，已达投注限额提示「已达投注限额」，都不弹升级弹窗。<span class="ref">PRD 规则 N15 · F02-04 资格与异常</span></li>
+      <li><b>自设投注限额</b>：达到限额时不能领取、点「去玩」不打开转盘，提示「已达投注限额」（能否拦截待技术确认）；已打开的转盘本次转动不中断。<span class="ref">PRD 规则 N20 · 待确认 Q8</span></li>
+      <li><b>版本过旧两步提示</b>：领取时 App 版本过旧，先轻提示「版本过旧，需要更新版本。」（不带按钮），紧接着弹升级弹窗，两步不合并；本次不发放。升级弹窗只写「版本过旧」「升级后才能领取」和「升级」，不写奖励和 Google Play。iOS 升级弹窗固定有 ×、可关闭；安卓能否关闭按后台「弹出规则 › 是否强制升级」（默认是）：是 = 没有 ×，返回键、点弹窗外都不关闭，只能点「升级」；从商店返回仍未升级的继续显示；退出 App 后重新打开不直接弹，点「去领取」再弹（本功能不触发 App 级强制更新）。否 = 显示 ×，关闭后下次点「去领取」再弹。版本标准：只按后台当前填写的该端版本号限制判断，低于为过旧，达到即可领取；留空不判断版本过旧。iOS 打不开苹果商店、落地页打不开时，轻提示「暂时无法打开，请稍后再试。」，升级弹窗继续显示，可点 × 关闭。<span class="ref">PRD 规则 N16、N17、N18</span></li>
+      <li><b>升级去向</b>：按后台覆盖端给当前端选的去向（Android：Google Play 或平台下载落地页，只对官方线路包生效；iOS：苹果商店或平台下载落地页）。官方线路包去 Google Play 时，能打开 → 谷歌包的 Google Play 页面，无 Google 服务或打不开 → 下载新版 APK。谷歌包一律去 Google Play，打不开只轻提示「请在 Google Play 更新 App。」，升级弹窗继续显示，不下载 APK。<span class="ref">PRD 规则 N18、N32 · F02-03 版本校验与升级</span></li>
+      <li><b>领取成功</b>：写本次到账次数和有效期截止时间（本期末 23:59:59，GMT+8），按钮「去玩」「关闭」，不写催促语。点「去玩」在当前页面弹出所关联的新用户转盘（示意）：显示剩余次数，点「转」转动，停下后只写「本次获得 ₱X」（2 位小数），不写「中奖」；底部保留「博彩不是谋生手段。」；右上角 × 关闭；已达自设投注限额时拦截。砸金蛋为「去砸金蛋」，进入所关联的砸金蛋活动。<span class="ref">PRD 规则 N13、N23 · F02-02 按期领取</span></li>
+      <li><b>异常提示</b>：名额不足「名额已发完」；到结束时间「活动已结束」；运营关闭开关「活动暂停」；网络异常「网络异常，请重试。」，本期份额保留；同设备 / 同 IP 超限沿用老站活动限制管理现网提示，新站部署后一致（原型以「已达领取上限（示意）」演示）。<span class="ref">PRD 9. 接口与异常</span></li>
+    </ol>
+    <h3>评审待确认</h3>
+    <ol>
+      <li><b>旧版本能否显示</b>：已安装的旧版 App 能否显示待领取弹窗和升级弹窗。<span class="ref">PRD 待确认 Q2</span></li>
+      <li><b>弹窗队列</b>：待领取弹窗与各页面现有弹窗队列怎么衔接。<span class="ref">PRD 待确认 Q12</span></li>
+    </ol>
+    <div class="pager"><a href="Google Play上架专项-下载入口导向.html">下一页：下载入口导向 →</a></div>
+  </aside>
+</div>
+</div>
+<script>window.NAV_ROOT = "../../";</script>
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script src="../../assets/proto-en.js"></script>
+<script src="../../assets/proto.js"></script>
+<script>
+(function () {
+  /* 演示值，以后台配置为准：发放期数可切 5 / 10 / 20 期（演示每天一期）；奖励总数量 100，每期 = 100 ÷ 期数；砸金蛋每期 3 次 */
+  var PER_EGG = 3, DAYS = 10, PER_FS = 10;
+  function syncDays() { DAYS = +P.get("days") || 10; PER_FS = Math.round(100 / DAYS); }
+  P.init({ defaults: { rtype: "fs", days: "10", pkg: "old", gms: "yes", user: "normal", tail: true, budgetOut: false, ended: false, paused: false, failNext: false, limitNext: false, betLimit: false, carry: false, simDay: 0, cycleStart: -1, claimed: [], age21x: false, srvFail: false, force: "yes" } });
+  syncDays();
+  var $ = function (id) { return document.getElementById(id); };
+  var VIEWS = { home: "vHome", play: "vPlay", apk: "vApk", egg: "vEgg" };
+  /* 不设活动领取列表页：待领取弹窗是唯一的领取入口 */
+  var cur = "home";
+  var PLAY_NOTE = document.getElementById("playNote").textContent;
+  function isEgg() { return P.get("rtype") === "egg"; }
+  function PERD() { return isEgg() ? PER_EGG : PER_FS; }
+  function unit() { return " 次"; }
+  function eligible() { return P.get("pkg") !== "oem" && P.get("user") === "normal" && P.get("tail"); }
+  function dayNo() { var s = P.get("cycleStart"); return s < 0 ? 0 : P.get("simDay") - s + 1; }
+  function claimed() { return P.get("claimed") || []; }
+  function closedAct() { return P.get("ended"); }   /* 活动已结束：到结束时间；名额已发完（budgetOut）是单独的状态 */
+  function pausedAct() { return !P.get("ended") && P.get("paused"); }   /* 活动暂停：未到结束时间、运营关闭开关；重新打开后恢复 */
+  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  function fmt(off, hh) { var d = new Date(2026, 11, 20 + P.get("simDay") + off, hh == null ? 10 : hh, 0); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes()); }   /* 演示：每天 10:00 到账，本期末前有效 */
+  function expText() { return "有效期至 " + fmt(0, 23).slice(0, 11) + "23:59（GMT+8）"; }   /* 本期末前有效（演示每天一期：当天 23:59） */
+
+  function verOk() { return P.get("pkg") === "new" || P.get("pkg") === "gp"; }
+  function paint() {
+    syncDays();
+    $("okPlay").textContent = isEgg() ? "去砸金蛋" : "去玩";
+  }  function show(v) {
+    if (!VIEWS[v]) v = "home";   /* 未知页面回到首页 */
+    cur = v;
+    Object.keys(VIEWS).forEach(function (k) { $(VIEWS[k]).hidden = k !== v; });
+    var app = document.querySelector(".app"); app.classList.toggle("gp-light", v !== "play"); app.classList.toggle("gp-play", v === "play");   /* Google Play 页白色状态栏，其他青绿 */
+    if (v === "play") $("psBtn").textContent = P.get("pkg") === "gpold" ? "更新" : "安装";   /* 谷歌包旧版：更新；官方线路包：安装谷歌包 */
+    paint();
+    if (location.hash.slice(1) !== v) history.replaceState(null, "", "#" + v);
+    if (window.self !== window.top) window.parent.postMessage({ type: "proto-view", view: v }, "*");
+  }
+  /* 新用户转盘（示意）：进入时剩余次数 = 当前可用的转盘次数；每转一次用 1 次，停下后只写「本次获得 ₱X（示意）」 */
+  var SEG = ["0.50", "1.00", "2.00", "0.20", "5.00", "1.00", "3.00", "10.00"], wRot = 0, wLeft = 0, wBusy = false;
+  (function () { var w = $("wheel"); SEG.forEach(function (s, i) { var g = document.createElement("span"); g.className = "gp-seg"; g.style.transform = "rotate(" + (22.5 + 45 * i) + "deg)"; var b = document.createElement("b"); b.textContent = "₱" + s; g.appendChild(b); w.appendChild(g); }); })();
+  function availNow() { var n = dayNo(), today = n > 0 && n <= DAYS && claimed().indexOf(n) >= 0; return today ? PER_FS : 0; }   /* 当天份额当天有效，不与前一天叠加 */
+  function wPaint() { $("wLeft").textContent = wLeft > 0 ? "剩余次数：" + wLeft : "转盘次数已用完"; $("wGo").disabled = wBusy || wLeft <= 0; }
+  function wEnter() { wLeft = availNow(); wBusy = false; $("wRes").textContent = ""; $("ovOk").hidden = true; $("ovSpin").hidden = false; wPaint(); }   /* 在当前页面弹出转盘弹窗，不跳页 */
+  function wSpin() {
+    if (wBusy || wLeft <= 0) return;
+    if (P.get("betLimit")) { P.toast("已达投注限额"); return; }
+    wBusy = true; wLeft--; $("wRes").textContent = ""; wPaint();
+    var i = Math.floor(Math.random() * SEG.length), target = 360 - (22.5 + 45 * i);
+    wRot += 360 * 5 + ((target - wRot % 360) + 360) % 360;
+    $("wheel").style.transform = "rotate(" + wRot + "deg)";
+    var ms = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches ? 350 : 3100;
+    setTimeout(function () { wBusy = false; $("wRes").textContent = "本次获得 ₱" + SEG[i] + "（示意）"; wPaint(); }, ms);
+  }  function claim() {
+    if (closedAct()) { P.toast("活动已结束"); return; }   /* 活动状态先于资格（N15 ⓪） */
+    if (pausedAct()) { P.toast("活动暂停"); return; }
+    if (!eligible()) { P.toast("暂时无法领取，请联系客服。"); return; }
+    if (P.get("pkg") === "h5") { P.toast("Warning 010: Please try again in the app"); return; }   /* H5 / PWA 不能领取：只显示轻提示（固定英文），不发放、不弹对话框、不跳转 */
+    if (P.get("betLimit")) { P.toast("已达投注限额"); return; }   /* 自设投注限额在版本之前判，不弹升级弹窗 */
+    if (P.get("pkg") === "old" || P.get("pkg") === "gpold") { P.toast("版本过旧，需要更新版本。", 1200); setTimeout(function () { $("upX").hidden = P.get("force") !== "no"; $("ovUp").hidden = false; upOpen = true; }, 1200); return; }   /* 两步：先轻提示，再弹升级弹窗（不合并） */
+    var n = dayNo();
+    if (n > 0 && claimed().indexOf(n) >= 0) { P.toast("本期已领取"); return; }   /* 另一台设备或另一个包已领本期：轻提示，不重复发放 */
+    if (P.get("budgetOut")) { P.toast("名额已发完"); return; }
+    if (P.get("limitNext")) { P.set("limitNext", false); P.toast("已达领取上限（示意）"); build(); return; }
+    if (P.get("failNext")) { P.set("failNext", false); P.toast("网络异常，请重试。"); build(); return; }
+    if (n === 0) { P.set("cycleStart", P.get("simDay")); n = 1; }
+    if (n > DAYS) return;
+    P.set("claimed", claimed().concat([n]));
+    $("okCount").textContent = isEgg() ? "已到账 " + PER_EGG + " 次砸金蛋" : "已到账 " + PER_FS + " 次转盘"; $("okExp").textContent = expText();
+    $("ovOk").hidden = false; paint();
+  }
+  /* 进入弹出位置：合规置顶组正常处理完、资格通知弹窗之后，由服务端每次判定是否弹「奖励待领取」（N25）；本期未领时每次进入都弹。返回不弹的原因，弹出时返回空 */
+  function popBlock() {
+    var n = dayNo(), c = claimed();
+    if (P.get("srvFail")) return "拿不到服务端当次判定（超时或旧版读不到），不用缓存结果";
+    if (!eligible()) return "不是活动对象（尾号、App 包或负责任博彩状态）";
+    if (closedAct()) return "活动已结束";
+    if (pausedAct()) return "活动暂停（运营关闭了活动开关）";
+    if (n > DAYS) return "已全部领取";
+    if (n > 0 && c.indexOf(n) >= 0) return "本期已领取";
+    if (P.get("budgetOut")) return "名额已发完";
+    if (P.get("betLimit")) return "已达自设投注限额";
+    return "";
+  }
+  function openApp() {
+    $("ovPend").hidden = true; $("ovUp").hidden = true; $("ovOk").hidden = true; $("ovSpin").hidden = true; upOpen = false;
+    show("home");
+    $("homeBal").textContent = "₱0.00（示意）";
+    if (P.get("age21x")) { $("homeNote").textContent = "玩家在 21+ 弹窗点了 ×（不确认）：本次不再弹出任何弹窗，不弹「奖励待领取」。"; return; }
+    var why = popBlock();
+    if (why) { $("homeNote").textContent = "合规置顶组已正常处理完。本次不弹「奖励待领取」：" + why + "。"; return; }
+    $("homeNote").textContent = "合规置顶组和资格通知弹窗之后，服务端判定可弹，弹出「奖励待领取」。点 × 只关闭本次，再次进入弹出位置（模拟操作「打开 App」）照常弹，直到本期领取。";
+    $("pendIco").textContent = isEgg() ? "EGG" : "FS";
+    $("pendText").textContent = isEgg() ? PER_EGG + " 次砸金蛋待领取" : PER_FS + " 次转盘待领取";
+    $("ovPend").hidden = false;
+  }
+  var upOpen = false;   /* 升级弹窗已弹出且未升级、未点 ×：从商店或下载页返回时继续显示 */
+  var ACT = {
+    toList: function () { P.toast("（演示：进入现有 Rewards 页，本需求不改）"); },   /* 不设活动领取列表页 */
+    toHome: function () { show("home"); },
+    toPage: function () { show("home"); if (upOpen) $("ovUp").hidden = false; },   /* Google Play / 下载 / 游戏 / 砸金蛋页返回：回到首页；未升级的升级弹窗继续显示 */
+    spin: wSpin,
+    closeSpin: function () { $("ovSpin").hidden = true; },
+    claim: claim,
+    upgrade: function () {
+      /* 谷歌包：一律去 Google Play，打不开只给轻提示、升级弹窗继续显示，不下载 APK（N18、N32）；官方线路包：打不开时下载新版 APK */
+      if (P.get("pkg") === "gpold" && P.get("gms") !== "yes") { P.toast("请在 Google Play 更新 App。"); return; }
+      $("ovUp").hidden = true;
+      show(P.get("pkg") === "gpold" || P.get("gms") === "yes" ? "play" : "apk");
+    },
+    installGp: function () { P.set("pkg", "gp"); build(); openApp(); },   /* 升级完成后登录进入首页，按 N25 判断是否弹出 */
+    installApk: function () { P.set("pkg", "new"); build(); openApp(); },
+    closeOk: function () { $("ovOk").hidden = true; },
+    play: function () { $("ovOk").hidden = true; if (isEgg()) { show("egg"); return; } if (P.get("betLimit")) { P.toast("已达投注限额"); return; } wEnter(); },   /* 砸金蛋：进入关联砸金蛋活动；转盘次数：投注限额拦截后打开转盘 */
+    closePend: function () { $("ovPend").hidden = true; },
+    closeUp: function () { $("ovUp").hidden = true; upOpen = false; },   /* 只在后台「是否强制升级」= 否时有 ×：关闭本次，下次点「去领取」再弹 */
+    goClaim: function () {
+      $("ovPend").hidden = true;
+      claim();
+    },   /* 在当前页面直接走领取校验，不跳活动页：版本过旧先轻提示再弹升级弹窗，达标直接领取成功 */
+    rg: function () { P.toast("（演示：进入现有负责任博彩页面）"); }
+  };
+  document.querySelector(".app").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-act]"); if (!b || b.disabled) return;
+    e.preventDefault(); ACT[b.getAttribute("data-act")](b);
+  });
+
+  var PRESET = {
+    popOld: { rtype: "fs", pkg: "old", gms: "yes", user: "normal", tail: true, ended: false, budgetOut: false, betLimit: false, carry: false, simDay: 0, cycleStart: -1, claimed: [] },
+    flowGp: { rtype: "fs", pkg: "gpold", gms: "yes", user: "normal", tail: true, ended: false, budgetOut: false, betLimit: false, carry: false, simDay: 0, cycleStart: -1, claimed: [] },
+    popGp: { rtype: "fs", pkg: "gp", gms: "yes", user: "normal", tail: true, ended: false, budgetOut: false, betLimit: false, carry: false, simDay: 1, cycleStart: 0, claimed: [1] },
+    repop: { rtype: "fs", pkg: "gp", gms: "yes", user: "normal", tail: true, ended: false, budgetOut: false, betLimit: false, carry: false, simDay: 0, cycleStart: -1, claimed: [] },
+    newVer: { rtype: "fs", pkg: "gpold", gms: "yes", user: "normal", tail: true, ended: false, budgetOut: false, betLimit: false, carry: false, simDay: 2, cycleStart: 0, claimed: [1, 2] },
+    popEgg: { rtype: "egg", pkg: "gp", gms: "yes", user: "normal", tail: true, ended: false, budgetOut: false, betLimit: false, carry: false, simDay: 0, cycleStart: -1, claimed: [] },
+    age21x: { rtype: "fs", pkg: "gp", gms: "yes", user: "normal", tail: true, ended: false, budgetOut: false, betLimit: false, carry: false, simDay: 0, cycleStart: -1, claimed: [], age21x: true },
+    srvFail: { rtype: "fs", pkg: "old", gms: "yes", user: "normal", tail: true, ended: false, budgetOut: false, betLimit: false, carry: false, simDay: 0, cycleStart: -1, claimed: [], srvFail: true },
+    egg: { rtype: "egg", pkg: "gp", user: "normal", tail: true, ended: false, budgetOut: false, betLimit: false, carry: false, simDay: 2, cycleStart: 0, claimed: [1, 2, 3] },
+    fresh: { pkg: "new", user: "normal", tail: true, ended: false, budgetOut: false, betLimit: false, carry: false, simDay: 0, cycleStart: -1, claimed: [] },
+    old: { pkg: "old", user: "normal", tail: true, ended: false, budgetOut: false, betLimit: false, carry: false, simDay: 0, cycleStart: -1, claimed: [] },
+    gpold: { pkg: "gpold", gms: "no", user: "normal", tail: true, ended: false, budgetOut: false, betLimit: false, carry: false, simDay: 0, cycleStart: -1, claimed: [] },
+    claimed: { pkg: "gp", user: "normal", tail: true, ended: false, budgetOut: false, betLimit: false, carry: false, simDay: 2, cycleStart: 0, claimed: [1, 2, 3] },
+    missed: { pkg: "gp", user: "normal", tail: true, ended: false, budgetOut: false, betLimit: false, carry: false, simDay: 3, cycleStart: 0, claimed: [1, 2] },
+    done: { pkg: "gp", user: "normal", tail: true, ended: false, budgetOut: false, betLimit: false, carry: false, simDay: 10, cycleStart: 0, claimed: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+    paused: { pkg: "gp", user: "normal", tail: true, ended: false, paused: true, budgetOut: false, betLimit: false, carry: true, simDay: 2, cycleStart: 0, claimed: [1, 2] },
+    ended: { pkg: "gp", user: "normal", tail: true, ended: true, budgetOut: false, betLimit: false, carry: false, simDay: 4, cycleStart: 0, claimed: [1, 2, 3, 4] },
+    budget: { pkg: "gp", user: "normal", tail: true, ended: false, budgetOut: true, betLimit: false, carry: false, simDay: 3, cycleStart: 0, claimed: [1, 2, 3] },
+    rgHome: { rtype: "fs", pkg: "gp", gms: "yes", user: "rg", tail: true, ended: false, budgetOut: false, betLimit: false, carry: false, simDay: 0, cycleStart: -1, claimed: [] },
+    betHome: { rtype: "fs", pkg: "gp", gms: "yes", user: "normal", tail: true, ended: false, budgetOut: false, betLimit: true, carry: false, simDay: 1, cycleStart: 0, claimed: [1] },
+    rgList: { pkg: "gp", user: "rg", tail: true, ended: false, budgetOut: false, betLimit: false, carry: false, simDay: 0, cycleStart: -1, claimed: [] },
+    today: { pkg: "gp", user: "normal", tail: true, ended: false, budgetOut: false, betLimit: false, carry: false, simDay: 2, cycleStart: 0, claimed: [1, 2] },
+    betLimit: { pkg: "gp", user: "normal", tail: true, ended: false, budgetOut: false, betLimit: true, carry: false, simDay: 2, cycleStart: 0, claimed: [1, 2] },
+    eggToday: { rtype: "egg", pkg: "gp", user: "normal", tail: true, ended: false, budgetOut: false, betLimit: false, carry: false, simDay: 1, cycleStart: 0, claimed: [1] },
+    eggFresh: { rtype: "egg", pkg: "gp", user: "normal", tail: true, ended: false, budgetOut: false, betLimit: false, carry: false, simDay: 0, cycleStart: -1, claimed: [] },
+    oldNoGms: { pkg: "old", gms: "no", user: "normal", tail: true, ended: false, budgetOut: false, betLimit: false, carry: false, simDay: 0, cycleStart: -1, claimed: [] },
+    limitOnce: { pkg: "gp", user: "normal", tail: true, ended: false, budgetOut: false, betLimit: false, carry: false, simDay: 0, cycleStart: -1, claimed: [], limitNext: true },
+    netOnce: { pkg: "gp", user: "normal", tail: true, ended: false, budgetOut: false, betLimit: false, carry: false, simDay: 0, cycleStart: -1, claimed: [], failNext: true },
+    carry: { pkg: "gp", user: "normal", tail: true, ended: false, budgetOut: false, betLimit: false, carry: true, simDay: 1, cycleStart: 0, claimed: [1] },
+    h5Login: { rtype: "fs", pkg: "h5", gms: "yes", user: "normal", tail: true, ended: false, budgetOut: false, betLimit: false, carry: false, simDay: 0, cycleStart: -1, claimed: [] }
+  };
+  document.querySelector(".notes").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-go]"); if (!b) return;
+    e.preventDefault();
+    var p = PRESET[b.getAttribute("data-preset")];
+    if (p) {
+      if (!("rtype" in p)) P.set("rtype", "fs"); P.set("age21x", false); P.set("srvFail", false); P.set("paused", false); P.set("gms", "yes"); P.set("limitNext", false); P.set("failNext", false); P.set("user", "normal"); P.set("tail", true);
+      Object.keys(p).forEach(function (k) { P.set(k, p[k]); });
+      syncDays();
+      if (b.getAttribute("data-preset") === "done") { var all = []; for (var i = 1; i <= DAYS; i++) all.push(i); P.set("simDay", DAYS); P.set("claimed", all); }   /* 已全部领取：按当前配置的期数 */
+    }
+    var go = b.getAttribute("data-go");
+    $("ovUp").hidden = true; $("ovOk").hidden = true; $("ovPend").hidden = true; $("ovSpin").hidden = true; upOpen = false;
+    build();
+    if (go === "home") { openApp(); return; }
+    if (go === "up" || go === "ok") { show("home"); claim(); return; }   /* 在首页走真实领取（等同点待领取弹窗的「去领取」）：旧版先轻提示再弹升级弹窗，达标直接领取成功 */
+    if (go === "game") { show("home"); wEnter(); return; }
+    show(go);
+  });
+
+  function build() {
+    P.panel($("simPanel"), [
+      { title: "奖励类型（后台二选一）", items: [
+        { type: "radio", key: "rtype", tag: "类型", options: [["fs", "新用户转盘"], ["egg", "砸金蛋"]] },
+        { type: "radio", key: "days", tag: "发放期数（演示每天一期）", options: [["5", "5 期"], ["10", "10 期"], ["20", "20 期"]] }
+      ] },
+      { title: "打开 App", items: [
+        { type: "button", label: "打开 App / 再次进入首页（判断是否弹待领取弹窗）", run: function () { openApp(); } },
+        { type: "check", key: "age21x", label: "本次在 21+ 弹窗点 ×（不确认）" },
+        { type: "check", key: "srvFail", label: "本次拿不到服务端判定（超时 / 旧版读不到）" }
+      ] },
+      { title: "App 与设备", items: [
+        { type: "select", key: "pkg", label: "当前 App 包", options: [["old", "官方线路包 · 版本过旧"], ["new", "官方线路包 · 版本达标"], ["gpold", "谷歌包 · 版本过旧"], ["gp", "谷歌包 · 版本达标"], ["h5", "H5 / PWA 网页访问（已登录，不能领取）"], ["oem", "OEM 包"]] },
+        { type: "radio", key: "gms", tag: "Google 服务", options: [["yes", "有，能打开 Google Play"], ["no", "无 / 打不开"]] }
+      ] },
+      { title: "后台弹出规则", items: [
+        { type: "radio", key: "force", tag: "是否强制升级", options: [["yes", "是（升级弹窗不能关闭）"], ["no", "否（可以点 × 关闭）"]] }
+      ] },
+      { title: "会员状态", items: [
+        { type: "radio", key: "user", options: [["normal", "正常"], ["rg", "负责任博彩人群（自我排除 / 冻结 / NDRP）"]] },
+        { type: "check", key: "tail", label: "手机尾号在已选范围内" },
+        { type: "check", key: "betLimit", label: "已达自设投注限额" }
+      ] },
+      { title: "时间", items: [
+        { type: "button", label: "进入下一天（GMT+8 00:00:00）", run: function () { P.set("simDay", P.get("simDay") + 1); P.note("已进入下一天（演示每天一期）：上一期没领的已作废，不能补领、不累计到下一期", last); } }
+      ] },
+      { title: "服务端结果（点领取时）", items: [
+        { type: "check", key: "budgetOut", label: "剩余预算不足（名额已发完）" },
+        { type: "check", key: "ended", label: "活动已到结束时间" },
+        { type: "check", key: "paused", label: "运营关闭了活动开关（活动暂停，未到结束时间）" },
+        { type: "check", key: "limitNext", label: "下次领取：同设备 / 同 IP 已达上限（只生效一次）" },
+        { type: "check", key: "failNext", label: "下次领取：网络异常（只生效一次）" }
+      ] },
+      { title: "演示值说明", items: [{ type: "note", text: "演示：奖励总数量 100，每天一期，每期 = 100 ÷ 期数（可切 5 / 10 / 20 期，默认 10 期）；砸金蛋每期 3 次；奖品和概率、流水沿用关联活动（示意）；领到的份额本期末 23:59:59 前有效，不累计到下一期。均为示意，取值见 PRD 3.3；会员、时间均为虚构。" }] },
+      { items: [{ type: "reset" }] }
+    ]);
+  }
+  var last = null;
+  $("simPanel").addEventListener("click", function (e) { last = e.target.closest("button,label") || last; }, true);
+  build();
+  window.addEventListener("proto-change", function (e) { if (e.detail && e.detail.key === "*") return; paint(); });
+  window.addEventListener("hashchange", function () { var h = location.hash.slice(1); if (h === cur) return; if (h === "home") openApp(); else show(h || "home"); });
+  /* 默认（无指定页面）：直接演示「完整流程 · 谷歌包旧版」，首页弹出奖励待领取 */
+  var h0 = location.hash.slice(1), fb = document.querySelector('.notes [data-preset="flowGp"]');
+  if (!h0 && fb) fb.click(); else if (h0 === "home") openApp(); else show(h0);   /* 其他（含未知页面）：回到首页，不重新判定弹窗 */
+})();
+</script>
+</body>
+</html>
