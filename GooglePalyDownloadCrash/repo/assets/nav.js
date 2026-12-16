@@ -453,8 +453,10 @@ function isPubAdmin() {
     var rows = [].slice.call(tbl.rows), len = [];
     for (var c = 0; c < n; c++) { var m = 1; rows.forEach(function (r) { var cell = r.cells[c]; if (cell && cell.colSpan === 1) m = Math.max(m, cell.textContent.trim().length); }); len.push(Math.sqrt(m)); }
     var mn = []; for (var k = 0; k < n; k++) mn.push(MIN);
-    rows.forEach(function (r) { for (var k = 0; k < r.cells.length && k < n; k++) { var cell = r.cells[k]; if (cell.colSpan !== 1) continue; [].forEach.call(cell.querySelectorAll(".fp,.nw,.ui-nw,code,nobr"), function (e) { mn[k] = Math.max(mn[k], e.offsetWidth + 18); }); } });
+    rows.forEach(function (r) { for (var k = 0; k < r.cells.length && k < n; k++) { var cell = r.cells[k]; if (cell.colSpan !== 1) continue; [].forEach.call(cell.querySelectorAll(".fp,.nw,.ui-nw,code,nobr"), function (e) { mn[k] = Math.max(mn[k], Math.ceil(e.getBoundingClientRect().width) + 20); }); } });
     var sum = len.reduce(function (a, b) { return a + b; }, 0), w = len.map(function (l, i) { return Math.max(mn[i], Math.floor(W * l / sum)); });
+    /* 下限加起来超过可用宽度时，只从高于下限的列里按富余量扣，保证标签所在列不被按比例压到下限以下（2026-12-15，修复窄屏 3–5px 横向滚动） */
+    (function () { var tot = w.reduce(function (a, b) { return a + b; }, 0), over = tot - W; if (over <= 0) return; var sl = w.map(function (x, i) { return Math.max(0, x - mn[i]); }), ss = sl.reduce(function (a, b) { return a + b; }, 0); if (ss > 0) w = w.map(function (x, i) { return Math.floor(x - Math.min(sl[i], over * sl[i] / ss)); }); })();
     var cells = [].slice.call(tbl.querySelectorAll("th,td")), rg = document.createRange();
     function apply() { var s = w.reduce(function (a, b) { return a + b; }, 0); for (var i = 0; i < n; i++) cl[i].style.width = (w[i] / s * 100).toFixed(3) + "%"; var t = 0; cells.forEach(function (x) { rg.selectNodeContents(x); t += rg.getBoundingClientRect().height; }); return tbl.offsetHeight * 1000 + t; }
     var best = apply(), guard = 0, improved = true;

@@ -134,7 +134,7 @@
 <script>
 (function () {
   /* ITER：多迭代需求包的迭代标签（如 "v1.0"、"完整需求"，和 TOPIC 里的标签一致），单版本留空。填了以后：原型下拉只列本迭代 prototype/<迭代文件夹>/ 下的页面，名称写「迭代 · 页面名」，标题带迭代 */
-  var ROOT = "../", TOPIC = "Google Play上架专项", VER = "v1.0", ITER = "";
+  var ROOT = "../", TOPIC = "Google Play上架专项", VER = "v1.1", ITER = "";
   /* 标题里的版本号跟着 VER 显示：升版本只改 VER 一处（需求包框架规范第 12.1 节「升版本要改的位置」） */
   document.getElementById("hdVer").textContent = VER;
   if (ITER) {   /* 多迭代：页面标题和浏览器标题带迭代（需求包框架规范第 3 节「页面标题带迭代号」） */
@@ -160,11 +160,11 @@
   function stamp() { return OCStore.stamp(); }
 
   /* ---------- 上半部分：原型查看 ---------- */
-  /* 多迭代：从本页所在文件夹 docs/<迭代文件夹>/ 取迭代文件夹名，只列 prototype/<迭代文件夹>/ 下的原型 */
+  /* 多迭代：从本页所在文件夹 docs/<迭代文件夹>/ 取迭代文件夹名，只列 prototype/<迭代文件夹>/ 下的原型；本页在 docs 根目录（本期放根目录、历史版本放子文件夹）时，不列 prototype/<迭代>/ 下的历史版本原型（2026-12-15） */
   var ITER_DIR = ITER ? ((/\/docs\/([^\/]+)\/[^\/]*$/.exec(decodeURIComponent(location.pathname)) || [])[1] || "") : "";
   var pages = [];
   (function walk(n, path) {
-    if ((n.type === "page" || n.type === "admin") && (!ITER_DIR || String(n.href || "").indexOf("prototype/" + ITER_DIR + "/") === 0)) pages.push({ href: n.href, title: n.title, group: path[path.length - 1] || "" });
+    if ((n.type === "page" || n.type === "admin") && (ITER_DIR ? String(n.href || "").indexOf("prototype/" + ITER_DIR + "/") === 0 : !/^prototype\/(v\d[^\/]*|full)\//.test(String(n.href || "")))) pages.push({ href: n.href, title: n.title, group: path[path.length - 1] || "" });
     (n.children || []).forEach(function (c) { walk(c, n.children ? path.concat(n.title) : path); });
   })(window.NAV_DATA, []);
   var pg = $("pg"), pf = $("pf"), vbox = $("views"), nw = $("newwin");

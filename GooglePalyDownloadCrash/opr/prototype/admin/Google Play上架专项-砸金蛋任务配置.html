@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Google Play上架专项-砸金蛋活动配置</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+/* 本页类名统一加 egg- 前缀，避免和模板通用样式重名；后台整体样式沿用现有后台原型 */
+.bo-tabs{flex-wrap:wrap}
+.bo-tabs span{cursor:pointer}.bo-tabs span:hover{color:#409EFF}
+.bo-content[hidden]{display:none}
+.egg-scroll{overflow-x:auto;max-width:100%;margin-bottom:12px}
+.bo #taskTbl{min-width:620px}
+.bo #taskTbl td{white-space:nowrap}
+.bo-menu .i.egg-dis{cursor:default;color:#909399}
+.egg-banner{background:#FDF6EC;border:1px solid #FAECD8;color:#8A5A00;border-radius:4px;padding:10px 12px;font-size:12.5px;line-height:1.7;margin-bottom:12px}
+.egg-sec{border:1px solid #EBEEF5;border-radius:4px;padding:4px 12px 8px;margin-bottom:12px;background:#fff}
+.egg-sec[hidden],.egg-sec .frow[hidden]{display:none}
+.egg-sec>h5{margin:8px 0 2px;font-size:13.5px;color:#303133;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.egg-sec>h5 small{font-weight:400;color:#909399;font-size:12px}
+.egg-sub{margin:10px 0 2px;font-size:13px;color:#606266;font-weight:600}
+.egg-tag{display:inline-block;font-size:12px;font-weight:400;line-height:20px;padding:0 6px;border-radius:3px;background:#F4F4F5;color:#909399;border:1px solid #E9E9EB}
+.egg-tag.new{background:#ECF5FF;color:#409EFF;border-color:#D9ECFF}
+.egg-sec .frow{grid-template-columns:140px minmax(0,1fr);align-items:start}
+.egg-sec .frow>label,.egg-sec .frow>.fl{padding-top:6px;line-height:20px}
+.egg-ro{line-height:1.7;padding-top:6px;color:#303133}
+.egg-ro .k{color:#909399}
+.egg-chk{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:#606266;cursor:pointer;margin-right:12px}
+.egg-chk.dis{color:#C0C4CC;cursor:not-allowed}
+.egg-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.egg-list{margin:10px 0;padding:12px 14px;background:#FAFAFA;border:1px solid #EBEEF5;border-radius:6px}
+.egg-list .el-h{font-weight:600;color:#303133;margin-bottom:10px}
+.egg-list .el-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:10px}
+.egg-list .el-tag{display:inline-block;min-width:68px;text-align:center;line-height:30px;border-radius:4px;font-size:13px}
+.egg-list .el-tag.w{background:#ECF5FF;color:#409EFF;border:1px solid #B3D8FF}
+.egg-list .el-tag.b{background:#FEF0F0;color:#F56C6C;border:1px solid #FBC4C4}
+.egg-list .el-inp{width:220px;max-width:100%}
+.egg-list .el-imp{border:0;color:#fff;border-radius:4px;padding:0 16px;line-height:32px;font-size:13px;cursor:pointer}
+.egg-list .el-imp.w{background:#67C23A}
+.egg-list .el-imp.b{background:#F56C6C}
+.egg-list .el-n{color:#606266;font-size:13px}
+.egg-list .el-help{margin:2px 0 0;color:#909399;font-size:12px;line-height:1.7}
+.egg-fun{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0}.egg-fun>div{flex:1 1 150px;border:1px solid #EBEEF5;border-radius:4px;padding:10px 12px;background:#fff}.egg-fun b{display:block;font-size:20px;color:#303133;font-weight:600}.egg-fun span{font-size:12px;color:#606266}.egg-fun em{display:block;font-style:normal;font-size:12px;color:#409EFF;margin-top:2px}
+.egg-bad{border-color:#F56C6C!important}
+.egg-prev{background:#F5F7FA;border:1px dashed #DCDFE6;border-radius:4px;padding:6px 10px;font-size:12.5px;color:#606266;line-height:1.6;max-width:420px}
+.egg-prev b{color:#C98A10}
+.egg-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:4px}
+.egg-small{font-size:12px;color:#909399;margin:10px 0 0;line-height:1.6}
+.bo-mask[hidden]{display:none}
+.egg-filter{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:12px}
+.egg-filter label{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#606266}
+.bo #actTbl{min-width:860px}
+.bo #actTbl td{white-space:nowrap}
+.egg-st{display:inline-block;font-size:12px;line-height:20px;padding:0 6px;border-radius:3px;border:1px solid}
+.egg-st.run{color:#67C23A;background:#F0F9EB;border-color:#E1F3D8}
+.egg-st.wait{color:#409EFF;background:#ECF5FF;border-color:#D9ECFF}
+.egg-st.end,.egg-st.off{color:#909399;background:#F4F4F5;border-color:#E9E9EB}
+.egg-empty{text-align:center;color:#909399;font-size:13px;padding:16px 0;margin:0}
+#crumbList{color:#409EFF;text-decoration:none}
+.egg-sw{position:relative;display:inline-block;width:40px;height:20px;border-radius:10px;background:#DCDFE6;border:0;cursor:pointer;vertical-align:middle;padding:0;transition:background .2s}
+.egg-sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s}
+.egg-sw[aria-checked="true"]{background:#13CE66}
+.egg-sw[aria-checked="true"]::after{left:22px}
+.egg-swt{font-size:12px;color:#606266;margin-left:6px}
+.bo-btn.link.del{color:#F56C6C}
+.egg-mp{background:#ECF5FF;border:1px solid #D9ECFF;color:#3A6EA5;border-radius:4px;padding:8px 12px;font-size:12.5px;line-height:1.7;margin-bottom:12px}
+.egg-lh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.egg-lh b{font-size:14px;color:#303133}
+.egg-an{color:#303133;font-weight:600}
+.egg-aid{color:#909399;font-size:12px;margin-top:2px}
+.bo #actTbl{min-width:1080px}
+th.egg-newcol,td.egg-newcol{background:#F5FAFF}
+.egg-ahead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:10px}
+.egg-ahead[hidden]{display:none}
+.egg-ahead a{color:#409EFF;text-decoration:none;font-size:13px}
+.egg-ahead b{font-size:15px;color:#303133}
+.egg-ahead small{color:#909399;font-size:12px}
+.egg-rcards{display:flex;flex-wrap:wrap;gap:8px}
+.egg-rcard{position:relative;cursor:pointer}
+.egg-rcard input{position:absolute;opacity:0;width:1px;height:1px}
+.egg-rcard span{display:inline-block;border:1px solid #DCDFE6;border-radius:6px;padding:6px 14px;font-size:13px;color:#606266;background:#fff}
+.egg-rcard.on span{border-color:#409EFF;color:#409EFF;background:#ECF5FF}
+.egg-rcard.dis{cursor:not-allowed}.egg-rcard.dis span{color:#C0C4CC;background:#F5F7FA}
+.egg-rcard input:focus-visible+span{outline:2px solid #A0CFFF}
+.egg-alert{background:#F4F4F5;border-radius:4px;padding:8px 12px;font-size:12.5px;color:#606266;line-height:1.7;margin:6px 0}
+.bo #taskTbl{min-width:900px}
+.egg-tail{display:grid;gap:8px;min-width:0;max-width:420px}
+.egg-q{display:inline-flex;flex-wrap:wrap;max-width:100%;justify-self:start;border:1px solid #DCDFE6;border-radius:4px;overflow:hidden}
+.egg-q button{border:0;border-left:1px solid #DCDFE6;background:#fff;color:#606266;font-size:12px;line-height:26px;padding:0 12px;cursor:pointer}
+.egg-q button:first-child{border-left:0}
+.egg-q button:hover{color:#409EFF}
+.egg-q button.on{background:#ECF5FF;color:#409EFF}
+.egg-digs{display:flex;flex-wrap:wrap;gap:6px;max-width:394px}
+.egg-dig{position:relative;display:block;width:34px;flex:none}
+.egg-dig input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.egg-dig span{display:grid;place-items:center;height:32px;border:1px solid #DCDFE6;border-radius:4px;background:#fff;color:#606266;font-size:14px;font-variant-numeric:tabular-nums;cursor:pointer;user-select:none;transition:background .15s,border-color .15s}
+.egg-dig span:hover{border-color:#409EFF;color:#409EFF}
+.egg-dig input:checked+span{background:#409EFF;border-color:#409EFF;color:#fff}
+.egg-dig input:focus-visible+span{outline:2px solid #A0CFFF;outline-offset:1px}
+.egg-digs.egg-bad .egg-dig span{border-color:#F56C6C}
+.egg-tsum{font-size:12px;color:#606266;line-height:1.6}
+.egg-tsum b{color:#409EFF;font-weight:600}
+.egg-tsum.none b{color:#F56C6C}
+
+.egg-tdlg{width:min(720px,94vw);max-height:88vh;overflow:auto;align-content:start}
+.egg-tdlg .egg-sec{margin-bottom:0}
+.egg-ico{display:inline-grid;place-items:center;width:32px;height:32px;border:1px dashed #DCDFE6;border-radius:4px;background:#FAFAFA}
+@media (max-width:600px){.egg-sec .frow{grid-template-columns:minmax(0,1fr);gap:4px}.egg-sec .bo-inp{max-width:100%}}
+</style>
+</head>
+<body>
+<div class="with-nav">
+<div class="adm-stage">
+  <div class="bo" id="bo">
+    <div class="bo-top1"><span>当前时间：2026/12/20 10:00:00</span><span class="sp">简体中文</span><span>运营账号A ▾</span></div>
+    <div class="bo-top2"><span>在线人数<b class="bo-n r">12</b></span><span>当日注册<b class="bo-n g">8</b></span><span>当日充值成功<b class="bo-n g">15</b></span><span>提款<b class="bo-n g">0</b></span><span>风控审核<b class="bo-n r">1</b></span></div>
+    <div class="bo-body">
+      <!-- 菜单：照抄现网后台，只作示意、不可点击；本需求不新增菜单 -->
+      <nav class="bo-menu" aria-label="后台菜单">
+        <div class="mt">菜单 ≡</div>
+        <div class="g">用户管理</div><div class="g">财务管理</div>
+        <div class="g open">活动中心</div>
+        <div class="i egg-dis" aria-disabled="true">其他活动（沿用现网）</div>
+        <div class="i on" aria-current="page">砸金蛋送彩金活动</div>
+        <div class="g">活动配置</div><div class="g">营销管理</div><div class="g">系统管理</div>
+      </nav>
+      <div class="bo-main">
+        <div class="bo-crumb">位置 › 活动中心 › <a href="#" id="crumbList">砸金蛋送彩金活动</a><span id="crumbTail" hidden> › <b id="crumbName"></b></span></div>
+
+        <!-- 删除确认弹窗（活动、任务共用） -->
+        <div class="bo-mask" id="dlgDel" hidden>
+          <div class="bo-dlg" role="dialog" aria-modal="true" aria-labelledby="delTitle">
+            <h4 id="delTitle" data-dev="D117" data-dev-inline>删除活动</h4>
+            <p id="delText" style="margin:0;line-height:1.7;color:#606266"></p>
+            <div class="row2"><button type="button" class="bo-btn" id="delCancel">取消</button><button type="button" class="bo-btn q" id="delOk" style="background:#F56C6C;border-color:#F56C6C">删除</button></div>
+          </div>
+        </div>
+
+        <!-- ============ 活动列表（沿用现网；本需求只加「活动开关」列和「删除」） ============ -->
+        <section class="bo-content" id="vList">
+          <div class="egg-mp"><b>多活动并行：</b>列表按创建时间倒序排列。可同时针对不同人群开启多个砸金蛋活动，各自独立的任务集、预算池与数据看板；同一玩家同时命中多个活动时，按优先级仅进入一个（防重复领奖）；「引导谷歌下载」类别不参与此互斥，和其他砸金蛋活动并存。</div>
+          <div class="egg-lh"><b>砸金蛋活动列表</b><button type="button" class="bo-btn q" id="btnAddAct">＋ 新建活动</button></div>
+          <div class="egg-scroll"><table id="actTbl"><thead><tr><th>活动 / 目标人群 / 任务集</th><th>活动时间</th><th>展示时间</th><th>预算/已用</th><th>领取人数</th><th>发放奖励</th><th>状态</th><th class="egg-newcol" data-dev="D116" data-dev-inline data-ch="gp-list-switch">活动开关<span class="egg-tag new">本需求新增</span></th><th>创建时间</th><th>修改人</th><th data-dev="D115" data-dev-inline data-ch="gp-list-del">操作</th></tr></thead>
+            <tbody id="actBody"></tbody></table></div>
+          <p class="egg-empty" id="actEmpty" hidden>暂无数据</p>
+          <p class="egg-small" id="actTotal"></p>
+          <p class="egg-small">列表、各列和操作「数据」「修改」沿用现网；本需求只加「活动开关」列和操作「删除」（红字）。示例数据均为虚构；当前时间按 2026/12/20 10:00:00（GMT+8）演示。</p>
+        </section>
+
+        <!-- 配置页顶部（沿用现网） -->
+        <div class="egg-ahead" id="actHead" hidden><a href="#" id="btnBack">‹ 返回活动列表</a><b id="ahName"></b><span class="egg-st" id="ahSt"></span><small>配置按活动隔离 · 修改留审计日志</small></div>
+
+        <div class="bo-tabs" role="tablist" id="boTabs" hidden>
+          <span role="tab" tabindex="0" data-tab="cfg" class="on" aria-selected="true">活动配置</span>
+          <span role="tab" tabindex="0" data-tab="task" id="tabTask">任务配置</span>
+          <span role="tab" tabindex="0" data-tab="pool">奖励与库存</span>
+          <span role="tab" tabindex="0" data-tab="report">数据报表</span>
+        </div>
+
+        <!-- ============ 活动配置 ============ -->
+        <section class="bo-content" id="vCfg" hidden>
+          <div class="egg-banner">本需求在「基础信息」新增「活动类别」：选「常规」沿用现网显示；选「引导谷歌下载」时，「活动状态」改为「活动开关」，下方切换为本需求设置项。砸蛋奖励在「任务配置」页签设置（沿用现网）；奖励与库存（预算池、打码倍数）沿用现网；数据报表沿用现网，另加「换包转化」。</div>
+
+          <div class="egg-sec">
+            <h5>基础信息</h5>
+            <div class="frow"><label for="fName"><span class="req">*</span>活动名称</label>
+              <div class="fctl"><input class="bo-inp" id="fName" style="width:280px" value="谷歌包引导（示意）"><span class="ferr" id="eName" hidden></span></div></div>
+            <div class="frow glow" data-ch="gp-cat"><label for="fCat" data-dev="D106" data-dev-inline><span class="req">*</span>活动类别</label>
+              <div class="fctl"><select class="bo-inp" id="fCat" style="width:200px"><option value="normal">常规</option><option value="gp">引导谷歌下载</option></select><span class="egg-tag new">本需求新增</span><span class="fhelp" id="catHelp">新建活动默认「常规」；已有活动均视为「常规」</span></div></div>
+            <div class="frow" id="rowSt"><span class="fl">活动状态</span>
+              <div class="fctl"><div class="egg-line"><button type="button" class="egg-sw" id="fStSw" role="switch" aria-checked="true" aria-label="活动状态"></button><span class="egg-swt" id="fStTxt">开启中 · 玩家端可见</span></div><span class="fhelp">沿用现网</span></div></div>
+            <div class="frow glow" id="rowOn" data-ch="gp-on"><span class="fl" data-dev="D107" data-dev-inline><span class="req">*</span>活动开关</span>
+              <div class="fctl"><label class="egg-chk"><input type="radio" name="fOn" value="on"> 开启</label><label class="egg-chk"><input type="radio" name="fOn" value="off" checked> 关闭</label><span class="egg-tag new">本类别改名</span><span class="fhelp">开启且在活动时间内进行，关闭即停止；到期后不再弹换包弹窗、已领提示和领取提醒，已点「领取」未砸的在领取有效期内仍弹砸金蛋。账号首次用谷歌包登录晚于首次开启时间（活动开始时间更晚的，以活动开始时间为准）才算达成。首次开启时间：<b id="firstOn"></b></span><span class="ferr" id="eOn" hidden></span></div></div>
+            <div class="frow" id="rowPri"><label for="fPri">活动优先级</label>
+              <div class="fctl"><input class="bo-inp" id="fPri" style="width:100px" inputmode="numeric" value="1"><span class="fhelp" id="priHelp">数字越小优先级越高；用户同时命中多个砸金蛋活动时，仅进入优先级最高的一个（沿用现网）</span></div></div>
+          </div>
+
+          <!-- 时间配置：两种类别都沿用现网 -->
+          <div class="egg-sec" id="secTime">
+            <h5>时间配置<span class="egg-tag">沿用现网</span><small>两种类别都必填</small></h5>
+            <div class="frow"><span class="fl">活动时间</span><div class="fctl egg-line"><button type="button" class="bo-btn" id="btnExtend" style="order:9">延长活动</button><input class="bo-inp" id="fT1" style="width:170px" value="2026/12/01 00:00:00" aria-label="活动开始时间"><span>~</span><input class="bo-inp" id="fT2" style="width:170px" value="2026/12/31 23:59:59" aria-label="活动结束时间"></div></div>
+            <div class="frow"><span class="fl">活动展示时间</span><div class="fctl"><div class="egg-line"><input class="bo-inp" style="width:170px" value="2026/12/01 00:00:00" aria-label="展示开始时间"><span>~</span><input class="bo-inp" style="width:170px" value="2026/12/31 23:59:59" aria-label="展示结束时间"></div><span class="fhelp">展示时间独立于持续时间：可「已结束但仍展示」，也可「已开始但先不展示」；未配置时回落为持续时间</span></div></div>
+          </div>
+          <!-- 常规：沿用现网 -->
+          <div class="egg-sec" id="secNormal" hidden>
+            <h5>目标人群与任务命中<span class="egg-tag">沿用现网</span><small>① 谁能参与 · 进入门槛 → ② 名单微调</small></h5>
+            <div class="egg-ro"><span class="k">KYC、首充、首投（三态）；累计充值次数和金额、累计投注、连续投注天数、连续登录天数（比较符可选）。原型不展开。</span></div>
+            <h5>② 名单微调（黑 / 白名单）<span class="egg-tag">沿用现网</span></h5>
+            <div class="egg-ro"><span class="k">上传 csv / txt；白名单忽略进入门槛，黑名单强制排除。原型不展开。</span></div>
+          </div>
+
+          <!-- 引导谷歌下载：本需求设置项 -->
+          <div class="egg-sec glow" id="secGp">
+            <h5>引导谷歌下载设置<span class="egg-tag new">本需求新增</span><small>活动类别为「引导谷歌下载」时显示</small></h5>
+            <div class="egg-sub" data-dev="D108" data-dev-inline data-ch="gp-tpl">旧版弹窗文案模板<small style="font-weight:400;color:#909399;margin-left:6px">旧版 = 「使用端」勾选的非谷歌包端里的「换包」弹窗</small></div>
+            <div class="frow"><label for="fTplT"><span class="req">*</span>标题（EN）</label>
+              <div class="fctl"><input class="bo-inp" id="fTplT" maxlength="40" style="width:320px" value="Switch to Our App on Google Play"><span class="ferr" id="eTplT" hidden></span></div></div>
+            <div class="frow"><label for="fTplB"><span class="req">*</span>正文（EN）</label>
+              <div class="fctl"><textarea class="bo-inp" id="fTplB" maxlength="120" rows="2" style="width:320px;height:auto;padding:6px 10px">Log in on our App from Google Play to smash {count} Golden Egg.</textarea><span class="ferr" id="eTplB" hidden></span>
+                <span class="fhelp">标题最多 40 个字符，正文最多 120 个字符（含空格和占位符），输满后不能再输入。正文可用占位符 {count}＝可砸次数（前台显示为 1），每个账号 1 次。措辞红线（均不写）：① download、install、get the app、安装、下载等字样，去向只用「Log in on our App from Google Play」这一种写法 ② 奖励金额及 Free、Bonus、Win、Prize、Guaranteed ③ 评分、评价、排名 ④ 暗示 Google 背书 ⑤ 催促语。修改模板后由产品按红线复核，复核后再打开活动开关。</span></div></div>
+            <div class="frow"><span class="fl">预览</span>
+              <div class="fctl"><div class="egg-prev" aria-live="polite"><b id="pvT"></b><br><span id="pvB"></span><br><span style="color:#909399">按钮「Go to Google Play」（固定，不可配置）</span></div>
+                <span class="fhelp">中文示意：标题「换用 Google Play 版 App」；正文「用 Google Play 版 App 登录，可砸 {count} 次金蛋。」</span></div></div>
+
+            <div class="egg-sub" data-dev="D122" data-dev-inline data-ch="gp-claimdays">领取有效期<span class="egg-tag new" style="margin-left:6px">本类别新增</span></div>
+            <div class="frow"><label for="fClaimDays"><span class="req">*</span>领取有效期</label>
+              <div class="fctl"><input class="bo-inp" id="fClaimDays" type="number" min="1" max="365" step="1" style="width:120px" value="3"> 天<span class="ferr" id="eClaimDays" hidden></span>
+                <span class="fhelp">整数 1～365，默认 3。从达成（活动开关首次开启且活动已开始后，账号第一次用谷歌包登录）起算，有效期天数 × 24 小时内可砸，满领取有效期即过期；活动开关关闭、任务停用、任务剩余预算不够锁定 1 份或不满足门槛期间照常计时。有效期内未砸就关闭的，下次登录再弹；过期未砸的不再弹砸金蛋，回到非谷歌包端也不再弹「换包」弹窗。修改后，未过期且未砸的账号按新值重算截止时间，已超出新期限的立即过期；已过期的不因调大有效期、重新开启活动或调增预算而恢复。建议 3～7 天：有效期内玩家每次登录谷歌包都会弹领取提醒或砸金蛋，天数越长打扰越多。</span></div></div>
+
+            <div id="gpGate" data-ch="gp-gate">
+            <div class="egg-sub" data-dev="D119" data-dev-inline>准入门槛<span class="egg-tag" style="margin-left:6px">沿用现网进入门槛</span><span class="egg-tag new" style="margin-left:4px">新增 1 项</span></div>
+            <p class="egg-small" style="margin:0 0 6px">先按资格状态（KYC / 首充 / 首投）圈定人群，再叠加数值门槛；开启的条件须同时满足，关闭即不限制（沿用现网）。最后一项「非谷歌包 APP 端登录过」为本需求固定条件。上线前至少开启「有无首充＝已」，并开启「累计充值金额 ≥ ₱X」（X 的建议值见 PRD 第 9 章）；现网充值本金提现不需 1 倍流水时，改开 KYC 门槛（见 PRD 第 9 章）；全部门槛都不限时，活动开启后新注册的账号也能参加。</p>
+            <div class="frow"><span class="fl">有无 KYC</span>
+              <div class="fctl"><div class="egg-line"><label class="egg-chk"><input type="radio" name="gKyc" value="0"> 未 KYC</label><label class="egg-chk"><input type="radio" name="gKyc" value="1"> 已 KYC</label><label class="egg-chk"><input type="radio" name="gKyc" value="-1" checked> 不限</label></div></div></div>
+            <div class="frow"><span class="fl">有无首充</span>
+              <div class="fctl"><div class="egg-line"><label class="egg-chk"><input type="radio" name="gDep" value="0"> 未首充</label><label class="egg-chk"><input type="radio" name="gDep" value="1"> 已首充</label><label class="egg-chk"><input type="radio" name="gDep" value="-1" checked> 不限</label></div></div></div>
+            <div class="frow"><span class="fl">有无首投</span>
+              <div class="fctl"><div class="egg-line"><label class="egg-chk"><input type="radio" name="gBet" value="0"> 未首投</label><label class="egg-chk"><input type="radio" name="gBet" value="1"> 已首投</label><label class="egg-chk"><input type="radio" name="gBet" value="-1" checked> 不限</label></div></div></div>
+            <div class="frow"><span class="fl">累计充值次数</span>
+              <div class="fctl gRow" data-name="累计充值次数" data-int="1"><div class="egg-line"><label class="egg-chk"><input type="checkbox" class="gOn"> 开启</label><select class="bo-inp gC" style="width:130px" disabled aria-label="累计充值次数 比较符"><option value="gt">&gt; 大于</option><option value="ge" selected>≥ 大于等于</option><option value="eq">= 等于</option><option value="le">≤ 小于等于</option><option value="lt">&lt; 小于</option></select><input class="bo-inp gV" style="width:110px" disabled inputmode="decimal" placeholder="1" aria-label="累计充值次数 数值"><span>次</span></div><span class="ferr" hidden></span></div></div>
+            <div class="frow"><span class="fl">累计充值金额</span>
+              <div class="fctl gRow" data-name="累计充值金额" data-int="0"><div class="egg-line"><label class="egg-chk"><input type="checkbox" class="gOn"> 开启</label><select class="bo-inp gC" style="width:130px" disabled aria-label="累计充值金额 比较符"><option value="gt">&gt; 大于</option><option value="ge" selected>≥ 大于等于</option><option value="eq">= 等于</option><option value="le">≤ 小于等于</option><option value="lt">&lt; 小于</option></select><input class="bo-inp gV" style="width:110px" disabled inputmode="decimal" placeholder="100" aria-label="累计充值金额 数值"><span>₱</span></div><span class="ferr" hidden></span></div></div>
+            <div class="frow"><span class="fl">累计投注金额</span>
+              <div class="fctl gRow" data-name="累计投注金额" data-int="0"><div class="egg-line"><label class="egg-chk"><input type="checkbox" class="gOn"> 开启</label><select class="bo-inp gC" style="width:130px" disabled aria-label="累计投注金额 比较符"><option value="gt">&gt; 大于</option><option value="ge" selected>≥ 大于等于</option><option value="eq">= 等于</option><option value="le">≤ 小于等于</option><option value="lt">&lt; 小于</option></select><input class="bo-inp gV" style="width:110px" disabled inputmode="decimal" placeholder="1000" aria-label="累计投注金额 数值"><span>₱</span></div><span class="ferr" hidden></span></div></div>
+            <div class="frow"><span class="fl">连续投注天数</span>
+              <div class="fctl gRow" data-name="连续投注天数" data-int="1"><div class="egg-line"><label class="egg-chk"><input type="checkbox" class="gOn" disabled> 开启</label><select class="bo-inp gC" style="width:130px" disabled aria-label="连续投注天数 比较符"><option value="gt">&gt; 大于</option><option value="ge" selected>≥ 大于等于</option><option value="eq">= 等于</option><option value="le">≤ 小于等于</option><option value="lt">&lt; 小于</option></select><input class="bo-inp gV" style="width:110px" disabled inputmode="decimal" placeholder="3" aria-label="连续投注天数 数值"><span>天</span><span class="egg-tag">待接入</span></div><span class="ferr" hidden></span></div></div>
+            <div class="frow"><span class="fl">连续登录天数</span>
+              <div class="fctl gRow" data-name="连续登录天数" data-int="1"><div class="egg-line"><label class="egg-chk"><input type="checkbox" class="gOn"> 开启</label><select class="bo-inp gC" style="width:130px" disabled aria-label="连续登录天数 比较符"><option value="gt">&gt; 大于</option><option value="ge" selected>≥ 大于等于</option><option value="eq">= 等于</option><option value="le">≤ 小于等于</option><option value="lt">&lt; 小于</option></select><input class="bo-inp gV" style="width:110px" disabled inputmode="decimal" placeholder="3" aria-label="连续登录天数 数值"><span>天</span></div><span class="ferr" hidden></span></div></div>
+            <div class="frow glow" id="rowGate"><span class="fl">非谷歌包 APP 端登录过</span>
+              <div class="fctl"><div class="egg-line"><label class="egg-chk"><input type="checkbox" checked disabled> 开启（固定）</label><span class="egg-tag new">本需求新增</span></div><span class="fhelp">账号在官网下载包、厂商渠道包、iOS 包任一端登录过即满足，次数和时间不限，本次登录也算；只在 H5、PWA、电脑网页或谷歌包登录过的账号，换包弹窗、已领提示和砸金蛋都不弹（白名单除外）。</span></div></div>
+            </div>
+            <div class="egg-sub" data-dev="D112" data-dev-inline data-ch="gp-join">参加门槛<span class="egg-tag new" style="margin-left:6px">本类别新增</span></div>
+            <div class="frow"><span class="fl"><span class="req">*</span>使用端</span>
+              <div class="fctl"><div class="egg-line" id="fEnds">
+                <label class="egg-chk"><input type="checkbox" value="h5"> H5端</label>
+                <label class="egg-chk"><input type="checkbox" value="pwa"> PWA端</label>
+                <label class="egg-chk"><input type="checkbox" value="vivo"> vivo端</label><label class="egg-chk"><input type="checkbox" value="oppo"> OPPO端</label><label class="egg-chk"><input type="checkbox" value="mi"> 小米端</label><label class="egg-chk"><input type="checkbox" value="huawei"> 华为端</label><label class="egg-chk"><input type="checkbox" value="transsion"> Tecno / Infinix端</label>
+                <label class="egg-chk"><input type="checkbox" value="site" checked> 官网下载端</label></div>
+                <span class="fhelp">勾选的端登录后弹「换包」弹窗；谷歌包固定参与砸金蛋，不用勾选；iOS、电脑网页不参与。至少勾选 1 个；白名单不豁免使用端。华为端设备多数没有 Google 服务，点按钮只有轻提示，建议默认不勾选。</span><span class="ferr" id="eEnds" hidden></span></div></div>
+            <div class="frow"><span class="fl" data-dev="D113" data-dev-inline><span class="req">*</span>手机尾号命中</span>
+              <div class="fctl"><div class="egg-tail">
+                <div class="egg-q" role="group" aria-label="手机尾号快捷选择"><button type="button" data-q="all">全选</button><button type="button" data-q="odd">单号</button><button type="button" data-q="even">双号</button><button type="button" data-q="none">清空</button></div>
+                <div class="egg-digs" id="fTail" role="group" aria-label="手机尾号 0–9">
+                  <label class="egg-dig"><input type="checkbox" value="0" checked><span>0</span></label><label class="egg-dig"><input type="checkbox" value="1" checked><span>1</span></label><label class="egg-dig"><input type="checkbox" value="2" checked><span>2</span></label><label class="egg-dig"><input type="checkbox" value="3" checked><span>3</span></label><label class="egg-dig"><input type="checkbox" value="4" checked><span>4</span></label><label class="egg-dig"><input type="checkbox" value="5" checked><span>5</span></label><label class="egg-dig"><input type="checkbox" value="6" checked><span>6</span></label><label class="egg-dig"><input type="checkbox" value="7" checked><span>7</span></label><label class="egg-dig"><input type="checkbox" value="8" checked><span>8</span></label><label class="egg-dig"><input type="checkbox" value="9" checked><span>9</span></label>
+                </div>
+                <div class="egg-tsum" id="tailSum" aria-live="polite"></div></div>
+                <span class="fhelp">按账号绑定手机号的末位判断，末位已选才参加，未绑定手机号的按未命中处理；换包弹窗、已领提示、砸金蛋都适用。点数字选中或取消（蓝色为已选）；默认全选，至少选 1 个。</span><span class="ferr" id="eTail" hidden></span></div></div>
+            <div class="egg-list">
+              <div class="el-h" data-dev="D111" data-dev-inline>③ 名单微调（黑 / 白名单）</div>
+              <div class="el-row"><span class="el-tag w">白名单</span><input class="bo-inp el-inp" placeholder="userID（逗号 / 分号 / 换行分隔）" aria-label="白名单 userID"><button type="button" class="el-imp w" id="btnWhite">⇪ 批量导入</button><button type="button" class="bo-btn" id="btnWhiteTpl">下载模板</button><button type="button" class="bo-btn" id="btnWhiteView">查看名单</button><span class="el-n">已导入 0 人</span></div>
+              <div class="el-row"><span class="el-tag b">黑名单</span><input class="bo-inp el-inp" placeholder="userID（逗号 / 分号 / 换行分隔）" aria-label="黑名单 userID"><button type="button" class="el-imp b" id="btnBlack">⇪ 批量导入</button><button type="button" class="bo-btn" id="btnBlackTpl">下载模板</button><button type="button" class="bo-btn" id="btnBlackView">查看名单</button><span class="el-n">已导入 0 人</span></div>
+              <p class="el-help">白名单强制纳入（忽略准入门槛和手机尾号命中，使用端仍按勾选）、黑名单强制排除。批量导入只支持 .csv / .txt（Excel 请先另存为 CSV，值不要带引号），单个文件最多 100 万个 ID、20MB；任一 ID 格式非法则整个文件不导入；不存在的 ID 自动跳过；导入失败或中断时已写入的保留，重新导入同一文件即可（重复项自动跳过）。输入框每次最多 1 万个 ID，更多请用文件导入。</p>
+            </div>
+            <p class="egg-small">判断顺序：前提 → 准入门槛 → 使用端 → 手机尾号 → 黑名单 → 负责任博彩 → 合规置顶组、NDRP 名单拦截和资格通知之后 → 新老和领取状态（完整见 PRD N54）。防刷沿用现有砸金蛋逻辑，本需求不新增。</p>
+          </div>
+
+          <div class="egg-actions"><button type="button" class="bo-btn" id="btnCancel">取消</button><button type="button" class="bo-btn q" id="btnSave" data-dev="D110">保存</button></div>
+          <p class="egg-small">示例数据均为虚构；金额保留 3 位小数；时间为 GMT+8。</p>
+        </section>
+
+        <!-- ============ 任务配置（沿用现网，示意） ============ -->
+        <section class="bo-content" id="vTask" hidden>
+          <div class="egg-banner">任务列表、新增、修改、删除和状态开关沿用现网；本需求只新增任务类型「指定下载」。引导谷歌下载活动只能配 1 个任务，类型固定为「指定下载 · 谷歌包」（新增和编辑时都固定），谷歌包弹出的砸金蛋按该任务的奖励发放。</div>
+          <div class="egg-lh"><b id="taskCnt">任务配置（共 1 个任务）</b><button type="button" class="bo-btn q" id="btnAddTask">新增任务</button></div>
+          <div class="egg-scroll"><table id="taskTbl"><thead><tr><th>类型</th><th>任务名称(EN)</th><th>奖励内容</th><th>预算/已用</th><th>排序顺序</th><th>任务说明(EN)</th><th>命中规则</th><th>状态</th><th>操作</th></tr></thead>
+            <tbody id="taskBody"></tbody></table></div>
+          <p class="egg-small">累计投注阶梯等专有配置均在各任务的「修改」弹窗内完成，本页不重复展示。存在玩家快照引用的任务禁止删除，需要下线请改用「状态」开关停用（沿用现网）。示例数据均为虚构；金额保留 3 位小数。</p>
+
+          <!-- 新增任务 / 编辑任务 共用弹窗（字段沿用现网砸金蛋任务配置） -->
+          <div class="bo-mask" id="dlgTask" hidden>
+            <div class="bo-dlg egg-tdlg" role="dialog" aria-modal="true" aria-labelledby="tdTitle">
+              <h4 id="tdTitle" data-dev="D114" data-dev-inline>新增任务</h4>
+              <div class="egg-sec">
+                <h5>基础配置（通用）<span class="egg-tag">沿用现网</span></h5>
+                <div class="frow"><label for="tdType"><span class="req">*</span>类型</label>
+                  <div class="fctl"><select class="bo-inp" id="tdType" data-ch="gp-tasktype" style="width:220px"><option value="">请选择</option><option>KYC 实名</option><option>首充</option><option>再充</option><option>首投</option><option>累计投注</option><option>设置资金密码</option><option>APP 登录</option><option>绑定 Google</option><option>绑定 Facebook</option><option value="指定下载">指定下载（本需求新增）</option></select><span class="ferr" id="eTdType" hidden></span></div></div>
+                <div class="frow" id="rowTab"><label for="tdTab">所属页签</label>
+                  <div class="fctl"><select class="bo-inp" id="tdTab" style="width:220px"><option value="">请选择</option><option value="welcome">新手 / 欢迎（welcome）</option><option value="daily">日常（daily）</option></select><span class="fhelp">不选按「日常（daily）」处理（沿用现网）</span></div></div>
+                <div class="frow"><label for="tdName"><span class="req">*</span>任务名称(EN)</label>
+                  <div class="fctl"><input class="bo-inp" id="tdName" style="width:280px" placeholder="请输入"><span class="ferr" id="eTdName" hidden></span></div></div>
+                <div class="frow"><label for="tdDesc">任务说明(EN)</label>
+                  <div class="fctl"><input class="bo-inp" id="tdDesc" style="width:280px" placeholder="玩家端展示英文描述"></div></div>
+                <div class="frow"><span class="fl"><span class="req">*</span>任务图标</span>
+                  <div class="fctl"><div class="egg-line"><span class="egg-ico" aria-hidden="true">🥚</span><button type="button" class="bo-btn" id="tdIcon">选择文件</button></div></div></div>
+                <div class="frow"><span class="fl" data-dev="D109" data-dev-inline><span class="req">*</span>奖励类型</span>
+                  <div class="fctl"><div class="egg-rcards"><label class="egg-rcard"><input type="radio" name="fRt" value="fs" checked><span>🎰 Freespin</span></label><label class="egg-rcard"><input type="radio" name="fRt" value="cash"><span>🪙 彩金（Bonus）</span></label><label class="egg-rcard dis"><input type="radio" name="fRt" value="coupon" disabled><span>🎫 优惠券 · 待接入</span></label></div><span class="fhelp">优先发 Freespin；Freespin 预算用完后，如已配置彩金则改发彩金；优惠券待接入</span></div></div>
+                <div class="frow"><label for="fBudget"><span class="req">*</span>任务预算（₱）</label>
+                  <div class="fctl"><input class="bo-inp" id="fBudget" style="width:160px" inputmode="decimal"><span class="fhelp" id="budgetHelp"></span><span class="ferr" id="eTdBudget" hidden></span></div></div>
+                <div id="rtFs">
+                  <div class="frow"><label for="fVendor"><span class="req">*</span>厂商（单选）</label><div class="fctl"><select class="bo-inp" id="fVendor" style="width:200px"><option value="">请选择</option><option>JILI（示意）</option><option>PG（示意）</option></select><span class="fhelp">先选厂商，再选该厂商下的游戏</span></div></div>
+                  <div class="frow"><label for="fGame"><span class="req">*</span>关联游戏（多选）</label><div class="fctl"><select class="bo-inp" id="fGame" style="width:280px"><option value="">请选择</option><option>Super Ace（示意）</option><option>Fortune Gems（示意）</option></select><span class="fhelp">已选 0 款 · 玩家领取时可在已选游戏中任选一款使用</span></div></div>
+                  <div class="frow"><label for="fBet"><span class="req">*</span>Bet Amount（₱）</label><div class="fctl"><select class="bo-inp" id="fBet" style="width:160px"><option value="">请选择</option><option>1</option><option>3</option><option>5</option></select><span class="fhelp">系统按已选 GameID 实时查询厂商支持金额；多选游戏时仅展示所有游戏的交集</span></div></div>
+                  <div class="frow"><label for="fSpins"><span class="req">*</span>每次发放转数</label><div class="fctl"><input class="bo-inp" id="fSpins" style="width:120px" inputmode="numeric"><span class="fhelp">固定转数 · 仅支持正整数</span><span class="ferr" id="eTdSpins" hidden></span></div></div>
+                  <div class="frow"><label for="fValid"><span class="req">*</span>有效期（天）</label><div class="fctl"><input class="bo-inp" id="fValid" style="width:120px" inputmode="numeric"><span class="fhelp">从玩家领取成功时起算 · 正整数，最多 29 天</span><span class="ferr" id="eTdValid" hidden></span></div></div>
+                  <div class="frow"><span class="fl">彩金兜底</span><div class="fctl"><div class="egg-line"><button type="button" class="egg-sw" id="fFb" role="switch" aria-checked="false" aria-label="彩金兜底"></button></div><span class="fhelp">开启后，Freespin 预算用完时改发彩金，金额按下方「发放金额」</span></div></div>
+                </div>
+                <div id="rtCash" hidden>
+                  <div class="frow"><span class="fl"><span class="req">*</span>发放金额（实际入账 ₱）</span><div class="fctl"><div class="egg-line"><input class="bo-inp" id="fLo" style="width:100px" aria-label="发放金额下限"><span>~</span><input class="bo-inp" id="fHi" style="width:100px" aria-label="发放金额上限"></div><span class="fhelp">区间内随机发放（两值相等 = 固定金额）</span><span class="ferr" id="eTdCash" hidden></span></div></div>
+                </div>
+                <div class="frow"><span class="fl">展示金额（另两蛋揭晓 ₱）</span><div class="fctl"><div class="egg-line"><input class="bo-inp" id="fShowLo" style="width:100px" aria-label="展示金额下限"><span>~</span><input class="bo-inp" id="fShowHi" style="width:100px" aria-label="展示金额上限"></div><span class="fhelp">两颗蛋各自在区间内随机取值揭晓（仅展示，不发放；彩金按 ₱，Freespin 按转数）；引导谷歌下载活动的上限建议不高于发放金额上限</span></div></div>
+                <div class="frow"><label for="tdSort"><span class="req">*</span>排序顺序</label>
+                  <div class="fctl"><input class="bo-inp" id="tdSort" style="width:100px" inputmode="numeric"></div></div>
+              </div>
+              <div class="egg-sec" id="secSpec" hidden>
+                <h5 id="specTitle">专有配置</h5>
+                <div class="egg-alert" id="tdRule"></div>
+                <div class="frow glow" id="rowDl" hidden data-ch="gp-dl"><span class="fl" data-dev="D118" data-dev-inline><span class="req">*</span>指定下载包</span>
+                  <div class="fctl"><div class="egg-line" id="tdDl"><label class="egg-chk"><input type="checkbox" value="gp" checked> 谷歌包</label><label class="egg-chk"><input type="checkbox" value="ios"> 苹果商店包</label><label class="egg-chk"><input type="checkbox" value="site"> 官方最新包</label></div><span class="egg-tag new">本需求新增</span><span class="fhelp">多选，至少勾选 1 项，默认谷歌包；引导谷歌下载活动只勾谷歌包。任务名称（EN）和任务说明（EN）遵守对玩家文案红线（N62）：不写 download、install、get the app、安装、下载等字样；不写奖励金额和 Free、Bonus、Win、Prize、Guaranteed；不写评分排名、Google 背书和催促语。启用前由产品按红线复核。去向：谷歌包任务只写「Log in on our App from Google Play」，勾苹果商店包、官方最新包的按所勾的包写「Log in on our App from the App Store」「Log in on our latest official App」。谷歌包内不显示只勾官方最新包的任务；任何端都不提供下载 APK 或跳转官网下载页的按钮。记录上线前已用苹果商店包、官方最新包登录过、但记录里查不到的账号，可能被当作首次登录而达成，配置前先确认技术答复。勾选苹果商店包时，iOS App 内的活动规则须写明「Apple is not a sponsor of, and is not involved in, this promotion.」</span><span class="ferr" id="eTdDl" hidden></span></div></div>
+              </div>
+              <div class="row2"><button type="button" class="bo-btn" id="tdCancel">取消</button><button type="button" class="bo-btn q" id="tdOk">保存</button></div>
+            </div>
+          </div>
+        </section>
+        <!-- ============ 数据报表（沿用现网；引导谷歌下载活动另加「换包转化」） ============ -->
+        <section class="bo-content" id="vReport" hidden>
+          <div class="egg-banner">数据报表沿用现网（时间范围、完成人数、领取人数和领取率、符合发放和实际领取奖励、总预算和已使用预算、参与用户明细）。活动类别为「引导谷歌下载」时，在最上方另加「换包转化」（本需求新增）。</div>
+          <div class="egg-sec glow">
+            <h5 data-dev="D121" data-dev-inline data-ch="gp-report">换包转化<span class="egg-tag new">本需求新增</span><small>以第一次弹出换包弹窗的时间落在所选时间范围内的账号为一批（之前弹过的不计入），统计这批账号截至查询时的行为 · 按账号去重</small></h5>
+            <div class="egg-fun">
+              <div><b>12,480</b><span>换包弹窗弹出人数</span></div>
+              <div><b>3,120</b><span>点「去 Google Play」人数</span><em>点击率 25.0%</em></div>
+              <div><b>1,560</b><span>看过换包弹窗后首次用谷歌包登录人数</span><em>换包率 12.5%</em></div>
+              <div><b>1,404</b><span>其中已砸蛋人数</span><em>砸蛋率 90.0%</em></div>
+              <div><b>320</b><span>已领提示弹出人数</span></div>
+            </div>
+            <p class="egg-small">点击率 = 点「去 Google Play」人数 ÷ 换包弹窗弹出人数 × 100%；换包率 = 看过换包弹窗后首次用谷歌包登录人数 ÷ 换包弹窗弹出人数 × 100%；砸蛋率 = 其中已砸蛋人数 ÷ 看过换包弹窗后首次用谷歌包登录人数 × 100%。点了按钮就算点击，无论 Google Play 能否打开；弹出人数以前台实际显示为准。比率保留 1 位小数（截断），分母为 0 时显示「-」。示例数据均为虚构。</p>
+          </div>
+          <div class="egg-ro"><span class="k">下面是现网数据报表，内容不变，原型不展开。</span></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes adm-notes">
+    <h2>砸金蛋活动配置</h2>
+    <p class="sub">入口【活动中心 › 砸金蛋送彩金活动】，进入后是现网砸金蛋活动列表（多期同时在线），本需求加「活动开关」列和「删除」；「＋ 新建活动」「修改」进入的配置页沿用现网。「基础信息」新增「活动类别」下拉（常规 / 引导谷歌下载）；选「引导谷歌下载」时「活动状态」改为「活动开关」，下方切换为本需求设置项（带淡色光晕）；砸蛋奖励在「任务配置」页签设置（沿用现网）。前台效果见原型「引导谷歌下载弹窗」。</p>
+    <h3>模拟场景</h3>
+    <div class="sim">
+      <button type="button" data-scene="list"><span class="simtag">活动列表</span>进入栏目：先看到砸金蛋活动列表</button>
+      <button type="button" data-scene="swOff"><span class="simtag">活动开关</span>列表里关闭「圣诞砸金蛋」：状态变为已停用</button>
+      <button type="button" data-scene="swGpOn"><span class="simtag">活动开关</span>已有一个引导谷歌下载活动开启，再开启第二个：拦下</button>
+      <button type="button" data-scene="delOk"><span class="simtag">删除</span>删除已关闭的活动：弹出确认</button>
+      <button type="button" data-scene="delOn"><span class="simtag">删除</span>删除开启中的活动：提示先关闭</button>
+      <button type="button" data-scene="addAct"><span class="simtag">新建活动</span>点「＋ 新建活动」：进入空白配置页（类别默认「常规」）</button>
+      <button type="button" data-scene="editAct"><span class="simtag">修改活动</span>点某行「修改」：进入该期配置页，带出原配置（类别不能改）</button>
+      <button type="button" data-scene="newTask"><span class="simtag">新建活动</span>新活动尚未保存就点「任务配置」：提示先保存</button>
+      <button type="button" data-scene="gp"><span class="simtag">引导谷歌下载</span>新增时活动类别选「引导谷歌下载」：显示本需求设置项</button>
+      <button type="button" data-scene="normal"><span class="simtag">常规</span>新增时活动类别为「常规」：沿用现网显示</button>
+      <button type="button" data-scene="firstOn"><span class="simtag">活动开关</span>首次开启活动开关并保存（记录首次开启时间）</button>
+      <button type="button" data-scene="reopen"><span class="simtag">活动开关</span>关闭后再开启（首次开启时间不变）</button>
+      <button type="button" data-scene="gpEnd"><span class="simtag">活动时间</span>引导谷歌下载活动已到期：列表状态「已结束」，前台不再弹换包弹窗、已领提示和领取提醒</button>
+      <button type="button" data-scene="taskTab"><span class="simtag">任务配置</span>引导谷歌下载活动点「任务配置」（沿用现网，砸蛋奖励在这里设置）</button>
+      <button type="button" data-scene="addTask"><span class="simtag">任务弹窗</span>点「新增任务」：打开空白的任务弹窗</button>
+      <button type="button" data-scene="dlTask"><span class="simtag">任务弹窗</span>任务类型选「指定下载」：出现「指定下载包」复选框，默认勾谷歌包</button>
+      <button type="button" data-scene="editTask"><span class="simtag">任务弹窗</span>点「修改」：同一个弹窗，标题「编辑任务 · 名称」，带出原配置</button>
+      <button type="button" data-scene="fs"><span class="simtag">任务弹窗</span>奖励类型选 Freespin</button>
+      <button type="button" data-scene="fb"><span class="simtag">任务弹窗</span>Freespin 打开「彩金兜底」：出现发放金额</button>
+      <button type="button" data-scene="taskSw"><span class="simtag">任务列表</span>关闭任务的「状态」开关：任务停用</button>
+      <button type="button" data-scene="taskDelRef"><span class="simtag">任务列表</span>删除已有玩家快照引用的任务：拦下</button>
+      <button type="button" data-scene="taskBad"><span class="simtag">保存校验</span>名称为空、预算调低、金额下限大于上限</button>
+      <button type="button" data-scene="otherOn"><span class="simtag">保存校验</span>已有另一个开启中的引导谷歌下载活动（不能开启）</button>
+      <button type="button" data-scene="tplEdit"><span class="simtag">文案模板</span>改正文，预览实时更新（{count} 显示为 1）</button>
+      <button type="button" data-scene="tail"><span class="simtag">参加门槛</span>手机尾号只选 0–4（末位 5–9 不参加）</button>
+      <button type="button" data-scene="tailOdd"><span class="simtag">参加门槛</span>手机尾号点「单号」：只选 1、3、5、7、9</button>
+      <button type="button" data-scene="gateSet"><span class="simtag">准入门槛</span>已 KYC、已首充，累计充值金额 ≥ ₱1,000</button>
+      <button type="button" data-scene="gateBad"><span class="simtag">保存校验</span>累计充值次数已开启但没填数值</button>
+      <button type="button" data-scene="noGate"><span class="simtag">保存校验</span>使用端、手机尾号都没勾选</button>
+      <button type="button" data-scene="newOnBlock"><span class="simtag">开启校验</span>新建引导谷歌下载活动直接开启（没有任务和预算，拦下）</button>
+      <button type="button" data-scene="listOnBlock"><span class="simtag">开启校验</span>列表里开启没有任务和预算的活动（拦下）</button>
+      <button type="button" data-scene="gpOneTask"><span class="simtag">任务配置</span>引导谷歌下载活动已有 1 个任务，再点「新增任务」（拦下）</button>
+      <button type="button" data-scene="gpTaskLock"><span class="simtag">任务配置</span>引导谷歌下载活动编辑任务：类型和指定下载包锁定</button>
+      <button type="button" data-scene="report"><span class="simtag">数据报表</span>引导谷歌下载活动的「换包转化」</button>
+      <button type="button" data-scene="claimBad"><span class="simtag">保存校验</span>领取有效期填 0（须为 1～365 的整数）</button>
+      <button type="button" data-scene="noTpl"><span class="simtag">保存校验</span>旧版弹窗文案模板的标题、正文为空</button>
+    </div>
+    <h3>规则批注</h3>
+    <ol>
+      <li><b>活动列表</b>（沿用现网）：进入「砸金蛋送彩金活动」先显示活动列表，多期活动可同时在线，按创建时间倒序；同一玩家同时命中多个活动时，按活动优先级只进入一个。列：活动 / 目标人群 / 任务集（名称、活动 ID）、活动时间、展示时间、预算/已用、领取人数、发放奖励、状态、创建时间、修改人；操作「数据」（跳转该活动的「数据报表」页签）、「修改」；「＋ 新建活动」进入空白配置页。引导谷歌下载活动在活动 ID 旁标「引导谷歌下载」。本需求只加两项：① <b>活动开关</b>列：每行一个开关，点击立即生效；常规活动对应配置页「活动状态」，引导谷歌下载活动对应「活动开关」（首次开启时记录首次开启时间；已有一个开启时，再开启第二个会被拦下）；关闭后状态显示「已停用」。② 操作<b>删除</b>：只能删除活动开关已关闭的活动，开启中的提示「活动开关开启中，不能删除，请先关闭活动开关」；删除前弹窗确认，删除后不能恢复、列表不再显示，已发放的奖励、账变和报表数据保留，删除后的数据查询沿用现网。配置页顶部「‹ 返回活动列表」、活动名称和状态、4 个页签沿用现网。新建活动默认关闭，沿用现网 4 步引导：保存活动配置 → 任务配置（至少 1 个启用的任务）→ 奖励与库存（彩金预算大于 0）→ 完成；任务和预算都配好之前，配置页和列表都不能开启活动，提示「请先完成「任务配置」（至少 1 个启用的任务）和「奖励与库存」（彩金预算大于 0），再开启活动」。新活动保存后才能进入其他页签；「取消」「返回活动列表」回到列表，不保存。</li>
+      <li><b>活动类别</b>：「基础信息」新增下拉「活动类别」，选项「常规」「引导谷歌下载」。新建活动默认「常规」，已有活动都视为「常规」，行为不变。选「常规」时，时间配置、目标人群与任务命中、名单微调、任务配置、奖励与库存、数据报表都沿用现网。活动保存后类别不能改。</li>
+      <li><b>活动开关</b>：类别为「引导谷歌下载」时，基础信息的「活动状态」改名为「活动开关」（开启 / 关闭）：开启且在活动时间内进行，关闭即停止。活动时间沿用现网（必填）；活动到期后不再弹换包弹窗、已领提示和领取提醒，已点「领取」、仍在领取有效期内未砸的，下次谷歌包登录仍直接弹砸金蛋，点蛋不看活动时间，领取有效期满后不再弹。「到期」指活动时间的结束时间；本类别不在玩家端活动页显示，展示时间只沿用现网的填写和校验，不影响弹窗。「常规」类别的「活动状态」沿用现网。</li>
+      <li><b>首次开启时间</b>：本活动的活动开关首次开启的时间，字段旁只读显示。新老判断按起算时间 T0（首次开启时间和活动开始时间中较晚的一个）：账号首次用谷歌包登录的时间晚于 T0，才算「首次开启后」。之后关闭再开启，首次开启时间和 T0 都不变。</li>
+      <li><b>引导谷歌下载设置</b>：包括旧版弹窗文案模板、领取有效期、准入门槛和参加门槛。时间配置沿用现网（必填）；「活动优先级」行隐藏（本类别不使用）；防刷沿用现有砸金蛋逻辑，不新增功能。</li>
+      <li><b>任务配置</b>：任务列表（类型、任务名称(EN)、奖励内容、预算/已用、排序顺序、任务说明(EN)、命中规则、状态开关；操作修改、删除）和新增 / 编辑共用弹窗（基础配置（通用）+ 专有配置 · 类型）沿用现网；有玩家快照引用的任务不能删除，需下线用状态开关停用。本需求新增任务类型「指定下载」：选中后不显示「所属页签」，按「日常」页签处理，常规活动里在玩家端任务列表显示，样式沿用现网任务；谷歌包内不显示只勾「官方最新包」的指定下载任务，任何端都不提供下载 APK 或跳转官网下载页的按钮，按钮和去向沿用现网「APP 登录」任务（待技术核对）；其他类型「所属页签」不选时按「日常（daily）」处理（沿用现网）；命中逻辑：常规活动账号首次用已勾选的包登录的时间晚于活动开始时间即达成；在「专有配置 · 指定下载」勾选「指定下载包」（谷歌包、苹果商店包、官方最新包，至少 1 项，默认谷歌包）；达成口径：用已勾选的任一安装包登录一次。类别为「引导谷歌下载」时只能配 1 个任务，类型固定为「指定下载 · 谷歌包」（已有 1 个任务时「新增任务」被拦下；新增和编辑时类型都固定，指定下载包锁定为谷歌包）；砸蛋奖励在该任务里设置，沿用现网任务奖励写法（奖励类型、任务预算、Freespin 或彩金配置、彩金兜底、展示金额），谷歌包弹出的砸金蛋按它发放；打码倍数沿用「奖励与库存」页签。常规活动的任务配置沿用现网。</li>
+      <li><b>其他页签</b>：奖励与库存沿用现网；数据报表沿用现网，引导谷歌下载活动在最上方另加「换包转化」（换包弹窗弹出人数、点「去 Google Play」人数、看过换包弹窗后首次用谷歌包登录人数、其中已砸蛋人数、已领提示弹出人数；以第一次弹出换包弹窗的时间落在所选时间范围内的账号为一批（之前弹过的不计入），「看过换包弹窗后首次用谷歌包登录」指达成时间晚于这个账号第一次弹出换包弹窗的时间；弹出人数以前台实际显示为准；按账号去重，带点击率、换包率、砸蛋率；没弹过 A 直接换包的不计入）；本活动的发放进入砸金蛋现网数据报表和全站报表 7 个板块：活动费用报表、活动报表、平台报表「活动费用」、财务数据「活动总额」、监控大盘「活动金额」、会员报表、代理报表，口径按 PRD N64、3.4；账变沿用 1612 任务砸金蛋。</li>
+      <li><b>同时只能一个</b>：同一时间只能有 1 个开启中的「引导谷歌下载」活动；已有一个开启时，在配置页保存或在列表开启第二个都会被拦下，提示「已有开启中的引导谷歌下载活动，请先将其关闭」。它不参与现网「同一玩家只进入优先级最高的一个活动」的互斥，和其他砸金蛋活动并存、单独判断；活动时间必填和有效期重叠检查沿用现网，开启时沿用现网弹有效期重叠确认和同类型任务冲突确认。前台弹窗排在合规置顶组（强制更新、21+ 年龄确认、协议、责任博彩、登录后 KYC 提示）、NDRP 名单拦截和资格通知之后，其他活动和营销弹窗之前；本需求弹窗弹出的那次登录，现网引导类安装引导（H5 点游戏时引导安装 PWA、首页登录后 5 秒的底部引导窗）不弹，强制类（首充后强制到 PWA 或 App 投注、强制到 PWA 提现）照常执行。</li>
+      <li><b>旧版弹窗文案模板</b>：「旧版」指「使用端」勾选的非谷歌包端里的「换包」弹窗（A）。配置英文标题和正文，都必填；正文可用占位符 {count}＝可砸次数（前台显示为 1），每个账号 1 次；按钮文字固定，不可配置；旁边实时预览，前台 A 弹窗按模板显示。标题最多 40 个字符，正文最多 120 个字符（含空格和占位符），输满后不能再输入。措辞红线（Google Play 政策，均不写）：① download、install、get the app、安装、下载等字样，去向只用「Log in on our App from Google Play」这一种写法 ② 奖励金额及 Free、Bonus、Win、Prize、Guaranteed ③ 评分、评价、排名 ④ 暗示 Google 背书 ⑤ 催促语；修改模板后由产品按红线复核，复核后再打开活动开关。默认模板：标题 Switch to Our App on Google Play；正文 Log in on our App from Google Play to smash {count} Golden Egg.（中文示意：换用 Google Play 版 App；用 Google Play 版 App 登录，可砸 {count} 次金蛋。）</li>
+      <li><b>准入门槛和参加门槛</b>：类别为「引导谷歌下载」时，取代现网「目标人群与任务命中」。判断顺序：前提 → 准入门槛 → 使用端 → 手机尾号 → 黑名单 → 负责任博彩 → 合规置顶组、NDRP 名单拦截和资格通知之后 → 新老和领取状态（完整见 PRD N54）。⓪ <b>准入门槛</b>：沿用现网「进入门槛」全部条件：有无 KYC、有无首充、有无首投三项，各选未 / 已 / 不限，默认不限；累计充值次数、累计充值金额、累计投注金额、连续投注天数（待接入）、连续登录天数五项，各为「开启」勾选 + 比较符（&gt;、≥、=、≤、&lt;）+ 数值，默认关闭（不限制）；开启的条件须同时满足；上线前至少开启「有无首充＝已」和「累计充值金额 ≥ ₱X」（X 的建议值见 PRD 第 9 章；现网充值本金提现不需 1 倍流水时，改开 KYC 门槛，见 PRD 第 9 章）；开启后数值必填，次数、天数为不小于 0 的整数，金额不小于 0、最多 3 位小数。另加固定条件「非谷歌包 APP 端登录过」（固定勾选、不可取消）：账号在官网下载包、厂商渠道包、iOS 包任一端登录过，次数和时间不限，本次登录也算；只在 H5、PWA、电脑网页或谷歌包登录过的账号 A、B 和已领提示都不弹（白名单除外）。① <b>使用端</b>（多选，至少 1 个，新建时默认只勾选官网下载端）：H5端、PWA端、官网下载端、厂商端（vivo端、OPPO端、小米端、华为端、Tecno / Infinix端）；勾选的端登录后弹「换包」弹窗（A），没勾选的不弹；谷歌包固定参与（弹砸金蛋 B），不用勾选；iOS、电脑网页不参与。厂商端按各安卓商店的渠道包分别勾选；没有 Google 服务的设备（如华为端）点「去 Google Play」时，按「打不开 Google Play」轻提示处理，华为端建议默认不勾选；白名单不豁免使用端。② <b>手机尾号命中</b>（0–9 数字方块多选，快捷按钮「全选」「单号」「双号」「清空」，下方实时显示已选尾号和不参加的末位；至少 1 个，默认全选）：按账号绑定手机号的末位判断，末位已选才参加，未绑定手机号的按未命中处理，A、已领提示、B 都适用。③ <b>名单微调</b>：白名单忽略准入门槛和手机尾号命中（使用端仍按勾选）；黑名单强制排除。</li>
+      <li><b>应急关闭</b>：Google 对本活动提出疑问时，运营关闭活动开关并保存；关闭后前台 A、已领提示、领取提醒、B 都不再弹出，已弹出未砸的按现网活动停用规则处理。</li>
+      <li><b>每个账号</b>：每个引导谷歌下载活动每个账号只能砸 1 次，按账号判断；任务停用或活动开关关闭后，A、领取提醒和 B 不再弹出；任务剩余预算不够锁定 1 份时不弹 A，还没锁定奖励的账号也不弹领取提醒和 B，已锁定的照常弹（已领提示只看活动开关和活动时间）。只在玩家点「领取」且重新判定通过时锁定预算（点击时预算已被锁满或开关已关闭的，不打开 B、不锁定）：按锁定金额占用预算（与现网砸金蛋一致）。同一次谷歌包登录同时达成常规活动里的「指定下载 · 谷歌包」任务时，两份奖励都可以领。</li>
+      <li><b>领取有效期</b>：引导谷歌下载活动在「引导谷歌下载设置」里配置，必填，整数 1～365 天，默认 3 天。从达成（活动开关首次开启且活动已开始后，账号第一次用谷歌包登录）起算，有效期天数 × 24 小时内可砸，满领取有效期即过期；活动开关关闭、任务停用、任务剩余预算不够锁定 1 份或不满足门槛期间照常计时。有效期内未砸就关闭的，下次登录再弹；过期未砸的不再弹砸金蛋，回到非谷歌包端也不再弹「换包」弹窗。修改后，未过期且未砸的账号按新值重算截止时间，已超出新期限的立即过期；已过期的不因调大有效期、重新开启活动或调增预算而恢复。常规活动的领取期限沿用现网。</li>
+    </ol>
+    <div class="pager"><a href="../front/Google Play上架专项-活动触发页.html">← 上一页：引导谷歌下载弹窗</a></div>
+  </aside>
+</div>
+</div>
+
+<script>window.NAV_ROOT = "../../";</script>
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var OTHER_ON = false;     /* 演示：是否已有另一个活动开关已打开的引导谷歌下载活动 */
+  var FIRST_ON = "";        /* 演示：本活动活动开关第一次开启的时间（空 = 尚未开启）；关闭再开启不变 */
+  var NOW = "2026/12/20 10:00:00";
+  function msg(text, ok) { var m = document.createElement("div"); m.className = "bo-msg " + (ok ? "ok" : "err"); m.textContent = text; m.setAttribute("role", "status"); document.body.appendChild(m); setTimeout(function () { m.remove(); }, 2200); }
+  function err(id, inp, text) { $(id).textContent = text || ""; $(id).hidden = !text; if (inp) inp.classList.toggle("egg-bad", !!text); return !!text; }
+
+  /* ---------- 活动列表（沿用现网；本需求加「活动开关」列和「删除」） ---------- */
+  var ACTS0 = JSON.stringify([
+    { id: 1205, name: "新年砸金蛋（示意）", cat: "normal", t1: "2027/01/01 00:00:00", t2: "2027/01/07 23:59:59", st: "on", pri: "3", budget: 20000, used: 0, claim: 0, paid: 0, ct: "2026-12-19 11:05", by: "运营账号A" },
+    { id: 1204, name: "谷歌包引导（示意）", cat: "gp", t1: "2026/12/20 00:00:00", t2: "2027/01/31 23:59:59", on: "off", first: "", pri: "-", budget: 10000, used: 0, claim: 0, paid: 0, ct: "2026-12-18 16:20", by: "运营账号B" },
+    { id: 1203, name: "圣诞砸金蛋（示意）", cat: "normal", t1: "2026/12/20 00:00:00", t2: "2026/12/26 23:59:59", st: "on", pri: "1", budget: 30000, used: 1330.5, claim: 86, paid: 1250.5, ct: "2026-12-15 14:00", by: "运营账号A" },
+    { id: 1202, name: "12 月砸金蛋（示意）", cat: "normal", t1: "2026/12/01 00:00:00", t2: "2026/12/31 23:59:59", st: "on", pri: "2", budget: 50000, used: 8630, claim: 412, paid: 8630, ct: "2026-11-28 10:30", by: "运营账号B" },
+    { id: 1201, name: "11 月砸金蛋（示意）", cat: "normal", t1: "2026/11/01 00:00:00", t2: "2026/11/30 23:59:59", st: "off", pri: "2", budget: 40000, used: 21300, claim: 1033, paid: 21300, ct: "2026-10-30 09:00", by: "运营账号A" }
+  ]);
+  var ACTS = JSON.parse(ACTS0), cur = null;
+  function swOf(a) { return a.cat === "gp" ? a.on === "on" : a.st === "on"; }   /* 活动开关：常规 = 现网「活动状态」开关；引导谷歌下载 = 「活动开关」 */
+  function stOf(a) {
+    if (!swOf(a)) return "已停用";
+    if (!a.t1 || !a.t2) return a.cat === "gp" ? "进行中" : "-";
+    return NOW < a.t1 ? "未开始" : NOW > a.t2 ? "已结束" : "进行中";
+  }
+  var ST_CLS = { "进行中": "run", "未开始": "wait" };
+  function md(t) { return t ? t.slice(5, 10).replace("/", "-") : ""; }
+  function span(a) { return !a.t1 ? "-" : md(a.t1) + " ~ " + md(a.t2); }
+  function peso(v) { return "₱" + (+v || 0).toLocaleString("en-US", { minimumFractionDigits: 3, maximumFractionDigits: 3 }); }
+  function drawList() {
+    var rows = ACTS.slice().sort(function (x, y) { return x.ct < y.ct ? 1 : -1; });   /* 按创建时间倒序（沿用现网） */
+    $("actBody").innerHTML = "";
+    rows.forEach(function (a) {
+      var tr = document.createElement("tr"), s = stOf(a), on = swOf(a); tr.dataset.id = a.id;
+      tr.innerHTML = "<td><div class=\"egg-an\"></div><div class=\"egg-aid\"></div></td><td></td><td></td><td></td><td></td><td></td><td><span class=\"egg-st\"></span></td><td class=\"egg-newcol\"><button type=\"button\" class=\"egg-sw js-sw\" role=\"switch\"></button><span class=\"egg-swt\"></span></td><td></td><td></td><td><button type=\"button\" class=\"bo-btn link js-data\">数据</button><button type=\"button\" class=\"bo-btn link js-act\">修改</button><button type=\"button\" class=\"bo-btn link del js-del\">删除</button></td>";
+      tr.querySelector(".egg-an").textContent = "🥚 " + a.name;
+      tr.querySelector(".egg-aid").innerHTML = a.id + (a.cat === "gp" ? " <span class=\"egg-tag new\">引导谷歌下载</span>" : "");
+      [span(a), span(a), peso(a.budget) + " / " + peso(a.used), a.claim, peso(a.paid)].forEach(function (t, i) { tr.cells[i + 1].textContent = t; });
+      var sp = tr.cells[6].firstChild; sp.textContent = s; sp.className = "egg-st " + (ST_CLS[s] || "end");
+      var sw = tr.cells[7].firstChild; sw.setAttribute("aria-checked", on ? "true" : "false"); sw.setAttribute("aria-label", a.name + " 活动开关"); tr.cells[7].lastChild.textContent = on ? "开启" : "关闭";
+      tr.cells[8].textContent = a.ct; tr.cells[9].textContent = a.by;
+      $("actBody").appendChild(tr);
+    });
+    $("actEmpty").hidden = rows.length > 0; $("actTotal").textContent = "共 " + rows.length + " 条";
+  }
+  function showView(v) {
+    var list = v === "list";
+    $("vList").hidden = !list; $("boTabs").hidden = list; $("crumbTail").hidden = list; $("actHead").hidden = list;
+    if (list) { $("vCfg").hidden = true; $("vTask").hidden = true; $("vReport").hidden = true; }
+  }
+  function drawHead() {
+    $("ahName").textContent = "🥚 " + (cur ? cur.name : "新建活动");
+    var s = cur ? stOf(cur) : "未保存"; $("ahSt").textContent = "● " + s; $("ahSt").className = "egg-st " + (ST_CLS[s] || "end");
+  }
+  function setSt(v) { $("fStSw").setAttribute("aria-checked", v === "on" ? "true" : "false"); $("fStTxt").textContent = v === "on" ? "开启中 · 玩家端可见" : "已关闭 · 玩家端不可见"; }
+  function stVal() { return $("fStSw").getAttribute("aria-checked") === "true" ? "on" : "off"; }
+  $("fStSw").onclick = function () { setSt(stVal() === "on" ? "off" : "on"); };
+  $("btnExtend").onclick = function () { msg("（演示：延长活动，沿用现网）", true); };
+  function openAct(a) {
+    cur = a || null; $("dlgTask").hidden = true; editIdx = -1;
+    var d = a || { name: "", cat: "normal", on: "off", first: "", st: "off", pri: "1", t1: "", t2: "" };   /* 新建默认关闭（沿用现网） */
+    $("fName").value = d.name; $("fCat").value = d.cat; $("fCat").disabled = !!a;
+    $("catHelp").textContent = a ? "活动保存后类别不能改" : "新建活动默认「常规」；已有活动均视为「常规」";
+    setOn(d.on || "off"); setSt(d.st || "on");
+    $("fPri").value = !d.pri || d.pri === "-" ? "1" : d.pri; $("fT1").value = d.t1 || ""; $("fT2").value = d.t2 || "";
+    FIRST_ON = d.first || "";
+    $("fTplT").value = TPL_T; $("fTplB").value = TPL_B; $("fClaimDays").value = d.claimDays || "3";
+    ["eName", "eOn", "eTplT", "eTplB", "eClaimDays", "eEnds", "eTail"].forEach(function (id) { $(id).hidden = true; });
+    document.querySelectorAll("#fEnds input").forEach(function (x) { x.checked = x.value === "site"; });
+    document.querySelectorAll("#fTail input").forEach(function (x) { x.checked = true; }); drawTail();
+    ["gKyc", "gDep", "gBet"].forEach(function (n) { radio(n, "-1"); }); document.querySelectorAll("#gpGate .gRow").forEach(function (r) { var c = r.querySelector(".gOn"); c.checked = false; r.querySelector(".gC").value = "ge"; r.querySelector(".gV").value = ""; gateRow(r); });
+    document.querySelectorAll(".egg-bad").forEach(function (x) { x.classList.remove("egg-bad"); });
+    TASKS = a ? (a.tasks != null ? a.tasks : JSON.parse(JSON.stringify(taskDef(a)))) : []; drawTasks();
+    $("crumbName").textContent = a ? a.name : "新建活动";
+    showView("edit"); drawHead(); tabGo(document.querySelector('[data-tab="cfg"]'));
+    drawCat(); drawTpl(); drawFirst();
+  }
+  function backList() { if (cur) cur.tasks = TASKS; cur = null; $("dlgTask").hidden = true; editIdx = -1; showView("list"); drawList(); }
+  $("btnAddAct").onclick = function () { openAct(null); };
+  var delFn = null;
+  function confirmDel(title, text, fn) { $("delTitle").textContent = title; $("delText").textContent = text; delFn = fn; $("dlgDel").hidden = false; $("delCancel").focus(); }
+  var READY_MSG = "请先完成「任务配置」（至少 1 个启用的任务）和「奖励与库存」（彩金预算大于 0），再开启活动";
+  function readyOf(budget, tasks) { return +budget > 0 && tasks.some(function (t) { return t.st === "on"; }); }  function toggleAct(a) {
+    var on = !swOf(a);
+    if (on && !readyOf(a.budget, a.tasks != null ? a.tasks : taskDef(a))) { msg(READY_MSG); return; }
+    if (on && a.cat === "gp" && (OTHER_ON || ACTS.some(function (x) { return x !== a && x.cat === "gp" && x.on === "on"; }))) { msg("已有开启中的引导谷歌下载活动，请先将其关闭"); return; }
+    if (a.cat === "gp") { a.on = on ? "on" : "off"; if (on && !a.first) a.first = NOW; } else a.st = on ? "on" : "off";
+    a.by = "运营账号A"; drawList(); msg((on ? "已开启" : "已关闭") + "「" + a.name + "」", true);
+  }
+  function askDel(a) {
+    if (swOf(a)) { msg("活动开关开启中，不能删除，请先关闭活动开关"); return; }
+    confirmDel("删除活动", "确定删除活动「" + a.name + "」（活动 ID " + a.id + "）吗？删除后不能恢复，列表里不再显示；已发放的奖励、账变和报表数据保留。", function () { ACTS = ACTS.filter(function (x) { return x !== a; }); drawList(); });
+  }
+  function closeDel() { $("dlgDel").hidden = true; delFn = null; }
+  $("actBody").addEventListener("click", function (e) {
+    var tr = e.target.closest("tr"); if (!tr) return; var a = actById(+tr.dataset.id);
+    if (e.target.closest(".js-act")) openAct(a);
+    else if (e.target.closest(".js-data")) { openAct(a); msg("（演示：「数据」跳转该活动配置页的「数据报表」页签，沿用现网）", true); }
+    else if (e.target.closest(".js-sw")) toggleAct(a);
+    else if (e.target.closest(".js-del")) askDel(a);
+  });
+  $("delCancel").onclick = closeDel;
+  $("dlgDel").addEventListener("click", function (e) { if (e.target.closest(".x-close")) closeDel(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("dlgDel").hidden) closeDel(); });
+  $("delOk").onclick = function () { var f = delFn; closeDel(); if (f) f(); msg("删除成功", true); };
+  $("btnBack").onclick = function (e) { e.preventDefault(); backList(); };
+  $("crumbList").onclick = function (e) { e.preventDefault(); backList(); };
+
+  function drawCat() {
+    var gp = $("fCat").value === "gp";
+    $("secGp").hidden = !gp; $("secNormal").hidden = gp;   /* 时间配置两种类别都显示（沿用现网） */
+    $("rowPri").hidden = gp;   /* 引导谷歌下载类别不使用优先级 */
+    $("rowSt").hidden = gp; $("rowOn").hidden = !gp;   /* 引导谷歌下载类别：「活动状态」改为「活动开关」 */
+  }
+  function drawFirst() { $("firstOn").textContent = FIRST_ON ? FIRST_ON + "（GMT+8，示意）" : "尚未开启"; }
+  var TPL_T = "Switch to Our App on Google Play", TPL_B = "Log in on our App from Google Play to smash {count} Golden Egg.";
+  function drawTpl() { $("pvT").textContent = $("fTplT").value.trim() || "（标题）"; $("pvB").textContent = ($("fTplB").value.trim() || "（正文）").replace(/\{count\}/g, "1"); }   /* {count} 显示为可砸数量，每个账号 1 次 */
+  $("fCat").addEventListener("change", drawCat);
+  $("fTplT").addEventListener("input", drawTpl); $("fTplB").addEventListener("input", drawTpl);
+  $("btnWhite").onclick = function () { msg("（演示：上传白名单，沿用现网）", true); };
+  $("btnBlack").onclick = function () { msg("（演示：上传黑名单，沿用现网）", true); };
+  ["btnWhiteTpl", "btnBlackTpl"].forEach(function (id) { $(id).onclick = function () { msg("（演示：下载名单模板，沿用现网）", true); }; });
+  ["btnWhiteView", "btnBlackView"].forEach(function (id) { $(id).onclick = function () { msg("（演示：查看已导入名单，沿用现网）", true); }; });
+  $("btnCancel").onclick = function () { backList(); msg("已取消，未保存的修改不生效", true); };
+  var TAILS = function () { return document.querySelectorAll("#fTail input[value]"); };
+  var TAIL_Q = { all: function () { return true; }, odd: function (n) { return n % 2 === 1; }, even: function (n) { return n % 2 === 0; }, none: function () { return false; } };
+  function drawTail() {
+    var sel = [].filter.call(TAILS(), function (x) { return x.checked; }).map(function (x) { return +x.value; });
+    var q = Object.keys(TAIL_Q).filter(function (k) { return [].every.call(TAILS(), function (x) { return x.checked === TAIL_Q[k](+x.value); }); })[0];
+    document.querySelectorAll(".egg-q [data-q]").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-q") === q); });
+    var s = $("tailSum"); s.classList.toggle("none", !sel.length);
+    s.innerHTML = sel.length ? "已选 <b>" + sel.length + "</b> 个尾号：" + sel.join("、") + (sel.length < 10 ? "；末位 " + [0,1,2,3,4,5,6,7,8,9].filter(function (n) { return sel.indexOf(n) < 0; }).join("、") + " 的账号不参加" : "（尾号不限）") : "<b>未选择尾号</b>，不能保存";
+    if (sel.length) err("eTail", $("fTail"), "");
+  }
+  document.querySelector(".egg-q").addEventListener("click", function (e) { var b = e.target.closest("[data-q]"); if (!b) return; var f = TAIL_Q[b.getAttribute("data-q")]; TAILS().forEach(function (x) { x.checked = f(+x.value); }); drawTail(); });
+  TAILS().forEach(function (x) { x.onchange = drawTail; });
+
+  function gateRow(r) { var on = r.querySelector(".gOn").checked; r.querySelector(".gC").disabled = !on; r.querySelector(".gV").disabled = !on; if (!on) { r.querySelector(".ferr").hidden = true; r.querySelector(".gV").classList.remove("egg-bad"); } }
+  document.querySelectorAll("#gpGate .gRow").forEach(function (r) { r.querySelector(".gOn").onchange = function () { gateRow(r); }; });
+  function gateCheck(bad) {
+    document.querySelectorAll("#gpGate .gRow").forEach(function (r) {
+      var v = r.querySelector(".gV"), e = r.querySelector(".ferr"); e.hidden = true; v.classList.remove("egg-bad");
+      if (!r.querySelector(".gOn").checked) return;
+      var t = v.value.trim(), isInt = r.getAttribute("data-int") === "1";
+      var ok = isInt ? /^\d+$/.test(t) : /^\d+(\.\d{1,3})?$/.test(t);
+      if (!ok) { e.textContent = isInt ? "已开启，请输入不小于 0 的整数" : "已开启，请输入不小于 0 的金额（最多 3 位小数）"; e.hidden = false; v.classList.add("egg-bad"); bad.push("准入门槛 · " + r.getAttribute("data-name")); }
+    });
+  }  $("btnSave").onclick = function () {
+    var bad = [], gp = $("fCat").value === "gp", on = document.querySelector('input[name="fOn"]:checked').value === "on";
+    var name = $("fName").value.trim();
+    if (err("eName", $("fName"), name ? "" : "请输入活动名称")) bad.push("活动名称");
+    err("eOn", null, ""); err("eTplT", $("fTplT"), ""); err("eTplB", $("fTplB"), ""); err("eEnds", null, ""); err("eTail", $("fTail"), "");
+    if (gp) {
+      gateCheck(bad);
+      if (!document.querySelector("#fEnds input:checked")) { err("eEnds", null, "请至少勾选 1 个使用端"); bad.push("参加门槛 · 使用端"); }
+      if (!document.querySelector("#fTail input[value]:checked")) { err("eTail", $("fTail"), "请至少选择 1 个手机尾号"); bad.push("参加门槛 · 手机尾号命中"); }
+      var otherOn = OTHER_ON || ACTS.some(function (x) { return x !== cur && x.cat === "gp" && x.on === "on"; });
+      if (on && otherOn) { err("eOn", null, "已有开启中的引导谷歌下载活动，请先将其关闭"); bad.push("活动开关"); }
+      if (!$("fTplT").value.trim() && err("eTplT", $("fTplT"), "请输入弹窗标题")) bad.push("旧版弹窗文案模板 · 标题");
+      if (!$("fTplB").value.trim() && err("eTplB", $("fTplB"), "请输入弹窗正文")) bad.push("旧版弹窗文案模板 · 正文");
+      var cd = $("fClaimDays").value.trim();
+      if (!/^\d+$/.test(cd) || +cd < 1 || +cd > 365) { err("eClaimDays", $("fClaimDays"), cd ? "请输入 1～365 的整数" : "请输入领取有效期"); bad.push("领取有效期"); } else err("eClaimDays", $("fClaimDays"), "");
+    }
+    if (bad.length) { msg("保存失败，请按提示修改：" + bad.join("、")); return; }
+    var turnOn = gp ? on : stVal() === "on", wasOn = cur ? swOf(cur) : false;
+    if (turnOn && !wasOn && !readyOf(cur ? cur.budget : 0, TASKS)) { if (gp) err("eOn", null, READY_MSG); msg(READY_MSG); return; }
+    if (gp && on && !FIRST_ON) FIRST_ON = NOW;   /* 第一次开启时记录时间，之后关闭再开启不变 */
+    var isNew = !cur, a = cur || { id: Math.max.apply(null, ACTS.map(function (x) { return x.id; }).concat([1200])) + 1, tasks: TASKS, budget: 0, used: 0, claim: 0, paid: 0, ct: NOW.slice(0, 16).replace(/\//g, "-") };
+    if (isNew) ACTS.push(a);
+    a.name = name; a.cat = $("fCat").value; a.by = "运营账号A";
+    a.t1 = $("fT1").value.trim(); a.t2 = $("fT2").value.trim();
+    if (gp) { a.on = on ? "on" : "off"; a.first = FIRST_ON; a.pri = "-"; a.claimDays = $("fClaimDays").value.trim(); }
+    else { a.st = stVal(); a.pri = $("fPri").value.trim() || "-"; }
+    cur = a; $("fCat").disabled = true; $("catHelp").textContent = "活动保存后类别不能改";
+    drawFirst(); $("crumbName").textContent = name; drawHead();
+    msg(isNew ? "保存成功。下一步：在「任务配置」添加至少 1 个启用的任务，再到「奖励与库存」设置彩金预算，完成后即可开启活动。" : "保存成功", true);
+  };
+
+  /* ---------- 页签 ---------- */
+  function tabGo(t) {
+    if (!t) return;
+    var k = t.getAttribute("data-tab");
+    if (k !== "cfg" && !cur) { msg("请先保存活动配置，再设置「" + t.textContent + "」"); return; }
+    if (k === "pool") { if (!(+cur.budget > 0)) { cur.budget = 10000; msg("（演示：在「奖励与库存」保存彩金预算 ₱10,000.000，沿用现网）", true); } else msg("「奖励与库存」沿用现网，本需求不改"); return; }
+    if (k === "report" && cur.cat !== "gp") { msg("「数据报表」沿用现网，本需求不改"); return; }
+    $("vCfg").hidden = k !== "cfg"; $("vTask").hidden = k !== "task"; $("vReport").hidden = k !== "report";
+    document.querySelectorAll(".bo-tabs [data-tab]").forEach(function (x) { var on = x === t; x.classList.toggle("on", on); x.setAttribute("aria-selected", on ? "true" : "false"); });
+  }
+  /* ---------- 任务配置（沿用现网；本需求新增任务类型「指定下载」） ---------- */
+  var RULE = {
+    "首充": "达成口径：首次充值成功入账。命中逻辑：仅对任务快照时刻未首充的玩家展示。可选开启金额门槛。",
+    "APP 登录": "达成口径：通过 APP 端登录一次。命中逻辑：仅对快照时刻未达成的玩家展示。"
+  };
+  var HIT = { "首充": "仅对未首充玩家 · 金额门槛：关", "再充": "仅对已首充玩家 · 金额门槛：关", "设置资金密码": "仅对未设置资金密码的玩家", "APP 登录": "仅对快照时刻未达成的玩家" };
+  var DL_NAME = { gp: "谷歌包", ios: "苹果商店包", site: "官方最新包" };
+  var TASK0 = [{ type: "指定下载", dl: "gp", name: "Golden Egg", desc: "Log in on our App from Google Play to smash a Golden Egg.", tab: "", sort: "1", st: "on", rt: "cash", budget: "10000", used: "0", lo: "5", hi: "20", slo: "10", shi: "20", fb: "off", spins: "", valid: "" }];
+  /* 常规活动的示例任务用现网类型（首充）；只有引导谷歌下载活动用「指定下载 · 谷歌包」 */
+  var TASKR = [Object.assign({}, TASK0[0], { type: "首充", dl: "", name: "First Deposit", desc: "Make your first deposit to smash a Golden Egg.", tab: "welcome" })];
+  function taskDef(a) { return a && a.cat === "gp" ? TASK0 : TASKR; }
+  var TASKS = [], editIdx = -1;
+  function dlSel() { return [].filter.call(document.querySelectorAll("#tdDl input"), function (x) { return x.checked; }).map(function (x) { return x.value; }); }
+  function dlText(v) { return (v ? String(v).split(",") : []).filter(Boolean).map(function (k) { return DL_NAME[k]; }).join("、"); }
+  function money(v) { return "₱" + (+v || 0).toLocaleString("en-US", { minimumFractionDigits: 3, maximumFractionDigits: 3 }); }
+  function typeOf(d) { return d.type === "指定下载" ? "指定下载 · " + dlText(d.dl) : d.type; }
+  function hitOf(d) { return d.type === "指定下载" ? (cur && cur.cat === "gp" ? "账号首次用谷歌包登录的时间晚于首次开启时间和活动开始时间中较晚的一个即达成" : "账号首次用" + dlText(d.dl) + "登录的时间晚于活动开始时间即达成") : HIT[d.type] || "沿用现网"; }
+  function rewardOf(d) { return d.rt === "fs" ? "Freespin " + (d.spins || "-") + " 转" + (d.fb === "on" ? " · 彩金兜底" : "") : "彩金 " + money(d.lo) + "–" + money(d.hi); }
+  function drawTasks() {
+    $("taskBody").innerHTML = "";
+    TASKS.forEach(function (d, i) {
+      var tr = document.createElement("tr"); tr.dataset.i = i;
+      tr.innerHTML = "<td></td><td></td><td></td><td></td><td></td><td></td><td></td><td><button type=\"button\" class=\"egg-sw js-tsw\" role=\"switch\"></button></td><td><button type=\"button\" class=\"bo-btn link js-edit\">修改</button><button type=\"button\" class=\"bo-btn link del js-tdel\">删除</button></td>";
+      [typeOf(d), d.name, rewardOf(d), money(d.budget) + " / " + money(d.used), d.sort, d.desc || "-", hitOf(d)].forEach(function (t, j) { tr.cells[j].textContent = t; });
+      var sw = tr.cells[7].firstChild; sw.setAttribute("aria-checked", d.st === "on" ? "true" : "false"); sw.setAttribute("aria-label", d.name + " 状态");
+      $("taskBody").appendChild(tr);
+    });
+    if (!TASKS.length) $("taskBody").innerHTML = "<tr><td colspan=\"9\" class=\"egg-empty\">暂无任务，点「新增任务」添加</td></tr>";
+    $("taskCnt").textContent = "任务配置（共 " + TASKS.length + " 个任务）";
+  }
+  function drawRule() {
+    var t = $("tdType").value, dl = t === "指定下载";
+    $("rowTab").hidden = dl; $("secSpec").hidden = !t; $("specTitle").textContent = "专有配置 · " + (dl ? "指定下载" : t); $("rowDl").hidden = !dl;
+    $("tdRule").textContent = dl ? (dlSel().length ? "达成口径：用已勾选的任一安装包（" + dlText(dlSel().join(",")) + "）登录一次。命中逻辑：" + (cur && cur.cat === "gp" ? "账号首次用谷歌包登录的时间晚于首次开启时间和活动开始时间中较晚的一个即达成" : "账号首次用已勾选的包登录的时间晚于活动开始时间即达成") + "；任务快照沿用现网。" : "请至少勾选 1 个指定下载包。") : RULE[t] || "沿用现网该任务类型的专有配置，原型不展开。";
+  }
+  function fbOn() { return $("fFb").getAttribute("aria-checked") === "true"; }
+  function drawRt() {
+    var v = document.querySelector('input[name="fRt"]:checked').value;
+    $("rtFs").hidden = v !== "fs"; $("rtCash").hidden = !(v === "cash" || (v === "fs" && fbOn()));
+    document.querySelectorAll(".egg-rcard").forEach(function (c) { c.classList.toggle("on", c.querySelector("input").checked); });
+    $("budgetHelp").textContent = "从奖励预算池划拨；按锁定金额占用预算（与现网砸金蛋一致" + (cur && cur.cat === "gp" ? "；引导谷歌下载活动在玩家点「领取」成功时锁定" : "，玩家达标时锁定") + (v === "fs" ? "；Freespin 按「转数 × 每转金额」计" : "") + "）· 保存后只能调增，不能调减";
+  }
+  function radio(n, v) { var x = document.querySelector('input[name="' + n + '"][value="' + v + '"]'); if (x) x.checked = true; }
+  function clearTd() { ["eTdType", "eTdName", "eTdBudget", "eTdCash", "eTdValid", "eTdSpins", "eTdDl"].forEach(function (id) { $(id).hidden = true; }); document.querySelectorAll("#dlgTask .egg-bad").forEach(function (x) { x.classList.remove("egg-bad"); }); }
+  function openTask(i) {
+    editIdx = i == null ? -1 : i; clearTd();
+    var d = editIdx > -1 ? TASKS[editIdx] : { type: "", dl: "gp", name: "", desc: "", tab: "", sort: "1", st: "on", rt: "fs", budget: "", lo: "", hi: "", slo: "", shi: "", fb: "off", spins: "", valid: "" };
+    $("tdTitle").textContent = editIdx > -1 ? "编辑任务 · " + d.name : "新增任务";
+    $("tdType").value = d.type; var dls = (d.dl || "gp").split(","); document.querySelectorAll("#tdDl input").forEach(function (x) { x.checked = dls.indexOf(x.value) > -1; });
+    $("tdTab").value = d.tab; $("tdName").value = d.name; $("tdDesc").value = d.desc; $("tdSort").value = d.sort;
+    radio("fRt", d.rt); $("fBudget").value = d.budget; $("fLo").value = d.lo; $("fHi").value = d.hi; $("fShowLo").value = d.slo; $("fShowHi").value = d.shi;
+    $("fSpins").value = d.spins; $("fValid").value = d.valid; $("fFb").setAttribute("aria-checked", d.fb === "on" ? "true" : "false");
+    var lock = !!(cur && cur.cat === "gp");   /* 引导谷歌下载活动：类型固定为「指定下载 · 谷歌包」 */
+    if (lock) { $("tdType").value = "指定下载"; document.querySelectorAll("#tdDl input").forEach(function (x) { x.checked = x.value === "gp"; }); }
+    $("tdType").disabled = lock; document.querySelectorAll("#tdDl input").forEach(function (x) { x.disabled = lock; });
+    drawRule(); drawRt(); $("dlgTask").hidden = false; (lock ? $("tdName") : $("tdType")).focus();
+  }
+  function closeTask() { $("dlgTask").hidden = true; editIdx = -1; }
+  $("tdType").addEventListener("change", drawRule); $("tdDl").addEventListener("change", drawRule);
+  document.querySelectorAll('input[name="fRt"]').forEach(function (x) { x.addEventListener("change", drawRt); });
+  $("fFb").onclick = function () { this.setAttribute("aria-checked", fbOn() ? "false" : "true"); drawRt(); };
+  $("btnAddTask").onclick = function () { if (cur && cur.cat === "gp" && TASKS.length >= 1) { msg("引导谷歌下载活动只能配置 1 个任务（指定下载 · 谷歌包），需要调整请修改现有任务"); return; } openTask(null); };
+  $("taskBody").addEventListener("click", function (e) {
+    var tr = e.target.closest("tr[data-i]"); if (!tr) return; var i = +tr.dataset.i, d = TASKS[i];
+    if (e.target.closest(".js-edit")) openTask(i);
+    else if (e.target.closest(".js-tsw")) { d.st = d.st === "on" ? "off" : "on"; drawTasks(); msg((d.st === "on" ? "已启用" : "已停用") + "任务「" + d.name + "」", true); }
+    else if (e.target.closest(".js-tdel")) {
+      if (+d.used > 0) { msg("该任务已有玩家快照引用，不能删除；需要下线请改用「状态」开关停用"); return; }
+      confirmDel("删除任务", "确定删除任务「" + d.name + "」吗？删除后不能恢复。", function () { TASKS.splice(i, 1); drawTasks(); });
+    }
+  });
+  $("tdCancel").onclick = closeTask;
+  $("dlgTask").addEventListener("click", function (e) { if (e.target.closest(".x-close")) closeTask(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("dlgTask").hidden) closeTask(); });
+  $("tdIcon").onclick = function () { msg("（演示：上传图标，沿用现网）", true); };
+  $("tdOk").onclick = function () {
+    clearTd();
+    var bad = [], rt = document.querySelector('input[name="fRt"]:checked').value, t = $("tdType").value, name = $("tdName").value.trim(), bud = $("fBudget").value.trim();
+    var old = editIdx > -1 ? TASKS[editIdx] : null;
+    if (!t && err("eTdType", $("tdType"), "请选择类型")) bad.push("类型");
+    if (!name && err("eTdName", $("tdName"), "请输入任务名称")) bad.push("任务名称(EN)");
+    if (t === "指定下载" && !dlSel().length) { err("eTdDl", null, "请至少勾选 1 个指定下载包"); bad.push("指定下载包"); }
+    if (!(+bud > 0) && err("eTdBudget", $("fBudget"), "请输入大于 0 的任务预算")) bad.push("任务预算");
+    else if (old && +bud < +old.budget && err("eTdBudget", $("fBudget"), "任务预算保存后仅可调增，不能低于原预算 " + money(old.budget))) bad.push("任务预算");
+    if (rt === "fs") {
+      if (!/^[1-9]\d*$/.test($("fSpins").value.trim()) && err("eTdSpins", $("fSpins"), "请输入正整数")) bad.push("每次发放转数");
+      var vd = $("fValid").value.trim();
+      if (!/^[1-9]\d*$/.test(vd) || +vd > 29) { err("eTdValid", $("fValid"), "请输入 1～29 的整数"); bad.push("有效期"); }
+    }
+    if (rt === "cash" || fbOn() && rt === "fs") {
+      var lo = $("fLo").value.trim(), hi = $("fHi").value.trim();
+      if (!(+lo > 0 && +hi > 0)) { err("eTdCash", null, "请填写发放金额区间"); bad.push("发放金额"); }
+      else if (+lo > +hi) { err("eTdCash", null, "下限不能大于上限"); bad.push("发放金额"); }
+    }
+    if (bad.length) { msg("保存失败，请按提示修改：" + bad.join("、")); return; }
+    var d = { type: t, dl: t === "指定下载" ? dlSel().join(",") : "", name: name, desc: $("tdDesc").value.trim(), tab: t === "指定下载" ? "" : $("tdTab").value || "daily", sort: $("tdSort").value.trim() || "1",
+      st: old ? old.st : "on", rt: rt, budget: bud, used: old ? old.used : "0", lo: $("fLo").value.trim(), hi: $("fHi").value.trim(), slo: $("fShowLo").value.trim(), shi: $("fShowHi").value.trim(),
+      fb: fbOn() ? "on" : "off", spins: $("fSpins").value.trim(), valid: $("fValid").value.trim() };
+    if (old) TASKS[editIdx] = d; else TASKS.push(d);
+    closeTask(); drawTasks(); msg("保存成功", true);
+  };
+  document.querySelector(".bo-tabs").addEventListener("click", function (e) { tabGo(e.target.closest("[data-tab]")); });
+  document.querySelector(".bo-tabs").addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tabGo(e.target.closest("[data-tab]")); } });
+
+  /* ---------- 模拟场景 ---------- */
+  function reset() {
+    OTHER_ON = false; FIRST_ON = ""; ACTS = JSON.parse(ACTS0); cur = null; $("dlgTask").hidden = true; editIdx = -1; closeDel();
+    showView("list"); drawList();
+  }
+  function setOn(v) { document.querySelector('input[name="fOn"][value="' + v + '"]').checked = true; }
+  function actById(id) { return ACTS.filter(function (x) { return x.id === id; })[0]; }
+  function scene(k) {
+    reset();
+    if (k === "list") { msg("（演示：进入栏目先看到活动列表）", true); return; }
+    if (k === "swOff") { toggleAct(actById(1203)); return; }
+    if (k === "swGpOn") { actById(1204).on = "on"; actById(1204).first = "2026/12/18 16:20:00"; ACTS.push({ id: 1206, name: "谷歌包引导二期（示意）", cat: "gp", t1: "2027/02/01 00:00:00", t2: "2027/02/28 23:59:59", on: "off", first: "", pri: "-", budget: 5000, used: 0, claim: 0, paid: 0, ct: "2026-12-19 18:00", by: "运营账号B" }); drawList(); toggleAct(actById(1206)); return; }
+    if (k === "delOk") { askDel(actById(1201)); return; }
+    if (k === "delOn") { askDel(actById(1203)); return; }
+    if (k === "addAct") { openAct(null); return; }
+    if (k === "editAct") { openAct(actById(1203)); return; }
+    if (k === "newTask") { openAct(null); tabGo($("tabTask")); return; }
+    if (k === "normal") { openAct(null); return; }
+    if (k === "gp") { openAct(null); $("fCat").value = "gp"; drawCat(); return; }
+    openAct(actById(1204));
+    if (k === "fs") { tabGo($("tabTask")); openTask(0); radio("fRt", "fs"); drawRt(); return; }
+    if (k === "fb") { tabGo($("tabTask")); openTask(0); radio("fRt", "fs"); $("fFb").setAttribute("aria-checked", "true"); drawRt(); return; }
+    if (k === "taskDelRef") { tabGo($("tabTask")); TASKS[0].used = "120"; drawTasks(); $("taskBody").rows[0].querySelector(".js-tdel").click(); return; }
+    if (k === "taskSw") { tabGo($("tabTask")); $("taskBody").rows[0].querySelector(".js-tsw").click(); return; }
+    if (k === "addTask") { openAct(actById(1203)); tabGo($("tabTask")); openTask(null); return; }
+    if (k === "dlTask") { openAct(actById(1203)); tabGo($("tabTask")); openTask(null); $("tdType").value = "指定下载"; drawRule(); return; }
+    if (k === "editTask") { tabGo($("tabTask")); openTask(0); return; }
+    if (k === "taskBad") { openAct(actById(1203)); tabGo($("tabTask")); openTask(0); $("tdName").value = ""; $("fBudget").value = "5000"; $("fLo").value = "30"; $("fHi").value = "20"; $("tdOk").click(); return; }
+    if (k === "taskTab") { tabGo($("tabTask")); return; }
+    if (k === "firstOn") { openAct(actById(1204)); setOn("on"); $("btnSave").click(); return; }
+    if (k === "reopen") { openAct(actById(1204)); FIRST_ON = "2026/12/20 10:00:00"; NOW = "2027/01/05 09:30:00"; setOn("on"); $("btnSave").click(); NOW = "2026/12/20 10:00:00"; msg("（演示：12/22 曾关闭，01/05 再开启，首次开启时间仍为 12/20 10:00:00）", true); return; }
+    if (k === "gpEnd") { var g = actById(1204); g.on = "on"; g.first = "2026/12/01 10:00:00"; g.t1 = "2026/12/01 00:00:00"; g.t2 = "2026/12/15 23:59:59"; showView("list"); drawList(); msg("（演示：活动已到期，前台不再弹换包弹窗、已领提示和领取提醒；已点「领取」未砸、仍在领取有效期内的仍直接弹砸金蛋，领取有效期满后不再弹）", true); return; }
+    if (k === "otherOn") { openAct(actById(1204)); OTHER_ON = true; setOn("on"); $("btnSave").click(); return; }
+    if (k === "newOnBlock") { openAct(null); $("fCat").value = "gp"; drawCat(); $("fName").value = "谷歌包引导三期（示意）"; setOn("on"); $("btnSave").click(); return; }
+    if (k === "listOnBlock") { ACTS.push({ id: 1206, name: "新年加场（示意）", cat: "normal", t1: "2027/01/08 00:00:00", t2: "2027/01/10 23:59:59", st: "off", pri: "4", budget: 0, used: 0, claim: 0, paid: 0, tasks: [], ct: "2026-12-20 09:00", by: "运营账号A" }); showView("list"); drawList(); toggleAct(actById(1206)); return; }
+    if (k === "gpOneTask") { openAct(actById(1204)); tabGo($("tabTask")); $("btnAddTask").click(); return; }
+    if (k === "gpTaskLock") { openAct(actById(1204)); tabGo($("tabTask")); openTask(0); return; }
+    if (k === "report") { openAct(actById(1204)); tabGo(document.querySelector('[data-tab="report"]')); return; }
+    if (k === "tplEdit") { $("fTplB").value = "Log in on our App from Google Play with the same account to smash {count} Golden Egg."; drawTpl(); $("fTplB").scrollIntoView({ block: "center" }); return; }
+    if (k === "gateSet") { radio("gKyc", "1"); radio("gDep", "1"); var r = document.querySelector('#gpGate .gRow[data-name="累计充值金额"]'); r.querySelector(".gOn").checked = true; gateRow(r); r.querySelector(".gV").value = "1000"; $("gpGate").scrollIntoView({ block: "start" }); msg("（演示：已 KYC、已首充、累计充值金额 ≥ ₱1,000，且在非谷歌包 APP 端登录过的账号才进入参加门槛判断）", true); return; }
+    if (k === "gateBad") { var r2 = document.querySelector('#gpGate .gRow[data-name="累计充值次数"]'); r2.querySelector(".gOn").checked = true; gateRow(r2); $("btnSave").click(); r2.scrollIntoView({ block: "center" }); return; }    if (k === "noGate") { document.querySelectorAll("#fEnds input, #fTail input").forEach(function (x) { x.checked = false; }); drawTail(); $("btnSave").click(); return; }
+    if (k === "tail") { TAILS().forEach(function (x) { x.checked = +x.value < 5; }); drawTail(); $("fTail").scrollIntoView({ block: "center" }); msg("（演示：只勾选尾号 0–4，手机号末位 5–9 的账号不参加）", true); return; }
+    if (k === "tailOdd") { document.querySelector('.egg-q [data-q="odd"]').click(); $("fTail").scrollIntoView({ block: "center" }); return; }
+    if (k === "claimBad") { $("fClaimDays").value = "0"; $("btnSave").click(); $("fClaimDays").scrollIntoView({ block: "center" }); return; }
+    if (k === "noTpl") { $("fTplT").value = ""; $("fTplB").value = ""; drawTpl(); $("btnSave").click(); return; }
+  }
+  document.querySelector(".notes").addEventListener("click", function (e) { var s = e.target.closest("[data-scene]"); if (s) { e.preventDefault(); scene(s.getAttribute("data-scene")); } });
+  reset();
+})();
+</script>
+</body>
+</html>

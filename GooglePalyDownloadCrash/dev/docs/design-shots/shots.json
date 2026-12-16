@@ -1,0 +1,88 @@
+[
+  {
+    "file": "P01-S01.png",
+    "page": "prototype/front/Google Play上架专项-活动触发页.html",
+    "steps": [
+      "js:document.querySelector('[data-preset=aShow]').click()",
+      "js:document.querySelector('#ovSwitch .x-close').click()",
+      "js:document.querySelectorAll('.app .ui-reqnote').forEach(function(n){n.style.display='none'})"
+    ]
+  },
+  {
+    "file": "P03-S01.png",
+    "page": "prototype/front/Google Play上架专项-活动触发页.html",
+    "steps": [
+      "js:document.querySelector('[data-preset=aShow]').click()",
+      "js:document.querySelectorAll('.app .ui-reqnote').forEach(function(n){n.style.display='none'})"
+    ]
+  },
+  {
+    "file": "P03-S02.png",
+    "page": "prototype/front/Google Play上架专项-活动触发页.html",
+    "steps": [
+      "js:document.querySelector('[data-preset=aShow]').click()",
+      "等:300",
+      "js:document.getElementById('swT').textContent='Please Switch to Our App on Google Play';var s='Log in on our App from Google Play to smash 1 Golden Egg. Use the same account to keep your balance, records, and settings.';document.querySelector('#ovSwitch p').textContent=s.slice(0,120)",
+      "js:document.querySelectorAll('.app .ui-reqnote').forEach(function(n){n.style.display='none'})"
+    ]
+  },
+  {
+    "file": "P03-S04.png",
+    "page": "prototype/front/Google Play上架专项-活动触发页.html",
+    "steps": [
+      "js:document.querySelector('[data-preset=aNoGms]').click();clearTimeout(P._t)",
+      "js:document.querySelectorAll('.app .ui-reqnote').forEach(function(n){n.style.display='none'})"
+    ]
+  },
+  {
+    "file": "P04-S01.png",
+    "page": "prototype/front/Google Play上架专项-活动触发页.html",
+    "steps": [
+      "js:document.querySelector('[data-preset=aClaimed]').click()",
+      "js:document.querySelectorAll('.app .ui-reqnote').forEach(function(n){n.style.display='none'})"
+    ]
+  },
+  {
+    "file": "P04-S03.png",
+    "page": "prototype/front/Google Play上架专项-活动触发页.html",
+    "steps": [
+      "js:document.querySelector('[data-preset=aClaimed]').click()",
+      "js:P.set('gms','no');document.querySelector('#ovUse .gp-gobtn').click();clearTimeout(P._t)",
+      "js:document.querySelectorAll('.app .ui-reqnote').forEach(function(n){n.style.display='none'})"
+    ]
+  },
+  {
+    "file": "P07-S01.png",
+    "page": "prototype/front/Google Play上架专项-活动触发页.html",
+    "steps": [
+      "js:document.querySelector('[data-preset=bShow]').click()",
+      "js:document.querySelectorAll('.app .ui-reqnote').forEach(function(n){n.style.display='none'})"
+    ]
+  },
+  {
+    "file": "P08-S01.png",
+    "page": "prototype/front/Google Play上架专项-活动触发页.html",
+    "steps": [
+      "js:document.querySelector('[data-preset=bShow]').click()",
+      "js:window.setTimeout=function(){return 0};document.querySelector('#ovClaim [data-act=claim]').click()",
+      "js:document.querySelectorAll('.app .ui-reqnote').forEach(function(n){n.style.display='none'})"
+    ]
+  },
+  {
+    "file": "P06-S01.png",
+    "page": "prototype/front/Google Play上架专项-活动触发页.html",
+    "steps": [
+      "js:document.querySelector('[data-preset=bAgain]').click()",
+      "js:document.querySelectorAll('.app .ui-reqnote').forEach(function(n){n.style.display='none'})"
+    ]
+  },
+  {
+    "file": "P06-S03.png",
+    "page": "prototype/front/Google Play上架专项-活动触发页.html",
+    "steps": [
+      "js:document.querySelector('[data-preset=bAgain]').click()",
+      "js:document.querySelector('#pick button[data-i=\"1\"]').click()",
+      "js:document.querySelectorAll('.app .ui-reqnote').forEach(function(n){n.style.display='none'})"
+    ]
+  }
+]

@@ -4,7 +4,7 @@
    需求不涉及前台或后台时，删掉对应的三级目录和原型文件；不涉及后台时删掉「后台操作手册」。 */
 window.NAV_DATA = {
   role: "repo",   /* 发布站点的角色：报告 */
-  title: "Google Play上架专项（v1.0）", href: "index.html",
+  title: "Google Play上架专项（v1.1）", href: "index.html",
   siteTag: "789Bingo&789Games",   /* 目录栏和产品密码页最上方的站点标识，按需求覆盖的站点选：三站都覆盖 "789Bingo & 789Games & 789Play"（& 两边必须有空格，目录栏才能折行，不会压住「隐藏」按钮）；两站都覆盖 "789Bingo&789Games"；只针对老站 "789Bingo"；只针对新站 "789Games"。新建需求时由 new_requirement.ps1 -Site 写入；不写时退回显示「789BINGO」（只为兼容旧包）（需求包框架规范第 3.2 节） */
   // brand: "【左侧目录栏标题，不写时自动取上面 title 去掉版本号】",   /* 目录栏顶部显示需求标题（需求包框架规范第 3.2 节） */
   showChanges: false,   /* 运营需求确认页是否显示原型修改标注（版本痕迹）：默认 false 不显示，需要时改成 true（需求包框架规范第 6.1 节） */
@@ -13,11 +13,10 @@ window.NAV_DATA = {
   children: [
     { title: "原型页面", href: "prototype/front/Google Play上架专项-活动触发页.html", bar: "#D8242F", children: [
       { title: "前台页面", href: "prototype/front/Google Play上架专项-活动触发页.html", bar: "#3B82F6", children: [
-        { title: "活动触发页", href: "prototype/front/Google Play上架专项-活动触发页.html", type: "page" },
-        { title: "下载入口导向", href: "prototype/front/Google Play上架专项-下载入口导向.html", type: "page" }
+        { title: "引导谷歌下载弹窗", href: "prototype/front/Google Play上架专项-活动触发页.html", type: "page" }
       ]},
-      { title: "后台页面", href: "prototype/admin/Google Play上架专项-引导下载.html", bar: "#8C6EDC", children: [
-        { title: "引导下载", href: "prototype/admin/Google Play上架专项-引导下载.html", type: "admin" },
+      { title: "后台页面", href: "prototype/admin/Google Play上架专项-砸金蛋任务配置.html", bar: "#8C6EDC", children: [
+        { title: "砸金蛋活动配置", href: "prototype/admin/Google Play上架专项-砸金蛋任务配置.html", type: "admin" }
       ]}
     ]},
     { title: "文档资料", href: "docs/Google Play上架专项-需求开发PRD文档.html", bar: "#2E9A58", children: [
@@ -27,23 +26,21 @@ window.NAV_DATA = {
         { title: "1. 项目概述", href: "docs/Google Play上架专项-需求开发PRD文档.html#c1" },
         { title: "2. 整体业务流程", href: "docs/Google Play上架专项-需求开发PRD文档.html#c2" },
         { title: "3. 业务规则", href: "docs/Google Play上架专项-需求开发PRD文档.html#c3" },
-        { title: "4. 前台：奖励待领取弹窗与领取", href: "docs/Google Play上架专项-需求开发PRD文档.html#c4" },
-        { title: "5. 前台：H5 / 网页", href: "docs/Google Play上架专项-需求开发PRD文档.html#c5" },
-        { title: "6. 前台：下载入口导向", href: "docs/Google Play上架专项-需求开发PRD文档.html#c6" },
-        { title: "7. 运营后台需求", href: "docs/Google Play上架专项-需求开发PRD文档.html#c7" },
-        { title: "8. 数据埋点", href: "docs/Google Play上架专项-需求开发PRD文档.html#c8" },
-        { title: "9. 接口与异常", href: "docs/Google Play上架专项-需求开发PRD文档.html#c9" },
-        { title: "10. 验收标准", href: "docs/Google Play上架专项-需求开发PRD文档.html#c10" },
-        { title: "11. 上线方式", href: "docs/Google Play上架专项-需求开发PRD文档.html#c11" },
-        { title: "12. 风险与依赖", href: "docs/Google Play上架专项-需求开发PRD文档.html#c12" },
-        { title: "13. 待确认事项", href: "docs/Google Play上架专项-需求开发PRD文档.html#c13" },
-        { title: "14. 各角色协作 Tips", href: "docs/Google Play上架专项-需求开发PRD文档.html#c14" },
+        { title: "4. 前台页面一：引导谷歌下载弹窗", href: "docs/Google Play上架专项-需求开发PRD文档.html#c4" },
+        { title: "5. 运营后台需求", href: "docs/Google Play上架专项-需求开发PRD文档.html#c5" },
+        { title: "6. 数据埋点需求", href: "docs/Google Play上架专项-需求开发PRD文档.html#c6" },
+        { title: "7. 接口与异常", href: "docs/Google Play上架专项-需求开发PRD文档.html#c7" },
+        { title: "8. 验收标准", href: "docs/Google Play上架专项-需求开发PRD文档.html#c8" },
+        { title: "9. 上线方式", href: "docs/Google Play上架专项-需求开发PRD文档.html#c9" },
+        { title: "10. 风险与依赖", href: "docs/Google Play上架专项-需求开发PRD文档.html#c10" },
+        { title: "11. 待确认事项", href: "docs/Google Play上架专项-需求开发PRD文档.html#c11" },
+        { title: "12. 各角色协作 Tips", href: "docs/Google Play上架专项-需求开发PRD文档.html#c12" },
         { title: "附录 A 评审清单核对", href: "docs/Google Play上架专项-需求开发PRD文档.html#appA" },
         { title: "附录 B 原型对照表", href: "docs/Google Play上架专项-需求开发PRD文档.html#appB" },
         { title: "附录 C 前台文案中英对照", href: "docs/Google Play上架专项-需求开发PRD文档.html#appC" },
         { title: "附录 D 页面控件说明", href: "docs/Google Play上架专项-需求开发PRD文档.html#appD" }
       ]},
-    ]}
+    ]},
   ]
 };
 window.PROTO_LANG = "en";   /* 发布站点的前台原型画面显示英文（assets/proto-en.js，需求包框架规范第 4 节「原型语言」） */

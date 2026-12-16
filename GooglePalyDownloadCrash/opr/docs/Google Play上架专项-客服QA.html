@@ -11,7 +11,7 @@
 <div class="desk"><article class="paper qa">
 
 <h1 class="doc-title">Google Play上架专项 · 客服 QA<span class="qa-sub">Google Play Listing · Customer Service Q&amp;A</span></h1>
-<div class="doc-meta"><span>版本 / Version：v1.0</span><span>适用 / For：客服 Customer Service</span><span>依据 / Based on：PRD、后台操作手册 Admin Manual</span></div>
+<div class="doc-meta"><span>版本 / Version：v1.1</span><span>适用 / For：客服 Customer Service</span><span>依据 / Based on：PRD、后台操作手册 Admin Manual</span></div>
 <div class="qa-lang" role="group" aria-label="语言 Language">
   <button type="button" data-l="both" aria-pressed="true">双语 Bilingual</button>
   <button type="button" data-l="zh" aria-pressed="false">中文</button>
@@ -20,193 +20,181 @@
 <hr class="doc-rule">
 
 <h2 id="q0">适用范围 <span class="en-t">Scope</span></h2>
-<div class="bi"><div class="zh">789Bingo、789Games 两站的引导下载活动：平台按配置选定的玩家打开 App 或网页时弹出「奖励待领取」，在 App 内点「去领取」直接领取关联活动的奖励（新用户转盘的转盘次数或砸金蛋次数），按期领取；以及各下载入口的去向（Google Play、苹果商店或直接下载官方 App）。OEM App 不参与。生效时间以活动开始时间和谷歌包在 Google Play 上架时间为准。</div><div class="en">The download-guide promotion on both sites: players selected by the platform see a "Rewards to Claim" pop-up when they open the App or website, and claim the linked promotion's reward (New Player Wheel spins or Golden Egg chances) by tapping "Claim Now" in the App, once per period; plus where each download entry leads (Google Play, the App Store, or a direct download of the Official App). OEM apps are not included. Effective from the promotion start time and the Google Play listing date.</div></div>
+<div class="bi"><div class="zh">砸金蛋活动里「活动类别」为「引导谷歌下载」的活动（下称「本活动」）。只涉及安卓：运营在使用端里勾选的安卓 App（官网下载包、厂商渠道包）和手机网页（H5、PWA）弹「换包」弹窗；Google Play 版 App 弹砸金蛋。iOS 和电脑网页不参与。从运营打开活动开关起生效，关闭或活动到期即停止。</div><div class="en">Golden Egg Reward Events in the "Guide to Google Play" category (below: "this event"). Android only: the Android Apps (from our website or phone-brand stores) and mobile web (H5, PWA) that Operations selects under Platforms show a switch prompt; our App from Google Play shows the Golden Egg. iOS and computer browsers are not included. It runs while Operations keeps the event switch on, and stops when the event is turned off or its end time passes.</div></div>
 
 <h2 id="q1">这次改了什么 <span class="en-t">What changed</span></h2>
-<div class="bi"><div class="zh">没有单独的活动页，「奖励待领取」弹窗是唯一的领取入口：点「去领取」就在当前页面领取，到账后点「去玩」或「去砸金蛋」使用。奖励按期发放，每期天数由运营设定；每期领一次，期内哪天领都可以；期满没领的作废，不能补领，不累计。领到的份额在本期最后一天 23:59:59（GMT+8）前有效。只能在 App 内领取：手机浏览器网页版（H5、PWA）只弹窗，点「去领取」只显示提示「Warning 010: Please try again in the app」。App 版本过旧时先提示「版本过旧，需要更新版本。」，升级后才能领取。负责任博彩人群不弹窗、不发放。</div><div class="en">There is no separate promotion page; the "Rewards to Claim" pop-up is the only way to claim. Tapping "Claim Now" claims on the current screen; after crediting, tap "Play" or "Smash Eggs" to use it. Rewards are given per period; Operations sets the period length. Claim once per period, on any day within it. Unclaimed periods are void: they cannot be claimed later or carried over. Claimed rewards are valid until 23:59:59 (GMT+8) on the last day of that period. Claiming works only in the App: on the mobile website (H5 / PWA) the pop-up shows, but "Claim Now" only shows "Warning 010: Please try again in the app". If the App is outdated, it first shows "Your App version is outdated. Please update." and the player must update to claim. Players under responsible-gaming restrictions get no pop-up and no reward.</div></div>
-<p class="bi"><span class="zh"><b>口径：</b>对玩家说「平台按条件分批开放」，不说「中奖」「抽中」；不透露尾号、版本号限制等选定规则和负责任博彩状态。</span><span class="en"><b>Tone:</b> say "the platform opens this promotion in phases based on set conditions". Never say "won" or "lucky draw". Do not disclose selection rules (phone tail, version limit) or responsible-gaming status.</span></p>
+<div class="bi"><div class="zh">符合条件的玩家在非 Google Play 版 App（官网或手机品牌商店下载的）或手机网页登录后，可能会看到「换包」弹窗（默认标题「Switch to Our App on Google Play」，标题和正文以运营配置为准），按钮「Go to Google Play」。玩家装好 Google Play 版 App、用同一个账号登录后，符合条件的首页会先弹领取提醒「You Have 1 Golden Egg to Smash」，点「Claim」后提示「Claimed」，接着弹出砸金蛋，三颗蛋选一颗，砸后点「确定」按钮关闭。每个账号只能砸 1 次，而且要在运营设定的领取有效期内砸。已经砸过的玩家回到非 Google Play 版 App，可能会看到已领提示「Log in on Our App from Google Play」，不会再有奖励。活动到期后，换包弹窗、已领提示和领取提醒都不再出现（已点「Claim」未砸的，领取有效期内仍会弹砸金蛋）。没有单独的活动页，砸金蛋弹窗是唯一入口。</div><div class="en">Eligible players who log in on a non-Google Play App (downloaded from our website or a phone-brand store) or the mobile website may see a switch prompt (default title "Switch to Our App on Google Play"; title and text are set by Operations) with the button "Go to Google Play". After installing our App from Google Play and logging in with the same account, eligible players first see a reminder "You Have 1 Golden Egg to Smash" on the home page; after tapping "Claim", the message "Claimed" shows and the Golden Egg pop-up opens; the player picks one of three eggs and taps the "OK" button to close it. Each account can smash the egg only once, and only within the claim validity period set by Operations. Players who already smashed the egg may see a smashed reminder "Log in on Our App from Google Play" on the non-Google Play App, with no further reward. After the event ends, the switch prompt, the smashed reminder and the claim reminder no longer show (players who tapped "Claim" but have not smashed still see the Golden Egg within the claim validity period). There is no separate event page; the Golden Egg pop-up is the only entry.</div></div>
+<p class="bi"><span class="zh"><b>口径：</b>只在玩家问到时回答，不主动引导玩家为了砸金蛋去 Google Play 下载；回复不用于公告、推送、社媒。只说「平台按条件开放」，不说一定能砸到、不说「免费」「中奖」「保证」；不透露手机尾号、门槛、名单和负责任博彩状态；不承诺补发。</span><span class="en"><b>What to say:</b> answer only when the player asks; do not encourage players to download from Google Play to get the Golden Egg. Do not use these replies in announcements, push messages or social media. Say "the platform opens this based on set conditions". Never promise the player will get the egg; never say "free", "win" or "guaranteed". Do not disclose the last digit of the phone number, entry conditions, lists or Responsible Gaming status. Do not promise make-up rewards.</span></p>
 
 <h2 id="q2">客服核查步骤 <span class="en-t">How to check</span></h2>
 <ol class="qa-steps">
-  <li class="bi"><div class="zh"><b>查领取记录</b>：【营销管理 › 引导下载 › 数据统计】按会员账号查，看领取时间、App 包、第几期、发放、有效期至、使用状态、实际派发；关联砸金蛋活动时看「抽取记录」。</div><div class="en"><b>Claim records</b>: [营销管理 › 引导下载 › 数据统计 (Statistics)], search by account; check claim time, App, period, amount, valid until, status and payout. For Golden Egg, also check "抽取记录 (Draw records)".</div></li>
-  <li class="bi"><div class="zh"><b>查活动配置</b>：同菜单「活动配置」页签看活动开关、关联活动、奖励总数量和领取频率；活动时间、游戏、流水在所关联的活动里看。</div><div class="en"><b>Configuration</b>: the "活动配置 (Configuration)" tab shows the switch, linked promotion, total reward and claim frequency; period, game and wagering are in the linked promotion.</div></li>
-  <li class="bi"><div class="zh"><b>问清 App</b>：问玩家用的是安卓还是 iOS、是 App 还是手机浏览器、从哪里下载的 App、当前版本号。</div><div class="en"><b>Ask about the App</b>: Android or iOS, App or mobile browser, where the App was downloaded, and the current version.</div></li>
+  <li class="bi"><div class="zh"><b>问清端</b>：安卓还是 iOS；用的是 App 还是手机浏览器；App 是从 Google Play、官网还是手机品牌商店下载的；是否用同一个账号登录。</div><div class="en"><b>Ask about the device</b>: Android or iOS; App or mobile browser; whether the App came from Google Play, our website or a phone-brand store; whether the same account was used.</div></li>
+  <li class="bi"><div class="zh"><b>查活动</b>：【活动中心 › 砸金蛋送彩金活动】列表里找标「引导谷歌下载」的活动，看「活动开关」是否打开、「首次开启时间」、「领取有效期」、「使用端」勾选，以及「任务配置」里任务是否启用、预算/已用。</div><div class="en"><b>Check the event</b>: in [活动中心 › 砸金蛋送彩金活动 (Golden Egg Reward Events)], find the event tagged "引导谷歌下载 (Guide to Google Play)". Check the event switch, the First On Time (the time the event switch was first turned on), the claim validity period, the selected platforms, and whether the task is enabled and its budget used.</div></li>
+  <li class="bi"><div class="zh"><b>查玩家</b>：在该活动「数据报表」的参与用户明细里找玩家 ID，看是否领取和领取时间；到账情况查玩家账变（任务砸金蛋）。</div><div class="en"><b>Check the player</b>: in the event's "数据报表 (Data report)", find the player ID in the participant details to see whether and when they claimed; check the player's transaction records (Golden Egg task) for crediting.</div></li>
+  <li class="bi"><div class="zh"><b>判断不了就转交</b>：按下面「转交与升级」处理，不自行答复资格问题。</div><div class="en"><b>Escalate if unsure</b>: follow "Escalation" below; do not decide eligibility yourself.</div></li>
 </ol>
 
 <h2 id="q3">问答 <span class="en-t">Q&amp;A</span></h2>
 <section class="qa-card" id="qa1">
-  <h3><span class="qa-no">1</span><span class="bi-inline"><span class="zh">为什么别人有弹窗我没有？</span><span class="en">Why do others get the pop-up but I don&#39;t?</span></span></h3>
+  <h3><span class="qa-no">1</span><span class="bi-inline"><span class="zh">为什么别人有换包弹窗，我没有？</span><span class="en">Why do others get the switch prompt but I don&#39;t?</span></span></h3>
   <div class="qa-row"><b>回复玩家<small>Reply</small></b>
-    <div class="bi"><div class="en qa-reply">The platform opens this promotion in phases based on set conditions. If you don&#39;t see the &quot;Rewards to Claim&quot; pop-up, your account is not eligible at the moment. Thank you for your understanding.<button type="button" class="qa-copy">复制 Copy</button></div>
-    <div class="zh">这个活动由平台按条件分批开放。如果没有看到「奖励待领取」弹窗，说明您的账号暂不在本活动范围内。感谢理解。</div></div></div>
+    <div class="bi"><div class="en qa-reply">This event is open only to accounts that meet its conditions, so not every account will see it. Thank you for your understanding.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">这个活动只对符合条件的账号开放，不是每个账号都能看到。感谢理解。</div></div></div>
   <div class="qa-row"><b>客服核查<small>Check</small></b>
-    <div class="bi"><div class="zh">常见原因：用户身份、覆盖端、尾号（按活动开始时绑定的手机号判定，之后改绑不影响；活动开始后注册的按注册时绑定的手机号判定）或版本号限制不符；使用 OEM App；活动开始时已注册但未绑定手机号；当前页面是负责任博彩相关页面或客服、投诉页（固定不弹）；正在支付、KYC、安全验证流程中或在游戏内；本期已领；当前页面不在设定的弹出位置；属于负责任博彩人群或已达自设投注限额；名额已发完、活动结束或暂停。不向玩家透露选定规则和负责任博彩状态。</div><div class="en">Common reasons: user type, platform, phone tail (based on the phone bound when the promotion started; changing it later has no effect; accounts registered after the start use the phone bound at registration) or version limit not matched; OEM app; registered before the start but no phone bound then; current screen is a responsible-gaming, customer service or complaint page (never shows the pop-up); during payment, KYC or security verification, or inside a game; this period already claimed; current screen not set for the pop-up; responsible-gaming restriction or betting limit reached; no slots left, promotion ended or paused. Do not disclose selection rules or responsible-gaming status.</div></div></div>
+    <div class="bi"><div class="zh">常见原因（按下面五类逐项排除，不向玩家透露具体原因）：<br>① 活动：活动开关已关闭；活动已到期；任务停用；任务剩余预算不够锁定 1 份奖励。<br>② 端：玩家用的端没被勾选（iOS、电脑网页一律不参与）；系统识别不出玩家所用的端或 App（多见于旧版 App）。<br>③ 门槛和名单：不满足准入门槛（含从没在官网下载包、厂商渠道包、iOS 包登录过）；手机尾号未命中且不在白名单（没有绑定手机号的账号按未命中处理，在白名单的照常参加）；在黑名单。<br>④ 合规：属于负责任博彩人群；本次登录的合规弹窗（强制更新、21+ 年龄确认、协议、责任博彩、KYC 提示）没处理完，或在 21+ 弹窗点了 ×；被 NDRP 名单拦截。<br>⑤ 时间和次数：第一次用 Google Play 版登录的时间不晚于首次开启时间（活动开始时间更晚的，按活动开始时间）；今天已经弹过（每个账号每天最多 1 次）；已过领取有效期未砸。<br>口径以 PRD 图 G1 为准。</div><div class="en">Common reasons (rule them out by the five groups below; do not tell the player the exact reason):<br>① Event: event switch off; event ended; task disabled; the task&#39;s remaining budget not enough for 1 reward.<br>② Platform: the player&#39;s platform not selected (iOS and computer browsers are never included); the system cannot identify the player&#39;s platform or App (mostly old App versions).<br>③ Conditions and lists: entry conditions not met (including never having logged in on our App from our website or a phone-brand store, or on the iOS App); last digit of the phone number not matched and not on the whitelist (an account without a bound phone number counts as not matched; whitelisted accounts still join); on the blacklist.<br>④ Compliance: Responsible Gaming restriction; compliance pop-ups at this login (force update, 21+ age check, terms, Responsible Gaming, KYC reminder) not finished, or × tapped on the 21+ pop-up; blocked by the NDRP list.<br>⑤ Time and count: first login on our App from Google Play not later than the First On Time (or the event start time, if later); already shown today (max once per account per day); claim validity period passed without smashing.<br>Rules follow PRD Figure G1.</div></div></div>
   <div class="qa-row"><b>转交<small>Escalate</small></b>
-    <div class="bi"><div class="zh">玩家用官方 App 或从 Google Play 下载的 App、账号正常，运营确认在范围内仍不弹 → 转技术。</div><div class="en">Player uses the Official App or the Google Play App with a normal account, Operations confirms eligibility, but still no pop-up → Tech.</div></div></div>
+    <div class="bi"><div class="zh">以上原因都排除，仍不弹 → 转技术（附玩家 ID、端、App 来源、登录时间）。</div><div class="en">All reasons above ruled out and still no switch prompt → Tech (attach player ID, platform, App source, login time).</div></div></div>
 </section>
 
 <section class="qa-card" id="qa2">
-  <h3><span class="qa-no">2</span><span class="bi-inline"><span class="zh">弹窗关掉了，还能领吗？</span><span class="en">I closed the pop-up. Can I still claim?</span></span></h3>
+  <h3><span class="qa-no">2</span><span class="bi-inline"><span class="zh">换包弹窗被我关闭了，还会再出现吗？</span><span class="en">I closed the switch prompt. Will it show again?</span></span></h3>
   <div class="qa-row"><b>回复玩家<small>Reply</small></b>
-    <div class="bi"><div class="en qa-reply">Closing the &quot;Rewards to Claim&quot; reminder only closes it this time. If this period&#39;s reward is not claimed yet, it will show again the next time you open the page, and you can claim then.<button type="button" class="qa-copy">复制 Copy</button></div>
-    <div class="zh">关掉「奖励待领取」提醒只是关闭这一次。本期奖励还没领的，下次进入页面时会再次提醒，届时可以领取。</div></div></div>
+    <div class="bi"><div class="en qa-reply">The prompt shows at most once a day. While the event is running, it may show again the next time you log in on another day.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">这个弹窗每天最多出现一次。活动进行期间，换一天登录时可能会再出现。</div></div></div>
   <div class="qa-row"><b>客服核查<small>Check</small></b>
-    <div class="bi"><div class="zh">弹窗是唯一领取入口，Rewards 里没有本活动的卡片。点 × 只关闭本次；本期没领、期未结束的，每次进入运营勾选的页面都会再弹，直到本期领取。期满没领的作废，不补发。</div><div class="en">The pop-up is the only way to claim; there is no promotion card in Rewards. Tapping × only closes it this time. While this period is unclaimed and not over, it shows again every time the player opens a page selected by Operations, until claimed. Unclaimed periods expire and are not re-issued.</div></div></div>
+    <div class="bi"><div class="zh">换包弹窗和已领提示合计，每个账号每天（GMT+8 自然日）最多弹 1 次；关闭只关闭本次弹窗，当天再登录不弹，次日登录重新判断。点 × 没有其他影响。<br>本需求弹窗弹出的那次登录，现网安装 PWA 的引导（点游戏时、登录后 5 秒的底部引导窗）不出现，其他登录照常；首充后强制到 PWA 或 App 投注、强制到 PWA 提现照常执行。</div><div class="en">The switch prompt and the smashed reminder together show at most once per account per day (GMT+8 calendar day). Closing only closes it this time; it does not show again that day and is checked again the next day. Tapping × has no other effect.<br>At a login where this event's pop-up shows, the live install-PWA guides (when tapping a game, and the bottom guide 5 seconds after login) do not show; they show as usual at other logins. The forced moves to the PWA or App to bet after the first deposit, and to the PWA to withdraw, still apply.</div></div></div>
   <div class="qa-row"><b>转交<small>Escalate</small></b>
-    <div class="bi"><div class="zh">玩家要求补发 → 转运营。</div><div class="en">Player requests a make-up reward → Operations.</div></div></div>
+    <div class="bi"><div class="zh">同一天弹了多次 → 转技术。</div><div class="en">Shown more than once in one day → Tech.</div></div></div>
 </section>
 
 <section class="qa-card" id="qa3">
-  <h3><span class="qa-no">3</span><span class="bi-inline"><span class="zh">在手机浏览器点「去领取」提示「Warning 010: Please try again in the app」？</span><span class="en">On the mobile website, &quot;Claim Now&quot; shows &quot;Warning 010: Please try again in the app&quot;.</span></span></h3>
+  <h3><span class="qa-no">3</span><span class="bi-inline"><span class="zh">我已经装了 Google Play 版，为什么没有砸金蛋？</span><span class="en">I installed your App from Google Play. Why is there no Golden Egg?</span></span></h3>
   <div class="qa-row"><b>回复玩家<small>Reply</small></b>
-    <div class="bi"><div class="en qa-reply">This reward can only be claimed in our App. Please download the App from our download page, then log in with the same account. The reminder will show in the App and you can claim there.<button type="button" class="qa-copy">复制 Copy</button></div>
-    <div class="zh">本奖励只能在 App 内领取。请从下载页下载 App，用同一个账号登录，App 内会弹出提醒，即可领取。</div></div></div>
+    <div class="bi"><div class="en qa-reply">Please make sure you log in on our App from Google Play with the same account. Whether the Golden Egg shows depends on the event status and its conditions, so it may not show for every account. Thank you for your understanding.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">请确认您在 Google Play 版 App 用的是同一个账号。砸金蛋是否出现取决于活动状态和条件，不是每个账号都会出现。感谢理解。</div></div></div>
   <div class="qa-row"><b>客服核查<small>Check</small></b>
-    <div class="bi"><div class="zh">H5、PWA 只弹窗、不能领取；点「去领取」只显示这句轻提示，不跳转商店或下载页。到 App 内登录后照常弹出；在网页上弹过不算本期已领。</div><div class="en">H5 and PWA show the pop-up but cannot claim; &quot;Claim Now&quot; only shows this message and does not open a store or download page. After logging in to the App, the pop-up shows as usual; seeing it on the website does not count as claiming.</div></div></div>
+    <div class="bi"><div class="zh">换包后，下面全部满足才弹领取提醒，玩家点「Claim」后弹砸金蛋：<br>① 活动：活动开关仍打开；活动未到期；任务仍启用；任务剩余预算够锁定 1 份奖励。<br>② 时间：账号第一次用 Google Play 版登录的时间晚于首次开启时间（活动开始时间更晚的，按活动开始时间）；在领取有效期内；未砸过。<br>③ 门槛和名单：满足准入门槛；手机尾号命中或在白名单（没有绑定手机号的按未命中处理）；不在黑名单。<br>④ 合规：不属于负责任博彩人群；本次登录的合规弹窗都已处理完，且没在 21+ 弹窗点 ×；未被 NDRP 名单拦截。<br>⑤ 识别：系统能识别出当前是 Google Play 版。<br>点「Claim」时系统会再核对一次以上条件，不满足的（如预算刚被锁满、活动刚关闭）不提示「Claimed」、不弹砸金蛋，领取有效期内下次登录再核对。领取提醒点 × 的，下次登录再弹；已点「Claim」但没砸的，下次登录直接弹砸金蛋（活动到期后也一样，直到领取有效期满）。<br>登录指：重新登录，或带着登录状态重新打开 App（从后台切回前台不算）。口径以 PRD 图 G1 为准。</div><div class="en">After switching, the claim reminder shows only when all of these are true, and the Golden Egg opens after the player taps "Claim":<br>① Event: the event switch is still on; the event has not ended; the task is enabled; the task&#39;s remaining budget can lock 1 reward.<br>② Time: the account&#39;s first login on our App from Google Play is after the First On Time (or the event start time, if later); within the claim validity period; not smashed yet.<br>③ Conditions and lists: entry conditions met; last digit of the phone number matched, or on the whitelist (an account without a bound phone number counts as not matched); not on the blacklist.<br>④ Compliance: no Responsible Gaming restriction; all compliance pop-ups at this login are finished, and × was not tapped on the 21+ pop-up; not blocked by the NDRP list.<br>⑤ Identification: the system can confirm the player is using our App from Google Play.<br>When "Claim" is tapped, the system checks these conditions again; if they are no longer met (for example, the budget has just been fully locked or the event has just been turned off), "Claimed" does not show and the Golden Egg does not open, and they are checked again at the next login within the claim validity period. If × is tapped on the claim reminder, it shows again at the next login; if "Claim" was tapped but the egg was not smashed, the Golden Egg opens directly at the next login (also after the event ends, until the claim validity period ends).<br>A login means logging in again, or reopening the App while still logged in (returning to the App from the background does not count). Rules follow PRD Figure G1.</div></div></div>
   <div class="qa-row"><b>转交<small>Escalate</small></b>
-    <div class="bi"><div class="zh">登录 App 后不再弹且本期未领 → 转技术。</div><div class="en">No pop-up after logging in to the App and this period is unclaimed → Tech.</div></div></div>
+    <div class="bi"><div class="zh">条件都满足仍不弹 → 转技术（附玩家 ID、Google Play 版首次登录时间、截图）。</div><div class="en">All conditions met and still no egg → Tech (attach player ID, time of first login on our App from Google Play, screenshot).</div></div></div>
 </section>
 
 <section class="qa-card" id="qa4">
-  <h3><span class="qa-no">4</span><span class="bi-inline"><span class="zh">提示「版本过旧」的弹窗关不掉？</span><span class="en">The &quot;Outdated Version&quot; pop-up cannot be closed.</span></span></h3>
+  <h3><span class="qa-no">4</span><span class="bi-inline"><span class="zh">砸金蛋弹窗被我关了，还能砸吗？</span><span class="en">I closed the Golden Egg pop-up without smashing. Can I still smash it?</span></span></h3>
   <div class="qa-row"><b>回复玩家<small>Reply</small></b>
-    <div class="bi"><div class="en qa-reply">To claim this reward, your App needs to be updated. Please tap &quot;Update&quot; to install the latest version, then log in with the same account and claim.<button type="button" class="qa-copy">复制 Copy</button></div>
-    <div class="zh">领取本奖励需要先升级 App。请点「升级」安装最新版本，用同一个账号登录后即可领取。</div></div></div>
+    <div class="bi"><div class="en qa-reply">If the claim validity period has not ended, the Golden Egg may show again the next time you log in on our App from Google Play. Please smash it before the claim validity period ends.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">如果领取有效期尚未结束，下次登录 Google Play 版 App 时可能会再弹出砸金蛋。请在领取有效期内砸。</div></div></div>
   <div class="qa-row"><b>客服核查<small>Check</small></b>
-    <div class="bi"><div class="zh">升级弹窗只在旧版 App 点「去领取」时出现。苹果手机上可以点 × 关闭，下次点「去领取」会再弹；安卓手机能否关闭由运营在后台设置（是否强制升级）：设为「是」（默认）时不能关闭（没有 ×，点返回也不关），只能点「升级」，点「升级」打不开时只出提示、弹窗仍显示，从商店回来没升级的也仍会显示；设为「否」时可以点 × 关闭，下次点「去领取」会再弹。</div><div class="en">The update pop-up only appears when the player taps &quot;Claim Now&quot; on an outdated App. On iPhone it can always be closed with ×, and it shows again on the next &quot;Claim Now&quot;. On Android, whether it can be closed is set by Operations in the admin (Force update). If set to &quot;Yes&quot; (default), it cannot be closed (no ×, Back does not close it); only &quot;Update&quot; works; if Update cannot open, only a message shows and the pop-up stays; it also stays if the player returns from the store without updating. If set to &quot;No&quot;, the player can close it with ×, and it shows again on the next &quot;Claim Now&quot;.</div></div></div>
+    <div class="bi"><div class="zh">未砸就关闭不算领过。领取有效期从达成（活动开关首次开启且活动已开始后，账号第一次用 Google Play 版登录）起算，为后台「领取有效期」天数 × 24 小时；活动关闭、任务停用、任务剩余预算不够或不满足门槛期间照常计时，不顺延。过期未砸的不再弹，也不能补砸。活动到期前已点「Claim」、还没砸的，在领取有效期内下次用 Google Play 版登录仍会直接弹砸金蛋，可以砸；领取有效期满后不再弹。</div><div class="en">Closing without smashing does not use up the chance. The claim validity period starts when the account qualifies (its first login on our App from Google Play after the event switch is first turned on and the event has started) and lasts the admin "claim validity period" days × 24 hours; it keeps running, and is not extended, while the event is off, the task is disabled, the remaining budget is not enough, or the account does not meet the conditions. After it ends, the egg no longer shows and cannot be smashed later. If the player tapped "Claim" before the event ended but has not smashed the egg, the Golden Egg still opens directly at the next login on our App from Google Play within the claim validity period and can be smashed; after that period ends, it no longer shows.</div></div></div>
   <div class="qa-row"><b>转交<small>Escalate</small></b>
-    <div class="bi"><div class="zh">升级后仍弹出，或「升级」按钮打不开 → 转技术（附手机型号、App 版本）。</div><div class="en">Still shows after updating, or &quot;Update&quot; does not open → Tech (attach phone model and App version).</div></div></div></section>
+    <div class="bi"><div class="zh">玩家要求过期后补砸 → 转运营。</div><div class="en">Player asks to smash after the period ended → Operations.</div></div></div>
+</section>
 
 <section class="qa-card" id="qa5">
-  <h3><span class="qa-no">5</span><span class="bi-inline"><span class="zh">点「去领取」提示「版本过旧」怎么办？</span><span class="en">I tapped &quot;Claim Now&quot; and it says my version is outdated.</span></span></h3>
+  <h3><span class="qa-no">5</span><span class="bi-inline"><span class="zh">点「Go to Google Play」打不开？</span><span class="en">&quot;Go to Google Play&quot; does not open.</span></span></h3>
   <div class="qa-row"><b>回复玩家<small>Reply</small></b>
-    <div class="bi"><div class="en qa-reply">Please tap &quot;Update&quot; in the pop-up to install the new version, log in with the same account, and the reminder will show again so you can claim.<button type="button" class="qa-copy">复制 Copy</button></div>
-    <div class="zh">请点弹窗里的「升级」安装新版本，用同一个账号登录，会再次弹出提醒，即可领取。</div></div></div>
+    <div class="bi"><div class="en qa-reply">Google Play may not be available on your phone. You can keep using your current App with the same account; your account and balance are not affected.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">您的手机可能无法使用 Google Play。您可以继续用当前的 App 和同一个账号，账户和余额不受影响。</div></div></div>
   <div class="qa-row"><b>客服核查<small>Check</small></b>
-    <div class="bi"><div class="zh">版本过旧时本次不发放、不扣份额。「版本过旧」指低于运营为该端设置的版本；未设置时不判断版本过旧。「升级」按运营为该端设置的去向打开 Google Play、苹果商店或平台下载落地页；官方 App 打不开 Google Play 时直接下载新版 App；从 Google Play 下载的 App 只打开 Google Play，不下载。升级前已作废的期不补发。</div><div class="en">Nothing is credited or deducted while the App is outdated. &quot;Outdated&quot; means below the version set by Operations for that platform; if none is set, the version is not checked. &quot;Update&quot; opens Google Play, the App Store or the download page as set by Operations; if the Official App cannot open Google Play, it downloads the new App directly; the Google Play App only opens Google Play and never downloads. Periods voided before updating are not re-issued.</div></div></div>
+    <div class="bi"><div class="zh">多见于没有 Google 服务的手机，例如华为。在官网下载包、厂商渠道包里，按钮只打开 Google Play 的应用详情页；打不开时弹窗保持打开，只出轻提示「无法打开 Google Play。」（英文 Unable to open Google Play.），不会改为下载安装包。在手机网页（H5、PWA）里，按钮用 Google Play 网页链接打开（能唤起 Google Play 时由系统唤起，否则显示 Google Play 网页版），弹窗关闭，不出轻提示。不要求玩家改 Google Play 账号地区。</div><div class="en">Usually on phones without Google services (e.g. Huawei). In our App from our website or a phone-brand store, the button only opens the app page on Google Play; if it cannot open, the prompt stays open and only a short message "Unable to open Google Play." shows; it does not download an install file instead. On the mobile website (H5, PWA), the button opens the Google Play web link (the phone opens Google Play if it can, otherwise the Google Play web page shows), the prompt closes and no message shows. Do not ask the player to change their Google Play region.</div></div></div>
   <div class="qa-row"><b>转交<small>Escalate</small></b>
-    <div class="bi"><div class="zh">升级后仍提示版本过旧，或升级按钮打不开 → 转技术（附手机型号、App 版本）。</div><div class="en">Still outdated after updating, or Update does not open → Tech (attach phone model and App version).</div></div></div>
+    <div class="bi"><div class="zh">有 Google 服务的手机也打不开，或多名玩家集中反馈 → 转技术（附手机型号、App 来源和截图）。</div><div class="en">Fails on phones with Google services, or many players report it → Tech (attach phone model, App source and screenshot).</div></div></div>
 </section>
 
 <section class="qa-card" id="qa6">
-  <h3><span class="qa-no">6</span><span class="bi-inline"><span class="zh">升级按钮打不开 Google Play 怎么办？</span><span class="en">The Update button does not open Google Play.</span></span></h3>
-  <div class="qa-row"><b>回复玩家（官方 App）<small>Reply (Official App)</small></b>
-    <div class="bi"><div class="en qa-reply">If Google Play is not available on your phone, the App will download the new version directly. Please allow the download, install it, then log in with the same account.<button type="button" class="qa-copy">复制 Copy</button></div>
-    <div class="zh">如果您的手机没有 Google Play，App 会直接下载新版本。请允许下载并安装，然后用同一个账号登录。</div></div></div>
-  <div class="qa-row"><b>回复玩家（从 Google Play 下载的 App）<small>Reply (App from Google Play)</small></b>
-    <div class="bi"><div class="en qa-reply">Please open Google Play and update the App there.<button type="button" class="qa-copy">复制 Copy</button></div>
-    <div class="zh">请打开 Google Play 更新 App。</div></div></div>
+  <h3><span class="qa-no">6</span><span class="bi-inline"><span class="zh">我已经砸过了，为什么非 Google Play 版 App（官网或手机品牌商店下载的）还一直叫我用 Google Play 版？</span><span class="en">I already smashed the egg. Why does the non-Google Play App (downloaded from your website or a phone-brand store) keep asking me to use your App from Google Play?</span></span></h3>
+  <div class="qa-row"><b>回复玩家<small>Reply</small></b>
+    <div class="bi"><div class="en qa-reply">This is a reminder to log in on our App from Google Play. You can close it. It shows at most once a day and does not affect your account or rewards.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">这是提醒您用 Google Play 版 App 登录，可以直接关闭。它每天最多出现一次，不影响您的账户和奖励。</div></div></div>
   <div class="qa-row"><b>客服核查<small>Check</small></b>
-    <div class="bi"><div class="zh">先问玩家用的是哪个 App：官方 App 在无 Google 服务或打不开 Google Play 时会下载新版 App，下载失败时提示「暂时无法打开，请稍后再试。」；从 Google Play 下载的 App 不会下载安装包，只提示「请在 Google Play 更新 App。」</div><div class="en">First ask which App the player uses. The Official App downloads the new App when Google services are missing or Google Play cannot open; if the download fails, it shows &quot;Unable to open right now. Please try again later.&quot; The Google Play App never downloads an installer; it only shows &quot;Please update the App on Google Play.&quot;</div></div></div>
+    <div class="bi"><div class="zh">已领提示只在活动开关打开且活动未到期期间、玩家已砸过本活动金蛋时出现，和换包弹窗合计每天最多 1 次。点「Go to Google Play」只打开商店页，不会再给砸金蛋。口径以 PRD 图 G1 为准。</div><div class="en">The smashed reminder shows only while the event is on and has not ended, and the player has smashed this event&#39;s egg; together with the switch prompt it shows at most once a day. "Go to Google Play" only opens the store page and gives no further egg. Rules follow PRD Figure G1.</div></div></div>
   <div class="qa-row"><b>转交<small>Escalate</small></b>
-    <div class="bi"><div class="zh">下载失败或安装失败 → 转技术。</div><div class="en">Download or install fails → Tech.</div></div></div>
+    <div class="bi"><div class="zh">未砸过却弹已领提示，或活动关闭、到期后仍弹 → 转技术。</div><div class="en">Smashed reminder shown to a player who never smashed, or still shown after the event is off or has ended → Tech.</div></div></div>
 </section>
 
 <section class="qa-card" id="qa7">
-  <h3><span class="qa-no">7</span><span class="bi-inline"><span class="zh">多久能领一次？漏了能补吗？</span><span class="en">How often can I claim? Can I claim a missed one?</span></span></h3>
+  <h3><span class="qa-no">7</span><span class="bi-inline"><span class="zh">能再砸一次吗？换手机或换账号可以吗？</span><span class="en">Can I smash again, on another phone or another account?</span></span></h3>
   <div class="qa-row"><b>回复玩家<small>Reply</small></b>
-    <div class="bi"><div class="en qa-reply">You can claim once per reward period, on any day within it. A period that ends without a claim is void and cannot be claimed later or added to the next period.<button type="button" class="qa-copy">复制 Copy</button></div>
-    <div class="zh">每期可领一次，期内哪天领都可以。期满没领的作废，不能补领，也不累计到下一期。</div></div></div>
+    <div class="bi"><div class="en qa-reply">Each account can smash the Golden Egg in this event only once. Using another phone does not give another chance. Thank you for your understanding.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">本活动每个账号只能砸一次金蛋，换手机不会增加次数。感谢理解。</div></div></div>
   <div class="qa-row"><b>客服核查<small>Check</small></b>
-    <div class="bi"><div class="zh">每期天数、期数、每期数量看「活动配置」的领取频率。第 1 期从玩家取得领取资格的当天开始；每期从第一天 00:00:00 到最后一天 23:59:59（GMT+8）。同一期在不同设备或 App 上也只到账一次。领取以服务端确认时间为准，零点前后点击可能算到下一期。</div><div class="en">Days per period, number of periods and amount per period are in the claim frequency on the Configuration tab. Period 1 starts on the day the player becomes eligible; each period runs from 00:00:00 on its first day to 23:59:59 (GMT+8) on its last day. Each period is credited only once, across all devices and Apps. A claim counts by the server confirmation time, so a tap around midnight may fall into the next period.</div></div></div>
+    <div class="bi"><div class="zh">按账号判断，不按设备，每个账号只能砸 1 次。防刷沿用现有砸金蛋逻辑。</div><div class="en">Checked by account, not by device; each account can smash only once. Anti-abuse follows the existing Golden Egg rules.</div></div></div>
   <div class="qa-row"><b>转交<small>Escalate</small></b>
-    <div class="bi"><div class="zh">玩家坚持已点领取但没到账 → 转技术核查。</div><div class="en">Player insists they claimed but nothing was credited → Tech.</div></div></div>
+    <div class="bi"><div class="zh">怀疑多账号刷奖励 → 转运营。</div><div class="en">Suspected multi-account abuse → Operations.</div></div></div>
 </section>
 
 <section class="qa-card" id="qa8">
-  <h3><span class="qa-no">8</span><span class="bi-inline"><span class="zh">领到的转盘次数去哪用？多久过期？</span><span class="en">Where do I use the spins, and when do they expire?</span></span></h3>
+  <h3><span class="qa-no">8</span><span class="bi-inline"><span class="zh">砸到的奖励在哪里？怎么用？</span><span class="en">Where is my reward and how do I use it?</span></span></h3>
   <div class="qa-row"><b>回复玩家<small>Reply</small></b>
-    <div class="bi"><div class="en qa-reply">Tap &quot;Play&quot; in the success message to open the wheel. Your spins are valid until the time shown in the success message (the end of the current period). Unused spins expire after that.<button type="button" class="qa-copy">复制 Copy</button></div>
-    <div class="zh">点领取成功提示里的「去玩」即可打开转盘。转盘次数在提示写明的时间（本期结束）前有效，过期未用的不能再用。</div></div></div>
+    <div class="bi"><div class="en qa-reply">When eligible, the reward is credited to your account after you smash the egg. Please check your account records for the reward details.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">符合条件时，砸蛋后奖励会发到您的账户。奖励详情请查看您的账户记录。</div></div></div>
   <div class="qa-row"><b>客服核查<small>Check</small></b>
-    <div class="bi"><div class="zh">在领取记录看「有效期至」和「使用状态」。有效期到本期最后一天 23:59:59（GMT+8），不累计到下一期；以本期末为准，不看关联活动的有效期。奖品和流水按所关联的新用户转盘。</div><div class="en">Check &quot;Valid until&quot; and &quot;Status&quot; in claim records. Validity ends at 23:59:59 (GMT+8) on the last day of the period and does not carry over; the end of the period applies, not the linked promotion&#39;s own validity. Prizes and wagering follow the linked New Player Wheel.</div></div></div>
+    <div class="bi"><div class="zh">奖励由该活动任务配置决定，可能是 Freespin 或彩金：Freespin 在指定游戏使用、有有效期、不计打码；彩金按「奖励与库存」的打码倍数计算流水。另两颗蛋显示的金额只是展示，不发放。若玩家同时参加了常规砸金蛋活动里的同类任务，同一次登录可能拿到两份奖励，属正常。</div><div class="en">The reward is set by the event task and may be Freespins or bonus: Freespins are used in the set games, have a validity period and no turnover requirement; bonus has a turnover requirement set in "奖励与库存 (Rewards and Stock)". The amounts on the other two eggs are for display only and are not given. If the player also joined a matching task in a regular Golden Egg event, one login may give two rewards; this is normal.</div></div></div>
   <div class="qa-row"><b>转交<small>Escalate</small></b>
-    <div class="bi"><div class="zh">有效期内用不了 → 转技术。</div><div class="en">Cannot use spins within validity → Tech.</div></div></div>
+    <div class="bi"><div class="zh">砸了但没到账、重复到账 → 转技术（附玩家 ID、砸蛋时间、截图）。</div><div class="en">Smashed but not credited, or credited twice → Tech (attach player ID, time, screenshot).</div></div></div>
 </section>
 
 <section class="qa-card" id="qa9">
-  <h3><span class="qa-no">9</span><span class="bi-inline"><span class="zh">转盘赢的钱能提现吗？</span><span class="en">Can I withdraw winnings from the wheel?</span></span></h3>
+  <h3><span class="qa-no">9</span><span class="bi-inline"><span class="zh">在砸金蛋活动页找不到这个金蛋？</span><span class="en">I can&#39;t find this egg on the Golden Egg event page.</span></span></h3>
   <div class="qa-row"><b>回复玩家<small>Reply</small></b>
-    <div class="bi"><div class="en qa-reply">Withdrawal follows the rules of the promotion the reward comes from. Please check that promotion&#39;s rules for the wagering requirement and other conditions. KYC verification is required before withdrawal.<button type="button" class="qa-copy">复制 Copy</button></div>
-    <div class="zh">提现按奖励所属活动的规则执行，流水要求等条件请查看该活动的规则说明；提现前须完成 KYC 认证。</div></div></div>
+    <div class="bi"><div class="en qa-reply">This Golden Egg only appears as a pop-up after you log in on our App from Google Play. It is not listed on the event page.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">这个金蛋只在登录 Google Play 版 App 后以弹窗出现，不在活动页里显示。</div></div></div>
   <div class="qa-row"><b>客服核查<small>Check</small></b>
-    <div class="bi"><div class="zh">本功能没有单独的奖金条款，流水、有效游戏、提现条件都以关联活动的规则为准，引导玩家查看该活动的规则说明；提现沿用现有流水稽核和 KYC 规则。</div><div class="en">This feature has no separate bonus terms; wagering, eligible games and withdrawal conditions follow the linked promotion&#39;s rules, so guide the player to that promotion&#39;s rules. Withdrawal follows existing wagering and KYC rules.</div></div></div>
+    <div class="bi"><div class="zh">引导谷歌下载活动不在玩家端砸金蛋活动页显示，弹窗是唯一入口。</div><div class="en">Guide-to-Google-Play events are not shown on the player&#39;s Golden Egg event page; the pop-up is the only entry.</div></div></div>
   <div class="qa-row"><b>转交<small>Escalate</small></b>
-    <div class="bi"><div class="zh">流水计算有争议 → 转运营。</div><div class="en">Wagering dispute → Operations.</div></div></div>
+    <div class="bi"><div class="zh">活动页出现了本活动的任务 → 转技术。</div><div class="en">This event&#39;s task appears on the event page → Tech.</div></div></div>
 </section>
 
 <section class="qa-card" id="qa10">
-  <h3><span class="qa-no">10</span><span class="bi-inline"><span class="zh">领到的砸金蛋次数在哪里用？</span><span class="en">Where do I use the Golden Egg chances I claimed?</span></span></h3>
+  <h3><span class="qa-no">10</span><span class="bi-inline"><span class="zh">我早就用 Google Play 版了，为什么没有金蛋？</span><span class="en">I have used your App from Google Play for a long time. Why no egg for me?</span></span></h3>
   <div class="qa-row"><b>回复玩家<small>Reply</small></b>
-    <div class="bi"><div class="en qa-reply">Tap &quot;Smash Eggs&quot; in the success message to open the Golden Egg event. Your chances are valid until the time shown (the end of the current period). Prizes and rules follow the Golden Egg event page.<button type="button" class="qa-copy">复制 Copy</button></div>
-    <div class="zh">点领取成功提示里的「去砸金蛋」进入砸金蛋活动。次数在提示写明的时间（本期结束）前有效；奖品和规则以砸金蛋活动页为准。</div></div></div>
+    <div class="bi"><div class="en qa-reply">Thank you for using our App from Google Play. This event is for players who switch to our App from Google Play after it starts, so your account is not included. Thank you for your understanding.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">感谢您一直使用 Google Play 版 App。本活动面向活动开始后才换用 Google Play 版的玩家，您的账号不在范围内。感谢理解。</div></div></div>
   <div class="qa-row"><b>客服核查<small>Check</small></b>
-    <div class="bi"><div class="zh">只在关联砸金蛋活动时适用。所关联的砸金蛋活动提前结束或关闭的，没用完的次数作废，不补发。奖品由系统随机抽取，只说奖项、不说概率；提现流水按该砸金蛋活动规则，提现前须完成 KYC；用本活动次数砸出的奖品在「抽取记录」查。只在玩家问到时回答，不用于公告、推送、社媒。</div><div class="en">Applies only when the linked promotion is a Golden Egg event. If it ends or is turned off early, unused chances are void and not re-issued. Prizes are drawn at random; share the prize list only, never the odds. Withdrawal wagering follows that event&#39;s rules, and KYC is required before withdrawal. Prizes from these chances are in the draw records. Answer only when asked; do not use this in announcements, push notifications or social media.</div></div></div>
+    <div class="bi"><div class="zh">账号第一次用 Google Play 版登录的时间不晚于首次开启时间的，不参加；活动开始时间晚于首次开启时间的，按活动开始时间判断。之后活动关闭再开启，首次开启时间不变。口径以 PRD 图 G1 为准。</div><div class="en">Accounts whose first login on our App from Google Play was not later than the First On Time are not included; if the event start time is later than the First On Time, the event start time is used instead. Turning the event off and on again does not change the First On Time. Rules follow PRD Figure G1.</div></div></div>
   <div class="qa-row"><b>转交<small>Escalate</small></b>
-    <div class="bi"><div class="zh">次数已到账但砸金蛋活动里看不到，或砸出的奖励没到账 → 转技术。</div><div class="en">Chances credited but not shown in the Golden Egg event, or a prize not credited → Tech.</div></div></div>
+    <div class="bi"><div class="zh">玩家坚持是活动开始后才首次使用 → 转技术核对首次登录时间。</div><div class="en">Player insists the first use was after the start → Tech to check the first login time.</div></div></div>
 </section>
 
 <section class="qa-card" id="qa11">
-  <h3><span class="qa-no">11</span><span class="bi-inline"><span class="zh">点「去领取」提示「名额已发完」「活动暂停」或「活动已结束」？</span><span class="en">&quot;Claim Now&quot; says &quot;No slots left&quot;, &quot;Promotion paused&quot; or &quot;Promotion ended&quot;.</span></span></h3>
+  <h3><span class="qa-no">11</span><span class="bi-inline"><span class="zh">换成 Google Play 版，账户和余额会变吗？要删掉非 Google Play 版 App（官网或手机品牌商店下载的）吗？</span><span class="en">Will my account or balance change if I switch? Do I need to delete the non-Google Play App (downloaded from your website or a phone-brand store)?</span></span></h3>
   <div class="qa-row"><b>回复玩家<small>Reply</small></b>
-    <div class="bi"><div class="en qa-reply">This reward cannot be claimed at the moment. Rewards already credited can still be used before they expire. Thank you for your understanding.<button type="button" class="qa-copy">复制 Copy</button></div>
-    <div class="zh">本奖励目前不能领取。已到账的奖励在有效期内仍可使用。感谢理解。</div></div></div>
+    <div class="bi"><div class="en qa-reply">Please log in on our App from Google Play with the same account. Your account and balance stay the same.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">请在 Google Play 版 App 用同一个账号登录，您的账户和余额不变。</div></div></div>
   <div class="qa-row"><b>客服核查<small>Check</small></b>
-    <div class="bi"><div class="zh">名额已发完：砸金蛋按会员份额判定；新用户转盘按其现有预算规则判定；运营调高预算或次数后恢复；活动暂停：运营在结束时间前关闭了开关，重新打开后恢复；活动已结束：到了关联活动的结束时间。这几种情况期间到期没领的期作废，不补发；已到账的有效期不顺延。</div><div class="en">No slots left: for Golden Egg, judged by each player&#39;s share; for New Player Wheel, judged by its existing budget rules; resumes after Operations raises the budget or chances. Promotion paused: Operations turned it off before the end time; resumes when turned back on. Promotion ended: the linked promotion&#39;s end time has passed. Periods that expire meanwhile are void and not re-issued; validity of credited rewards is not extended.</div></div></div>
+    <div class="bi"><div class="zh">账户和余额按账号保存，与使用哪个 App 无关。是否需要卸载非 Google Play 版 App、两个 App 能否同时安装，以技术答复为准；答复前不向玩家作答。</div><div class="en">Account and balance belong to the account, not the App. Whether the non-Google Play App must be removed, or both can be installed, follows Tech&#39;s answer; do not answer it before then.</div></div></div>
   <div class="qa-row"><b>转交<small>Escalate</small></b>
-    <div class="bi"><div class="zh">玩家询问何时恢复、质疑提前结束或要求补发 → 转运营。</div><div class="en">Player asks when claims resume, questions an early end or requests make-up rewards → Operations.</div></div></div>
+    <div class="bi"><div class="zh">玩家追问是否要卸载、技术尚未答复 → 转技术和客服负责人确认口径（PRD Q40）。</div><div class="en">Player keeps asking about removing the non-Google Play App before Tech has answered → Tech and the Customer Service lead to confirm the answer (PRD Q40).</div></div></div>
 </section>
 
 <section class="qa-card" id="qa12">
-  <h3><span class="qa-no">12</span><span class="bi-inline"><span class="zh">提示「已达投注限额」，领不了也打不开转盘？</span><span class="en">It says &quot;Betting limit reached&quot; and I can&#39;t claim or spin.</span></span></h3>
+  <h3><span class="qa-no">12</span><span class="bi-inline"><span class="zh">我用的是苹果手机，能参加吗？</span><span class="en">I use an iPhone. Can I join?</span></span></h3>
   <div class="qa-row"><b>回复玩家<small>Reply</small></b>
-    <div class="bi"><div class="en qa-reply">You have reached the betting limit you set in Responsible Gaming. Until your limit period resets, you can&#39;t claim rewards or open the wheel.<button type="button" class="qa-copy">复制 Copy</button></div>
-    <div class="zh">您已达到在负责任博彩中设置的投注限额。限额周期重置前，不能领取奖励，也不能打开转盘。</div></div></div>
+    <div class="bi"><div class="en qa-reply">This event is for Android phones only. Thank you for your understanding.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">本活动只面向安卓手机。感谢理解。</div></div></div>
   <div class="qa-row"><b>客服核查<small>Check</small></b>
-    <div class="bi"><div class="zh">限额期间到期没领的期作废，不补发；已打开的转盘本次转动不中断。不劝玩家调高或取消限额。</div><div class="en">Periods that expire while the limit is reached are void and not re-issued. A spin already in progress is not interrupted. Never suggest raising or removing the limit.</div></div></div>
+    <div class="bi"><div class="zh">iOS App、iOS 网页、电脑网页都不弹窗。</div><div class="en">No pop-ups on the iOS App, iOS web or computer browsers.</div></div></div>
   <div class="qa-row"><b>转交<small>Escalate</small></b>
-    <div class="bi"><div class="zh">玩家想调整限额 → 按现有负责任博彩流程处理。</div><div class="en">Player wants to change the limit → follow the existing responsible-gaming process.</div></div></div>
+    <div class="bi"><div class="zh">无需转交。</div><div class="en">No escalation needed.</div></div></div>
 </section>
 
 <section class="qa-card" id="qa13">
-  <h3><span class="qa-no">13</span><span class="bi-inline"><span class="zh">以后去哪里下载 App？</span><span class="en">Where should I download the App now?</span></span></h3>
+  <h3><span class="qa-no">13</span><span class="bi-inline"><span class="zh">Google Play 能打开，但显示「所在国家 / 地区不提供」或「设备不兼容」，装不了？</span><span class="en">Google Play opens, but says the app is not available in my country or not compatible with my device.</span></span></h3>
   <div class="qa-row"><b>回复玩家<small>Reply</small></b>
-    <div class="bi"><div class="en qa-reply">Tap the download button in the App or on our website. Android phones are taken to Google Play and iPhones to the App Store; if the store cannot open, you can download the Official App directly.<button type="button" class="qa-copy">复制 Copy</button></div>
-    <div class="zh">点 App 或网站上的下载按钮即可。安卓手机会打开 Google Play，苹果手机打开苹果商店；打不开商店时，可直接下载官方 App。</div></div></div>
+    <div class="bi"><div class="en qa-reply">Our App on Google Play may not be available for your Google account region or your phone model. You can keep using your current App with the same account; your account and balance are not affected.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">Google Play 版 App 可能不支持您的 Google 账号所在地区或您的手机型号。您可以继续用当前的 App 和同一个账号，账户和余额不受影响。</div></div></div>
   <div class="qa-row"><b>客服核查<small>Check</small></b>
-    <div class="bi"><div class="zh">以上是默认设置；每个下载入口的去向由运营在「下载导向」页签设置，有疑问先看该页签。官方 App 的更新提示也按该设置；从 Google Play 下载的 App 的更新提示固定打开 Google Play。切换以谷歌包在 Google Play 上架为准。</div><div class="en">The above is the default; Operations sets each entry&#39;s destination on the &quot;下载导向 (Download routing)&quot; tab, so check it first. Update notices in the Official App follow the same setting; in the Google Play App they always open Google Play. Switch-over follows the Google Play listing.</div></div></div>
+    <div class="bi"><div class="zh">属已知限制，前台不做处理：玩家的 Google 账号国家或地区不是菲律宾，或手机不在兼容范围内，App 和网页都检测不到。第二天仍可能再弹换包弹窗（每天最多 1 次）。不要求玩家改 Google Play 账号地区。</div><div class="en">This is a known limit and the front end does not handle it: the player&#39;s Google account country or region is not the Philippines, or the phone is not supported, and neither the App nor the website can detect it. The switch prompt may still show the next day (max once a day). Do not ask the player to change their Google Play region.</div></div></div>
   <div class="qa-row"><b>转交<small>Escalate</small></b>
-    <div class="bi"><div class="zh">下载按钮打不开、提示「暂时无法打开，请稍后再试。」持续出现或下载失败 → 转技术。</div><div class="en">Download button does not work, &quot;Unable to open right now&quot; keeps showing, or download fails → Tech.</div></div></div>
-</section>
-
-<section class="qa-card" id="qa14">
-  <h3><span class="qa-no">14</span><span class="bi-inline"><span class="zh">要求更新 App，但 Google Play 显示不可用或装不上？</span><span class="en">I must update the App, but Google Play says it is not available or cannot be installed.</span></span></h3>
-  <div class="qa-row"><b>回复玩家<small>Reply</small></b>
-    <div class="bi"><div class="en qa-reply">You can still log in with the same account on our website in your phone browser. Your account and balance are not affected. If you need more help, please let us know anytime.<button type="button" class="qa-copy">复制 Copy</button></div>
-    <div class="zh">您仍可以在手机浏览器打开我们的网站，用同一个账号登录。您的账户和余额不受影响。如需更多帮助，请随时告诉我们。</div></div></div>
-  <div class="qa-row"><b>客服核查<small>Check</small></b>
-    <div class="bi"><div class="zh">多见于官方 App 弹出强制更新、点「更新」打开 Google Play 后，商店页显示不可用或装不上（如玩家的 Google Play 账号地区不是菲律宾）。账户和资金不受影响，引导用手机浏览器网页版登录；不要求玩家改 Google Play 账号地区。注意：网页版不能领取本活动奖励。</div><div class="en">Usually happens when the Official App shows a forced update and &quot;Update&quot; opens Google Play, but the store says the App is not available or cannot be installed (e.g. the Google Play account region is not the Philippines). Account and funds are not affected; guide the player to log in on the mobile website. Do not ask the player to change their Google Play region. Note: this promotion&#39;s rewards cannot be claimed on the website.</div></div></div>
-  <div class="qa-row"><b>转交<small>Escalate</small></b>
-    <div class="bi"><div class="zh">玩家无法用网页版登录，或多名玩家集中反馈 → 转技术（附手机型号和商店页截图）。</div><div class="en">Player cannot log in on the website, or many players report it → Tech (attach phone model and store page screenshot).</div></div></div>
+    <div class="bi"><div class="zh">菲律宾区账号、常见机型也装不了，或多名玩家集中反馈 → 转技术（附手机型号、Google Play 页面截图）。</div><div class="en">Fails for Philippine accounts on common phones, or many players report it → Tech (attach phone model and a screenshot of the Google Play page).</div></div></div>
 </section>
 
 <h2 id="q4">转交与升级 <span class="en-t">Escalation</span></h2>
 <div class="tbl"><table class="qa-tbl">
   <thead><tr><th>情况 <small>Situation</small></th><th>转给 <small>To</small></th></tr></thead>
   <tbody>
-  <tr><td class="bi"><div class="zh">点了领取但没到账、重复到账、期数显示不对</div><div class="en">Claimed but not credited, credited twice, or wrong period shown</div></td><td class="bi"><div class="zh">技术</div><div class="en">Tech</div></td></tr>
-  <tr><td class="bi"><div class="zh">升级后仍提示版本过旧，升级或下载按钮打不开</div><div class="en">Still outdated after update; Update or Download button does not work</div></td><td class="bi"><div class="zh">技术</div><div class="en">Tech</div></td></tr>
-  <tr><td class="bi"><div class="zh">玩家质疑选定范围、活动提前结束、流水计算，要求补发</div><div class="en">Disputes about selection, early end or wagering; make-up requests</div></td><td class="bi"><div class="zh">运营</div><div class="en">Operations</div></td></tr>
-  <tr><td class="bi"><div class="zh">玩家提到沉迷、想自我限制或自我排除</div><div class="en">Player mentions addiction or wants self-limit / self-exclusion</div></td><td class="bi"><div class="zh">按现有负责任博彩流程处理</div><div class="en">Follow the existing responsible-gaming process</div></td></tr>
+  <tr><td class="bi"><div class="zh">砸了没到账、重复到账；同一天弹多次；未砸过却弹已领提示；条件都满足仍不弹（收集玩家 ID、端和 App 来源、时间、截图）</div><div class="en">Smashed but not credited or credited twice; shown more than once a day; smashed reminder for a player who never smashed; all conditions met but no switch prompt or Golden Egg (collect player ID, platform and App source, time, screenshot)</div></td><td class="bi"><div class="zh">技术</div><div class="en">Tech</div></td></tr>
+  <tr><td class="bi"><div class="zh">有 Google 服务的手机点「Go to Google Play」打不开，菲律宾区账号、常见机型在 Google Play 装不了，或多名玩家集中反馈（收集手机型号、截图）</div><div class="en">"Go to Google Play" fails on phones with Google services, Philippine accounts on common phones cannot install from Google Play, or many players report it (collect phone model, screenshot)</div></td><td class="bi"><div class="zh">技术</div><div class="en">Tech</div></td></tr>
+  <tr><td class="bi"><div class="zh">要求补砸、质疑参与范围、怀疑多账号刷奖励</div><div class="en">Requests to smash after the claim period has expired, disputes about eligibility, suspected multi-account abuse</div></td><td class="bi"><div class="zh">运营</div><div class="en">Operations</div></td></tr>
+  <tr><td class="bi"><div class="zh">追问是否要卸载非 Google Play 版 App、两个 App 能否同时安装</div><div class="en">Repeated questions on removing the non-Google Play App, or installing both Apps</div></td><td class="bi"><div class="zh">技术和客服负责人</div><div class="en">Tech and the Customer Service lead</div></td></tr>
+  <tr><td class="bi"><div class="zh">玩家提到沉迷、想自我限制或自我排除</div><div class="en">Player mentions addiction or wants self-limit / self-exclusion</div></td><td class="bi"><div class="zh">按现有负责任博彩流程处理</div><div class="en">Follow the existing Responsible Gaming process</div></td></tr>
   </tbody>
 </table></div>
 
 <h2 id="q5">资料未覆盖的问题 <span class="en-t">Not covered yet</span></h2>
 <ul class="qa-open">
-  <li class="bi"><div class="zh">关联活动、奖励总数量、每期天数和数量、流水倍数、适用游戏或砸金蛋活动：以上线时后台配置为准，上线前统一转运营确认。</div><div class="en">Linked promotion, total reward, days and amount per period, wagering, and game or Golden Egg event: per the admin configuration at launch; confirm with Operations before launch.</div></li>
-  <li class="bi"><div class="zh">升级弹窗显示时玩家退出 App，重新打开后不直接弹升级弹窗，点「去领取」时再弹。</div><div class="en">If the player quits the App while the update pop-up is showing, it does not show right away on reopening; it shows again after tapping &quot;Claim Now&quot;.</div></li>
-  <li class="bi"><div class="zh">本功能转盘次数转出的彩金，按实际出奖从关联新用户转盘的活动总预算中扣除，不另设、不预占；预算不足时按「名额已发完」处理（问答 11）。流水未完成时申请提现，沿用新用户转盘现有规则。</div><div class="en">Winnings from these spins are deducted from the linked New Player Wheel&#39;s total budget by actual payout, with no separate or reserved budget; if the budget runs short, it is handled as &quot;No slots left&quot; (Q&amp;A 11). Withdrawal requests before wagering is met follow the existing New Player Wheel rules.</div></li>
-  <li class="bi"><div class="zh">谷歌包在 Google Play 的上架日期和商店名称：以上架为准，转运营确认。</div><div class="en">Google Play listing date and store name: per actual listing; confirm with Operations.</div></li>
+  <li class="bi"><div class="zh">砸金蛋弹窗已弹出、玩家尚未砸蛋时活动被关闭、活动到期或领取有效期刚好到期：沿用现网砸金蛋规则，玩家看到的具体提示文字资料未覆盖，遇到时转技术。</div><div class="en">If the event is turned off, the event ends, or the claim validity period ends while the Golden Egg pop-up is open and not smashed: the existing Golden Egg rules apply; the exact text the player sees is not covered yet. Escalate to Tech if it happens.</div></div></li>
+  <li class="bi"><div class="zh">换用 Google Play 版后是否需要卸载非 Google Play 版 App、两个 App 能否同时安装：以技术答复为准，答复后补明确口径（PRD Q40）。</div><div class="en">Whether the non-Google Play App must be removed after switching, or both Apps can be installed: follow Tech&#39;s answer; a clear reply will be added after it (PRD Q40).</div></div></li>
+  <li class="bi"><div class="zh">具体奖励内容、领取有效期天数：以上线时后台配置为准，转运营确认；回复玩家时不写具体数字。</div><div class="en">Exact reward and claim validity period days: per the admin settings at launch; confirm with Operations. Do not quote numbers to players.</div></div></li>
 </ul>
 </article></div>
 </div>

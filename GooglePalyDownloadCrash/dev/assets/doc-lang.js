@@ -13,7 +13,21 @@
     + ".topbar .doc-lang-sw{position:static;margin-left:auto;box-shadow:none}"
     + ".zh-solo.zh-miss{outline:2px solid #D8242F;outline-offset:2px}"
     + ".doc-lang-badge{position:fixed;left:12px;bottom:12px;z-index:50;background:#D8242F;color:#fff;padding:6px 10px;border-radius:6px;font:12px/1.4 'Microsoft YaHei','微软雅黑',sans-serif}"
-    + ".doc-lang-badge.ok{background:#2E9A58}";
+    + ".doc-lang-badge.ok{background:#2E9A58}"
+    /* 双语文档表格（2026-12-15，「APP推送通知权限开启引导」提出：390 宽时英文单词从中间断开，如「Stat / e」）：
+       宽屏按内容自动分列宽，单词不从中间断开；600px 以下每行改成一张卡片，每格前面显示列名，不出现水平滚动 */
+    + "html.doc-bi .paper table[data-fit]{table-layout:auto}"
+    + "html.doc-bi .paper table[data-fit] th,html.doc-bi .paper table[data-fit] td{word-break:normal;overflow-wrap:break-word}"
+    + "html.doc-bi .paper table[data-fit] .cell-lbl{display:none}"
+    /* 表格里的原型截图缩略图（2026-12-15，截图列只分到约 81px 时 120px 的缩略图会超出表格）：
+       放图片的单元格最小 132px，缩略图保持约 120px；万一仍不够，图片按单元格宽度缩小，不超出表格 */
+    + "html.doc-bi .paper table[data-fit] td:has(img){min-width:132px}"
+    + "html.doc-bi .paper table[data-fit] td img{max-width:100%!important;height:auto!important}"
+    + "@media (max-width:600px){html.doc-bi .paper table[data-fit],html.doc-bi .paper table[data-fit] tbody,html.doc-bi .paper table[data-fit] tr,html.doc-bi .paper table[data-fit] td{display:block;width:auto!important}"
+    + "html.doc-bi .paper table[data-fit] thead{display:none}"
+    + "html.doc-bi .paper table[data-fit] tr{border:1px solid #E2E0DC;border-radius:8px;margin:0 0 10px;padding:6px 8px;background:#fff}"
+    + "html.doc-bi .paper table[data-fit] td{border:0!important;padding:3px 0!important}"
+    + "html.doc-bi .paper table[data-fit] .cell-lbl{display:block;font-weight:700;color:#5B2A9E;font-size:11.5px;margin-bottom:1px}}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
   var local = location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
@@ -47,6 +61,16 @@
     apply(lang);
   }
   apply(lang);
-  function start() { scan(); mount(); setTimeout(function () { var sw = document.querySelector(".doc-lang-sw"), bar = document.querySelector(".topbar"); if (sw && bar && sw.parentNode !== bar) bar.appendChild(sw); }, 300); }
+  /* 窄屏卡片用的列名：把表头每格的内容（含中英两份）复制到对应单元格开头，宽屏隐藏 */
+  function labels() {
+    [].forEach.call(document.querySelectorAll(".paper table[data-fit]"), function (tb) {
+      var ths = tb.querySelectorAll("thead th"); if (!ths.length) return;
+      [].forEach.call(tb.querySelectorAll("tbody tr"), function (tr) {
+        [].forEach.call(tr.children, function (td, i) { if (!ths[i] || td.querySelector(".cell-lbl")) return; var l = document.createElement("span"); l.className = "cell-lbl"; l.setAttribute("aria-hidden", "true"); l.innerHTML = ths[i].innerHTML; td.insertBefore(l, td.firstChild); });
+      });
+    });
+  }
+  html.classList.add("doc-bi");
+  function start() { scan(); labels(); mount(); setTimeout(function () { var sw = document.querySelector(".doc-lang-sw"), bar = document.querySelector(".topbar"); if (sw && bar && sw.parentNode !== bar) bar.appendChild(sw); }, 300); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
