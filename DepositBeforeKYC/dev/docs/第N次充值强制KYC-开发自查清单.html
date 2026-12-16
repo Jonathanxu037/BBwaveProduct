@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第N次充值强制KYC-开发自查清单</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="with-nav">
+  <header class="ck-head" id="ckhead">
+    <div class="ck-top">
+      <div>
+        <div class="k"><span data-site-tag>789BINGO</span> · 功能自查</div>
+        <h1>第N次充值强制KYC · 开发自查清单 · <span id="hdVer">v1.0</span></h1>
+        <div class="d">勾选状态保存在本机浏览器，按角色分别保存；换电脑或换浏览器后看不到，留档请导出 CSV。</div>
+      </div>
+      <div class="ck-total"><b id="tp">0%</b><span id="tn">0 / 0 项</span><div class="pbar"><i id="tb" style="width:0"></i></div></div>
+    </div>
+    <div class="filters">
+      <div class="fgroup" data-g="role"><span class="gl">角色</span></div>
+      <div class="fgroup" data-g="type"><span class="gl">类型</span></div>
+      <div class="fgroup" data-g="state"><span class="gl">状态</span></div>
+      <div class="fgroup"><button class="pill" type="button" id="exall">全部展开</button><button class="pill" type="button" id="coall">全部收起</button><button class="pill" type="button" id="csv">导出 CSV</button><button class="pill" type="button" id="prt">打印</button></div>
+      <button class="clearbtn" type="button" id="clear">清空勾选</button>
+    </div>
+  </header>
+  <div class="split" id="split">
+    <div class="ck-left" id="list"></div>
+    <div class="divider" id="divider" role="separator" aria-label="拖动调整宽度"></div>
+    <div class="ck-right">
+      <div class="rhead">PRD 需求文档 <button type="button" id="up" aria-label="上一处标注">↑</button><button type="button" id="dn" aria-label="下一处标注">↓</button><span class="cnt2" id="hitn"></span></div>
+      <iframe id="prd" src="第N次充值强制KYC-需求开发PRD文档.html" title="PRD 需求文档"></iframe>
+    </div>
+  </div>
+</div>
+
+<script>
+/* 顶栏右侧「在新标签页打开」。左侧目录栏默认始终显示，方便跳到其他页面；
+   需要更宽的两栏时，点目录栏右上角「隐藏」，再点顶栏「展开目录」恢复（需求包框架规范第 3.1.5 节） */
+window.NAV_NEWWIN_TEXT = "在新标签页打开";
+window.addEventListener("navtoggle", function () { setTimeout(fitHead, 0); });
+</script>
+<script>window.NAV_ROOT = "../";</script>
+<script src="../assets/nav-data.js"></script>
+<script src="../assets/nav.js"></script>
+<script>
+/* 自查项：[类型, 适用角色, 关键, 检查什么, 预期结果, 新增或修改的版本]。新自查项只追加在各组末尾，保证已有编号不变。
+   类型 fn 功能 / bd 边界值 / ex 异常 / un 非常规；角色 d 设计 / f 前端 / b 后端 / q 测试。功能点名称与 PRD 保持一致。
+   预期结果写用户或运营看到的业务结果，不写字段值、接口返回、状态码和测试工具（生成内容规范第五章第 0 节「只写产品层面」）。 */
+var DATA = [
+ { c: "F01", n: "后台配置", s: [
+  { c: "F01-01", n: "开关与次数 N", i: [
+   ["fn", "dfq", 1, "打开【系统参数 › 充值提款】，查看新增配置组的位置和默认值", "在「是否准许代理为未通过 KYC 的用户充值」之后；开关关闭、N 为空且置灰、勾选项为勾选且置灰"],
+   ["fn", "fq", 0, "开启、关闭开关", "开启时 N 和勾选项可编辑、N 显示必填；关闭时置灰并保留原值"],
+   ["bd", "fbq", 1, "N 分别填 1、999 保存", "保存成功"],
+   ["bd", "fbq", 1, "N 分别填空、0、−1、1.5、abc、1000 保存", "不保存；为空提示「请输入 N」，其余提示「N 须为 1–999 的整数」"],
+   ["fn", "dfq", 0, "查看 N 输入框后的提示和三个「?」", "固定显示灰字「建议尽量取小」；「?」文字与 PRD 6.4 帮助提示内容一字不差"],
+   ["fn", "dfbq", 1, "按 PRD 附录 D 逐个核对 D08（开关）、D09（N 输入框）的作用、场景、交互结果和限制", "实现与说明一致"],
+   ["fn", "bq", 1, "开启后关闭开关并保存，已满 N−1 笔的未认证会员点「确定充值」", "创建订单，不再按本规则拦截"]
+  ]},
+  { c: "F01-02", n: "代理代充计入 N", i: [
+   ["fn", "fbq", 1, "勾选、不勾选分别保存后让代理代充", "勾选：代充计入 C，满 N−1 笔后再代充被拦；不勾选：代充不计入、不受本开关拦截"],
+   ["fn", "dfbq", 0, "按 PRD 附录 D 核对 D10（「代理代充计入 N」勾选）", "实现与说明一致"]
+  ]},
+  { c: "F01-03", n: "保存、生效与操作日志", i: [
+   ["fn", "bq", 1, "保存后立即让会员在充值页点「确定充值」", "按新配置判定，不需要等待或重新登录"],
+   ["fn", "bq", 1, "修改开关、N、勾选项后查看系统参数操作日志", "每次保存有一条记录，含操作人、时间和本次所有改动项修改前后的值（现网按改动项逐条记录的，按现网）"],
+   ["un", "fq", 0, "连续快速点击「保存」", "保存中按钮置灰，只保存一次"],
+   ["ex", "fq", 0, "断网时点「保存」", "沿用现有失败提示，已填内容保留，配置不变"],
+   ["un", "bq", 0, "两个运营账号先后修改并保存", "以后保存的为准，两次都写日志"]
+  ]}
+ ]},
+ { c: "F02", n: "会员充值拦截", s: [
+  { c: "F02-01", n: "充值次数计数", i: [
+   ["fn", "bq", 1, "会员有成功线上充值、成功线下转账、失败、取消、驳回、待支付、处理中订单各至少 1 笔，另有人工加款、活动彩金、返水", "C 只计成功的线上充值、线下转账，以及后台补单改为成功的订单"],
+   ["fn", "bq", 1, "勾选与不勾选「代理代充计入 N」时，会员有至少 1 笔成功代充", "勾选时 C 含代充；不勾选时不含"],
+   ["bd", "bq", 1, "开关开启前已成功充值 4 笔的存量会员（未认证），以 N = 3 开启", "下一次点「确定充值」即被拦（从注册起累计）"],
+   ["un", "bq", 0, "关闭开关再开启、修改 N", "C 不清零，按原有笔数判定"],
+   ["bd", "bq", 0, "成功到账后又被冲正撤回的充值", "不计入 C，冲正后 C 相应减少"],
+   ["fn", "bq", 0, "同一手机号在两站分别有充值记录", "每站只按本站的记录计数"],
+   ["bd", "bq", 0, "N = 3，未认证会员已成功 1 笔，另 1 笔失败订单经后台补单改为成功后，点「确定充值」", "不创建订单，弹 KYC 弹窗（补单计入）"]
+  ]},
+  { c: "F02-02", n: "确定充值时判定", i: [
+   ["fn", "fq", 1, "N = 3，未认证会员 C = 2，点击钱包 Deposit 或游戏内 Deposit", "照常进入充值页，不判定、不弹窗"],
+   ["bd", "fbq", 1, "N = 3，未认证会员 C = 1，在充值页点「确定充值」", "创建订单、进入支付"],
+   ["bd", "fbq", 1, "N = 3，未认证会员 C = 2，在充值页选好金额后点「确定充值」", "不创建订单，弹现有 KYC 弹窗，已填金额和支付方式保留"],
+   ["bd", "fbq", 0, "N = 1，未认证会员 C = 0 点「确定充值」", "弹 KYC 弹窗"],
+   ["fn", "fq", 1, "命中后关闭弹窗、返回上一页，再从任一入口进入充值页点「确定充值」", "仍弹 KYC 弹窗"],
+   ["fn", "dfq", 0, "点 KYC 弹窗右上角 ×", "关闭弹窗，停留充值页，没有订单，已填内容保留；再点「确定充值」仍弹"],
+   ["un", "fq", 0, "快速连续点击「确定充值」", "判定中按钮不可点，只弹一次"],
+   ["fn", "dfbq", 1, "按 PRD 附录 D 核对 D01（充值入口）、D03（「确定充值」按钮）", "实现与说明一致"]
+  ]},
+  { c: "F02-03", n: "防绕过与已创建订单", i: [
+   ["ex", "bq", 1, "会员已在充值页（C = 1），另一笔订单到账后点「确定充值」", "不创建订单，弹 KYC 弹窗，已填金额保留"],
+   ["ex", "bq", 1, "未认证会员已在充值页（C = 2），运营修改配置后点「确定充值」", "开启本开关或调小 N 使 C ≥ N−1：拦截；调大 N 或关闭开关：创建订单"],
+   ["un", "bq", 1, "未认证、C ≥ N−1 的会员绕过前端直接提交订单", "不创建订单"],
+   ["un", "bq", 1, "未认证、C = N−2 的会员已有 2 笔待支付订单，两笔都到账", "两笔都照常入账；下一次点「确定充值」被拦"],
+   ["ex", "fq", 0, "断网或超时时点「确定充值」", "现有下单失败提示，不创建订单，已填内容保留"]
+  ]},
+  { c: "F02-04", n: "按 KYC 状态处理", i: [
+   ["fn", "fq", 1, "命中时 KYC 状态分别为未认证、补充信息、部分认证（待开发核实，核实前按不放行）", "弹 KYC 弹窗，「Verify Now」进入 KYC 页（补充信息继续填写）"],
+   ["fn", "fq", 1, "命中时 KYC 状态为拒绝", "弹 KYC 弹窗，按钮进入重新提交"],
+   ["fn", "fq", 1, "命中时 KYC 状态为待初审、待复审", "弹现有「KYC 审核中」，不能充值；关闭后停留充值页，不创建订单"],
+   ["fn", "fq", 1, "完全认证会员 C = 10 点「确定充值」", "创建订单、进入支付"],
+   ["fn", "fq", 0, "审核通过后再点「确定充值」；被拒后再点「确定充值」", "通过：创建订单；被拒：按拒绝弹窗"],
+   ["fn", "dfbq", 0, "按 PRD 附录 D 核对 D04（KYC 弹窗按钮）、D05（「KYC 审核中」提示）", "实现与说明一致"]
+  ]},
+  { c: "F02-05", n: "与现有 KYC 规则并存", i: [
+   ["fn", "bq", 1, "实名验证 › 充值开启、本开关关闭，未认证会员首充", "按「实名验证 › 充值」的现网节点拦截，弹 KYC 弹窗"],
+   ["fn", "fbq", 0, "实名验证 › 充值和本开关都命中", "会员只看到一次 KYC 弹窗"],
+   ["fn", "bq", 1, "老站「存款笔数上限」与本开关都开启", "任一命中就拦；同时命中只弹一次 KYC 弹窗，只命中一条时按该规则的现网表现处理；存款笔数上限的配置与上线前一致"],
+   ["fn", "bq", 0, "临时冻结、冻结的会员点充值入口或「确定充值」", "按现有冻结规则处理，不出现本规则弹窗"],
+   ["fn", "bq", 0, "新站会员已复用老站完全认证结果", "新站放行"],
+   ["fn", "q", 0, "被本规则拦截的会员查看充值活动", "活动 KYC 资格与上线前一致"]
+  ]}
+ ]},
+ { c: "F03", n: "代理代充拦截", s: [
+  { c: "F03-01", n: "代充计入与拦截", i: [
+   ["bd", "bq", 1, "勾选、N = 3，未认证会员本人 1 笔 + 代充 0 笔，代理代充", "代充成功；随后会员在充值页点「确定充值」，弹 KYC 弹窗（C 已含这笔代充）"],
+   ["bd", "bq", 1, "勾选、N = 3，未认证会员本人 1 笔 + 代充 1 笔，代理代充", "代充不成功，不扣代理额度，会员余额不变"],
+   ["fn", "bq", 1, "不勾选、N = 3，未认证会员本人 1 笔 + 代充 5 笔", "代充成功；会员自己点「确定充值」按 C = 1 放行"],
+   ["fn", "bq", 0, "「是否准许代理为未通过 KYC 的用户充值」关闭时，代理为未认证会员代充", "按现有规则不能代充，与勾选项无关"],
+   ["fn", "bq", 0, "代理为完全认证会员代充", "代充成功"],
+   ["un", "fbq", 0, "代理重复点击「提交」", "只处理一次"],
+   ["fn", "dfbq", 0, "按 PRD 附录 D 核对 D06（代充「提交」按钮）", "实现与说明一致"]
+  ]},
+  { c: "F03-02", n: "代理侧提示", i: [
+   ["fn", "dfq", 1, "代充被本规则拦截", "提交按钮上方显示「该会员未完成 KYC，完成后才能代充」，已填内容保留"],
+   ["fn", "dfbq", 0, "按 PRD 附录 D 核对 D07（代理侧拦截提示）", "实现与说明一致"]
+  ]}
+ ]}
+];/* VER：文档版本号（如 v1.3，和 PRD 需求版本管理表一致），不是迭代名。
+   ITER：多迭代需求包的迭代名（如 "v1.0"、"完整需求"，需求包框架规范第 3 节），单版本需求留空。
+   勾选状态按「需求 + 迭代 + 文档版本」分开保存；升版本后第一次打开时，自动找本机保存过的、版本号比 VER 小的最近一版，
+   沿用其中没有改动的自查项的勾选（本版新增或修改的项，即 it.v === VER 的项，清空重查）。不需要手工填写上一版本。 */
+var VER = "v1.0", ITER = "", BASE = "第N次充值强制KYC功能需求-" + (ITER ? ITER + "-" : ""), KEY = BASE + VER + "-checklist";
+document.getElementById("hdVer").textContent = VER;   /* 标题版本号跟着 VER 显示，升版本只改 VER */
+var PREV = (function () {
+  function vn(v) { var m = /^v(\d+)\.(\d+)$/.exec(v || ""); return m ? (+m[1]) * 1000 + (+m[2]) : -1; }
+  var best = "", bestN = -1, cur = vn(VER);
+  try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k.indexOf(BASE) !== 0 || !/-checklist$/.test(k)) continue;
+    var v = k.slice(BASE.length, -"-checklist".length), n = vn(v); if (n >= 0 && n < cur && n > bestN) { best = k; bestN = n; } } } catch (e) {}
+  return best;
+})();
+var RN = { d: "设计", f: "前端", b: "后端", q: "测试" }, TN = { fn: "功能", bd: "边界值", ex: "异常", un: "非常规" };
+var F = { role: "all", type: "all", state: "all" };
+var store = {};
+try { store = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { store = null; }
+try { var sv = JSON.parse(localStorage.getItem(KEY + "-filters") || "{}"); if (sv.role) F = sv; } catch (e) {}
+/* 新版本首次打开：沿用上一版未改动自查项的勾选；本版新增或修改的自查项清空 */
+var MIGRATE = store === null; if (MIGRATE) store = {};
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); localStorage.setItem(KEY + "-filters", JSON.stringify(F)); } catch (e) {} }
+function done(it, role) {
+  var rs = role === "all" ? it.r.split("") : [role];
+  return rs.every(function (r) { return store[r + ":" + it.id]; });
+}
+function setDone(it, on) { (F.role === "all" ? it.r.split("") : [F.role]).forEach(function (r) { if (on) store[r + ":" + it.id] = 1; else delete store[r + ":" + it.id]; }); }
+/* 展开数据 */
+var ITEMS = [];
+DATA.forEach(function (fp) { fp.s.forEach(function (s) { s.i.forEach(function (x, k) {
+  var it = { id: s.c + "-" + (k + 1), fp: fp, sub: s, t: x[0], r: x[1], key: !!x[2], q: x[3], e: x[4], v: x[5] || "" }; ITEMS.push(it); s.items = (s.items || []).concat(it);
+}); }); });
+function inRole(it) { return F.role === "all" || it.r.indexOf(F.role) >= 0; }
+function visible(it) {
+  if (!inRole(it)) return false;
+  if (F.type === "fn" && it.t !== "fn") return false;
+  if (F.type === "bd" && it.t !== "bd") return false;
+  if (F.type === "ex" && it.t !== "ex" && it.t !== "un") return false;
+  var d = done(it, F.role);
+  if (F.state === "todo" && d) return false;
+  if (F.state === "done" && !d) return false;
+  if (F.state === "key" && !it.key) return false;
+  return true;
+}
+function stat(list) { var n = list.length, c = list.filter(function (it) { return done(it, F.role); }).length; return { n: n, c: c, p: n ? Math.round(c * 100 / n) : 0 }; }
+var closed = {};
+function render() {
+  var html = "";
+  DATA.forEach(function (fp) {
+    var all = []; fp.s.forEach(function (s) { all = all.concat(s.items.filter(inRole)); });
+    var vis = all.filter(visible); if (!vis.length) return;
+    var st = stat(all), tag = st.c === 0 ? '<span class="stt">未开始</span>' : st.c === st.n ? '<span class="stt done">已完成</span>' : '<span class="stt ing">进行中</span>';
+    html += '<section class="fpc' + (closed[fp.c] ? " closed" : "") + '" data-fp="' + fp.c + '"><div class="fpc-h">' +
+      '<button class="tri" type="button" data-tog="' + fp.c + '" aria-label="展开或收起">▼</button><span class="code">' + fp.c + '</span><span class="nm">' + fp.n + "</span>" + tag +
+      '<span class="mbar"><i style="width:' + st.p + '%"></i></span><span class="num">' + st.c + " / " + st.n + "</span>" +
+      '<button class="selall" type="button" data-sel="' + fp.c + '">全选本组</button><button class="gopr" type="button" data-pr="' + fp.c + '">查看 PRD ›</button></div><div class="fpc-b">';
+    fp.s.forEach(function (s) {
+      var sv = s.items.filter(visible); if (!sv.length) return;
+      var ss = stat(s.items.filter(inRole));
+      html += '<div class="sub-h"><span class="code2">' + s.c + '</span><span class="nm">' + s.n + '</span><span class="mbar"><i style="width:' + ss.p + '%"></i></span><span class="num">' + ss.c + " / " + ss.n + '</span><button class="gopr" type="button" data-pr="' + s.c + '">查看 PRD ›</button></div><ul class="items">';
+      sv.forEach(function (it) {
+        var d = done(it, F.role);
+        html += '<li class="' + (d ? "done" : "") + (it.v ? " vmark" + (it.v === VER ? "" : " old") : "") + '"><input type="checkbox" data-id="' + it.id + '"' + (d ? " checked" : "") + ' aria-label="' + it.q.replace(/"/g, "&quot;") + '"><div><span class="tx">' + it.q +
+          '<span class="tags"><span class="lb t-' + it.t + '">' + TN[it.t] + "</span>" + it.r.split("").map(function (r) { return '<span class="lb r-' + r + '">' + RN[r] + "</span>"; }).join("") + (it.key ? '<span class="lb key">关键</span>' : "") +
+          (it.v ? '<sup class="vtag' + (it.v === VER ? "" : " old") + '" title="' + it.v + '">' + it.v + "</sup>" : "") +
+          '</span></span><span class="ex">预期：' + it.e + "</span></div></li>";
+      });
+      html += "</ul>";
+    });
+    html += "</div></section>";
+  });
+  document.getElementById("list").innerHTML = html || '<div class="empty">当前筛选下没有检查项</div>';
+  var t = stat(ITEMS.filter(inRole));
+  document.getElementById("tp").textContent = t.p + "%";
+  document.getElementById("tn").textContent = t.c + " / " + t.n + " 项";
+  document.getElementById("tb").style.width = t.p + "%";
+}
+var byId = {}; ITEMS.forEach(function (it) { byId[it.id] = it; });
+if (MIGRATE && PREV) { try { var old = JSON.parse(localStorage.getItem(PREV) || "{}"); Object.keys(old).forEach(function (k) { var it = byId[k.split(":")[1]]; if (it && it.v !== VER) store[k] = old[k]; }); } catch (e) {} save(); }
+var list = document.getElementById("list");
+list.addEventListener("change", function (e) { var id = e.target.dataset.id; if (!id) return; setDone(byId[id], e.target.checked); save(); render(); });
+list.addEventListener("click", function (e) {
+  var b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.tog) { closed[b.dataset.tog] = !closed[b.dataset.tog]; b.closest(".fpc").classList.toggle("closed"); }
+  if (b.dataset.sel) {
+    var its = ITEMS.filter(function (it) { return it.fp.c === b.dataset.sel && visible(it); });
+    var allOn = its.every(function (it) { return done(it, F.role); });
+    its.forEach(function (it) { setDone(it, !allOn); }); save(); render();
+  }
+  if (b.dataset.pr) showPRD(b.dataset.pr);
+});
+/* 查看 PRD：宽屏在右栏定位并标荧光蓝；窄屏在新页面打开 */
+var frame = document.getElementById("prd"), ready = false, pending = null;
+frame.addEventListener("load", function () { ready = true; if (pending) { frame.contentWindow.postMessage({ type: "prd-show", code: pending }, "*"); pending = null; } });
+function showPRD(code) {
+  if (window.matchMedia("(max-width:699px)").matches) { window.open("第N次充值强制KYC-需求开发PRD文档.html#" + code, "_blank"); return; }
+  if (!ready) { pending = code; return; }   /* PRD 还没加载完：加载完成后再定位 */
+  frame.contentWindow.postMessage({ type: "prd-show", code: code }, "*");
+}
+document.getElementById("up").onclick = function () { frame.contentWindow.postMessage({ type: "prd-step", dir: -1 }, "*"); };
+document.getElementById("dn").onclick = function () { frame.contentWindow.postMessage({ type: "prd-step", dir: 1 }, "*"); };
+window.addEventListener("message", function (e) {
+  var d = e.data || {}; if (d.type !== "prd-hits") return;
+  document.getElementById("hitn").textContent = d.total ? "第 " + (d.pos + 1) + " / " + d.total + " 处标注" : "";
+});
+/* 筛选 */
+var GROUPS = { role: [["all", "全部"], ["d", "设计"], ["f", "前端"], ["b", "后端"], ["q", "测试"]], type: [["all", "全部"], ["fn", "功能"], ["bd", "边界值"], ["ex", "异常与非常规操作"]], state: [["all", "全部"], ["todo", "未完成"], ["done", "已完成"], ["key", "仅关键项"]] };
+Object.keys(GROUPS).forEach(function (g) {
+  var box = document.querySelector('[data-g="' + g + '"]');
+  GROUPS[g].forEach(function (o) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "pill"; b.textContent = o[1]; b.setAttribute("aria-pressed", F[g] === o[0]);
+    b.onclick = function () { F[g] = o[0]; box.querySelectorAll(".pill").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); save(); render(); };
+    box.appendChild(b);
+  });
+});
+document.getElementById("exall").onclick = function () { closed = {}; render(); };
+document.getElementById("coall").onclick = function () { DATA.forEach(function (fp) { closed[fp.c] = true; }); render(); };
+document.getElementById("prt").onclick = function () { window.print(); };
+document.getElementById("clear").onclick = function () {
+  var m = document.createElement("div"); m.className = "cfm";
+  m.innerHTML = '<div role="dialog" aria-modal="true"><p><b>清空勾选</b></p><p>将清空本需求 ' + VER + ' 在本浏览器里所有角色的勾选，不能撤销。</p><div class="row2"><button class="obtn" type="button" data-x="0">取消</button><button class="obtn" type="button" data-x="1" style="border-color:#C00000;color:#C00000">确认清空</button></div></div>';
+  m.onclick = function (e) { var x = e.target.dataset.x; if (x === undefined) return; if (x === "1") { store = {}; save(); render(); } m.remove(); };
+  document.body.appendChild(m);
+};
+document.getElementById("csv").onclick = function () {
+  var rows = [["大功能点", "子功能点", "编号", "类型", "适用角色", "关键", "检查什么", "预期结果", "设计", "前端", "后端", "测试"]];
+  ITEMS.forEach(function (it) {
+    rows.push([it.fp.c + " " + it.fp.n, it.sub.c + " " + it.sub.n, it.id, TN[it.t], it.r.split("").map(function (r) { return RN[r]; }).join("/"), it.key ? "是" : "",
+      it.q, it.e].concat(["d", "f", "b", "q"].map(function (r) { return it.r.indexOf(r) < 0 ? "-" : store[r + ":" + it.id] ? "已勾" : "未勾"; })));
+  });
+  var csv = "﻿" + rows.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(","); }).join("\r\n");
+  var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); a.download = "第N次充值强制KYC-开发自查清单-" + VER + ".csv";
+  document.body.appendChild(a); a.click(); a.remove();
+};
+/* 分隔条拖动 */
+(function () {
+  var split = document.getElementById("split"), dv = document.getElementById("divider"), drag = false;
+  dv.addEventListener("mousedown", function (e) { drag = true; frame.style.pointerEvents = "none"; e.preventDefault(); });
+  window.addEventListener("mouseup", function () { drag = false; frame.style.pointerEvents = ""; });
+  window.addEventListener("mousemove", function (e) {
+    if (!drag) return;
+    var r = split.getBoundingClientRect(), p = Math.min(70, Math.max(25, (e.clientX - r.left) * 100 / r.width));
+    split.style.setProperty("--lw", p + "%");
+  });
+})();
+/* 分栏高度 = 视口 - 顶栏 - 头图 */
+function fitHead() { document.getElementById("split").style.setProperty("--headh", document.getElementById("ckhead").offsetHeight + "px"); }
+window.addEventListener("resize", fitHead);
+render(); setTimeout(fitHead, 0);
+</script>
+</body>
+</html>

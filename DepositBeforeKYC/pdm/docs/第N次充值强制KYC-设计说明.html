@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第N次充值强制KYC-设计说明</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<!-- 设计说明：给 UI 设计（含菲律宾籍设计人员）看，中英双语（需求包框架规范第 6.5 节，v6.61 只写前台）。
+     中文定稿后再补写英文（每段中文后加 class="en"）。内容以 PRD 和原型为准。
+ -->
+<div class="with-nav">
+<div class="desk"><article class="paper">
+
+<h1 class="doc-title"><span class="zh">第N次充值强制KYC · 设计说明 · v1.0</span><span class="en">KYC Required from the Nth Deposit · Design Notes · v1.0</span></h1>
+<div class="doc-meta">
+  <span><span class="zh">版本：v1.0</span><span class="en">Version: v1.0</span></span>
+  <span><span class="zh">端：H5、PC、PWA、iOS、Android（玩家端）</span><span class="en">Platforms: H5, PC, PWA, iOS, Android (player side)</span></span>
+  <span><span class="zh">依据：</span><span class="en">Source: </span><a href="第N次充值强制KYC-需求开发PRD文档.html"><span class="zh">需求开发 PRD 文档</span><span class="en">PRD (Chinese)</span></a></span>
+</div>
+<hr class="doc-rule">
+<p class="workload" style="background:#FFF8E6;border-left:4px solid #E8A33D;padding:10px 14px;border-radius:6px"><b><span class="zh">设计工作量：前台页面 1 个，元素 5 个（弹窗、遮罩、按钮加载、提示条），状态合计 13 个（明细见第 3 节）。全部沿用现有页面和组件，不出新稿；请按第 3 节核对现有设计稿是否覆盖每个状态。</span><span class="en">Design workload: 1 player screen, 5 elements (pop-ups, overlay, button loading, message bar), 13 states in total (see Section 3). Everything reuses existing screens and components, so no new design is needed. Please use Section 3 to check that the current design files cover every state.</span></b></p>
+
+<h2 id="d1"><span class="zh">1. 设计范围</span><span class="en">1. Design scope</span></h2>
+<p class="zh">本需求以规则为主，玩家端不新增页面和控件，只在现有充值页的「确定充值」（Submit）增加判定，命中时不创建订单，复用现有 KYC 弹窗和「KYC 审核中」提示。各充值入口（包括钱包 Deposit、游戏内 Deposit）不改，点击后照常进入充值页，不判定、不弹窗，所以不列入拆解。点页面名称打开可交互原型，原型只表达布局和交互，不代表最终视觉。</p>
+<p class="en">This requirement is mainly a rule change. No new player screens or controls are added. The only change is a check when the player taps "Submit" on the existing deposit page. If the player is blocked, no order is created and the existing KYC pop-up or "KYC Under Review" message shows. Deposit entries (including Deposit in Wallet and Deposit in games) do not change: tapping them opens the deposit page as usual, with no check and no pop-up, so they are not broken down here. Tap a page name to open the interactive prototype. The prototype shows layout and interaction only, not the final visual design.</p>
+<p class="zh">本文只写玩家端（需求包框架规范 6.5 节）。「代理代充拦截提示」由代理操作，不是玩家端页面；「后台充值提款参数」是管理后台页面。两者都不写进本文，按现有组件实现，见 PRD 第 5、6 章和对应原型。</p>
+<p class="en">This document covers the player side only (framework spec section 6.5). The agent deposit block message is used by agents, not players, and the Deposit &amp; Withdrawal settings are a back office page. Neither is covered here; both use existing components. See PRD chapters 5 and 6 and the matching prototypes.</p>
+<div class="tbl"><table data-fit>
+<thead><tr><th><span class="zh">页面</span><span class="en">Page</span></th><th><span class="zh">端</span><span class="en">Platform</span></th><th><span class="zh">新增 / 修改</span><span class="en">New / Updated</span></th><th><span class="zh">设计要点</span><span class="en">Key points</span></th></tr></thead>
+<tbody>
+<tr><td><a href="../prototype/front/第N次充值强制KYC-充值提交拦截.html#deposit"><span class="zh">充值提交拦截</span><span class="en">Deposit submit block</span></a></td><td><span class="zh">H5、PC、PWA、iOS、Android</span><span class="en">H5, PC, PWA, iOS, Android</span></td><td><span class="zh">不改设计</span><span class="en">No design change</span></td><td><span class="zh">复用现有充值页、KYC 弹窗、「KYC 审核中」提示和下单失败提示，不出新稿；状态拆解见第 3 节</span><span class="en">Reuse the existing deposit page, KYC pop-up, "KYC Under Review" message and order failure message; no new design. See Section 3 for the states</span></td></tr>
+</tbody></table></div>
+<h2 id="d2"><span class="zh">2. 设计依据</span><span class="en">2. Design references</span></h2>
+<ul>
+<li><span class="zh">沿用现有设计规范和组件（颜色、字体、按钮、弹窗、图标），不另起风格；KYC 弹窗以现网为准。</span><span class="en">Use the existing design system and components (colors, fonts, buttons, pop-ups, icons). Do not create a new style. The KYC pop-up follows the live site.</span></li>
+<li><span class="zh">前台画面文案以 PRD 附录 C「前台文案中英对照」为准；发布站点的原型已显示英文。</span><span class="en">On-screen copy follows PRD Appendix C (Chinese–English copy list). The published prototype already shows the English copy.</span></li>
+</ul>
+
+<h2 id="d3"><span class="zh">3. 前台页面拆解</span><span class="en">3. Front-end screen breakdown</span></h2>
+<p class="zh">下面拆出全部玩家端页面，以及弹窗、遮罩、提示条、按钮加载这些单独的元素。每个页面或元素列出本需求涉及的全部状态，每个状态写清出现条件、要传递的信息、要表达的重点。判定只在充值页点「确定充值」时做（PRD 规则 N6），拦截条件统一为：本开关开启，且 KYC 不是完全认证，且已成功充值笔数 C ≥ N−1（PRD 规则 N5）；完全认证、本规则不命中时与现状一致（创建订单、进入支付），不另列状态。各充值入口不改，不列入。现有账号拦截先处理，按现有样式，本文不列。</p>
+<p class="en">Below are all player screens, plus separate elements: pop-ups, overlay, message bars and button loading. For each screen or element, every state in this requirement is listed with when it appears, the information to show and what to emphasize. The check happens only when the player taps "Submit" on the deposit page (PRD rule N6). The player is blocked when all of these are true: this switch is on, KYC is not fully verified, and the number of successful deposits C ≥ N−1 (PRD rule N5). If KYC is fully verified or the rule is not hit, nothing changes (the order is created and payment starts), so no extra state is listed. Deposit entries do not change and are not listed. Existing account blocks are handled first, with their existing design, and are not listed here.</p>
+
+<h3 id="d3-1"><span class="zh">3.1 总表</span><span class="en">3.1 Summary</span></h3>
+<div class="tbl"><table data-fit>
+<thead><tr><th><span class="zh">编号</span><span class="en">No.</span></th><th><span class="zh">页面 / 元素</span><span class="en">Screen / element</span></th><th><span class="zh">类型</span><span class="en">Type</span></th><th><span class="zh">新增 / 修改</span><span class="en">New / Updated</span></th><th><span class="zh">状态数</span><span class="en">States</span></th></tr></thead>
+<tbody>
+<tr><td>P01</td><td><a href="../prototype/front/第N次充值强制KYC-充值提交拦截.html#deposit"><span class="zh">充值页</span><span class="en">Deposit page</span></a></td><td><span class="zh">页面</span><span class="en">Screen</span></td><td><span class="zh">修改（「确定充值」加判定，样式不变）</span><span class="en">Updated (check added to "Submit"; design unchanged)</span></td><td>2</td></tr>
+<tr><td>P02</td><td><span class="zh">KYC 弹窗（沿用现有）</span><span class="en">KYC pop-up (existing)</span></td><td><span class="zh">弹窗</span><span class="en">Pop-up</span></td><td><span class="zh">沿用现有</span><span class="en">Existing</span></td><td>4</td></tr>
+<tr><td>P03</td><td><span class="zh">「KYC 审核中」提示（沿用现有）</span><span class="en">"KYC Under Review" message (existing)</span></td><td><span class="zh">弹窗</span><span class="en">Pop-up</span></td><td><span class="zh">沿用现有</span><span class="en">Existing</span></td><td>2</td></tr>
+<tr><td>P04</td><td><span class="zh">弹窗遮罩</span><span class="en">Pop-up overlay</span></td><td><span class="zh">遮罩</span><span class="en">Overlay</span></td><td><span class="zh">沿用现有</span><span class="en">Existing</span></td><td>2</td></tr>
+<tr><td>P05</td><td><span class="zh">「确定充值」按钮加载（判定中）</span><span class="en">"Submit" button loading (checking)</span></td><td><span class="zh">加载动画</span><span class="en">Loading animation</span></td><td><span class="zh">沿用现有</span><span class="en">Existing</span></td><td>1</td></tr>
+<tr><td>P06</td><td><span class="zh">失败提示条（下单失败）</span><span class="en">Error message bar (order failed)</span></td><td><span class="zh">提示条</span><span class="en">Message bar</span></td><td><span class="zh">沿用现有</span><span class="en">Existing</span></td><td>2</td></tr>
+<tr><td colspan="4"><span class="zh">合计：页面 1 个，元素 5 个</span><span class="en">Total: 1 screen, 5 elements</span></td><td>13</td></tr>
+</tbody></table></div>
+
+<h3 id="d3-p01"><span class="zh">3.2 P01 充值页（2 个状态）</span><span class="en">3.2 P01 Deposit page (2 states)</span></h3>
+<div class="tbl"><table data-fit>
+<thead><tr><th><span class="zh">状态</span><span class="en">State</span></th><th><span class="zh">出现条件</span><span class="en">When it appears</span></th><th><span class="zh">要传递的信息</span><span class="en">Information to show</span></th><th><span class="zh">要表达的重点</span><span class="en">What to emphasize</span></th><th><span class="zh">原型截图</span><span class="en">Prototype screenshot</span></th></tr></thead>
+<tbody>
+<tr><td><span class="zh">S01 默认填写</span><span class="en">S01 Default</span></td><td><span class="zh">从任一充值入口（包括钱包 Deposit、游戏内 Deposit）点击后进入充值页；入口不判定，所有玩家都能进入</span><span class="en">The player opens the deposit page from any deposit entry (including Deposit in Wallet and Deposit in games). Entries are not checked, so every player can open the page</span></td><td><span class="zh">现有金额选项、支付方式和「确定充值」按钮，与现状一致；页面外观不因 KYC 状态或笔数变化（不提前置灰、不加标记）</span><span class="en">The existing amount options, payment methods and "Submit" button, same as now. The page looks the same whatever the KYC status or deposit count (nothing greyed out or marked in advance)</span></td><td><span class="zh">与现状一致，「确定充值」是主操作；玩家点之前看不出差别，拦截只在点「确定充值」后出现</span><span class="en">Same as now; "Submit" is the main action. Nothing looks different before the tap; the block appears only after the player taps "Submit"</span></td><td><a href="design-shots/P01-S01.png" target="_blank" title="P01-S01"><img src="design-shots/P01-S01.png" alt="P01-S01" style="width:120px;height:auto;display:block;border:1px solid #d0d5dd;border-radius:6px"></a></td></tr>
+<tr><td><span class="zh">S02 确定充值被拦截后关闭弹窗</span><span class="en">S02 Pop-up closed after Submit is blocked</span></td><td><span class="zh">玩家点「确定充值」时命中拦截（含停留充值页期间另一笔订单到账使 C ≥ N−1，或运营开启开关、调小 N），弹出 P02 或 P03 后关闭</span><span class="en">The player taps "Submit" and is blocked (including when another order is credited while the player is on the deposit page so that C ≥ N−1, or Operations turns the switch on or lowers N). P02 or P03 shows, then the player closes it</span></td><td><span class="zh">不创建订单；已选的金额和支付方式保留；停留在充值页；再次点「确定充值」重新判定（返回后重新进入也同样判定）</span><span class="en">No order is created. The selected amount and payment method stay. The player stays on the deposit page. Tapping "Submit" again checks again (the same applies after leaving and reopening the page)</span></td><td><span class="zh">玩家填过的内容不丢，完成 KYC 后不用重填；回到原状，不留错误残影</span><span class="en">What the player entered is kept, so nothing needs to be re-entered after KYC. The page returns to normal with no leftover error</span></td><td><span class="zh">同 P01-S01</span><span class="en">Same as P01-S01</span></td></tr>
+</tbody></table></div>
+
+<h3 id="d3-p02"><span class="zh">3.3 P02 KYC 弹窗（4 个状态）</span><span class="en">3.3 P02 KYC pop-up (4 states)</span></h3>
+<div class="tbl"><table data-fit>
+<thead><tr><th><span class="zh">状态</span><span class="en">State</span></th><th><span class="zh">出现条件</span><span class="en">When it appears</span></th><th><span class="zh">要传递的信息</span><span class="en">Information to show</span></th><th><span class="zh">要表达的重点</span><span class="en">What to emphasize</span></th><th><span class="zh">原型截图</span><span class="en">Prototype screenshot</span></th></tr></thead>
+<tbody>
+<tr><td><span class="zh">S01 未认证</span><span class="en">S01 Unverified</span></td><td><span class="zh">点「确定充值」命中拦截，KYC 状态为未认证</span><span class="en">The player taps "Submit" and is blocked, and the KYC status is unverified</span></td><td><span class="zh">现有弹窗内容：需要先完成 KYC 才能继续充值；按钮「Verify Now」进入 KYC 页；右上角 ×</span><span class="en">Existing pop-up content: KYC must be completed before depositing. The "Verify Now" button opens the KYC page. × at the top right</span></td><td><span class="zh">「Verify Now」是唯一主按钮；语气是指引下一步，不是报错</span><span class="en">"Verify Now" is the only main button. The tone guides the next step; it is not an error</span></td><td><a href="design-shots/P02-S01.png" target="_blank" title="P02-S01"><img src="design-shots/P02-S01.png" alt="P02-S01" style="width:120px;height:auto;display:block;border:1px solid #d0d5dd;border-radius:6px"></a></td></tr>
+<tr><td><span class="zh">S02 补充信息</span><span class="en">S02 More info needed</span></td><td><span class="zh">命中拦截，KYC 状态为补充信息</span><span class="en">Blocked, and the KYC status is more info needed</span></td><td><span class="zh">同 S01；「Verify Now」进入后继续填写未完成的信息</span><span class="en">Same as S01. "Verify Now" lets the player continue filling in the missing information</span></td><td><span class="zh">同 S01，引导玩家把没填完的补齐</span><span class="en">Same as S01; guide the player to complete what is missing</span></td><td><span class="zh">同 P02-S01</span><span class="en">Same as P02-S01</span></td></tr>
+<tr><td><span class="zh">S03 部分认证</span><span class="en">S03 Partially verified</span></td><td><span class="zh">命中拦截，KYC 状态为部分认证（能否放行待开发核实 D2「部分认证能否充值」，核实前按不放行）</span><span class="en">Blocked, and the KYC status is partially verified (whether these players can deposit is pending Tech check D2; until confirmed, they are blocked)</span></td><td><span class="zh">同 S01</span><span class="en">Same as S01</span></td><td><span class="zh">同 S01</span><span class="en">Same as S01</span></td><td><span class="zh">同 P02-S01</span><span class="en">Same as P02-S01</span></td></tr>
+<tr><td><span class="zh">S04 拒绝</span><span class="en">S04 Rejected</span></td><td><span class="zh">命中拦截，KYC 状态为拒绝</span><span class="en">Blocked, and the KYC status is rejected</span></td><td><span class="zh">现有弹窗内容；按钮为现有重新提交入口（Resubmit），进入重新提交页；右上角 ×</span><span class="en">Existing pop-up content. The button is the existing "Resubmit" entry, which opens the resubmit page. × at the top right</span></td><td><span class="zh">重点是「重新提交」，提醒上次未通过、需要再提交</span><span class="en">Focus on "Resubmit": remind the player that the last submission was not approved and must be submitted again</span></td><td><a href="design-shots/P02-S04.png" target="_blank" title="P02-S04"><img src="design-shots/P02-S04.png" alt="P02-S04" style="width:120px;height:auto;display:block;border:1px solid #d0d5dd;border-radius:6px"></a></td></tr>
+</tbody></table></div>
+<p class="zh">「实名验证 › 充值」与本规则同时命中时只弹一次（PRD 规则 N11）。认证完成后不自动提交订单，玩家再次点「确定充值」时重新判定。</p>
+<p class="en">If "实名验证 › 充值" (KYC for every deposit) and this rule are hit at the same time, the pop-up shows only once (PRD rule N11). After KYC is completed, the order is not submitted automatically; the check runs again when the player taps "Submit" again.</p>
+
+<h3 id="d3-p03"><span class="zh">3.4 P03 「KYC 审核中」提示（2 个状态）</span><span class="en">3.4 P03 "KYC Under Review" message (2 states)</span></h3>
+<div class="tbl"><table data-fit>
+<thead><tr><th><span class="zh">状态</span><span class="en">State</span></th><th><span class="zh">出现条件</span><span class="en">When it appears</span></th><th><span class="zh">要传递的信息</span><span class="en">Information to show</span></th><th><span class="zh">要表达的重点</span><span class="en">What to emphasize</span></th><th><span class="zh">原型截图</span><span class="en">Prototype screenshot</span></th></tr></thead>
+<tbody>
+<tr><td><span class="zh">S01 待初审</span><span class="en">S01 Pending first review</span></td><td><span class="zh">命中拦截，KYC 状态为待初审</span><span class="en">Blocked, and the KYC status is pending first review</span></td><td><span class="zh">现有提示内容：KYC 审核中，审核通过后才能充值；只有关闭操作，没有充值或认证按钮（关闭方式以现网为准）</span><span class="en">Existing message content: KYC is under review, and the player can deposit only after approval. Close only; no deposit or verify button (how it closes follows the live site)</span></td><td><span class="zh">让玩家安心等待：资料已提交，不需要再操作</span><span class="en">Reassure the player: the documents are submitted and nothing else is needed</span></td><td><a href="design-shots/P03-S01.png" target="_blank" title="P03-S01"><img src="design-shots/P03-S01.png" alt="P03-S01" style="width:120px;height:auto;display:block;border:1px solid #d0d5dd;border-radius:6px"></a></td></tr>
+<tr><td><span class="zh">S02 待复审</span><span class="en">S02 Pending second review</span></td><td><span class="zh">命中拦截，KYC 状态为待复审</span><span class="en">Blocked, and the KYC status is pending second review</span></td><td><span class="zh">同 S01</span><span class="en">Same as S01</span></td><td><span class="zh">同 S01</span><span class="en">Same as S01</span></td><td><span class="zh">同 P03-S01</span><span class="en">Same as P03-S01</span></td></tr>
+</tbody></table></div>
+<p class="zh">审核通过后，下一次点「确定充值」放行；被拒后按 P02 S04 处理（PRD 规则 N9）。</p>
+<p class="en">After approval, the next "Submit" tap goes through. If KYC is rejected, P02 S04 applies (PRD rule N9).</p>
+
+<h3 id="d3-p04"><span class="zh">3.5 P04 弹窗遮罩（2 个状态）</span><span class="en">3.5 P04 Pop-up overlay (2 states)</span></h3>
+<div class="tbl"><table data-fit>
+<thead><tr><th><span class="zh">状态</span><span class="en">State</span></th><th><span class="zh">出现条件</span><span class="en">When it appears</span></th><th><span class="zh">要传递的信息</span><span class="en">Information to show</span></th><th><span class="zh">要表达的重点</span><span class="en">What to emphasize</span></th><th><span class="zh">原型截图</span><span class="en">Prototype screenshot</span></th></tr></thead>
+<tbody>
+<tr><td><span class="zh">S01 KYC 弹窗下</span><span class="en">S01 Under the KYC pop-up</span></td><td><span class="zh">P02 打开时</span><span class="en">When P02 is open</span></td><td><span class="zh">现有半透明遮罩盖住充值页；点遮罩不关闭弹窗（沿用现有）</span><span class="en">The existing semi-transparent overlay covers the deposit page. Tapping the overlay does not close the pop-up (same as now)</span></td><td><span class="zh">把视线集中到弹窗上，玩家只能选认证或点 × 关闭</span><span class="en">Draw attention to the pop-up. The player can only verify or tap × to close</span></td><td><span class="zh">同 P02-S01（遮罩含在弹窗截图里）</span><span class="en">Same as P02-S01 (the overlay is in the pop-up screenshot)</span></td></tr>
+<tr><td><span class="zh">S02 审核中提示下</span><span class="en">S02 Under the review message</span></td><td><span class="zh">P03 打开时</span><span class="en">When P03 is open</span></td><td><span class="zh">现有遮罩；点遮罩是否关闭以现网为准</span><span class="en">The existing overlay. Whether tapping it closes the message follows the live site</span></td><td><span class="zh">同 S01，突出提示内容</span><span class="en">Same as S01; make the message stand out</span></td><td><span class="zh">同 P03-S01（遮罩含在弹窗截图里）</span><span class="en">Same as P03-S01 (the overlay is in the pop-up screenshot)</span></td></tr>
+</tbody></table></div>
+
+<h3 id="d3-p05"><span class="zh">3.6 P05 「确定充值」按钮加载（1 个状态）</span><span class="en">3.6 P05 "Submit" button loading (1 state)</span></h3>
+<div class="tbl"><table data-fit>
+<thead><tr><th><span class="zh">状态</span><span class="en">State</span></th><th><span class="zh">出现条件</span><span class="en">When it appears</span></th><th><span class="zh">要传递的信息</span><span class="en">Information to show</span></th><th><span class="zh">要表达的重点</span><span class="en">What to emphasize</span></th><th><span class="zh">原型截图</span><span class="en">Prototype screenshot</span></th></tr></thead>
+<tbody>
+<tr><td><span class="zh">S01 提交判定中</span><span class="en">S01 Checking on submit</span></td><td><span class="zh">充值页点「确定充值」后到判定结果返回前</span><span class="en">From the "Submit" tap on the deposit page until the check result returns</span></td><td><span class="zh">「确定充值」按钮显示现有加载样式，不可重复点击</span><span class="en">The "Submit" button shows the existing loading style and cannot be tapped again</span></td><td><span class="zh">让玩家知道已点到、正在处理，避免连点</span><span class="en">Show the player the tap worked and is being processed, to avoid repeated taps</span></td><td><a href="design-shots/P05-S01.png" target="_blank" title="P05-S01"><img src="design-shots/P05-S01.png" alt="P05-S01" style="width:120px;height:auto;display:block;border:1px solid #d0d5dd;border-radius:6px"></a></td></tr>
+</tbody></table></div>
+
+<h3 id="d3-p06"><span class="zh">3.7 P06 失败提示条（2 个状态）</span><span class="en">3.7 P06 Error message bar (2 states)</span></h3>
+<div class="tbl"><table data-fit>
+<thead><tr><th><span class="zh">状态</span><span class="en">State</span></th><th><span class="zh">出现条件</span><span class="en">When it appears</span></th><th><span class="zh">要传递的信息</span><span class="en">Information to show</span></th><th><span class="zh">要表达的重点</span><span class="en">What to emphasize</span></th><th><span class="zh">原型截图</span><span class="en">Prototype screenshot</span></th></tr></thead>
+<tbody>
+<tr><td><span class="zh">S01 提交判定失败</span><span class="en">S01 Check failed on submit</span></td><td><span class="zh">点「确定充值」时断网或超时</span><span class="en">No network or a timeout when the player taps "Submit"</span></td><td><span class="zh">现有下单失败提示；不创建订单，已填内容保留，可再提交</span><span class="en">The existing order failure message. No order is created; what the player entered is kept, and the player can submit again</span></td><td><span class="zh">说明是网络问题、可以重试，不能让玩家误以为是被 KYC 拦截；强调内容还在</span><span class="en">Make it clear this is a network problem and the player can retry, so it is not mistaken for a KYC block. Stress that the entered details are kept</span></td><td><span class="zh">沿用现网，原型无此状态</span><span class="en">Uses the live site; not in the prototype</span></td></tr>
+<tr><td><span class="zh">S02 老版本 App 提交被拦</span><span class="en">S02 Submit blocked on an old app version</span></td><td><span class="zh">老版本 App 不能显示本规则的弹窗，点「确定充值」时被系统拦截</span><span class="en">An old app version cannot show this rule's pop-up; the system blocks the order when the player taps "Submit"</span></td><td><span class="zh">该版本现有失败提示，不创建订单（具体由技术确定）</span><span class="en">That version's existing error message; no order is created (details decided by Tech)</span></td><td><span class="zh">不设计新样式，沿用该版本现有提示</span><span class="en">No new style; reuse that version's existing message</span></td><td><span class="zh">沿用现网，原型无此状态</span><span class="en">Uses the live site; not in the prototype</span></td></tr>
+</tbody></table></div>
+<h2 id="d4"><span class="zh">4. 交互与动效</span><span class="en">4. Interaction and motion</span></h2>
+<ul>
+<li><span class="zh">KYC 弹窗：右上角 × 关闭，等同取消，停留充值页，已填内容保留；点遮罩不关闭（沿用现有）。「KYC 审核中」提示：只能关闭，不能充值；关闭方式以现网为准，关闭后停留充值页。</span><span class="en">KYC pop-up: × at the top right closes it, which works as cancel. The player stays on the deposit page and the entered details are kept. Tapping the overlay does not close it (same as now). "KYC Under Review" message: close only, no deposit. How it closes follows the live site; after closing, the player stays on the deposit page.</span></li>
+<li><span class="zh">不新增动效，弹窗出现和关闭沿用现有。</span><span class="en">No new motion. Pop-ups open and close as they do now.</span></li>
+</ul>
+
+<h2 id="d5"><span class="zh">5. 文案与多语言</span><span class="en">5. Copy and localization</span></h2>
+<ul>
+<li><span class="zh">玩家看到的文字都是英文，沿用现有弹窗和提示文案；英文通常比中文长 30%–50%，现有组件已适配的不改。</span><span class="en">All text players see is in English and reuses the existing pop-up and message copy. English is usually 30%–50% longer than Chinese; existing components that already fit it stay unchanged.</span></li>
+<li><span class="zh">不要把文字做进图片，方便以后改文案。</span><span class="en">Do not put text inside images, so copy can be changed later.</span></li>
+</ul>
+
+<h2 id="d6"><span class="zh">6. 适配</span><span class="en">6. Screen sizes and devices</span></h2>
+<ul>
+<li><span class="zh">玩家端页面和弹窗沿用现有适配（H5、PC、PWA、iOS、Android 一致）。</span><span class="en">Player screens and pop-ups keep the existing responsive layout (the same on H5, PC, PWA, iOS and Android).</span></li>
+</ul>
+
+<h2 id="d7"><span class="zh">7. 交付物</span><span class="en">7. Deliverables</span></h2>
+<ul>
+<li><span class="zh">不出新稿。请按第 3 节核对现有设计稿是否覆盖全部 13 个状态，缺哪个状态告诉产品，确认是否要补稿。</span><span class="en">No new design. Please use Section 3 to check that the current design files cover all 13 states. If any state is missing, tell Product so we can decide whether a new design is needed.</span></li>
+</ul>
+
+<h2 id="d8"><span class="zh">8. 待设计确认</span><span class="en">8. Open questions for design</span></h2>
+<ul>
+<li><span class="zh">部分认证能否充值待开发核实（PRD 10.1 D2），核实前按不放行，即 P02 S03 照常出现；核实为放行时删除该状态。</span><span class="en">Whether partially verified players can deposit is pending Tech check (PRD 10.1 D2). Until confirmed, they are blocked, so P02 S03 still applies. If they are confirmed as allowed, this state will be removed.</span></li>
+<li><span class="zh">Glife、Maya 小程序的下单流程和弹窗显示待开发核实（PRD 10.1 D3）；走同一下单流程时，沿用小程序现有弹窗，状态同第 3 节；不能弹窗时按老版本 App 处理（显示现有下单失败提示）。</span><span class="en">The order flow and pop-up display in the Glife and Maya mini-programs are pending Tech check (PRD 10.1 D3). If they use the same order flow, reuse the mini-programs' existing pop-ups, with the same states as Section 3. If a pop-up cannot be shown, handle it like an old app version (show the existing order failure message).</span></li>
+</ul>
+
+</article></div>
+</div>
+<script>window.NAV_ROOT = "../";</script>
+<script src="../assets/nav-data.js"></script>
+<script src="../assets/nav.js"></script>
+<script src="../assets/doc-lang.js"></script>
+</body>
+</html>

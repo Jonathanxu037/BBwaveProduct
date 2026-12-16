@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第N次充值强制KYC-充值提交拦截</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+.nk-bal{display:grid;gap:4px}
+.nk-bal small{color:var(--app-muted);font-size:12px}
+.nk-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nk-acts .btn{height:44px;line-height:44px}
+.nk-amts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.nk-amts button,.nk-pay button{all:unset;cursor:pointer;text-align:center;border:1px solid var(--app-line);border-radius:8px;padding:9px 0;font-size:13px;background:var(--app-card)}
+.nk-amts button[aria-pressed="true"],.nk-pay button[aria-pressed="true"]{border-color:var(--app-gold);color:var(--app-gold)}
+.nk-pay{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nk-lb{font-size:12px;color:var(--app-muted)}
+.nk-busy{opacity:.6;pointer-events:none}
+.nk-dlg p{margin:0;font-size:13px;color:var(--app-muted)}
+.nk-calc{font-size:12px;line-height:1.6;background:#FBF6EC;border:1px dashed #C89A3C;color:#6A4A10;border-radius:6px;padding:6px 9px}
+</style>
+</head>
+<body>
+<div class="with-nav">
+<div class="stage">
+  <div class="app" role="region" aria-label="手机画面">
+    <div class="sb"><span>9:41</span><span>●●● 5G</span></div>
+
+    <!-- ============ 钱包页（充值入口，不改：点击照常进入充值页） ============ -->
+    <div class="view" id="vWallet">
+      <div class="topline">钱包</div>
+      <div class="card-app nk-bal"><small>总余额</small><div class="bal">₱1,280.00</div></div>
+      <div class="nk-acts">
+        <button class="btn" type="button" id="bDep" data-dev="D01">充值</button>
+        <button class="btn ghost" type="button" id="bWd">提现</button>
+      </div>
+    </div>
+
+    <!-- ============ 充值页 ============ -->
+    <div class="view" id="vDep" hidden>
+      <div class="topline"><a class="back" href="#wallet" aria-label="返回">‹</a>充值</div>
+      <div class="nk-lb">充值金额</div>
+      <div class="nk-amts" id="amts">
+        <button type="button" aria-pressed="false">100</button><button type="button" aria-pressed="true">200</button><button type="button" aria-pressed="false">500</button><button type="button" aria-pressed="false">1000</button>
+      </div>
+      <div class="nk-lb">支付方式</div>
+      <div class="nk-pay" id="pays"><button type="button" aria-pressed="true">GCash</button><button type="button" aria-pressed="false">Maya</button></div>
+      <button class="btn" type="button" id="bSubmit" data-dev="D03" style="margin-top:8px">确定充值</button>
+    </div>
+
+    <!-- ============ KYC 弹窗（沿用现有） ============ -->
+    <div class="ov" id="ovKyc" hidden>
+      <div class="dlg nk-dlg" role="dialog" aria-modal="true" aria-labelledby="kycT">
+        <h3 id="kycT">请先完成 KYC</h3>
+        <p>KYC 审核通过后即可继续充值。</p>
+        <button class="btn" type="button" id="bVerify" data-dev="D04">立即认证</button>
+      </div>
+    </div>
+    <!-- ============ KYC 审核中（沿用现有） ============ -->
+    <div class="ov" id="ovRev" hidden>
+      <div class="dlg nk-dlg" role="dialog" aria-modal="true" aria-labelledby="revT">
+        <h3 id="revT">KYC 审核中</h3>
+        <p>审核通过后才能充值。</p>
+        <button class="btn" type="button" id="bRevOk" data-cancel data-dev="D05">知道了</button>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status" hidden></div>
+  </div>
+
+  <aside class="notes">
+    <h2>充值提交拦截</h2>
+    <p class="sub">本页不新增页面和控件：只在现有充值页「确定充值」增加判定，命中时不创建订单，弹现有 KYC 弹窗或「KYC 审核中」提示；各充值入口（包括钱包 Deposit、游戏内 Deposit）不改，点击照常进入充值页。弹窗文字为示意，以现网为准。</p>
+    <h3>模拟场景</h3>
+    <div class="sim">
+      <button type="button" data-go="wallet"><span class="simtag">页面</span>钱包页</button>
+      <button type="button" data-go="deposit"><span class="simtag">页面</span>充值页（已进入）</button>
+    </div>
+    <h3>模拟操作</h3>
+    <div class="sim" id="simPanel"></div>
+    <div class="nk-calc" id="calc" role="status"></div>
+    <h3>规则批注</h3>
+    <ol>
+      <li><b>拦截条件</b>：本开关开启 且 KYC 状态不是完全认证 且 已成功充值笔数 C ≥ N−1。<span class="ref">PRD 规则 N5 · F02-02 确定充值时判定</span></li>
+      <li><b>C 的口径</b>：本站从注册起成功到账的本人充值（含线下转账）；勾选「代理代充计入 N」时加上成功代充；后台补单改为成功到账的计入。失败、取消、驳回、待支付、处理中、成功后被冲正撤回的订单，以及人工加款、活动彩金、返水不计；开关、N、勾选项改动不清零。<span class="ref">PRD 规则 N3、N4 · F02-01 充值次数计数</span></li>
+      <li><b>判定时点</b>：只在充值页点「确定充值」时判定，以提交时系统判定为准；命中不创建订单，已填金额和支付方式保留。点击充值入口照常进入充值页，不判定、不弹窗。绕过前端直接提交同样拦截；已创建的订单之后到账照常入账。<span class="ref">PRD 规则 N6、N15 · F02-02 确定充值时判定、F02-03 防绕过与已创建订单</span></li>
+      <li><b>KYC 状态</b>：未认证、补充信息、部分认证弹 KYC 弹窗（Verify Now）；拒绝弹 KYC 弹窗（Resubmit）；待初审、待复审弹「KYC 审核中」（只能关闭，不能充值；关闭方式以现网为准）；完全认证放行。<span class="ref">PRD 规则 N7、N9 · F02-04 按 KYC 状态处理</span></li>
+      <li><b>弹窗</b>：沿用现有「点击充值」节点的 KYC 弹窗；右上角 × 关闭等同取消，停留充值页，不创建订单；认证完成后再次点「确定充值」重新判定。<span class="ref">PRD 规则 N8</span></li>
+      <li><b>并存</b>：实名验证 › 充值开启时按它的现网节点拦截，都命中时只弹一次；现有账号拦截先处理；老站「存款笔数上限」与本开关任一命中就拦，同时命中只弹一次。<span class="ref">PRD 规则 N11、N12、N13 · F02-05 与现有 KYC 规则并存</span></li>
+      <li><b>覆盖端</b>：H5、PC、PWA、iOS、Android 充值页；不论从哪个入口进入充值页，提交时都同样判定，返回后重新进入也不能绕过。<span class="ref">PRD 规则 N19</span></li>
+    </ol>
+    <h3>待开发核实</h3>
+    <ol>
+      <li><b>部分认证能否充值</b>：核实前按不放行（同未认证）。<span class="ref">PRD 10.1 待开发核实 D2</span></li>
+      <li><b>小程序下单流程和弹窗显示</b>：Glife、Maya 小程序是否走同一下单流程、能否弹 KYC 弹窗；另核实线下转账是先提交订单还是先付款。<span class="ref">PRD 10.1 待开发核实 D3</span></li>
+    </ol>
+    <div class="pager"><span></span><a href="第N次充值强制KYC-代理代充拦截提示.html">下一页：代理代充拦截提示 →</a></div>
+  </aside>
+</div>
+</div>
+<script>window.NAV_ROOT = "../../";</script>
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script src="../../assets/proto-en.js"></script>
+<script src="../../assets/proto.js"></script>
+<script>
+P.init({ defaults: { sw: true, n: 3, inc: true, k1: false, self: 2, agent: 0, kyc: "none", acct: "normal" } });
+var KYC = [["none", "未认证"], ["supp", "补充信息"], ["partial", "部分认证"], ["rej", "拒绝"], ["p1", "待初审"], ["p2", "待复审"], ["full", "完全认证"]];
+function num(o) { return o.map(function (v) { return [v, String(v)]; }); }
+function buildPanel() {
+  P.panel(document.getElementById("simPanel"), [
+    { title: "后台配置", items: [
+      { type: "check", key: "sw", label: "第N次充值强制KYC（本开关）" },
+      { type: "select", key: "n", label: "N =", options: num([1, 2, 3, 5, 10]) },
+      { type: "check", key: "inc", label: "代理代充计入 N" },
+      { type: "check", key: "k1", label: "实名验证 › 充值（现有）" }
+    ] },
+    { title: "会员数据（本站，成功到账）", items: [
+      { type: "select", key: "self", label: "本人充值笔数", options: num([0, 1, 2, 3, 4, 5, 6]) },
+      { type: "select", key: "agent", label: "代理代充笔数", options: num([0, 1, 2, 3]) },
+      { type: "button", label: "停留充值页期间另一笔订单到账（本人 +1）", run: function () { P.set("self", Math.min(6, +P.get("self") + 1)); buildPanel(); } }
+    ] },
+    { title: "KYC 状态", items: [{ type: "radio", key: "kyc", tag: "KYC", options: KYC }] },
+    { title: "账号状态", items: [{ type: "radio", key: "acct", tag: "账号", options: [["normal", "正常"], ["frozen", "临时冻结"]] }] },
+    { title: "演示值说明", items: [{ type: "note", text: "笔数、余额均为虚构；弹窗文字为示意，以现网为准。" }] },
+    { items: [{ type: "reset" }] }
+  ]);
+}
+buildPanel();
+function kycName(k) { for (var i = 0; i < KYC.length; i++) if (KYC[i][0] === k) return KYC[i][1]; return k; }
+/* 判定：返回 pass / kyc / review / frozen，以及原因 */
+function judge() {
+  var n = +P.get("n"), C = +P.get("self") + (P.get("inc") ? +P.get("agent") : 0), k = P.get("kyc");
+  var r = { C: C, n: n };
+  if (P.get("acct") === "frozen") { r.res = "frozen"; return r; }
+  if (k === "full") { r.res = "pass"; r.why = "已完成 KYC"; return r; }
+  var me = P.get("sw") && C >= n - 1, k1 = !!P.get("k1");
+  if (!me && !k1) { r.res = "pass"; r.why = P.get("sw") ? "C < N−1" : "本开关关闭"; return r; }
+  r.by = me && k1 ? "本开关和实名验证 › 充值同时命中（只弹一次）" : me ? "本开关命中" : "实名验证 › 充值命中";
+  r.res = (k === "p1" || k === "p2") ? "review" : "kyc";
+  return r;
+}
+function calc() {
+  var r = judge();
+  var t = "当前：C = " + r.C + "（本人 " + P.get("self") + (P.get("inc") ? " + 代充 " + P.get("agent") : "，代充不计入") + "），N = " + r.n + "，N−1 = " + (r.n - 1) + "，KYC：" + kycName(P.get("kyc")) + "。点「确定充值」时判定：";
+  t += r.res === "pass" ? "放行（" + r.why + "）" : r.res === "frozen" ? "按现有冻结处理" : (r.res === "review" ? "弹「KYC 审核中」" : "弹 KYC 弹窗") + "（" + r.by + "）";
+  P.$("calc").textContent = "原型演示 · " + t;
+}
+window.addEventListener("proto-change", calc);
+calc();
+function openKyc() {
+  var rej = P.get("kyc") === "rej";
+  P.$("bVerify").textContent = rej ? "重新提交" : "立即认证";
+  P.$("ovKyc").hidden = false;
+}
+function act(after, src) {
+  var r = judge();
+  if (r.res === "frozen") { P.note("临时冻结：按现有冻结处理，本规则不弹窗", src); return; }
+  if (r.res === "kyc") { openKyc(); return; }
+  if (r.res === "review") { P.$("ovRev").hidden = false; return; }
+  after();
+}
+function busy(b, fn) { b.classList.add("nk-busy"); setTimeout(function () { b.classList.remove("nk-busy"); fn(); }, 450); }
+function anchor() { return document.querySelector("#simPanel button"); }
+P.$("bDep").onclick = function () {   /* 充值入口不改：照常进入充值页，本规则不判定；只有现有「实名验证 › 充值」开启时按它的现网节点拦截（N11） */
+  var k = P.get("kyc");
+  if (P.get("k1") && k !== "full" && P.get("acct") !== "frozen") {
+    if (k === "p1" || k === "p2") P.$("ovRev").hidden = false; else openKyc();
+    P.note("实名验证 › 充值（现有）按现网节点拦截，本规则不判定", anchor()); return;
+  }
+  location.hash = "deposit";
+};
+P.$("bWd").onclick = function () { P.note("提现沿用现有，不在本需求范围", anchor()); };
+P.$("bSubmit").onclick = function () { var b = this; busy(b, function () { act(function () { P.note("放行：创建订单、进入支付（沿用现有）；到账后 C + 1", anchor()); }, anchor()); }); };
+P.$("bVerify").onclick = function () { P.$("ovKyc").hidden = true; P.note(P.get("kyc") === "rej" ? "进入重新提交页（沿用现有 Resubmit）" : "进入 KYC 页（沿用现有）", anchor()); };
+P.$("bRevOk").onclick = function () { P.$("ovRev").hidden = true; };
+[["amts"], ["pays"]].forEach(function (g) { P.$(g[0]).addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; [].forEach.call(this.children, function (x) { x.setAttribute("aria-pressed", x === b); }); }); });
+</script>
+<script>
+(function () {
+  var VIEWS = { wallet: "vWallet", deposit: "vDep" };
+  function show(view) {
+    if (!VIEWS[view]) view = "wallet";
+    Object.keys(VIEWS).forEach(function (k) { document.getElementById(VIEWS[k]).hidden = k !== view; });
+    document.getElementById("ovKyc").hidden = true; document.getElementById("ovRev").hidden = true;
+    if (location.hash.slice(1) !== view) history.replaceState(null, "", "#" + view);
+    if (window.self !== window.top) window.parent.postMessage({ type: "proto-view", view: view }, "*");
+  }
+  window.addEventListener("hashchange", function () { show(location.hash.slice(1) || "wallet"); });
+  document.addEventListener("click", function (e) { var b = e.target.closest("[data-go]"); if (b) { e.preventDefault(); show(b.dataset.go); } });
+  show(location.hash.slice(1) || "wallet");
+})();
+</script>
+</body>
+</html>

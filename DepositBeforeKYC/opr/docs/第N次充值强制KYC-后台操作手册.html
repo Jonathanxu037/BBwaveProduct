@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第N次充值强制KYC-后台操作手册</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="with-nav">
+  <header class="mh">
+    <div class="k"><span data-site-tag>789BINGO</span> · 后台操作手册 <span class="vp">v1.0</span></div>
+    <h1>第N次充值强制KYC · 配置操作手册</h1>
+    <p>写给运营和客服：两站【系统参数 › 充值提款】里「第N次充值强制KYC」配置组的含义、配置步骤和注意事项。</p>
+    <div class="btns"><a class="b1" href="../prototype/admin/第N次充值强制KYC-后台充值提款参数.html">打开后台原型 ›</a><span class="link-off" title="当前角色不能查看这个页面">查看 PRD</span></div>
+  </header>
+
+  <div class="mk">
+    <b>重要结论</b>
+    <ul>
+      <li>两站都有这项配置，各自配置、各自生效（PRD「0. 本迭代范围」）。</li>
+      <li>开启后，未完成 KYC 的会员已成功充值满 N−1 笔后，再充值必须先完成 KYC；存量会员按注册以来的笔数算，开启后立即生效（PRD「3.2 本需求规则」N4 计数不清零、N10 保存后立即生效）。</li>
+      <li>与「实名验证 › 充值」、老站「新用户强制 KYC 设置（存款笔数上限）」是不同开关，互不影响，都开启时任一命中就拦（PRD「3.2 本需求规则」N11 与实名验证并存、N12 与存款笔数上限并存）。</li>
+      <li><span class="warn-2">※ 不改服务条款第 5.1 条；N 建议尽量取小（PRD「3.2 本需求规则」）。</span></li>
+    </ul>
+  </div>
+
+  <div class="mbody">
+    <nav class="mtoc" aria-label="手册目录">
+      <a href="#m0">整体操作流程</a>
+      <a href="#m1">01 第N次充值强制KYC 配置</a>
+      <a href="#m2">02 后台通用</a>
+      <a href="#m9">常见问题</a>
+    </nav>
+    <div>
+      <section class="mcard" id="m0">
+        <h2>整体操作流程</h2>
+        <div class="msteps">
+          <div class="mstep"><i>1</i><div>确认「实名验证 › 充值」是否开启：开启时会员本人每一笔都要 KYC；本配置只在勾选「代理代充计入 N」时继续管代理代充。</div></div>
+          <div class="mstep"><i>2</i><div>填 N、确认「代理代充计入 N」，打开开关，点「保存」。</div></div>
+          <div class="mstep"><i>3</i><div>通知客服开启时间和 N，按客服 QA 回复玩家。</div></div>
+          <div class="mstep"><i>4</i><div>需要停用时关闭开关并保存，立即恢复原状。</div></div>
+        </div>
+      </section>
+
+      <section class="mcard" id="m1">
+        <h2><span class="no2">01</span>第N次充值强制KYC 配置</h2>
+        <h3>做什么用</h3>
+        <p>让未完成 KYC 的会员先充 N−1 笔，从第 N 笔起必须完成 KYC 才能充值；可选是否把代理代充算进次数。</p>
+        <h3>菜单路径与权限</h3>
+        <p>系统管理 › 系统参数 › 充值提款，放在「是否准许代理为未通过 KYC 的用户充值」之后。权限沿用系统参数页面。新站菜单位置以新站后台为准。</p>
+        <h3>字段说明</h3>
+        <table data-fit>
+          <tr><th>字段</th><th>含义</th><th>默认值</th><th>取值</th></tr>
+          <tr><td>第N次充值强制KYC</td><td>开启后，KYC 状态不是「完全认证」的会员成功充值满 N−1 笔后，再充值须先完成 KYC。默认关闭。</td><td>关闭</td><td>开启 / 关闭</td></tr>
+          <tr><td>强制 KYC 的充值次数 N</td><td>填 1–999 的整数：第 N 笔充值起须先完成 KYC，前 N−1 笔不要求；填 1 即首笔就要求。笔数只算本站从注册起成功到账的充值，不清零。建议尽量取小。</td><td>-</td><td>1–999 整数，开启时必填</td></tr>
+          <tr><td>代理代充计入 N</td><td>勾选：代理代充计入次数，满 N−1 笔后代理不能再为未完成 KYC 的会员代充；不勾选：代充不计入，只受「是否准许代理为未通过 KYC 的用户充值」控制。</td><td>勾选</td><td>勾选 / 不勾选</td></tr>
+        </table>
+        <h3>次数怎么算</h3>
+        <ul>
+          <li>计入：本站从注册起成功到账的会员本人充值（含线下转账到账）；勾选时加上成功的代理代充；后台补单（原失败订单核实后改为成功到账）也计入。</li>
+          <li>不计：失败、取消、驳回、待支付和处理中的订单；成功后被冲正撤回的订单；后台人工加款、活动彩金、返水。</li>
+          <li>开启或关闭开关、改 N、改勾选项都不清零。</li>
+        </ul>
+        <h3>操作步骤</h3>
+        <div class="msteps">
+          <div class="mstep"><i>1</i><div>打开系统参数 › 充值提款，找到「第N次充值强制KYC」配置组。</div></div>
+          <div class="mstep"><i>2</i><div>打开开关，在 N 中填 1–999 的整数（建议尽量取小）。</div></div>
+          <div class="mstep"><i>3</i><div>确认「代理代充计入 N」是否勾选。</div></div>
+          <div class="mstep"><i>4</i><div>点「保存」，看到「保存成功」即生效。N 为空或不合法时按提示修改。</div></div>
+        </div>
+        <h3>生效时间</h3>
+        <p>保存后立即生效，按会员下一次在充值页点「确定充值」、代理下一次提交代充时的配置判定。</p>
+        <h3>注意事项</h3>
+        <ul>
+          <li><span class="warn-2">※ 开启或调小 N 后，存量未完成 KYC 的会员下一次充值就可能被拦，先通知客服。</span></li>
+          <li>不勾选「代理代充计入 N」时，未完成 KYC 的会员仍可通过代理代充继续充值。</li>
+          <li>已创建的订单之后到账照常入账，不会被退回。</li>
+        </ul>
+      </section>
+
+      <section class="mcard" id="m2">
+        <h2><span class="no2">02</span>后台通用</h2>
+        <ul>
+          <li>操作日志：开关、N、勾选项每次保存，在现有系统参数操作日志记一条（操作人、时间、本次所有改动项修改前后的值；现网按改动项逐条记录的，按现网）。</li>
+          <li>本需求不新增列表、报表和导出。</li>
+        </ul>
+      </section>
+
+      <section class="mcard" id="m9">
+        <h2>常见问题</h2>
+        <dl class="faq">
+          <dt>N 填 1 和打开「实名验证 › 充值」有什么区别？</dt>
+          <dd>会员自己充值时都是首笔就要求 KYC；「实名验证 › 充值」按现网节点拦截，本配置在充值页点「确定充值」时拦截。本配置勾选「代理代充计入 N」时，还会拦截代理为未完成 KYC 的会员代充。</dd>
+          <dt>老站已有「存款笔数上限」，还要开这个吗？</dt>
+          <dd>两个是不同开关，互不影响；都开启时任一命中就拦。按运营需要选择。</dd>
+          <dt>会员说被拦了，怎么查？</dt>
+          <dd>先看会员 KYC 状态是否为完全认证，再看本站成功充值笔数是否已达 N−1；核查步骤见客服 QA。</dd>
+          <dt>关闭开关后会员要重新计数吗？</dt>
+          <dd>不会，次数从注册起累计，关闭后再开启按原有笔数判定。</dd>
+        </dl>
+      </section>
+    </div>
+  </div>
+</div>
+<script>window.NAV_ROOT = "../";</script>
+<script src="../assets/nav-data.js"></script>
+<script src="../assets/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第N次充值强制KYC-代理代充拦截提示</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+.nk-tip{display:flex;gap:8px;align-items:flex-start;background:rgba(255,90,90,.12);border:1px solid rgba(255,90,90,.45);color:#ffb3b3;border-radius:10px;padding:10px 12px;font-size:13px}
+.nk-tip b{color:#ff8a8a}
+.nk-busy{opacity:.6;pointer-events:none}
+.nk-calc{font-size:12px;line-height:1.6;background:#FBF6EC;border:1px dashed #C89A3C;color:#6A4A10;border-radius:6px;padding:6px 9px}
+</style>
+</head>
+<body>
+<div class="with-nav">
+<div class="stage">
+  <div class="app" role="region" aria-label="手机画面">
+    <div class="sb"><span>9:41</span><span>●●● 5G</span></div>
+    <div class="view" id="vForm">
+      <div class="topline">代充</div>
+      <div class="field">
+        <label for="mAcc">会员账号</label>
+        <div class="inp"><input id="mAcc" value="player8823"></div>
+      </div>
+      <div class="field">
+        <label for="mAmt">充值金额</label>
+        <div class="inp"><span class="pre">₱</span><input id="mAmt" inputmode="numeric" value="500"></div>
+      </div>
+      <div class="nk-tip glow" id="tip" role="alert" hidden data-dev="D07"><b>!</b><span>该会员未完成 KYC，完成后才能代充</span></div>
+      <button class="btn" type="button" id="bSubmit" data-dev="D06">提交</button>
+    </div>
+    <div class="toast" id="toast" role="status" hidden></div>
+  </div>
+
+  <aside class="notes">
+    <h2>代理代充拦截提示</h2>
+    <p class="sub">代理执行代充的现有入口不变（入口位置待开发核实 D5），只在提交代充时增加判定；命中时在页面显示拦截提示（带淡色光晕的是本需求新增）。画面为示意。</p>
+    <h3>模拟场景</h3>
+    <div class="sim">
+      <button type="button" data-go="form"><span class="simtag">状态</span>填写代充</button>
+      <button type="button" data-go="blocked"><span class="simtag">状态</span>被拦截</button>
+    </div>
+    <h3>模拟操作</h3>
+    <div class="sim" id="simPanel"></div>
+    <div class="nk-calc" id="calc" role="status"></div>
+    <h3>规则批注</h3>
+    <ol>
+      <li><b>勾选「代理代充计入 N」</b>：代充计入 C；会员未完成 KYC 且 C ≥ N−1 时代充不成功，不扣代理额度、不给会员加款，显示「该会员未完成 KYC，完成后才能代充」；已填内容保留。<span class="ref">PRD 规则 N16 · F03-01 代充计入与拦截、F03-02 代理侧提示</span></li>
+      <li><b>不勾选</b>：代充不计入 C、不受本开关拦截，只由「是否准许代理为未通过 KYC 的用户充值」管。<span class="ref">PRD 规则 N17</span></li>
+      <li><b>「是否准许代理为未通过 KYC 的用户充值」关闭</b>：代理本来就不能为未通过 KYC 的会员代充，按现有提示。<span class="ref">PRD 规则 N18</span></li>
+      <li><b>已完成 KYC 的会员</b>：代充不受影响。重复点击「提交」只处理一次。<span class="ref">PRD 规则 N16 · 第 7 章接口与异常</span></li>
+    </ol>
+    <h3>待开发核实</h3>
+    <ol>
+      <li><b>代充入口位置</b>、投注站代充是否按代理代充处理。<span class="ref">PRD 10.1 待开发核实 D5</span></li>
+    </ol>
+    <div class="pager"><a href="第N次充值强制KYC-充值提交拦截.html">← 上一页：充值提交拦截</a><a href="../admin/第N次充值强制KYC-后台充值提款参数.html">下一页：后台充值提款参数 →</a></div>
+  </aside>
+</div>
+</div>
+<script>window.NAV_ROOT = "../../";</script>
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script src="../../assets/proto-en.js"></script>
+<script src="../../assets/proto.js"></script>
+<script>
+P.init({ defaults: { sw: true, n: 3, inc: true, k6: true, self: 1, agent: 1, kyc: "none" } });
+function num(o) { return o.map(function (v) { return [v, String(v)]; }); }
+function buildPanel() {
+  P.panel(document.getElementById("simPanel"), [
+    { title: "后台配置", items: [
+      { type: "check", key: "sw", label: "第N次充值强制KYC（本开关）" },
+      { type: "select", key: "n", label: "N =", options: num([1, 2, 3, 5, 10]) },
+      { type: "check", key: "inc", label: "代理代充计入 N" },
+      { type: "check", key: "k6", label: "是否准许代理为未通过 KYC 的用户充值（现有）" }
+    ] },
+    { title: "会员数据（本站，成功到账）", items: [
+      { type: "select", key: "self", label: "本人充值笔数", options: num([0, 1, 2, 3, 4]) },
+      { type: "select", key: "agent", label: "代理代充笔数", options: num([0, 1, 2, 3, 4, 5]) }
+    ] },
+    { title: "会员 KYC 状态", items: [{ type: "radio", key: "kyc", tag: "KYC", options: [["none", "未认证"], ["p1", "待初审"], ["full", "完全认证"]] }] },
+    { title: "演示值说明", items: [{ type: "note", text: "会员账号、金额、笔数均为虚构。" }] },
+    { items: [{ type: "reset" }] }
+  ]);
+}
+buildPanel();
+function judge() {
+  var n = +P.get("n"), inc = !!P.get("inc"), C = +P.get("self") + (inc ? +P.get("agent") : 0), k = P.get("kyc");
+  if (k === "full") return { res: "ok", C: C, n: n, why: "会员已完成 KYC" };
+  if (!P.get("k6")) return { res: "k6", C: C, n: n };
+  if (P.get("sw") && inc && C >= n - 1) return { res: "block", C: C, n: n };
+  return { res: "ok", C: C, n: n, why: !P.get("sw") ? "本开关关闭" : !inc ? "不勾选，代充不受本开关拦截" : "C < N−1" };
+}
+function calc() {
+  var r = judge();
+  P.$("calc").textContent = "原型演示 · 当前：C = " + r.C + "（" + (P.get("inc") ? "本人 " + P.get("self") + " + 代充 " + P.get("agent") : "代充不计入，只算本人 " + P.get("self")) + "），N−1 = " + (r.n - 1) + "。提交代充将：" +
+    (r.res === "block" ? "被拦截，显示提示" : r.res === "k6" ? "按现有规则不能代充（现有提示）" : "成功（" + r.why + "）");
+}
+window.addEventListener("proto-change", function () { calc(); P.$("tip").hidden = true; });
+calc();
+function anchor() { return document.querySelector("#simPanel button"); }
+P.$("bSubmit").onclick = function () {
+  var b = this; b.classList.add("nk-busy");
+  setTimeout(function () {
+    b.classList.remove("nk-busy");
+    var r = judge();
+    P.$("tip").hidden = r.res !== "block";
+    if (r.res === "k6") P.note("沿用现有：不准许代理为未通过 KYC 的用户充值，显示现有提示", anchor());
+    if (r.res === "ok") { P.note("代充成功（沿用现有）：扣代理额度、会员加款；" + (P.get("inc") ? "代充笔数 + 1" : "不计入 C"), anchor()); if (+P.get("agent") < 5) { P.set("agent", +P.get("agent") + 1); buildPanel(); } }
+    if (r.res === "block") P.note("拦截：不扣代理额度、会员余额不变", anchor());
+  }, 450);
+};
+</script>
+<script>
+(function () {
+  function show(view) {
+    if (view !== "form" && view !== "blocked") view = "form";
+    if (view === "blocked") { P.set("sw", true); P.set("inc", true); P.set("k6", true); P.set("kyc", "none"); P.set("n", 3); P.set("self", 1); P.set("agent", 1); buildPanel(); calc(); }
+    document.getElementById("tip").hidden = view !== "blocked";
+    if (location.hash.slice(1) !== view) history.replaceState(null, "", "#" + view);
+    if (window.self !== window.top) window.parent.postMessage({ type: "proto-view", view: view }, "*");
+  }
+  window.addEventListener("hashchange", function () { show(location.hash.slice(1) || "form"); });
+  document.addEventListener("click", function (e) { var b = e.target.closest("[data-go]"); if (b) { e.preventDefault(); show(b.dataset.go); } });
+  show(location.hash.slice(1) || "form");
+})();
+</script>
+</body>
+</html>

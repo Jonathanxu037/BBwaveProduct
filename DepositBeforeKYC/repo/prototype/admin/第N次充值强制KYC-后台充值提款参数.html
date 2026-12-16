@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第N次充值强制KYC-后台充值提款参数</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+.bo-tabs span{cursor:pointer}.bo-tabs span:hover{color:#409EFF}
+.nk-sw{position:relative;width:40px;height:20px;border-radius:10px;border:0;background:#DCDFE6;cursor:pointer;padding:0;flex:none;transition:background .2s}
+.nk-sw::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s}
+.nk-sw[aria-checked="true"]{background:#409EFF}
+.nk-sw[aria-checked="true"]::after{left:22px}
+.nk-sw:disabled{opacity:.5;cursor:not-allowed}
+.nk-hint{color:#909399;font-size:12px}
+.nk-err{color:#F56C6C;font-size:12px;width:100%}
+.nk-grp{border:1px solid #EBEEF5;border-radius:4px;padding:4px 14px 10px;margin-top:6px}
+.nk-row .bo-inp:disabled{background:#F5F7FA;color:#C0C4CC;cursor:not-allowed}
+.nk-chk{display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:#333}
+.nk-chk input:disabled+span{color:#C0C4CC}
+.nk-dim{color:#999}
+@media (max-width:700px){.frow{grid-template-columns:minmax(0,1fr)}.nk-act{padding-left:0!important}}
+</style>
+</head>
+<body>
+<div class="with-nav">
+<div class="adm-stage">
+  <div class="bo">
+    <div class="bo-top1"><span>当前时间：2026/12/14 10:30:00</span><span class="sp">简体中文</span><span>运营账号A ▾</span></div>
+    <div class="bo-top2"><span>在线人数<b class="bo-n r">12</b></span><span>当日注册<b class="bo-n g">8</b></span><span>当日充值成功<b class="bo-n g">15</b></span><span>提款<b class="bo-n g">0</b></span><span>风控审核<b class="bo-n r">1</b></span></div>
+    <div class="bo-body">
+      <nav class="bo-menu" aria-label="后台菜单">
+        <div class="mt">菜单 ≡</div>
+        <div class="g">用户管理</div><div class="g">财务管理</div>
+        <div class="g open">系统管理</div>
+        <div class="i on">系统参数</div><div class="i">操作日志</div>
+        <div class="g">数据报表</div>
+      </nav>
+      <div class="bo-main">
+        <div class="bo-crumb">位置 › 系统管理 › 系统参数 › <b>充值提款</b></div>
+        <div class="bo-tabs" role="tablist">
+          <span role="tab" tabindex="0">注册登陆</span>
+          <span role="tab" tabindex="0" class="on" aria-selected="true">充值提款</span>
+          <span role="tab" tabindex="0">游戏配置</span>
+          <span role="tab" tabindex="0">KYC配置</span>
+        </div>
+
+        <section class="bo-content">
+          <div class="fsec">实名验证（现有）</div>
+          <div class="frow"><span class="fl">充值</span><div class="fctl"><button type="button" class="nk-sw" role="switch" aria-checked="false" aria-label="实名验证 充值" disabled></button><span class="nk-dim">开启时每一笔充值都要求先完成 KYC</span></div></div>
+          <div class="frow"><span class="fl">提现</span><div class="fctl"><button type="button" class="nk-sw" role="switch" aria-checked="true" aria-label="实名验证 提现" disabled></button></div></div>
+          <div class="frow" style="margin-top:12px;padding-top:12px;border-top:1px dashed #E3E3E8"><span class="fl">是否准许代理为未通过 KYC 的用户充值</span><div class="fctl"><button type="button" class="nk-sw" role="switch" aria-checked="true" aria-label="是否准许代理为未通过 KYC 的用户充值" disabled></button><span class="nk-dim">（现有）</span></div></div>
+
+          <div class="nk-grp glow">
+            <div class="fsec"><span class="ui-nw">第N次充值强制KYC<i class="qm" tabindex="0" data-tip="开启后，KYC 状态不是「完全认证」的会员成功充值满 N−1 笔后，再充值须先完成 KYC。默认关闭。">?</i></span></div>
+            <div class="frow nk-row"><span class="fl">开关</span><div class="fctl"><button type="button" class="nk-sw" role="switch" id="sw" aria-checked="false" aria-label="第N次充值强制KYC" data-dev="D08"></button><span id="swTxt" style="margin-left:14px">关闭</span></div></div>
+            <div class="frow nk-row"><label for="nIn"><span class="req" id="nReq" hidden>*</span><span class="ui-nw">强制 KYC 的充值次数 N<i class="qm" tabindex="0" data-tip="填 1–999 的整数：第 N 笔充值起须先完成 KYC，前 N−1 笔不要求；填 1 即首笔就要求。笔数只算本站从注册起成功到账的充值，不清零。建议尽量取小。">?</i></span></label><div class="fctl"><input class="bo-inp" id="nIn" style="width:120px" placeholder="1–999 的整数" inputmode="numeric" disabled data-dev="D09"><span class="nk-hint">建议尽量取小</span><div class="nk-err" id="nErr" role="alert"></div></div></div>
+            <div class="frow nk-row"><span class="fl"><span class="ui-nw">代理代充计入 N<i class="qm" tabindex="0" data-tip="勾选：代理代充计入次数，满 N−1 笔后代理不能再为未完成 KYC 的会员代充；不勾选：代充不计入，只受「是否准许代理为未通过 KYC 的用户充值」控制。">?</i></span></span><div class="fctl"><label class="nk-chk"><input type="checkbox" id="inc" checked disabled data-dev="D10"><span>计入</span></label></div></div>
+          </div>
+          <p class="ui-reqnote">新增配置组放在「是否准许代理为未通过 KYC 的用户充值」之后；开关关闭时 N 和勾选项置灰、保留原值；保存后立即生效，修改记入现有系统参数操作日志。新站菜单位置以新站后台现状为准（待开发核实 D4）。</p>
+          <div class="nk-act" style="display:flex;gap:10px;margin-top:16px;padding-left:160px">
+            <button class="bo-btn q" type="button" id="save" data-dev="D11">保存</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes adm-notes">
+    <h2>后台充值提款参数</h2>
+    <p class="sub">系统管理 › 系统参数 › 充值提款。本需求新增「第N次充值强制KYC」配置组（带淡色光晕）；上方三项为现有配置，只作参照，本需求不改。</p>
+    <h3>模拟场景</h3>
+    <div class="sim">
+      <button type="button" data-go="off"><span class="simtag">状态</span>默认（关闭）</button>
+      <button type="button" data-go="on"><span class="simtag">状态</span>已开启（N = 3，计入）</button>
+      <button type="button" data-go="err"><span class="simtag">状态</span>开启但 N 为空（保存校验）</button>
+    </div>
+    <h3>规则批注</h3>
+    <ol>
+      <li><b>开关</b>：默认关闭；关闭时不做本项拦截，N 和勾选项置灰并保留原值。<span class="ref">PRD 规则 N1 · F01-01 开关与次数 N</span></li>
+      <li><b>N</b>：1–999 的整数，开关开启时必填；输入框后固定显示「建议尽量取小」。为空提示「请输入 N」；0、负数、小数、非数字、大于 999 提示「N 须为 1–999 的整数」。<span class="ref">PRD 规则 N2 · 6.2 保存与校验</span></li>
+      <li><b>代理代充计入 N</b>：默认勾选；勾选时代充计入次数、满 N−1 笔后代理不能再为未完成 KYC 的会员代充；不勾选只受「是否准许代理为未通过 KYC 的用户充值」控制。<span class="ref">PRD 规则 N16、N17 · F01-02 代理代充计入 N</span></li>
+      <li><b>保存</b>：保存中按钮置灰，只保存一次；成功提示「保存成功」，立即生效；每次保存在现有系统参数操作日志记一条（操作人、时间、本次所有改动项修改前后的值）。<span class="ref">PRD 规则 N10、N21 · F01-03 保存、生效与操作日志</span></li>
+      <li><b>与现有配置</b>：与「实名验证 › 充值」、老站「新用户强制 KYC 设置（存款笔数上限）」是不同开关，互不影响，任一命中就拦。<span class="ref">PRD 规则 N11、N12</span></li>
+    </ol>
+    <h3>待开发核实</h3>
+    <ol>
+      <li><b>新站后台位置</b>：以新站后台现状为准。<span class="ref">PRD 10.1 待开发核实 D4</span></li>
+    </ol>
+    <div class="pager"><a href="../front/第N次充值强制KYC-代理代充拦截提示.html">← 上一页：代理代充拦截提示</a><span></span></div>
+  </aside>
+</div>
+</div>
+<script>window.NAV_ROOT = "../../";</script>
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script>
+(function () {
+  var sw = document.getElementById("sw"), nIn = document.getElementById("nIn"), inc = document.getElementById("inc"), err = document.getElementById("nErr");
+  function setSw(on) {
+    sw.setAttribute("aria-checked", on); document.getElementById("swTxt").textContent = on ? "开启" : "关闭";
+    nIn.disabled = !on; inc.disabled = !on; document.getElementById("nReq").hidden = !on; if (!on) err.textContent = "";
+  }
+  sw.onclick = function () { setSw(sw.getAttribute("aria-checked") !== "true"); };
+  nIn.oninput = function () { err.textContent = ""; };
+  function msg(t, ok) { var m = document.createElement("div"); m.className = "bo-msg " + (ok ? "ok" : "err"); m.textContent = t; m.setAttribute("role", "status"); document.body.appendChild(m); setTimeout(function () { m.remove(); }, 1800); }
+  var saving = false;
+  document.getElementById("save").onclick = function () {
+    if (saving) return;
+    var on = sw.getAttribute("aria-checked") === "true", v = nIn.value.trim();
+    if (on) {
+      if (v === "") { err.textContent = "请输入 N"; msg("请输入 N", false); return; }
+      if (!/^\d+$/.test(v) || +v < 1 || +v > 999) { err.textContent = "N 须为 1–999 的整数"; msg("N 须为 1–999 的整数", false); return; }
+    }
+    var b = this; saving = true; b.disabled = true;
+    setTimeout(function () { saving = false; b.disabled = false; msg("保存成功", true); }, 500);
+  };
+  function show(view) {
+    if (["off", "on", "err"].indexOf(view) < 0) view = "off";
+    err.textContent = "";
+    if (view === "off") { nIn.value = ""; inc.checked = true; setSw(false); }
+    if (view === "on") { nIn.value = "3"; inc.checked = true; setSw(true); }
+    if (view === "err") { nIn.value = ""; inc.checked = true; setSw(true); err.textContent = "请输入 N"; }
+    if (location.hash.slice(1) !== view) history.replaceState(null, "", "#" + view);
+    if (window.self !== window.top) window.parent.postMessage({ type: "proto-view", view: view }, "*");
+  }
+  window.addEventListener("hashchange", function () { show(location.hash.slice(1) || "off"); });
+  document.addEventListener("click", function (e) { var b = e.target.closest("[data-go]"); if (b) { e.preventDefault(); show(b.dataset.go); } });
+  document.querySelectorAll("[role=tab]").forEach(function (t) { if (!t.classList.contains("on")) t.onclick = function () { var m = document.createElement("div"); m.className = "bo-msg ok"; m.textContent = "其他页签沿用现有，不在本需求范围（原型演示）"; document.body.appendChild(m); setTimeout(function () { m.remove(); }, 1600); }; });
+  show(location.hash.slice(1) || "off");
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第N次充值强制KYC-客服QA</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="qa-page" data-lang="both">
+<div class="with-nav">
+<div class="desk"><article class="paper qa">
+
+<h1 class="doc-title">第N次充值强制KYC · 客服 QA<span class="qa-sub">KYC Required from the Nth Deposit · Customer Service Q&amp;A</span></h1>
+<div class="doc-meta"><span>版本 / Version：v1.0</span><span>适用 / For：客服 Customer Service</span><span>依据 / Based on：PRD、后台操作手册 Admin Manual</span></div>
+<div class="qa-lang" role="group" aria-label="语言 Language">
+  <button type="button" data-l="both" aria-pressed="true">双语 Bilingual</button>
+  <button type="button" data-l="zh" aria-pressed="false">中文</button>
+  <button type="button" data-l="en" aria-pressed="false">English</button>
+</div>
+<hr class="doc-rule">
+
+<h2 id="q0">适用范围 <span class="en-t">Scope</span></h2>
+<div class="bi"><div class="zh">789Bingo、789Games 两站；H5、PC、PWA、iOS、Android 充值页的「确定充值」和代理代充；从运营在后台开启「第N次充值强制KYC」起生效，两站各自开启。</div><div class="en">Both 789Bingo and 789Games; the "Submit" button on the deposit page on H5, PC, PWA, iOS and Android, plus agent deposits for members. It takes effect when Operations turns on "KYC Required from the Nth Deposit" in the back office; each site is set separately.</div></div>
+
+<h2 id="q1">这次改了什么 <span class="en-t">What changed</span></h2>
+<div class="bi"><div class="zh">未完成 KYC 的玩家可以先充值 N−1 笔；之后玩家仍能打开充值页，但点「确定充值」时会弹出 KYC 弹窗、订单不会创建，完成 KYC 前不能充值。KYC 审核中的玩家要等审核通过。已完成 KYC 的玩家不受影响。后台还可设置代理代充是否计入次数；计入时，满 N−1 笔后代理也不能为该玩家代充。N 由运营设置，以后台为准。</div><div class="en">Players who have not completed KYC can make N−1 deposits. After that, they can still open the deposit page, but when they tap "Submit" a KYC pop-up appears and no order is created. They cannot deposit until KYC is completed. Players whose KYC is under review must wait for approval. Players who have completed KYC are not affected. The back office can also count agent deposits; if they are counted, agents cannot deposit for the player once the count reaches N−1 either. N is set by Operations; check the back office.</div></div>
+
+<h2 id="q2">客服核查步骤 <span class="en-t">How to check</span></h2>
+<ol class="qa-steps">
+  <li class="bi"><div class="zh"><b>查开关和 N</b>：系统管理 › 系统参数 › 充值提款 ›「第N次充值强制KYC」，看是否开启、N 是多少、是否勾选「代理代充计入 N」。</div><div class="en"><b>Check the setting</b>: 系统管理 › 系统参数 › 充值提款 (System › System Parameters › Deposit &amp; Withdrawal) ›「第N次充值强制KYC」. Check whether it is on, the value of N, and whether「代理代充计入 N」(count agent deposits) is ticked.</div></li>
+  <li class="bi"><div class="zh"><b>查 KYC 状态</b>：会员详情或 KYC 审核记录，只有「完全认证」算已完成。</div><div class="en"><b>Check KYC status</b>: member details or KYC review records. Only「完全认证」(Fully Verified) counts as completed.</div></li>
+  <li class="bi"><div class="zh"><b>查成功充值笔数</b>：充值记录里本站成功到账的订单（勾选「代理代充计入 N」时加上代理代充）；失败、取消、驳回、待支付、处理中的订单，成功后被冲正撤回的订单，以及人工加款、活动彩金、返水不算。已达 N−1 笔时，下一次充值会被拦。</div><div class="en"><b>Count successful deposits</b>: successful deposit orders on this site (plus agent deposits if「代理代充计入 N」is ticked). Failed, cancelled, rejected, unpaid and processing orders, orders reversed after success, manual credits, bonuses and rebates do not count. Once the count reaches N−1, the player's next deposit is blocked.</div></li>
+  <li class="bi"><div class="zh"><b>查其他限制</b>：账号是否冻结；「实名验证 › 充值」是否开启（开启时每一笔都要 KYC）。</div><div class="en"><b>Check other limits</b>: whether the account is frozen, and whether「实名验证 › 充值」(KYC for deposit) is on (if on, every deposit needs KYC).</div></li>
+</ol>
+
+<h2 id="q3">问答 <span class="en-t">Q&amp;A</span></h2>
+<section class="qa-card" id="qa1">
+  <h3><span class="qa-no">1</span><span class="bi-inline"><span class="zh">之前能充值，为什么现在要先做 KYC？</span><span class="en">I could deposit before. Why do I need KYC now?</span></span></h3>
+  <div class="qa-row"><b>回复玩家<small>Reply</small></b>
+    <div class="bi"><div class="en qa-reply">Hi! Please complete KYC to continue depositing. Tap "Verify Now" to start. You can deposit again once it is approved.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">您好！请先完成 KYC 再继续充值。点「Verify Now」开始认证，审核通过后即可再次充值。</div></div></div>
+  <div class="qa-row"><b>客服核查<small>Check</small></b>
+    <div class="bi"><div class="zh">按核查步骤 1–3 确认开关开启、KYC 未完成、成功笔数已达 N−1。不向玩家透露 N 的具体值。</div><div class="en">Follow steps 1–3 to confirm the setting is on, KYC is not completed, and the count has reached N−1. Do not tell the player the value of N.</div></div></div>
+  <div class="qa-row"><b>转交<small>Escalate</small></b>
+    <div class="bi"><div class="zh">笔数未达 N−1 或已完全认证却被拦，转技术。</div><div class="en">If the player is blocked although the count is below N−1 or KYC is fully verified, escalate to Tech.</div></div></div>
+</section>
+<section class="qa-card" id="qa2">
+  <h3><span class="qa-no">2</span><span class="bi-inline"><span class="zh">我已经提交 KYC 了，为什么还不能充值？</span><span class="en">I have submitted KYC. Why can't I deposit?</span></span></h3>
+  <div class="qa-row"><b>回复玩家<small>Reply</small></b>
+    <div class="bi"><div class="en qa-reply">Hi! Your KYC is under review. You can deposit once it is approved. Thank you for your patience.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">您好！您的 KYC 正在审核中，审核通过后即可充值，感谢耐心等待。</div></div></div>
+  <div class="qa-row"><b>客服核查<small>Check</small></b>
+    <div class="bi"><div class="zh">KYC 状态为待初审或待复审。不承诺审核时限。</div><div class="en">KYC status is pending first or second review. Do not promise a review time.</div></div></div>
+  <div class="qa-row"><b>转交<small>Escalate</small></b>
+    <div class="bi"><div class="zh">玩家催审时，转 KYC 审核人员。</div><div class="en">If the player asks to speed up the review, pass it to the KYC review team.</div></div></div>
+</section>
+<section class="qa-card" id="qa3">
+  <h3><span class="qa-no">3</span><span class="bi-inline"><span class="zh">我的 KYC 被拒了，还能充值吗？</span><span class="en">My KYC was rejected. Can I still deposit?</span></span></h3>
+  <div class="qa-row"><b>回复玩家<small>Reply</small></b>
+    <div class="bi"><div class="en qa-reply">Hi! Please resubmit your KYC with the correct information. You can deposit once it is approved.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">您好！请按正确信息重新提交 KYC，审核通过后即可充值。</div></div></div>
+  <div class="qa-row"><b>客服核查<small>Check</small></b>
+    <div class="bi"><div class="zh">KYC 状态为拒绝；查看审核记录里的拒绝原因，按现有口径告知玩家。</div><div class="en">KYC status is rejected. Check the rejection reason in the review record and explain it as usual.</div></div></div>
+  <div class="qa-row"><b>转交<small>Escalate</small></b>
+    <div class="bi"><div class="zh">不需要转交。</div><div class="en">No escalation needed.</div></div></div>
+</section>
+<section class="qa-card" id="qa4">
+  <h3><span class="qa-no">4</span><span class="bi-inline"><span class="zh">我的钱已经付了，订单会被退回吗？</span><span class="en">I have already paid. Will my order be refunded?</span></span></h3>
+  <div class="qa-row"><b>回复玩家<small>Reply</small></b>
+    <div class="bi"><div class="en qa-reply">Hi! Orders that were already created will be credited as usual once payment is received. KYC is only required for your next deposit.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">您好！已经创建的订单付款到账后会照常入账，只是下一次充值前需要完成 KYC。</div></div></div>
+  <div class="qa-row"><b>客服核查<small>Check</small></b>
+    <div class="bi"><div class="zh">在充值记录里查该订单状态。</div><div class="en">Check the order status in the deposit records.</div></div></div>
+  <div class="qa-row"><b>转交<small>Escalate</small></b>
+    <div class="bi"><div class="zh">付款成功但订单未到账，按现有掉单流程转财务。</div><div class="en">If payment succeeded but the order is not credited, follow the existing missing-deposit process and pass it to Finance.</div></div></div>
+</section>
+<section class="qa-card" id="qa5">
+  <h3><span class="qa-no">5</span><span class="bi-inline"><span class="zh">（代理）为什么不能给这个会员代充？</span><span class="en">(Agent) Why can't I deposit for this member?</span></span></h3>
+  <div class="qa-row"><b>回复玩家<small>Reply</small></b>
+    <div class="bi"><div class="en qa-reply">Hi! This member needs to complete KYC first. Once the member's KYC is approved, you can deposit for them again.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">您好！该会员需要先完成 KYC，会员审核通过后即可继续为其代充。</div></div></div>
+  <div class="qa-row"><b>客服核查<small>Check</small></b>
+    <div class="bi"><div class="zh">确认勾选了「代理代充计入 N」、会员未完成 KYC、成功笔数（含代充）已达 N−1；或「是否准许代理为未通过 KYC 的用户充值」已关闭。</div><div class="en">Confirm that「代理代充计入 N」is ticked, the member has not completed KYC, and the count (including agent deposits) has reached N−1; or that「是否准许代理为未通过 KYC 的用户充值」(allow agent deposits for non-KYC users) is off.</div></div></div>
+  <div class="qa-row"><b>转交<small>Escalate</small></b>
+    <div class="bi"><div class="zh">会员已完全认证仍被拦，转技术。</div><div class="en">If the member is fully verified but still blocked, escalate to Tech.</div></div></div>
+</section>
+
+<h2 id="q4">转交与升级 <span class="en-t">Escalation</span></h2>
+<div class="tbl"><table class="qa-tbl">
+  <thead><tr><th>情况 <small>Situation</small></th><th>转给 <small>To</small></th></tr></thead>
+  <tbody>
+  <tr><td class="bi"><div class="zh">成功笔数未达 N−1 或已完全认证却被拦（收集：会员账号、端、时间、截图）</div><div class="en">Blocked although the count is below N−1 or KYC is fully verified (collect: member account, platform, time, screenshot)</div></td><td class="bi"><div class="zh">技术</div><div class="en">Tech</div></td></tr>
+  <tr><td class="bi"><div class="zh">付款成功但订单未到账（收集：订单号、充值时间、金额、支付截图）</div><div class="en">Paid but not credited (collect: order number, deposit time, amount, payment screenshot)</div></td><td class="bi"><div class="zh">财务</div><div class="en">Finance</div></td></tr>
+  <tr><td class="bi"><div class="zh">玩家要求关闭此限制或询问 N 的值</div><div class="en">Player asks to remove this limit or asks for the value of N</div></td><td class="bi"><div class="zh">运营</div><div class="en">Operations</div></td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="q5">资料未覆盖的问题 <span class="en-t">Not covered yet</span></h2>
+<ul class="qa-open">
+  <li class="bi"><div class="zh">Glife、Maya 小程序充值是否受此限制：待开发核实，先转运营确认。</div><div class="en">Whether Glife and Maya mini-program deposits are affected: pending confirmation by Tech. Pass to Operations for now.</div></li>
+  <li class="bi"><div class="zh">投注站为会员代充是否按代理代充处理：待开发核实，先转运营确认。</div><div class="en">Whether betting-station deposits for members count as agent deposits: pending confirmation by Tech. Pass to Operations for now.</div></li>
+</ul>
+
+</article></div>
+</div>
+<script>window.NAV_ROOT = "../";</script>
+<script src="../assets/nav-data.js"></script>
+<script src="../assets/nav.js"></script>
+<script>
+(function () {
+  /* 语言切换：双语 / 中文 / English，记在本机浏览器 */
+  var KEY = "第N次充值强制KYC功能需求-客服QA-lang";
+  function set(l) {
+    document.body.dataset.lang = l;
+    document.querySelectorAll(".qa-lang button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.l === l); });
+    try { localStorage.setItem(KEY, l); } catch (e) {}
+  }
+  document.querySelectorAll(".qa-lang button").forEach(function (b) { b.onclick = function () { set(b.dataset.l); }; });
+  try { var s = localStorage.getItem(KEY); if (s) set(s); } catch (e) {}
+  /* 复制英文回复 */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest(".qa-copy"); if (!b) return;
+    var box = b.parentNode.cloneNode(true); box.querySelector(".qa-copy").remove();
+    var text = box.textContent.trim();
+    function done(ok) { b.textContent = ok ? "已复制 Copied" : "复制失败 Failed"; setTimeout(function () { b.textContent = "复制 Copy"; }, 1500); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallback(text)); });
+    else done(fallback(text));
+  });
+  function fallback(text) {
+    var t = document.createElement("textarea"); t.value = text; t.style.cssText = "position:fixed;left:-9999px"; document.body.appendChild(t); t.select();
+    var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    t.remove(); return ok;
+  }
+})();
+</script>
+</body>
+</html>
