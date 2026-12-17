@@ -161,28 +161,28 @@
     <p class="sub">依托「活动类别」为「引导谷歌下载」的砸金蛋活动（后台见原型「砸金蛋活动配置」）。前台分两部分：A 后台「使用端」勾选的非谷歌包端（H5端、PWA端、官网下载端、厂商端（vivo端、OPPO端、小米端、华为端、Tecno / Infinix端））登录后弹「换包」弹窗，已在谷歌包领过的账号改弹「已领提示」；B 谷歌包登录后按条件先弹领取提醒，点「领取」提示领取成功后弹砸金蛋，每个账号只能砸 1 次。活动到期后不再弹换包弹窗、已领提示和领取提醒。iOS、电脑网页不展示。首页框架和砸蛋玩法沿用现网；弹窗样式只作参考，以 UI 设计稿为准；Google Play 商店页为示意。</p>
     <h3>模拟场景</h3>
     <div class="sim">
-      <button type="button" data-preset="aShow"><span class="simtag">A 弹窗</span>官网下载端 · 活动开关首次开启前没用过谷歌包 · 未领过：弹「换包」弹窗</button>
+      <button type="button" data-preset="aShow"><span class="simtag">A 弹窗</span>官网下载端 · 起算时间前没用过谷歌包 · 未领过：弹「换包」弹窗</button>
       <button type="button" data-preset="aGo"><span class="simtag">A 弹窗</span>官网下载端 · 点「去 Google Play」→ 安装 → 谷歌包首次登录弹领取提醒</button>
       <button type="button" data-preset="aNoGms"><span class="simtag">异常</span>官网下载端 · 打不开 Google Play（轻提示）</button>
       <button type="button" data-preset="h5Go"><span class="simtag">A 弹窗</span>H5端 · 点「去 Google Play」：用网页链接打开，不判断成败、不出轻提示</button>
       <button type="button" data-preset="aClaimed"><span class="simtag">已领提示</span>官网下载端 · 已在谷歌包领过：弹已领提示</button>
       <button type="button" data-preset="aClaimedNoBudget"><span class="simtag">已领提示</span>官网下载端 · 任务剩余预算不够 · 已领过：仍弹已领提示</button>
       <button type="button" data-preset="aToday"><span class="simtag">不展示</span>官网下载端 · 今天已弹过（每天最多 1 次）</button>
-      <button type="button" data-preset="aBefore"><span class="simtag">不展示</span>官网下载端 · 活动开关首次开启前用谷歌包登录过</button>
-      <button type="button" data-preset="bShow"><span class="simtag">B 砸金蛋</span>谷歌包 · 活动开关首次开启后才首次登录谷歌包 · 未领过：弹领取提醒 → 点「领取」→ 领取成功 → 弹砸金蛋</button>
+      <button type="button" data-preset="aBefore"><span class="simtag">不展示</span>官网下载端 · 起算时间前用谷歌包登录过</button>
+      <button type="button" data-preset="bShow"><span class="simtag">B 砸金蛋</span>谷歌包 · 起算时间后才首次登录谷歌包 · 未领过：弹领取提醒 → 点「领取」→ 领取成功 → 弹砸金蛋</button>
       <button type="button" data-preset="bClaimX"><span class="simtag">领取提醒</span>谷歌包 · 领取提醒点 ×：本次登录不再弹，下次登录再弹</button>
       <button type="button" data-preset="bAgain"><span class="simtag">B 砸金蛋</span>谷歌包 · 上次点了「领取」但未砸就关闭：再次登录直接弹砸金蛋</button>
       <button type="button" data-preset="bLocked"><span class="simtag">B 砸金蛋</span>谷歌包 · 已点领取并锁定奖励，之后任务预算被锁满：直接弹砸金蛋</button>
       <button type="button" data-preset="bBudget"><span class="simtag">不展示</span>谷歌包 · 还没锁定奖励，剩余预算不够锁定 1 份</button>
       <button type="button" data-preset="bClaimed"><span class="simtag">不展示</span>谷歌包 · 已领过</button>
       <button type="button" data-preset="bExpired"><span class="simtag">不展示</span>谷歌包 · 达成后过期未砸</button>
-      <button type="button" data-preset="bBefore"><span class="simtag">不展示</span>谷歌包 · 活动开关首次开启前用谷歌包登录过</button>
+      <button type="button" data-preset="bBefore"><span class="simtag">不展示</span>谷歌包 · 起算时间前用谷歌包登录过</button>
       <button type="button" data-preset="force"><span class="simtag">不展示</span>有强制更新提示（A、B 和已领提示都不弹）</button>
       <button type="button" data-preset="age"><span class="simtag">不展示</span>21+ 年龄确认点了 ×（本次登录都不弹）</button>
       <button type="button" data-preset="other"><span class="simtag">不展示</span>iOS / 电脑网页</button>
       <button type="button" data-preset="oem"><span class="simtag">A 弹窗</span>vivo端 · 后台已勾选：弹「换包」弹窗</button>
       <button type="button" data-preset="endOff"><span class="simtag">不展示</span>H5端 · 后台「使用端」没勾选</button>
-      <button type="button" data-preset="nogate"><span class="simtag">不展示</span>不满足准入门槛（只在 H5 / 谷歌包登录过）</button>
+      <button type="button" data-preset="nogate"><span class="simtag">不展示</span>没在非谷歌包 APP 端登录过（只在 H5 / 谷歌包登录过）</button>
       <button type="button" data-preset="nothr"><span class="simtag">不展示</span>手机尾号未命中</button>
       <button type="button" data-preset="white"><span class="simtag">A 弹窗</span>手机尾号未命中但在白名单（照常弹）</button>
       <button type="button" data-preset="black"><span class="simtag">不展示</span>在活动黑名单</button>
@@ -197,17 +197,17 @@
     <h3>规则批注</h3>
     <ol>
       <li><b>前提</b>：有一个「引导谷歌下载」砸金蛋活动，活动开关开启、在活动时间内、砸蛋任务（指定下载 · 谷歌包）已启用。A 另要任务剩余预算够锁定 1 份奖励；领取提醒和 B 对已锁定奖励的账号不再看剩余预算，还没锁定的要剩余预算够锁定 1 份（不够时不弹，运营调增预算后领取有效期内下次登录照常弹出）。点「领取」时按以上前提重新判定：通过才提示「领取成功」、打开 B 并锁定预算；不通过的不打开 B，提示沿用现网，领取提醒关闭。已领提示只看活动开关和活动时间。</li>
-      <li><b>准入门槛和参加门槛</b>：A、已领提示、B 都要先满足后台这两项门槛，再按下面各条判断。⓪ 准入门槛：沿用现网进入门槛（有无 KYC、有无首充、有无首投、累计充值次数、累计充值金额、累计投注金额、连续投注天数、连续登录天数，后台开启的条件须同时满足），另加固定条件「非谷歌包 APP 端登录过」：账号在官网下载包、厂商渠道包、iOS 包任一端登录过，次数和时间不限，本次登录也算。① 使用端：A 只在勾选的端弹（H5端、PWA端、官网下载端、厂商端（vivo端、OPPO端、小米端、华为端、Tecno / Infinix端））；谷歌包固定参与 B。② 手机尾号命中：账号绑定手机号的末位在勾选范围内才参加，未绑定手机号的按未命中处理，A、已领提示、B 都适用。③ 白名单忽略准入门槛和手机尾号命中（使用端仍按勾选）；黑名单强制排除。</li>
+      <li><b>固定条件和参加门槛</b>：A、已领提示、B 都要先满足固定条件和后台参加门槛，再按下面各条判断。⓪ 固定条件（技术写死，后台不配置）：账号在官网下载包、厂商渠道包、iOS 包任一端登录过，次数不限，本次登录也算；本类别不使用现网进入门槛。① 使用端：A 只在勾选的端弹（H5端、PWA端、官网下载端、厂商端（vivo端、OPPO端、小米端、华为端、Tecno / Infinix端））；谷歌包固定参与 B。② 手机尾号命中：账号绑定手机号的末位在勾选范围内才参加，未绑定手机号的按未命中处理，A、已领提示、B 都适用。③ 白名单忽略固定条件和手机尾号命中（使用端仍按勾选）；黑名单强制排除。</li>
       <li><b>登录口径</b>：重新登录、带着登录状态冷启动 App、H5 / PWA 带着登录状态新开页面，都算一次登录；同一页面刷新、App 从后台切回前台不算。识别不出当前端或包的登录按不参与处理。</li>
-      <li><b>新老判断（A、已领提示、B 共用）</b>：按账号判断：起算时间 T0 取本活动首次开启时间和活动开始时间中较晚的一个；账号首次用谷歌包登录的时间晚于 T0，才算「首次开启后」；之后关闭再开启，T0 不变。首次用谷歌包登录的时间不晚于 T0 的账号，A 不弹，B 不做任何处理。账号首次用谷歌包登录的时间由后端记录（待技术核对）。</li>
-      <li><b>A 非谷歌包端</b>：登录后按账号判断：首次用谷歌包登录的时间不晚于起算时间（活动开关首次开启时间和活动开始时间中较晚的一个）的，不弹任何内容；已在谷歌包领过本活动砸金蛋的，弹「已领提示」（见下一条）；达成后过期未砸的不弹；其余弹「换包」弹窗。换包弹窗和已领提示合计，每个账号每天（GMT+8 自然日）最多弹 1 次：当天已弹过的，当天再登录不弹，次日登录再弹。客服口径：看到 A 的玩家换到谷歌包登录后，按 B 的规则（PRD N58）判定是否弹砸金蛋。</li>
+      <li><b>新老判断（A、已领提示、B 共用）</b>：按账号判断：起算时间 T0 取本活动首次开启时间和活动开始时间中较晚的一个；账号首次用谷歌包登录的时间晚于起算时间 T0，才算达成；之后关闭再开启，T0 不变。首次用谷歌包登录的时间不晚于 T0 的账号，A 不弹，B 不做任何处理。账号首次用谷歌包登录的时间由后端记录（待技术核对）。</li>
+      <li><b>A 非谷歌包端</b>：登录后按账号判断：首次用谷歌包登录的时间不晚于起算时间（首次开启时间和活动开始时间中较晚的一个）的，不弹任何内容；已在谷歌包领过本活动砸金蛋的，弹「已领提示」（见下一条）；达成后过期未砸的不弹；其余弹「换包」弹窗。换包弹窗和已领提示合计，每个账号每天（GMT+8 自然日）最多弹 1 次：当天已弹过的，当天再登录不弹，次日登录再弹。客服口径：看到 A 的玩家换到谷歌包登录后，按 B 的规则（PRD N58）判定是否弹砸金蛋。</li>
       <li><b>A 弹窗内容</b>：标题和正文按后台「旧版弹窗文案模板」显示，{count}＝可砸次数（前台显示为 1），每个账号 1 次；原型为默认模板的中文示意（英文：Switch to Our App on Google Play / Log in on our App from Google Play to smash {count} Golden Egg.）。按钮文字固定；原型为文字按钮，上线时可换成 Google 官方徽章（原样使用）。点「去 Google Play」直接打开谷歌包的 Google Play 详情页，不加过渡页；官网下载端和厂商端 App 打不开时（如设备没有 Google 服务）轻提示「无法打开 Google Play。」，不下载 APK；H5端、PWA端用 Google Play 网页链接打开，不判断成败、不出轻提示。点 × 只关闭弹窗。每天次数以实际显示为准。</li>
       <li><b>已领提示</b>：已在谷歌包领过本活动砸金蛋的账号，在后台「使用端」勾选的非谷歌包端登录时，弹标题「请用 Google Play 版 App 登录」（无正文）和按钮「去 Google Play」（同 A；点击只打开商店详情页，不再弹 B），可点 × 关闭。文案固定，不在后台配置，不提奖励（英文：Log in on Our App from Google Play）。只在活动开关开启、且在活动时间内弹，不看任务预算；门槛、黑名单、负责任博彩和强制更新规则同 A；与 A 合计每天最多 1 次。</li>
-      <li><b>B 谷歌包</b>：首次用谷歌包登录的时间不晚于起算时间（活动开关首次开启时间和活动开始时间中较晚的一个）的账号，不做任何处理。起算时间后才首次用谷歌包登录的账号：已领过本活动砸金蛋的不再提示；没领过的，登录后首页先弹领取提醒「获得 1 次砸金蛋机会」，点「领取」提示「领取成功」后弹砸金蛋；领取提醒点 × 关闭的，本次登录不再弹，下次登录再弹；点了「领取」但未砸就关闭砸金蛋的，下次登录直接弹砸金蛋。每次登录最多出现 1 次；每个账号只能砸 1 次。领取有效期由后台配置（默认 3 天）：从达成（活动开关首次开启且活动已开始后，账号第一次用谷歌包登录）起算，有效期天数 × 24 小时内可砸，满领取有效期即过期；活动开关关闭、任务停用、任务剩余预算不够锁定 1 份或不满足门槛期间照常计时。有效期内未砸就关闭的，下次登录再弹；过期未砸的不再弹砸金蛋，回到非谷歌包端也不再弹「换包」弹窗。后台修改有效期后，未过期且未砸的账号按新值重算截止时间，已超出新期限的立即过期；已过期的不因调大有效期、重新开启活动或调增预算而恢复。</li>
+      <li><b>B 谷歌包</b>：首次用谷歌包登录的时间不晚于起算时间（首次开启时间和活动开始时间中较晚的一个）的账号，不做任何处理。起算时间后才首次用谷歌包登录的账号：已领过本活动砸金蛋的不再提示；没领过的，登录后首页先弹领取提醒「获得 1 次砸金蛋机会」，点「领取」提示「领取成功」后弹砸金蛋；领取提醒点 × 关闭的，本次登录不再弹，下次登录再弹；点了「领取」但未砸就关闭砸金蛋的，下次登录直接弹砸金蛋。每次登录最多出现 1 次；每个账号只能砸 1 次。领取有效期由后台配置（默认 3 天）：从达成（起算时间后，账号第一次用谷歌包登录）起算，有效期天数 × 24 小时内可砸，满领取有效期即过期；活动开关关闭、任务停用、任务剩余预算不够锁定 1 份或不满足门槛期间照常计时。有效期内未砸就关闭的，下次登录再弹；过期未砸的不再弹砸金蛋，回到非谷歌包端也不再弹「换包」弹窗。后台修改有效期后，未过期且未砸的账号按新值重算截止时间，已超出新期限的立即过期；已过期的不因调大有效期、重新开启活动或调增预算而恢复。</li>
       <li><b>B 砸蛋</b>：沿用现网：三颗蛋选一颗，砸出后台「任务配置」设置的奖励，另两颗显示陪衬金额（只展示）；奖励从任务预算划拨，彩金打码倍数按「奖励与库存」。砸蛋即算领过，之后不再弹；未砸就关闭不算领过，领取有效期内下次登录再弹。</li>
       <li><b>入口</b>：引导谷歌下载活动不进玩家端砸金蛋活动页，领取提醒和 B 弹窗是砸蛋的唯一入口。</li>
       <li><b>活动到期</b>：活动时间沿用现网（必填）。活动到期后不再弹换包弹窗、已领提示和领取提醒；已点「领取」、仍在领取有效期内未砸的，下次谷歌包登录仍直接弹砸金蛋，点蛋不看活动时间，领取有效期满后不再弹。</li>
-      <li><b>谁看不到</b>：以下 A、已领提示、B 都不展示：iOS App、iOS 网页、电脑网页；不满足准入门槛且不在白名单的账号（包括只在 H5、PWA、电脑网页或谷歌包登录过的）；手机尾号未命中且不在白名单的账号；黑名单账号；负责任博彩人群（HR01 口径，每次登录和砸蛋时按当时状态重新判断）。后台「使用端」没勾选的端不弹 A。</li>
+      <li><b>谁看不到</b>：以下 A、已领提示、B 都不展示：iOS App、iOS 网页、电脑网页；没在非谷歌包 APP 端登录过且不在白名单的账号（只在 H5、PWA、电脑网页或谷歌包登录过的）；手机尾号未命中且不在白名单的账号；黑名单账号；负责任博彩人群（HR01 口径，每次登录和砸蛋时按当时状态重新判断）。后台「使用端」没勾选的端不弹 A。</li>
       <li><b>每个账号</b>：每个「引导谷歌下载」活动每个账号只能砸 1 次，按账号判断，不按设备。防刷沿用现有砸金蛋逻辑，不新增功能。</li>
       <li><b>弹窗顺序</b>：本需求弹窗排在合规置顶组（强制更新、21+ 年龄确认、协议、责任博彩、登录后 KYC 提示）、NDRP 名单拦截和 21+ 之后的资格通知之后，其他活动和营销弹窗之前；21+ 点 ×（不确认）或有强制更新时本次都不弹；同一次登录 A、已领提示、领取提醒最多出现一个；本需求弹窗弹出的那次登录，现网引导类安装引导（H5 点游戏时引导安装 PWA、首页登录后 5 秒的底部引导窗）不弹，其他登录照常；强制类（新用户首充后强制到 PWA 或 App 投注、强制到 PWA 提现）照常执行。</li>
       <li><b>文案</b>：措辞红线（Google Play 政策，以下均不写）：① download、install、get the app、安装、下载等字样，去向只用「Log in on our App from Google Play」这一种写法；② 奖励金额及 Free、Bonus、Win、Prize、Guaranteed；③ 评分、评价、排名类用语；④ 暗示 Google 背书；⑤ 催促语。A 弹窗把换用谷歌包和砸金蛋连在一起，存在被认定为激励安装的风险。Google Play 徽章只用 Google 官方徽章，原样使用。</li>
@@ -239,7 +239,7 @@
     if (P.get("act") === "task" && !P.get("claimed")) return "砸蛋任务已停用，A、B 都不弹（已领提示只看活动开关）";
     if (P.get("act") === "budget" && !P.get("claimed") && !(k === "gp" && P.get("locked"))) return k === "gp" ? "本账号还没锁定奖励，任务剩余预算不够锁定 1 份，不弹砸金蛋（运营调增预算后，领取有效期内下次登录再弹）" : "任务剩余预算不够锁定 1 份奖励，不弹换包弹窗（已领提示只看活动开关）";
     if (k !== "gp" && P.get("endOn") !== "yes") return "后台「使用端」没勾选" + PKGNAME[k];
-    if (P.get("crowd") === "nogate") return "不满足准入门槛（只在 H5 或谷歌包登录过，没在非谷歌包 APP 端登录过），也不在白名单";
+    if (P.get("crowd") === "nogate") return "没在非谷歌包 APP 端登录过（只在 H5 或谷歌包登录过），也不在白名单";
     if (P.get("crowd") === "black") return "账号在本活动黑名单（强制排除）";
     if (P.get("crowd") === "notail") return "手机尾号未命中，也不在白名单";
     if (P.get("crowd") === "rg") return "负责任博彩人群按 HR01 口径不展示（每次登录和砸蛋时重新判断）";
@@ -247,7 +247,7 @@
     if (P.get("force")) return "本次登录有强制更新提示，A、B 和已领提示都不弹";
     if (P.get("age")) return "21+ 年龄确认点了 ×（不确认），本次登录 A、已领提示、B 都不弹";
     if (P.get("claimed") && k === "gp") return "该账号已领过本活动砸金蛋，不再提示";
-    if (P.get("install") === "before") return k === "gp" ? "账号在活动开关首次开启前用谷歌包登录过，不做任何处理" : "账号在活动开关首次开启前用谷歌包登录过，不弹换包弹窗";
+    if (P.get("install") === "before") return k === "gp" ? "账号在起算时间前用谷歌包登录过，不做任何处理" : "账号在起算时间前用谷歌包登录过，不弹换包弹窗";
     if (P.get("expired") && !P.get("claimed")) return "达成后过期未砸（领取有效期由后台配置，默认 3 天），A、B 和已领提示都不弹";
     if (k !== "gp" && P.get("aToday")) return "今天（GMT+8）已弹过换包弹窗或已领提示，每天最多 1 次，明天登录再弹";
     return "";
@@ -257,7 +257,7 @@
     $("pkgTag").textContent = PKGNAME[k] + "（演示）";
     $("homeNote").textContent = w ? "本玩家登录后不弹窗：" + w + "。" :
       dismissed ? "本次登录内已关闭弹窗，不再弹出；下次登录" + (k === "gp" ? (P.get("taken") ? "：领取有效期内直接弹砸金蛋（未砸就不算领过）" : "：领取有效期内再弹领取提醒") : "：今天已弹过，明天登录再弹（每天最多 1 次）") + "。" :
-      k === "gp" ? (P.get("act") === "end" ? "谷歌包 · 活动已到期 · 已点「领取」未砸、仍在领取有效期内：直接弹砸金蛋（点蛋不看活动时间）。" : P.get("taken") ? "谷歌包 · 上次已点「领取」、未砸：登录后直接弹砸金蛋。" : "谷歌包 · 活动开关首次开启后才首次用谷歌包登录 · 未领过：登录后弹领取提醒，点「领取」后弹砸金蛋。") : P.get("claimed") ? PKGNAME[k] + " · 已在谷歌包领过本活动砸金蛋：登录后弹已领提示（不看任务预算）。" : PKGNAME[k] + " · 后台已勾选 · 活动开关首次开启前没用过谷歌包 · 未领过：登录后弹「换包」弹窗。";
+      k === "gp" ? (P.get("act") === "end" ? "谷歌包 · 活动已到期 · 已点「领取」未砸、仍在领取有效期内：直接弹砸金蛋（点蛋不看活动时间）。" : P.get("taken") ? "谷歌包 · 上次已点「领取」、未砸：登录后直接弹砸金蛋。" : "谷歌包 · 起算时间后才首次用谷歌包登录 · 未领过：登录后弹领取提醒，点「领取」后弹砸金蛋。") : P.get("claimed") ? PKGNAME[k] + " · 已在谷歌包领过本活动砸金蛋：登录后弹已领提示（不看任务预算）。" : PKGNAME[k] + " · 后台已勾选 · 起算时间前没用过谷歌包 · 未领过：登录后弹「换包」弹窗。";
   }
   /* 模拟一次登录：按条件决定弹 A、弹 B 或不弹 */
   function login() {
@@ -290,7 +290,7 @@
     closeClaim: function () { $("ovClaim").hidden = true; dismissed = true; paint(); },
     claim: function () { $("ovClaim").hidden = true; P.set("taken", true); P.set("locked", true); P.toast("领取成功"); setTimeout(openSmash, 700); },
     back: function () { show("home"); },
-    install: function () { P.set("pkg", "gp"); P.set("install", "after"); P.set("taken", false); build(); login(); },   /* 演示：装好谷歌包，用原账号首次登录（活动开关首次开启后） */
+    install: function () { P.set("pkg", "gp"); P.set("install", "after"); P.set("taken", false); build(); login(); },   /* 演示：装好谷歌包，用原账号首次登录（起算时间后） */
     smash: function (b) {
       var mine = +b.getAttribute("data-i"), others = [AMT[1], AMT[2]];
       $("pick").querySelectorAll("button").forEach(function (x, i) {
@@ -329,13 +329,13 @@
       { title: "端与 App 包", items: [
         { type: "select", key: "pkg", label: "当前端 / 包", options: PKG },
         { type: "radio", key: "endOn", tag: "后台「使用端」", options: [["yes", "已勾选当前端"], ["no", "没勾选当前端"]] },
-        { type: "radio", key: "install", tag: "账号首次用谷歌包登录", options: [["after", "活动开关首次开启后（或从没登录过）"], ["before", "活动开关首次开启前"]] },
+        { type: "radio", key: "install", tag: "账号首次用谷歌包登录", options: [["after", "起算时间后（或从没登录过）"], ["before", "起算时间前"]] },
         { type: "radio", key: "gms", tag: "Google 服务", options: [["yes", "有，能打开 Google Play"], ["no", "无 / 打不开"]] }
       ] },
       { title: "账号", items: [
         { type: "check", key: "claimed", label: "已领过本活动砸金蛋（按账号）" }, { type: "check", key: "taken", label: "已点「领取」、未砸（上次关闭了砸金蛋）" },
         { type: "check", key: "expired", label: "达成后过期未砸" }, { type: "check", key: "locked", label: "已锁定奖励（已点「领取」）" }, { type: "check", key: "aToday", label: "今天（GMT+8）已弹过换包弹窗或已领提示" },
-        { type: "radio", key: "crowd", tag: "人群", options: [["ok", "手机尾号命中"], ["notail", "手机尾号未命中"], ["white", "尾号未命中但在白名单"], ["black", "活动黑名单"], ["nogate", "不满足准入门槛"], ["rg", "负责任博彩人群（HR01）"]] }
+        { type: "radio", key: "crowd", tag: "人群", options: [["ok", "手机尾号命中"], ["notail", "手机尾号未命中"], ["white", "尾号未命中但在白名单"], ["black", "活动黑名单"], ["nogate", "没在非谷歌包 APP 端登录过"], ["rg", "负责任博彩人群（HR01）"]] }
       ] },
       { title: "后台与 App", items: [
         { type: "radio", key: "act", tag: "活动", options: [["on", "开关开启、任务启用、剩余预算够锁定 1 份"], ["task", "开关开启，但任务停用"], ["budget", "开关开启，但剩余预算不够锁定 1 份"], ["end", "开关开启，但活动已到期"], ["off", "开关关闭"]] },
