@@ -209,6 +209,15 @@
       "version": "v1.0",
       "createdAt": "2026-12-16T09:07:37.224Z",
       "lastUploadAt": null
+    },
+    {
+      "id": 22,
+      "name": "引导用户打开权限",
+      "owner": "David",
+      "folder": "AppPushGuide",
+      "version": "v1.0",
+      "createdAt": "2026-12-17T07:32:32.846Z",
+      "lastUploadAt": null
     }
   ]
 }
