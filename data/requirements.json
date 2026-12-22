@@ -218,6 +218,15 @@
       "version": "v1.0",
       "createdAt": "2026-12-17T07:32:32.846Z",
       "lastUploadAt": null
+    },
+    {
+      "id": 23,
+      "name": "活动中心所动配置添加谷歌验证",
+      "owner": "David",
+      "folder": "ActivityGAuth",
+      "version": "v1.0",
+      "createdAt": "2026-12-22T04:26:07.908Z",
+      "lastUploadAt": null
     }
   ]
 }
