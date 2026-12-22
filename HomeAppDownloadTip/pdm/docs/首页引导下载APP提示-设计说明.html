@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>首页引导下载APP提示-设计说明</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<!-- 设计说明：给 UI 设计（含菲律宾籍设计人员）看，中英双语（需求包框架规范第 6.5 节）。
+     每段写两份：中文 class="zh"，紧跟英文 class="en"；只写产品层面的设计要求，不出视觉稿。内容以 PRD 和原型为准，冲突时改 PRD 后同步这里。 -->
+<div class="with-nav">
+<div class="desk"><article class="paper">
+
+<h1 class="doc-title"><span class="zh">首页引导下载APP提示 · 设计说明 · v1.0</span><span class="en">Home Page App Download Banner · Design Notes · v1.0</span></h1>
+<div class="doc-meta">
+  <span><span class="zh">版本：v1.0</span><span class="en">Version: v1.0</span></span>
+  <span><span class="zh">端：H5（手机浏览器）</span><span class="en">Platforms: H5 (mobile browser)</span></span>
+  <span><span class="zh">依据：</span><span class="en">Source: </span><a href="首页引导下载APP提示-需求开发PRD文档.html"><span class="zh">需求开发 PRD 文档</span><span class="en">PRD (Chinese)</span></a></span>
+</div>
+<hr class="doc-rule">
+<p class="workload" style="background:#FFF8E6;border-left:4px solid #E8A33D;padding:10px 14px;border-radius:6px"><b><span class="zh">设计工作量：前台页面 1 个，提示条和按钮等元素 3 个（提示条、「下载」按钮、「×」按钮），状态合计 7 个（明细见第 3 节）。实际需要出图的只有首页顶部这一条提示条。</span><span class="en">Design workload: 1 screen, 3 elements (the banner, the "Download" button and the "×" button), 7 states in total (see Section 3). The only new design work is the banner at the top of the home page.</span></b></p>
+
+<h2 id="d1"><span class="zh">1. 设计范围</span><span class="en">1. Design scope</span></h2>
+<p class="zh">本次需要设计的页面如下，点页面名称打开可交互原型。原型只表达布局、信息层级和交互，不代表最终视觉。首页其他区域在原型里只是示意，以现网为准，不改。</p>
+<p class="en">The page below needs a design update. Click the page name to open the interactive prototype. The prototype shows layout, information hierarchy and interaction only, not the final visual style. Other areas of the home page are placeholders: follow the live site and do not change them.</p>
+<div class="tbl"><table data-fit>
+<thead><tr><th><span class="zh">页面</span><span class="en">Page</span></th><th><span class="zh">端</span><span class="en">Platform</span></th><th><span class="zh">新增 / 修改</span><span class="en">New / Updated</span></th><th><span class="zh">设计要点</span><span class="en">Key points</span></th></tr></thead>
+<tbody>
+<tr><td><a href="../prototype/front/首页引导下载APP提示-首页顶部下载提示.html"><span class="zh">首页顶部下载提示</span><span class="en">Home page top download banner</span></a></td><td><span class="zh">H5 手机浏览器</span><span class="en">H5 mobile browser</span></td><td><span class="zh">修改</span><span class="en">Updated</span></td><td><span class="zh">新站 789Games 首页最上方加一条下载 App 提示条</span><span class="en">Add an app download banner at the very top of the 789Games home page</span></td></tr>
+</tbody></table></div>
+
+<h2 id="d2"><span class="zh">2. 设计依据</span><span class="en">2. Design references</span></h2>
+<ul>
+<li><span class="zh">提示条按新站首页现有风格出图（颜色、字体、按钮、图标），不另起风格；只出这一条。</span><span class="en">Design the banner in the current style of the 789Games home page (colors, fonts, buttons, icons). Do not introduce a new style. Only this banner is needed.</span></li>
+<li><span class="zh">前台画面文案以 PRD 附录 C「前台文案中英对照」为准。</span><span class="en">On-screen copy follows PRD Appendix C (Chinese–English copy list).</span></li>
+</ul>
+
+<h2 id="d3"><span class="zh">3. 前台页面拆解</span><span class="en">3. Front-end screen breakdown</span></h2>
+<p class="zh">下面拆出全部前台页面和单独的元素。本需求没有弹窗、蒙层、轻提示和加载动画。</p>
+<p class="en">Below are all front-end screens and separate elements. This requirement has no pop-ups, overlays, toasts or loading animations.</p>
+<p class="zh">截图为英文画面，点缩略图看原图。</p>
+<p class="en">Screenshots show the English UI. Click a thumbnail to view the full image.</p>
+
+<h3 id="d3-1"><span class="zh">3.1 总表</span><span class="en">3.1 Summary</span></h3>
+<div class="tbl"><table data-fit>
+<thead><tr><th><span class="zh">编号</span><span class="en">No.</span></th><th><span class="zh">页面 / 元素</span><span class="en">Screen / element</span></th><th><span class="zh">类型</span><span class="en">Type</span></th><th><span class="zh">新增 / 修改</span><span class="en">New / Updated</span></th><th><span class="zh">状态数</span><span class="en">States</span></th></tr></thead>
+<tbody>
+<tr><td>P01</td><td><a href="../prototype/front/首页引导下载APP提示-首页顶部下载提示.html"><span class="zh">首页</span><span class="en">Home page</span></a></td><td><span class="zh">页面</span><span class="en">Screen</span></td><td><span class="zh">修改</span><span class="en">Updated</span></td><td>4</td></tr>
+<tr><td>P02</td><td><span class="zh">顶部下载提示条</span><span class="en">Top download banner</span></td><td><span class="zh">提示条</span><span class="en">Banner</span></td><td><span class="zh">新增</span><span class="en">New</span></td><td>1</td></tr>
+<tr><td>P03</td><td><span class="zh">「下载」按钮</span><span class="en">"Download" button</span></td><td><span class="zh">按钮</span><span class="en">Button</span></td><td><span class="zh">新增</span><span class="en">New</span></td><td>1</td></tr>
+<tr><td>P04</td><td><span class="zh">「×」关闭按钮</span><span class="en">"×" close button</span></td><td><span class="zh">按钮</span><span class="en">Button</span></td><td><span class="zh">新增</span><span class="en">New</span></td><td>1</td></tr>
+</tbody></table></div>
+
+<h3 id="d3-p01"><span class="zh">3.2 P01 首页（4 个状态）</span><span class="en">3.2 P01 Home page (4 states)</span></h3>
+<div class="tbl"><table data-fit>
+<thead><tr><th><span class="zh">状态</span><span class="en">State</span></th><th><span class="zh">出现条件</span><span class="en">When it appears</span></th><th><span class="zh">要传递的信息</span><span class="en">Information to show</span></th><th><span class="zh">要表达的重点</span><span class="en">What to emphasize</span></th><th><span class="zh">原型截图</span><span class="en">Prototype screenshot</span></th></tr></thead>
+<tbody>
+<tr><td><span class="zh">S01 显示提示条（默认）</span><span class="en">S01 Banner shown (default)</span></td><td><span class="zh">手机浏览器（安卓、iOS）打开新站首页，登录前后都算；今天没有点过「×」</span><span class="en">The 789Games home page is opened in a mobile browser (Android or iOS), logged in or not, and "×" has not been tapped today</span></td><td><span class="zh">提示条在顶部 Logo 栏之上，首页原有内容整体下移</span><span class="en">The banner sits above the top logo bar; all home page content moves down</span></td><td><span class="zh">提示条清楚可见但不遮挡任何内容</span><span class="en">The banner is clearly visible but covers nothing</span></td><td><a href="design-shots/P01-S01.png" target="_blank"><img src="design-shots/P01-S01.png" alt="P01-S01" style="width:120px;height:auto;border:1px solid #ddd;border-radius:4px"></a></td></tr>
+<tr><td><span class="zh">S02 不显示提示条</span><span class="en">S02 Banner hidden</span></td><td><span class="zh">当天已关闭，或在 App 内、已安装的 PWA 内、电脑网页打开</span><span class="en">Closed today, or opened inside the app, an installed PWA, or a desktop browser</span></td><td><span class="zh">首页与现网一致</span><span class="en">The home page looks the same as the live site</span></td><td><span class="zh">不留空白占位</span><span class="en">No empty space left behind</span></td><td><a href="design-shots/P01-S02.png" target="_blank"><img src="design-shots/P01-S02.png" alt="P01-S02" style="width:120px;height:auto;border:1px solid #ddd;border-radius:4px"></a></td></tr>
+<tr><td><span class="zh">S03 安卓点击后</span><span class="en">S03 After tap on Android</span></td><td><span class="zh">安卓手机点「下载」或提示条空白处</span><span class="en">An Android user taps "Download" or an empty area of the banner</span></td><td><span class="zh">进入 Google Play 的 789Games 下载页（打不开时走官网 APK 下载）；页面由 Google Play 提供，不需要设计</span><span class="en">Goes to the 789Games page on Google Play (APK download from the official website if Google Play cannot open). The page is provided by Google Play: no design needed</span></td><td><span class="zh">无需设计</span><span class="en">No design needed</span></td><td><span class="zh">无需截图（外部页面）</span><span class="en">Not needed (external page)</span></td></tr>
+<tr><td><span class="zh">S04 iOS 点击后</span><span class="en">S04 After tap on iOS</span></td><td><span class="zh">iOS 手机点「下载」或提示条空白处</span><span class="en">An iOS user taps "Download" or an empty area of the banner</span></td><td><span class="zh">打开新站现有的 PWA 引导页，内容不改</span><span class="en">Opens the existing 789Games PWA guide, content unchanged</span></td><td><span class="zh">无需设计</span><span class="en">No design needed</span></td><td><span class="zh">无需截图（现有页面）</span><span class="en">Not needed (existing page)</span></td></tr>
+</tbody></table></div>
+
+<h3 id="d3-p02"><span class="zh">3.3 P02 顶部下载提示条（1 个状态）</span><span class="en">3.3 P02 Top download banner (1 state)</span></h3>
+<div class="tbl"><table data-fit>
+<thead><tr><th><span class="zh">状态</span><span class="en">State</span></th><th><span class="zh">出现条件</span><span class="en">When it appears</span></th><th><span class="zh">要传递的信息</span><span class="en">Information to show</span></th><th><span class="zh">要表达的重点</span><span class="en">What to emphasize</span></th><th><span class="zh">原型截图</span><span class="en">Prototype screenshot</span></th></tr></thead>
+<tbody>
+<tr><td><span class="zh">S01 默认</span><span class="en">S01 Default</span></td><td><span class="zh">同 P01 的 S01</span><span class="en">Same as P01 S01</span></td><td><span class="zh">从左到右：「×」、App 图标、两行文字（789Games App / 下载 App，玩得更顺畅）、「下载」按钮；安卓和 iOS 相同</span><span class="en">Left to right: "×", app icon, two lines of text ("789Games App" / "Smoother in the app"), "Download" button. Same on Android and iOS</span></td><td><span class="zh">应用名称和一句好处一眼看到；占一整行</span><span class="en">App name and the one-line benefit are read first; full-width single strip</span></td><td><a href="design-shots/P02-S01.png" target="_blank"><img src="design-shots/P02-S01.png" alt="P02-S01" style="width:120px;height:auto;border:1px solid #ddd;border-radius:4px"></a></td></tr>
+</tbody></table></div>
+
+<h3 id="d3-p03"><span class="zh">3.4 P03 「下载」按钮（1 个状态）</span><span class="en">3.4 P03 "Download" button (1 state)</span></h3>
+<div class="tbl"><table data-fit>
+<thead><tr><th><span class="zh">状态</span><span class="en">State</span></th><th><span class="zh">出现条件</span><span class="en">When it appears</span></th><th><span class="zh">要传递的信息</span><span class="en">Information to show</span></th><th><span class="zh">要表达的重点</span><span class="en">What to emphasize</span></th><th><span class="zh">原型截图</span><span class="en">Prototype screenshot</span></th></tr></thead>
+<tbody>
+<tr><td><span class="zh">S01 可点</span><span class="en">S01 Enabled</span></td><td><span class="zh">提示条显示时一直可点</span><span class="en">Always enabled while the banner is shown</span></td><td><span class="zh">按钮文字「下载」</span><span class="en">Button label "Download"</span></td><td><span class="zh">提示条里最突出的操作</span><span class="en">The primary action in the banner</span></td><td><span class="zh">同 P02 S01</span><span class="en">Same as P02 S01</span></td></tr>
+</tbody></table></div>
+
+<h3 id="d3-p04"><span class="zh">3.5 P04 「×」关闭按钮（1 个状态）</span><span class="en">3.5 P04 "×" close button (1 state)</span></h3>
+<div class="tbl"><table data-fit>
+<thead><tr><th><span class="zh">状态</span><span class="en">State</span></th><th><span class="zh">出现条件</span><span class="en">When it appears</span></th><th><span class="zh">要传递的信息</span><span class="en">Information to show</span></th><th><span class="zh">要表达的重点</span><span class="en">What to emphasize</span></th><th><span class="zh">原型截图</span><span class="en">Prototype screenshot</span></th></tr></thead>
+<tbody>
+<tr><td><span class="zh">S01 可点</span><span class="en">S01 Enabled</span></td><td><span class="zh">提示条显示时一直可点</span><span class="en">Always enabled while the banner is shown</span></td><td><span class="zh">「×」图标，位于提示条最左侧</span><span class="en">"×" icon at the far left of the banner</span></td><td><span class="zh">次要操作，但容易点到，不和点击跳转的区域混淆</span><span class="en">A secondary action, but easy to tap and clearly separate from the area that opens the download</span></td><td><span class="zh">同 P02 S01</span><span class="en">Same as P02 S01</span></td></tr>
+</tbody></table></div>
+
+<h2 id="d4"><span class="zh">4. 交互与动效</span><span class="en">4. Interaction and motion</span></h2>
+<ul>
+<li><span class="zh">点「下载」或提示条空白处：安卓跳到 Google Play（打不开时走官网 APK 下载），iOS 打开现有 PWA 引导页。跳走后回到首页，提示条仍显示。</span><span class="en">Tap "Download" or an empty area of the banner: Android goes to Google Play (APK download if it cannot open), iOS opens the existing PWA guide. When the user returns to the home page, the banner is still shown.</span></li>
+<li><span class="zh">点「×」：提示条收起，首页内容上移；当天（GMT+8）不再显示，第二天重新显示。「×」只关闭，不跳转。</span><span class="en">Tap "×": the banner collapses and the content moves up. It stays hidden for the rest of the day (GMT+8) and returns the next day. "×" only closes, it does not open anything.</span></li>
+<li><span class="zh">提示条只在首页显示，进入其他页面不跟随。首页其他弹窗照常弹出，叠在提示条上面。</span><span class="en">The banner appears on the home page only and does not follow the user to other pages. Other home page pop-ups open as usual, on top of the banner.</span></li>
+<li><span class="zh">没有新增动效要求。</span><span class="en">No new motion is required.</span></li>
+</ul>
+
+<h2 id="d5"><span class="zh">5. 文案与多语言</span><span class="en">5. Copy and localization</span></h2>
+<ul>
+<li><span class="zh">界面实际显示英文：789Games App、Smoother in the app、Download。文字和按钮不重叠，提示条内容不超出一行。</span><span class="en">The UI shows English: "789Games App", "Smoother in the app", "Download". Text and button must not overlap, and the banner content must not wrap onto an extra line.</span></li>
+<li><span class="zh">不要把文字做进图片，方便以后改文案。</span><span class="en">Do not put text inside images, so copy can be changed later.</span></li>
+</ul>
+
+<h2 id="d6"><span class="zh">6. 适配</span><span class="en">6. Screen sizes and devices</span></h2>
+<ul>
+<li><span class="zh">按 375 和 430 像素宽的手机检查英文版面。</span><span class="en">Check the English layout on phones 375px and 430px wide.</span></li>
+<li><span class="zh">只做手机浏览器版本；App 内、已安装的 PWA 内、电脑网页不显示提示条，不需要出图。</span><span class="en">Design for mobile browsers only. The banner is not shown inside the app, an installed PWA or desktop browsers, so no designs are needed for them.</span></li>
+</ul>
+
+<h2 id="d7"><span class="zh">7. 交付物</span><span class="en">7. Deliverables</span></h2>
+<ul>
+<li><span class="zh">提示条设计稿（S01）、App 图标等切图、尺寸和颜色标注；交付时间按项目排期。</span><span class="en">Banner design (S01), exported assets such as the app icon, and size and color specs. Due date follows the project schedule.</span></li>
+</ul>
+
+</article></div>
+</div>
+<script>window.NAV_ROOT = "../";</script>
+<script src="../assets/nav-data.js"></script>
+<script src="../assets/nav.js"></script>
+<script src="../assets/doc-lang.js"></script>
+</body>
+</html>

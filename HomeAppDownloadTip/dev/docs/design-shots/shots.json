@@ -1,0 +1,5 @@
+[
+  { "file": "P01-S01.png", "page": "prototype/front/首页引导下载APP提示-首页顶部下载提示.html", "steps": ["js:location.hash='show'", "等:400"] },
+  { "file": "P01-S02.png", "page": "prototype/front/首页引导下载APP提示-首页顶部下载提示.html", "steps": ["js:location.hash='hide'", "等:400"] },
+  { "file": "P02-S01.png", "page": "prototype/front/首页引导下载APP提示-首页顶部下载提示.html", "steps": ["js:location.hash='show'", "等:400"] }
+]

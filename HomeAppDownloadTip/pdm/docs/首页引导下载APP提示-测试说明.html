@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>首页引导下载APP提示-测试说明</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<!-- 测试说明：给测试人员（含菲律宾籍测试人员）看，中英双语（需求包框架规范第 6.5 节）。
+     每段写两份：中文 class="zh"，紧跟英文 class="en"。只写产品层面的测试要点：从 PRD「验收标准」一章展开场景、预期结果、异常和边界，
+     不写测试工具、脚本和技术方案；不写账号、密码、网址。内容以 PRD 为准，冲突时改 PRD 后同步这里。 -->
+<div class="with-nav">
+<div class="desk"><article class="paper">
+
+<h1 class="doc-title"><span class="zh">首页引导下载APP提示 · 测试说明 · v1.0</span><span class="en">Home Page App Download Banner · Test Notes · v1.0</span></h1>
+<div class="doc-meta">
+  <span><span class="zh">版本：v1.0</span><span class="en">Version: v1.0</span></span>
+  <span><span class="zh">端：H5（手机浏览器）</span><span class="en">Platforms: H5 (mobile browser)</span></span>
+  <span><span class="zh">依据：</span><span class="en">Source: </span><a href="首页引导下载APP提示-需求开发PRD文档.html#c7"><span class="zh">PRD「验收标准」一章</span><span class="en">PRD chapter "Acceptance criteria" (Chinese)</span></a></span>
+</div>
+<hr class="doc-rule">
+
+<h2 id="t1"><span class="zh">1. 测试范围</span><span class="en">1. Scope</span></h2>
+<ul>
+<li><span class="zh">要测：新站 789Games H5 首页顶部下载提示条的显示范围、位置与样式、点击去向、关闭、统计。</span><span class="en">In scope: the download banner at the top of the 789Games H5 home page: where it shows, position and style, where taps go, closing, and tracking.</span></li>
+<li><span class="zh">不测：老站 789Bingo；后台配置（没有）；Google Play 页面和现有 PWA 引导页的内容；首页其他区域和现有下载入口；广告归因回传；邀请关系。</span><span class="en">Out of scope: the old site 789Bingo; back-office settings (none); the content of the Google Play page and the existing PWA guide; other home page areas and existing download entry points; ad attribution callbacks; referral binding.</span></li>
+</ul>
+
+<h2 id="t2"><span class="zh">2. 测试前准备</span><span class="en">2. Before testing</span></h2>
+<ul>
+<li><span class="zh">环境：新站 789Games 测试环境（具体环境、地址和账号向项目负责人获取，本页不写）。</span><span class="en">Environment: the 789Games test environment (get the exact environment, address and accounts from the project lead; they are not listed here).</span></li>
+<li><span class="zh">账号类型：未登录访客、已登录玩家。</span><span class="en">Account types: guest (not logged in) and logged-in player.</span></li>
+<li><span class="zh">设备：有 Google 服务的安卓手机、没有 Google 服务的安卓手机、iOS 手机、电脑浏览器；iPad、安卓平板、Facebook 内置浏览器；装好新站 App 和已安装 PWA 的环境。</span><span class="en">Devices: an Android phone with Google services, an Android phone without Google services, an iPhone, and a desktop browser; an iPad, an Android tablet and the Facebook in-app browser; plus environments with the 789Games app installed and with the PWA installed.</span></li>
+<li><span class="zh">数据准备：无需新增后台配置。准备一个带广告来源和一个不带广告来源的首页链接（由项目负责人提供）。确认 Google Play 下载页和新站 PWA 引导页能打开。</span><span class="en">Data setup: no new back-office setup. Get one home page link with an ad source and one without (from the project lead). Make sure the Google Play page and the 789Games PWA guide can be opened.</span></li>
+</ul>
+
+<h2 id="t3"><span class="zh">3. 测试场景</span><span class="en">3. Test scenarios</span></h2>
+<p class="zh">「验收标准」列是 PRD 7.1 验收条目的序号（1–12）。</p>
+<p class="en">The "Acceptance criterion" column gives the item number (1–12) in PRD section 7.1.</p>
+<div class="tbl"><table data-fit>
+<thead><tr><th><span class="zh">编号</span><span class="en">ID</span></th><th><span class="zh">场景</span><span class="en">Scenario</span></th><th><span class="zh">操作步骤</span><span class="en">Steps</span></th><th><span class="zh">预期结果</span><span class="en">Expected result</span></th><th><span class="zh">验收标准</span><span class="en">Acceptance criterion</span></th></tr></thead>
+<tbody>
+<tr><td>T01</td><td><span class="zh">手机浏览器显示提示条</span><span class="en">Banner shows in mobile browsers</span></td><td><span class="zh">用安卓手机浏览器、iOS Safari 分别打开新站首页，登录前、登录后各一次</span><span class="en">Open the home page in an Android browser and in iOS Safari, once logged out and once logged in</span></td><td><span class="zh">首页最上方都显示提示条</span><span class="en">The banner shows at the top of the home page every time</span></td><td>7.1-1</td></tr>
+<tr><td>T02</td><td><span class="zh">不该显示的场景</span><span class="en">Places where it must not show</span></td><td><span class="zh">在新站 App（iOS、安卓）内、已安装的 PWA 内、电脑网页打开首页</span><span class="en">Open the home page inside the app (iOS and Android), inside the installed PWA, and in a desktop browser</span></td><td><span class="zh">都不显示提示条</span><span class="en">No banner in any of them</span></td><td>7.1-2</td></tr>
+<tr><td>T03</td><td><span class="zh">位置</span><span class="en">Position</span></td><td><span class="zh">提示条显示时查看首页，再进入其他页面</span><span class="en">Check the home page while the banner is shown, then go to another page</span></td><td><span class="zh">提示条在顶部 Logo 栏之上，首页内容整体下移、没有内容被遮住；其他页面不显示</span><span class="en">The banner is above the top logo bar, content moves down and nothing is covered; no banner on other pages</span></td><td>7.1-3</td></tr>
+<tr><td>T04</td><td><span class="zh">安卓点击去向</span><span class="en">Android tap target</span></td><td><span class="zh">安卓手机点「下载」；返回后再点提示条空白处</span><span class="en">On Android, tap "Download"; go back and tap an empty area of the banner</span></td><td><span class="zh">两次都打开 Google Play 的 789Games 下载页</span><span class="en">Both open the 789Games page on Google Play</span></td><td>7.1-4</td></tr>
+<tr><td>T05</td><td><span class="zh">没有 Google 服务的安卓手机</span><span class="en">Android without Google services</span></td><td><span class="zh">在没有 Google 服务的安卓手机上点「下载」</span><span class="en">Tap "Download" on an Android phone without Google services</span></td><td><span class="zh">开始下载官网 APK</span><span class="en">The APK download from the official website starts</span></td><td>7.1-5</td></tr>
+<tr><td>T06</td><td><span class="zh">iOS 点击去向</span><span class="en">iOS tap target</span></td><td><span class="zh">iOS 手机点「下载」；返回后再点提示条空白处</span><span class="en">On iOS, tap "Download"; go back and tap an empty area of the banner</span></td><td><span class="zh">两次都打开新站 PWA 引导页</span><span class="en">Both open the 789Games PWA guide</span></td><td>7.1-6</td></tr>
+<tr><td>T07</td><td><span class="zh">关闭与次日重现</span><span class="en">Close, then return next day</span></td><td><span class="zh">点「×」；当天刷新、离开再回到首页；第二天（GMT+8）再打开</span><span class="en">Tap "×"; refresh, leave and return the same day; open again the next day (GMT+8)</span></td><td><span class="zh">提示条收起，当天不显示，第二天重新显示</span><span class="en">The banner collapses, stays hidden that day, and shows again the next day</span></td><td>7.1-7</td></tr>
+<tr><td>T08</td><td><span class="zh">点下载不算关闭</span><span class="en">Downloading is not closing</span></td><td><span class="zh">点「下载」跳走后返回首页</span><span class="en">Tap "Download", then return to the home page</span></td><td><span class="zh">提示条仍显示</span><span class="en">The banner is still shown</span></td><td>7.1-8</td></tr>
+<tr><td>T09</td><td><span class="zh">统计</span><span class="en">Tracking</span></td><td><span class="zh">完成显示、点击、关闭各一次（安卓、iOS 各做一遍），查看统计</span><span class="en">Do one view, one tap and one close (on both Android and iOS), then check the statistics</span></td><td><span class="zh">能分别看到三类数据，并能按安卓、iOS 拆开</span><span class="en">All three event types are visible and can be split by Android and iOS</span></td><td>7.1-9</td></tr>
+<tr><td>T10</td><td><span class="zh">英文版面</span><span class="en">English layout</span></td><td><span class="zh">切换到英文界面，在 375 和 430 像素宽的手机上查看</span><span class="en">Switch to English and check on phones 375px and 430px wide</span></td><td><span class="zh">提示条文字和按钮不重叠、不超出一行</span><span class="en">Banner text and button do not overlap or wrap onto an extra line</span></td><td>7.1-11</td></tr>
+<tr><td>T11</td><td><span class="zh">广告来源</span><span class="en">Ad source</span></td><td><span class="zh">用带广告来源的链接进入网站，进入其他页面再回首页后点「下载」；再用不带来源的链接重复一次</span><span class="en">Enter the site from a link with an ad source, visit another page, return to the home page and tap "Download"; repeat with a link without a source</span></td><td><span class="zh">第一次点击记到该广告来源，安卓打开 Google Play 时带上该来源，官网 APK 和 PWA 引导页只记统计；第二次记为「无」</span><span class="en">The first tap is recorded under that ad source; on Android the source is passed to Google Play only (APK and PWA guide: recorded in tracking only). The second tap is recorded as "none"</span></td><td>7.1-10</td></tr>
+<tr><td>T12</td><td><span class="zh">内置浏览器和平板</span><span class="en">In-app browsers and tablets</span></td><td><span class="zh">在 Facebook 内置浏览器（安卓、iOS 各一次）和 iPad、安卓平板上打开新站首页，点「下载」</span><span class="en">Open the home page in the Facebook in-app browser (Android and iOS) and on an iPad and an Android tablet, then tap "Download"</span></td><td><span class="zh">都显示提示条；安卓设备打开 Google Play，被拦截时开始下载官网 APK；iOS 设备打开 PWA 引导页</span><span class="en">The banner shows everywhere. Android opens Google Play, or starts the APK download if the jump is blocked. iOS opens the PWA guide</span></td><td>7.1-12</td></tr>
+</tbody></table></div>
+
+<h2 id="t4"><span class="zh">4. 异常与边界</span><span class="en">4. Exceptions and boundaries</span></h2>
+<div class="tbl"><table data-fit>
+<thead><tr><th><span class="zh">编号</span><span class="en">ID</span></th><th><span class="zh">情况</span><span class="en">Case</span></th><th><span class="zh">预期结果</span><span class="en">Expected result</span></th></tr></thead>
+<tbody>
+<tr><td>E01</td><td><span class="zh">手机系统识别不出来</span><span class="en">The phone OS cannot be detected</span></td><td><span class="zh">按安卓处理</span><span class="en">Treated as Android</span></td></tr>
+<tr><td>E02</td><td><span class="zh">识别不出是否已在 PWA 内</span><span class="en">It cannot be detected whether the page is inside a PWA</span></td><td><span class="zh">按显示处理，可点「×」关闭</span><span class="en">The banner shows; the user can close it with "×"</span></td></tr>
+<tr><td>E03</td><td><span class="zh">当天关闭后跨过 GMT+8 零点</span><span class="en">Closed today, then midnight GMT+8 passes</span></td><td><span class="zh">再进首页重新显示</span><span class="en">The banner shows again on the next visit</span></td></tr>
+<tr><td>E04</td><td><span class="zh">关闭后换账号或退出登录</span><span class="en">After closing, switch accounts or log out</span></td><td><span class="zh">同一台手机同一浏览器当天仍不显示</span><span class="en">Still hidden that day in the same browser on the same phone</span></td></tr>
+<tr><td>E05</td><td><span class="zh">关闭后清除浏览器数据</span><span class="en">Browser data cleared after closing</span></td><td><span class="zh">当天可能再次显示，属正常</span><span class="en">May show again the same day; this is expected</span></td></tr>
+<tr><td>E06</td><td><span class="zh">浏览器禁止本地存储</span><span class="en">The browser blocks local storage</span></td><td><span class="zh">记不住关闭，每次进首页都显示，可以接受</span><span class="en">The close is not remembered and the banner shows on every visit; this is acceptable</span></td></tr>
+<tr><td>E07</td><td><span class="zh">连续重复点「下载」</span><span class="en">Repeated taps on "Download"</span></td><td><span class="zh">每次都跳转，不出错</span><span class="en">Each tap opens the target; no errors</span></td></tr>
+<tr><td>E08</td><td><span class="zh">统计上报失败</span><span class="en">Tracking fails to send</span></td><td><span class="zh">提示条显示和跳转不受影响，玩家无感知</span><span class="en">Banner and taps work normally; the user notices nothing</span></td></tr>
+<tr><td>E09</td><td><span class="zh">首页同时弹出其他弹窗</span><span class="en">Another pop-up opens on the home page</span></td><td><span class="zh">弹窗叠在提示条上面，互不影响</span><span class="en">The pop-up opens on top of the banner; neither affects the other</span></td></tr>
+<tr><td>E10</td><td><span class="zh">进入首页的链接带广告来源 / 不带广告来源</span><span class="en">Home page link with / without an ad source</span></td><td><span class="zh">带来源的记录该来源（同一次访问内离开首页再回来仍算），只带给 Google Play；不带的记为「无」</span><span class="en">With a source: it is recorded (kept for the whole visit) and passed to Google Play only. Without: recorded as "none"</span></td></tr>
+<tr><td>E11</td><td><span class="zh">某系统的下载地址没配置</span><span class="en">No download link is set for one OS</span></td><td><span class="zh">该系统不显示提示条</span><span class="en">The banner is not shown on that OS</span></td></tr>
+</tbody></table></div>
+
+<h2 id="t5"><span class="zh">5. 兼容性</span><span class="en">5. Compatibility</span></h2>
+<ul>
+<li><span class="zh">安卓手机浏览器（有、无 Google 服务）、iOS Safari、Facebook 等内置浏览器、iPad 和安卓平板；375 和 430 像素宽；英文文案不重叠、不超出一行。</span><span class="en">Android mobile browsers (with and without Google services), iOS Safari, in-app browsers such as Facebook, iPad and Android tablets; widths 375px and 430px; English copy must not overlap or wrap onto an extra line.</span></li>
+</ul>
+
+<h2 id="t6"><span class="zh">6. 数据与报表核对</span><span class="en">6. Data and report checks</span></h2>
+<ul>
+<li><span class="zh">提示条显示、点击下载、关闭三类数据都有，能按安卓 / iOS、登录前 / 登录后分开；点击下载还能看到广告来源和去向（Google Play / 官网 APK / PWA 引导页）。</span><span class="en">All three events exist (banner view, download tap, close) and can be split by Android / iOS and logged out / logged in. Download taps also show the ad source and the target (Google Play / APK from the official website / PWA guide).</span></li>
+<li><span class="zh">点击率和关闭率按天（GMT+8）、按端计算，分母是当天看到提示条的人数；同一台手机同一浏览器同一天只算 1 人。</span><span class="en">Click rate and close rate are calculated per day (GMT+8) and per platform, divided by the number of people who saw the banner that day. One browser on one phone counts as 1 person per day.</span></li>
+<li><span class="zh">上线后第 1 天核对三类数据都有记录。本需求不是活动需求，不涉及全站报表接入。</span><span class="en">On the first day after release, check that all three events have data. This is not a campaign requirement, so no site-wide report integration applies.</span></li>
+</ul>
+
+<h2 id="t7"><span class="zh">7. 回归范围</span><span class="en">7. Regression</span></h2>
+<ul>
+<li><span class="zh">首页顶部 Logo 栏（含登录、注册按钮）、首页弹窗、现有下载入口和 PWA 引导页（如有）；App 内、PWA 内、电脑网页的首页。</span><span class="en">The top logo bar (including Login and Register buttons), home page pop-ups, existing download entry points and the PWA guide (if any); the home page inside the app, inside the PWA and on desktop.</span></li>
+</ul>
+
+<h2 id="t8"><span class="zh">8. 通过标准</span><span class="en">8. Exit criteria</span></h2>
+<ul>
+<li><span class="zh">第 3、4 节全部场景通过，PRD「验收标准」一章逐条满足；遗留问题经产品确认后才可上线。</span><span class="en">All scenarios in sections 3 and 4 pass and every acceptance criterion in the PRD is met. Any open issue needs product approval before release.</span></li>
+</ul>
+
+</article></div>
+</div>
+<script>window.NAV_ROOT = "../";</script>
+<script src="../assets/nav-data.js"></script>
+<script src="../assets/nav.js"></script>
+<script src="../assets/doc-lang.js"></script>
+</body>
+</html>

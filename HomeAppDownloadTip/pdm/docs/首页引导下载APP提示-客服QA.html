@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>首页引导下载APP提示-客服QA</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="qa-page" data-lang="both">
+<div class="with-nav">
+<div class="desk"><article class="paper qa">
+
+<h1 class="doc-title">首页引导下载APP提示 · 客服 QA<span class="qa-sub">Home Page App Download Banner · Customer Service Q&amp;A</span></h1>
+<div class="doc-meta"><span>版本 / Version：v1.0</span><span>适用 / For：客服 Customer Service</span><span>依据 / Based on：PRD</span></div>
+<div class="qa-lang" role="group" aria-label="语言 Language">
+  <button type="button" data-l="both" aria-pressed="true">双语 Bilingual</button>
+  <button type="button" data-l="zh" aria-pressed="false">中文</button>
+  <button type="button" data-l="en" aria-pressed="false">English</button>
+</div>
+<hr class="doc-rule">
+
+<h2 id="q0">适用范围 <span class="en-t">Scope</span></h2>
+<div class="bi"><div class="zh">新站 789Games 的 H5 首页，手机浏览器（安卓、iOS）访问；随新站 H5 发版起生效。</div><div class="en">The home page of the new 789Games H5 site, opened in a phone browser (Android or iOS); effective from the H5 release.</div></div>
+
+<h2 id="q1">这次改了什么 <span class="en-t">What changed</span></h2>
+<div class="bi"><div class="zh">首页最上方新增一条下载 App 提示条。安卓点击去 Google Play 下载页，iPhone 点击打开 PWA 引导页（教玩家添加到主屏幕）；点「×」当天不再显示。在 App 内、添加到主屏幕的版本里、电脑上不显示。</div><div class="en">A new app download banner appears at the top of the home page. Android users go to Google Play; iPhone users see the PWA guide for adding the site to the Home Screen. Tapping "×" hides it for the day. It does not show in the app, in the Home Screen version or on a computer.</div></div>
+
+<h2 id="q2">客服核查步骤 <span class="en-t">How to check</span></h2>
+<ol class="qa-steps">
+  <li class="bi"><div class="zh"><b>问设备</b>：安卓还是 iPhone。</div><div class="en"><b>Ask the device</b>: Android or iPhone.</div></li>
+  <li class="bi"><div class="zh"><b>问打开方式</b>：手机浏览器、App、主屏幕图标还是电脑。</div><div class="en"><b>Ask how they opened it</b>: phone browser, app, Home Screen icon or computer.</div></li>
+  <li class="bi"><div class="zh"><b>问是否关过</b>：今天有没有点过「×」，有没有清过浏览器数据或换过浏览器。</div><div class="en"><b>Ask about closing</b>: whether they tapped "×" today, cleared browser data or changed browser.</div></li>
+</ol>
+<p class="bi"><span class="zh">本需求没有后台页面，无需查后台。</span><span class="en">There is no back-office page for this feature, so nothing to check there.</span></p>
+
+<h2 id="q3">问答 <span class="en-t">Q&amp;A</span></h2>
+<section class="qa-card" id="qa1">
+  <h3><span class="qa-no">1</span><span class="bi-inline"><span class="zh">首页最上面的下载提示条怎么关？</span><span class="en">How do I close the download banner at the top of the home page?</span></span></h3>
+  <div class="qa-row"><b>回复玩家<small>Reply</small></b>
+    <div class="bi"><div class="en qa-reply">Just tap the "×" on the left side of the banner. It will stay hidden for the rest of the day.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">点提示条左边的「×」即可，当天不再显示。</div></div></div>
+  <div class="qa-row"><b>客服核查<small>Check</small></b>
+    <div class="bi"><div class="zh">确认玩家点的是「×」，不是提示条其他位置（点其他位置会跳到下载页）。</div><div class="en">Make sure the player taps "×" and not another part of the banner (tapping elsewhere opens the download page).</div></div></div>
+  <div class="qa-row"><b>转交<small>Escalate</small></b>
+    <div class="bi"><div class="zh">点「×」没有反应时，收集手机系统、浏览器和截图，转技术。</div><div class="en">If tapping "×" does nothing, collect the phone OS, browser and a screenshot, and send to Tech.</div></div></div>
+</section>
+<section class="qa-card" id="qa2">
+  <h3><span class="qa-no">2</span><span class="bi-inline"><span class="zh">关了之后还会再出现吗？</span><span class="en">Will the banner come back after I close it?</span></span></h3>
+  <div class="qa-row"><b>回复玩家<small>Reply</small></b>
+    <div class="bi"><div class="en qa-reply">It stays hidden for the rest of the day and shows again the next day (Philippine time, GMT+8). If you clear your browser data or use another browser or phone, you may see it again on the same day.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">当天不再显示，第二天（GMT+8）会再次显示。清除浏览器数据，或换浏览器、换手机，当天也可能再看到。</div></div></div>
+  <div class="qa-row"><b>客服核查<small>Check</small></b>
+    <div class="bi"><div class="zh">问清玩家是否清过浏览器数据、换过浏览器或手机。关闭记录按这台手机的这个浏览器记，不跟账号走。</div><div class="en">Ask whether the player cleared browser data or switched browser or phone. The close is saved in that browser on that phone, not in the account.</div></div></div>
+  <div class="qa-row"><b>转交<small>Escalate</small></b>
+    <div class="bi"><div class="zh">同一浏览器、没清数据、当天关闭后仍反复出现时转技术。浏览器禁止网站保存数据时，每次进首页都显示，属正常。</div><div class="en">Send to Tech if it keeps appearing the same day in the same browser without clearing data. If the browser blocks sites from saving data, showing every time is expected.</div></div></div>
+</section>
+<section class="qa-card" id="qa3">
+  <h3><span class="qa-no">3</span><span class="bi-inline"><span class="zh">点「下载」会去哪里？</span><span class="en">Where does the "Download" button take me?</span></span></h3>
+  <div class="qa-row"><b>回复玩家<small>Reply</small></b>
+    <div class="bi"><div class="en qa-reply">On Android, it opens the 789Games page on Google Play. On iPhone, it opens a guide that shows you how to add 789Games to your Home Screen.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">安卓打开 Google Play 的 789Games 下载页；iPhone 打开教玩家把 789Games 添加到主屏幕的引导页。</div></div></div>
+  <div class="qa-row"><b>客服核查<small>Check</small></b>
+    <div class="bi"><div class="zh">先问玩家用的是安卓还是 iPhone。</div><div class="en">Ask whether the player uses Android or iPhone.</div></div></div>
+  <div class="qa-row"><b>转交<small>Escalate</small></b>
+    <div class="bi"><div class="zh">点击后打不开页面或去向不对时，收集手机系统、浏览器、时间和截图，转技术。</div><div class="en">If the page does not open or the wrong page opens, collect the phone OS, browser, time and a screenshot, and send to Tech.</div></div></div>
+</section>
+<section class="qa-card" id="qa4">
+  <h3><span class="qa-no">4</span><span class="bi-inline"><span class="zh">iPhone 点下载为什么不是去 App Store？</span><span class="en">Why does "Download" on my iPhone not open the App Store?</span></span></h3>
+  <div class="qa-row"><b>回复玩家<small>Reply</small></b>
+    <div class="bi"><div class="en qa-reply">On iPhone, the button opens a guide for adding 789Games to your Home Screen. Follow the steps on that page, then open 789Games from your Home Screen.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">iPhone 上这个按钮打开的是添加到主屏幕的引导页。按页面步骤操作后，从主屏幕打开 789Games。</div></div></div>
+  <div class="qa-row"><b>客服核查<small>Check</small></b>
+    <div class="bi"><div class="zh">确认玩家是否已按引导页完成添加。</div><div class="en">Check whether the player has completed the steps in the guide.</div></div></div>
+  <div class="qa-row"><b>转交<small>Escalate</small></b>
+    <div class="bi"><div class="zh">玩家追问 App Store 是否有本应用时，不自行答复，转运营。</div><div class="en">If the player asks whether there is an App Store version, do not answer on your own; send to Operations.</div></div></div>
+</section>
+<section class="qa-card" id="qa5">
+  <h3><span class="qa-no">5</span><span class="bi-inline"><span class="zh">安卓手机打不开 Google Play 怎么办？</span><span class="en">What if my Android phone cannot open Google Play?</span></span></h3>
+  <div class="qa-row"><b>回复玩家<small>Reply</small></b>
+    <div class="bi"><div class="en qa-reply">If your phone cannot open Google Play, the "Download" button downloads the APK file from our official website instead.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">手机打不开 Google Play 时，点「下载」会改为从官网下载 APK 安装包。</div></div></div>
+  <div class="qa-row"><b>客服核查<small>Check</small></b>
+    <div class="bi"><div class="zh">确认手机是否没有 Google 服务。</div><div class="en">Check whether the phone lacks Google services.</div></div></div>
+  <div class="qa-row"><b>转交<small>Escalate</small></b>
+    <div class="bi"><div class="zh">打不开 Google Play 且也没有开始下载时，收集手机型号、浏览器和截图，转技术。</div><div class="en">If Google Play does not open and no download starts, collect the phone model, browser and a screenshot, and send to Tech.</div></div></div>
+</section>
+<section class="qa-card" id="qa6">
+  <h3><span class="qa-no">6</span><span class="bi-inline"><span class="zh">为什么我看不到下载提示条？</span><span class="en">Why can I not see the download banner?</span></span></h3>
+  <div class="qa-row"><b>回复玩家<small>Reply</small></b>
+    <div class="bi"><div class="en qa-reply">The banner only shows on the home page when you use a phone browser. It does not show in the 789Games app, in the version added to your Home Screen, or on a computer. If you closed it today, it will show again tomorrow.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">提示条只在手机浏览器打开首页时显示；在 789Games App 内、添加到主屏幕的版本里、电脑上都不显示。今天关过的，明天会再显示。</div></div></div>
+  <div class="qa-row"><b>客服核查<small>Check</small></b>
+    <div class="bi"><div class="zh">问清打开方式（手机浏览器 / App / 主屏幕图标 / 电脑）、当天是否点过「×」。</div><div class="en">Ask how the player opened the site (phone browser / app / Home Screen icon / computer) and whether they tapped "×" today.</div></div></div>
+  <div class="qa-row"><b>转交<small>Escalate</small></b>
+    <div class="bi"><div class="zh">手机浏览器打开首页、当天没关过仍不显示时，转技术。</div><div class="en">Send to Tech if it does not show on the home page in a phone browser and was not closed today.</div></div></div>
+</section>
+<section class="qa-card" id="qa7">
+  <h3><span class="qa-no">7</span><span class="bi-inline"><span class="zh">我点过下载了，为什么提示条还在？</span><span class="en">I already tapped Download. Why is the banner still there?</span></span></h3>
+  <div class="qa-row"><b>回复玩家<small>Reply</small></b>
+    <div class="bi"><div class="en qa-reply">The banner stays until you close it. Tap the "×" on the left to hide it for the rest of the day.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">只有点「×」才会收起。点左边的「×」，当天不再显示。</div></div></div>
+  <div class="qa-row"><b>客服核查<small>Check</small></b>
+    <div class="bi"><div class="zh">确认玩家是在手机浏览器里看到的。</div><div class="en">Confirm the player is seeing it in a phone browser.</div></div></div>
+  <div class="qa-row"><b>转交<small>Escalate</small></b>
+    <div class="bi"><div class="zh">在 App 内或主屏幕版本里仍看到提示条时，收集截图转技术。</div><div class="en">If the banner shows inside the app or the Home Screen version, collect a screenshot and send to Tech.</div></div></div>
+</section>
+<section class="qa-card" id="qa8">
+  <h3><span class="qa-no">8</span><span class="bi-inline"><span class="zh">下载 App 有奖励吗？</span><span class="en">Is there a reward for downloading the app?</span></span></h3>
+  <div class="qa-row"><b>回复玩家<small>Reply</small></b>
+    <div class="bi"><div class="en qa-reply">This download banner does not come with a reward.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">这个下载提示条不带奖励。</div></div></div>
+  <div class="qa-row"><b>客服核查<small>Check</small></b>
+    <div class="bi"><div class="zh">玩家说的是否是其他有下载奖励的活动。</div><div class="en">Check whether the player means a different promotion that offers a download reward.</div></div></div>
+  <div class="qa-row"><b>转交<small>Escalate</small></b>
+    <div class="bi"><div class="zh">玩家提到其他活动奖励时转运营。</div><div class="en">If the player mentions another promotion, send to Operations.</div></div></div>
+</section>
+
+<h2 id="q4">转交与升级 <span class="en-t">Escalation</span></h2>
+<div class="tbl"><table class="qa-tbl">
+  <thead><tr><th>情况 <small>Situation</small></th><th>转给 <small>To</small></th></tr></thead>
+  <tbody>
+  <tr><td class="bi"><div class="zh">点击打不开、去向不对、「×」无效、不该显示的地方显示、该显示时不显示。收集手机系统和型号、浏览器、打开方式、发生时间、截图。</div><div class="en">Taps do not open, wrong target, "×" does not work, shown where it should not be, or missing where it should show. Collect phone OS and model, browser, how it was opened, time and a screenshot.</div></td><td class="bi"><div class="zh">技术</div><div class="en">Tech</div></td></tr>
+  <tr><td class="bi"><div class="zh">问到 App Store 版本、下载奖励或其他活动。</div><div class="en">Questions about an App Store version, download rewards or other promotions.</div></td><td class="bi"><div class="zh">运营</div><div class="en">Operations</div></td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="q5">资料未覆盖的问题 <span class="en-t">Not covered yet</span></h2>
+<ul class="qa-open">
+  <li class="bi"><div class="zh">iPhone 是否有 App Store 版本：转运营确认。</div><div class="en">Whether there is an App Store version for iPhone: ask Operations.</div></li>
+  <li class="bi"><div class="zh">APK 安装失败或安装步骤怎么操作：转运营确认。</div><div class="en">APK installation failures or how to install it: ask Operations.</div></li>
+</ul>
+
+</article></div>
+</div>
+<script>window.NAV_ROOT = "../";</script>
+<script src="../assets/nav-data.js"></script>
+<script src="../assets/nav.js"></script>
+<script>
+(function () {
+  /* 语言切换：双语 / 中文 / English，记在本机浏览器 */
+  var KEY = "首页引导下载APP提示功能需求-客服QA-lang";
+  function set(l) {
+    document.body.dataset.lang = l;
+    document.querySelectorAll(".qa-lang button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.l === l); });
+    try { localStorage.setItem(KEY, l); } catch (e) {}
+  }
+  document.querySelectorAll(".qa-lang button").forEach(function (b) { b.onclick = function () { set(b.dataset.l); }; });
+  try { var s = localStorage.getItem(KEY); if (s) set(s); } catch (e) {}
+  /* 复制英文回复 */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest(".qa-copy"); if (!b) return;
+    var box = b.parentNode.cloneNode(true); box.querySelector(".qa-copy").remove();
+    var text = box.textContent.trim();
+    function done(ok) { b.textContent = ok ? "已复制 Copied" : "复制失败 Failed"; setTimeout(function () { b.textContent = "复制 Copy"; }, 1500); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallback(text)); });
+    else done(fallback(text));
+  });
+  function fallback(text) {
+    var t = document.createElement("textarea"); t.value = text; t.style.cssText = "position:fixed;left:-9999px"; document.body.appendChild(t); t.select();
+    var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    t.remove(); return ok;
+  }
+})();
+</script>
+</body>
+</html>

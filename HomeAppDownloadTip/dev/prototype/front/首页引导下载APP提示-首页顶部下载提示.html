@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>首页引导下载APP提示-首页顶部下载提示</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+/* 新站首页示意：只为衬托顶部提示，首页其他区域以现网为准，不在本需求范围 */
+.view.home{padding:0;gap:0;background:#0E3B36;color:#fff}
+.dl{display:flex;align-items:center;gap:10px;padding:9px 12px;background:#fff;color:#10241F;border-bottom:1px solid #DDE7E4;cursor:pointer}
+.dl .x{all:unset;cursor:pointer;width:22px;height:22px;display:grid;place-items:center;color:#7A8A86;font-size:16px;flex:none}
+.dl .ico{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,#19C28A,#0E7C66);color:#fff;font-weight:800;font-size:12px;display:grid;place-items:center;flex:none}
+.dl .tx{flex:1;min-width:0;font-size:12.5px;line-height:1.35}
+.dl .tx b{display:block;font-size:13px}
+.dl .go{all:unset;cursor:pointer;flex:none;background:#19C28A;color:#fff;font-weight:700;font-size:12.5px;padding:6px 14px;border-radius:16px}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#0B302C}
+.hd .logo{font-weight:900;font-size:18px;color:#5BE3B5;letter-spacing:.5px}
+.hd .bt{display:flex;gap:8px}
+.hd .bt span{font-size:12px;padding:6px 12px;border-radius:16px}
+.hd .lg{background:rgba(91,227,181,.22);color:#BFF5E1}
+.hd .rg{background:#19C28A;color:#fff;font-weight:700}
+.bn{margin:12px 14px;height:120px;border-radius:12px;background:linear-gradient(120deg,#16725F,#0B3F38);display:grid;place-items:center;color:#BFF5E1;font-size:13px}
+.gm{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 14px 14px}
+.gm i{height:78px;border-radius:10px;background:rgba(255,255,255,.08)}
+.sec{padding:4px 14px 8px;font-size:13px;color:#BFF5E1;font-weight:700}
+.dim{opacity:.55;font-size:11.5px;text-align:center;padding:4px 0 10px}
+.ext{padding:22px 20px;display:flex;flex-direction:column;gap:12px;background:#F4F6F8;color:#1F2A37;min-height:100%}
+.ext .bar{font-size:12px;color:#6B7280;background:#E5E7EB;border-radius:8px;padding:6px 10px}
+.ext .card{background:#fff;border-radius:12px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.08);font-size:13px}
+.ext .card b{display:block;font-size:15px;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="with-nav">
+<div class="stage">
+  <div class="app" role="region" aria-label="手机画面">
+    <div class="sb"><span>9:41</span><span>●●● 5G</span></div>
+
+    <!-- ============ 首页（显示顶部提示）：安卓、iOS 手机浏览器画面相同，点击去向不同 ============ -->
+    <div class="view home" id="vShow">
+      <div class="dl glow" id="dlBar" data-dev="D01">
+        <button class="x" type="button" id="dlClose" aria-label="关闭" data-dev="D03">×</button>
+        <div class="ico">789</div>
+        <div class="tx"><b>789Games App</b>下载 App，玩得更顺畅</div>
+        <button class="go" type="button" id="dlGo" data-dev="D02">下载</button>
+      </div>
+      <div class="hd"><span class="logo">789</span><span class="bt"><span class="lg">登录</span><span class="rg">注册并转盘</span></span></div>
+      <div class="bn">首页横幅（以现网为准）</div>
+      <div class="sec">游戏</div>
+      <div class="gm"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="dim">首页其他内容以现网为准，本需求不改</div>
+    </div>
+
+    <!-- ============ 首页（不显示顶部提示）：当天已关闭 / App 内 / 已安装的 PWA 内 / 电脑网页 ============ -->
+    <div class="view home" id="vHide" hidden>
+      <div class="hd"><span class="logo">789</span><span class="bt"><span class="lg">登录</span><span class="rg">注册并转盘</span></span></div>
+      <div class="bn">首页横幅（以现网为准）</div>
+      <div class="sec">游戏</div>
+      <div class="gm"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="dim">首页其他内容以现网为准，本需求不改</div>
+    </div>
+
+    <!-- ============ 安卓点击后：Google Play 下载页（示意） ============ -->
+    <div class="view" id="vGp" hidden style="padding:0">
+      <div class="ext">
+        <div class="bar">Google Play</div>
+        <div class="card"><b>789Games</b>Google Play 上的 789Games 下载页（示意，页面由 Google Play 提供）</div>
+        <button class="btn ghost" type="button" data-go="show">返回首页</button>
+      </div>
+    </div>
+
+    <!-- ============ iOS 点击后：PWA 引导页（示意） ============ -->
+    <div class="view" id="vPwa" hidden style="padding:0">
+      <div class="ext">
+        <div class="bar">PWA 引导页</div>
+        <div class="card"><b>添加 789Games 到主屏幕</b>新站现有 PWA 引导页（示意，内容以现网为准，本需求不改）</div>
+        <button class="btn ghost" type="button" data-go="show">返回首页</button>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status" hidden></div>
+  </div>
+
+  <aside class="notes">
+    <h2>首页顶部下载提示</h2>
+    <p class="sub">新站 789Games H5 首页最上方新增一条下载 App 提示条（带淡色光晕的是本需求新增的控件）。首页其他区域只是示意，以现网为准，本需求不改。</p>
+    <h3>模拟场景</h3>
+    <div class="sim">
+      <button type="button" data-go="show"><span class="simtag">状态</span>显示提示条</button>
+      <button type="button" data-go="hide"><span class="simtag">状态</span>不显示提示条（当天已关闭 / App 内 / PWA 内 / 电脑网页）</button>
+      <button type="button" data-go="gp"><span class="simtag">跳转</span>安卓：Google Play 下载页</button>
+      <button type="button" data-go="pwa"><span class="simtag">跳转</span>iOS：PWA 引导页</button>
+    </div>
+    <h3>模拟操作</h3>
+    <div class="sim" id="simPanel"></div>
+    <h3>规则批注</h3>
+    <ol>
+      <li><b>显示范围</b>：只在新站 H5 首页、用手机浏览器（安卓、iOS）打开时显示；登录前后都显示；Facebook、TikTok 等内置浏览器照常显示，平板按手机系统处理；在新站 App 内、已安装的 PWA 内、电脑网页上不显示。<span class="ref">PRD 规则 N1 · F01-01 显示范围</span></li>
+      <li><b>位置</b>：首页最上方、顶部 Logo 栏之上，占一整行，首页内容整体下移，不遮挡；只在首页显示，离开首页不跟随。<span class="ref">PRD 规则 N2 · F01-02 位置与样式</span></li>
+      <li><b>安卓点击</b>：点「下载」或提示条空白处，跳到 Google Play 的 789Games 下载页；手机打不开 Google Play 时，按 Google Play 上架专项已定办法走官网 APK 下载（内置浏览器拦截跳转同样处理）。<span class="ref">PRD 规则 N3 · F01-03 点击去向</span></li>
+      <li><b>iOS 点击</b>：点「下载」或提示条空白处，打开新站现有的 PWA 引导页。<span class="ref">PRD 规则 N4 · F01-03 点击去向</span></li>
+      <li><b>关闭</b>：点「×」收起，当天（GMT+8）再进首页不显示，第二天再显示；点「下载」跳走后回到首页，提示条仍显示。<span class="ref">PRD 规则 N5 · F01-04 关闭</span></li>
+      <li><b>统计</b>：显示、点击、关闭都要能按端统计；广告来源（进站链接上的投放渠道参数，同一次访问内沿用）点击时只带给 Google Play，官网 APK 和 PWA 引导页只在统计里记录。<span class="ref">PRD 规则 N6 · F01-05 统计</span></li>
+      <li><b>不带奖励、不加后台配置</b>：提示条只引导下载，文案和去向固定；下载地址沿用新站现有配置。<span class="ref">PRD 规则 N7 · F01 首页顶部下载提示</span></li>
+    </ol>
+    <h3>评审待确认</h3>
+    <ol>
+      <li><b>新站 iOS PWA 引导页</b>：新站有没有现成的 PWA 引导页，资料未覆盖，请技术确认。<span class="ref">PRD 待确认 Q1</span></li>
+    </ol>
+    <div class="pager"><span></span><span></span></div>
+  </aside>
+</div>
+</div>
+<script>window.NAV_ROOT = "../../";</script>
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script src="../../assets/proto-en.js"></script>
+<script src="../../assets/proto.js"></script>
+<script>
+P.init({ defaults: { platform: "android" } });
+P.panel(document.getElementById("simPanel"), [
+  { title: "切换手机系统（决定点击去向）", items: [{ type: "radio", key: "platform", options: [["android", "安卓手机浏览器"], ["ios", "iOS 手机浏览器"]] }] },
+  { items: [{ type: "reset" }] }
+]);
+</script>
+<script>
+(function () {
+  /* 状态：show 显示提示 / hide 不显示 / gp Google Play 下载页 / pwa PWA 引导页 */
+  var VIEWS = { show: "vShow", hide: "vHide", gp: "vGp", pwa: "vPwa" };
+  function show(view) {
+    if (!VIEWS[view]) view = "show";
+    Object.keys(VIEWS).forEach(function (k) { document.getElementById(VIEWS[k]).hidden = k !== view; });
+    if (location.hash.slice(1) !== view) history.replaceState(null, "", "#" + view);
+    if (window.self !== window.top) window.parent.postMessage({ type: "proto-view", view: view }, "*");
+  }
+  function go() { show(P.get("platform") === "ios" ? "pwa" : "gp"); }
+  document.getElementById("dlBar").addEventListener("click", function (e) {
+    if (e.target.closest("#dlClose")) { e.stopPropagation(); show("hide"); return; }
+    go();
+  });
+  window.addEventListener("hashchange", function () { show(location.hash.slice(1) || "show"); });
+  document.addEventListener("click", function (e) { var b = e.target.closest("[data-go]"); if (b) { e.preventDefault(); show(b.dataset.go); } });
+  show(location.hash.slice(1) || "show");
+})();
+</script>
+</body>
+</html>
