@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>平台首页配置-测试说明</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<!-- 测试说明：给测试人员（含菲律宾籍测试人员）看，中英双语（需求包框架规范第 6.5 节）。
+     每段写两份：中文 class="zh"，紧跟英文 class="en"。只写产品层面的测试要点：从 PRD「验收标准」一章展开场景、预期结果、异常和边界，
+     不写测试工具、脚本和技术方案；不写账号、密码、网址。内容以 PRD 为准，冲突时改 PRD 后同步这里。 -->
+<div class="with-nav">
+<div class="desk"><article class="paper">
+
+<h1 class="doc-title"><span class="zh">平台首页配置 · 测试说明 · v1.0</span><span class="en">Platform Homepage Settings · Test Notes · v1.0</span></h1>
+<div class="doc-meta">
+  <span><span class="zh">版本：v1.0</span><span class="en">Version: v1.0</span></span>
+  <span><span class="zh">端：管理后台；H5 / PWA、iOS、Android</span><span class="en">Platforms: Back office; H5 / PWA, iOS, Android</span></span>
+  <span><span class="zh">依据：</span><span class="en">Source: </span><a href="平台首页配置-需求开发PRD文档.html#c9"><span class="zh">PRD「验收标准」一章</span><span class="en">PRD chapter "Acceptance criteria" (Chinese)</span></a></span>
+</div>
+<hr class="doc-rule">
+
+<h2 id="t1"><span class="zh">1. 测试范围</span><span class="en">1. Scope</span></h2>
+<ul>
+<li><span class="zh">要测：<br>· 首页配置：基础信息、首页布局、页面皮肤、楼层管理和前台效果<br>· 弹窗管理：列表、修改配置、全局设置，活动配置页的按钮跳转，素材和公告跳转<br>· 上线初始化和迁移；权限和操作日志</span><span class="en">In scope:<br>· Homepage settings: basic information, homepage layout, themes, game sections and the result on the homepage<br>· Pop-up management: list, edit settings, global settings, button links on promotion pages, banner and announcement links<br>· Launch setup and migration; permissions and operation logs</span></li>
+<li><span class="zh">不测：各活动的规则、奖励和名单；游戏配置原有功能；体育系统维护；系统参数里没有迁走的项。这些只做回归。没有 PC 版本。</span><span class="en">Out of scope: promotion rules, rewards and player lists; existing game settings; sports maintenance; system parameters that were not moved. These need regression checks only. There is no PC version.</span></li>
+</ul>
+
+<h2 id="t2"><span class="zh">2. 测试前准备</span><span class="en">2. Before testing</span></h2>
+<ul>
+<li><span class="zh">环境：两站测试环境，地址和账号向项目负责人获取，本页不写。</span><span class="en">Environment: the test environment of each of the two sites. Get the address and accounts from the project lead; they are not listed here.</span></li>
+<li><span class="zh">后台账号：超级管理员、只有「首页配置」权限、只有「弹窗管理」查看权限、有弹窗编辑权限、合规负责人（有「修改合规内容」）的账号各一个。只有「首页配置」权限的账号不勾选「修改站点维护」「修改合规内容」。</span><span class="en">Back-office accounts: a super admin, one with homepage settings only, one with view-only access to pop-up management, one that can edit pop-ups, and a compliance officer (with "修改合规内容", edit compliance content). The homepage-only account must not have "修改站点维护" (edit site maintenance) or "修改合规内容".</span></li>
+<li><span class="zh">玩家：游客、新注册未充值、有活动资格的老玩家、未完成 KYC、处于负责任博彩限制期的玩家。</span><span class="en">Players: guest, new player without a deposit, existing player eligible for promotions, player without KYC, and player under a responsible gaming restriction.</span></li>
+<li><span class="zh">App：本期新版和上一版各一个。</span><span class="en">App: this release and the previous version.</span></li>
+<li><span class="zh">数据：<br>· 至少 25 个楼层、一套节日皮肤、一条有跳转按钮的公告、大奖榜有中奖记录<br>· 上线前先截好两站首页和系统参数的现有值，供比对</span><span class="en">Data:<br>· At least 25 game sections, one holiday theme, one announcement with a button, and entries in Recent Big Wins<br>· Before launch, capture both homepages and the current system parameters for comparison</span></li>
+</ul>
+
+<h2 id="t3"><span class="zh">3. 测试场景</span><span class="en">3. Test scenarios</span></h2>
+<p class="zh">「验收标准」列是 PRD「验收标准」一章对应的用户故事编号，逐条条件以 PRD 为准。</p>
+<p class="en">The "Acceptance criterion" column gives the user story number in the PRD chapter "Acceptance criteria". The PRD has the full list of conditions.</p>
+<div class="tbl"><table data-fit>
+<thead><tr><th><span class="zh">编号</span><span class="en">ID</span></th><th><span class="zh">场景</span><span class="en">Scenario</span></th><th><span class="zh">操作步骤</span><span class="en">Steps</span></th><th><span class="zh">预期结果</span><span class="en">Expected result</span></th><th><span class="zh">验收标准</span><span class="en">Acceptance criterion</span></th></tr></thead>
+<tbody>
+<tr><td>T01</td><td><span class="zh">菜单与权限</span><span class="en">Menu and permissions</span></td><td><span class="zh">分别用不同权限的账号登录两站后台</span><span class="en">Log in to the two back offices with different accounts</span></td><td><span class="zh">789Bingo、789Games 都有「首页配置」「弹窗管理」；没有权限的看不到菜单，直接打开也被拦截；只有「首页配置」权限的账号，「站点维护」「合规内容」两节只读</span><span class="en">789Bingo and 789Games both show the two menus. Accounts without access do not see the menu and are blocked if they open it directly. For the homepage-only account, the Site maintenance and Compliance content sections are read-only</span></td><td>US-09、US-34</td></tr>
+<tr><td>T02</td><td><span class="zh">基础信息保存</span><span class="en">Save basic information</span></td><td><span class="zh">改几节内容，看预览，点「保存」</span><span class="en">Edit several parts, check the preview, click Save</span></td><td><span class="zh">保存前前台不变；保存后新打开的页面显示新内容；操作日志有记录</span><span class="en">The site does not change before saving. New pages show the new content after saving, and a log entry is added</span></td><td>US-13、US-14、US-16</td></tr>
+<tr><td>T03</td><td><span class="zh">合规内容不能删</span><span class="en">Compliance content cannot be removed</span></td><td><span class="zh">清空 21+ 提示语、监管说明、牌照号等必填项后保存</span><span class="en">Clear required items such as the 21+ text, regulator text and licence number, then save</span></td><td><span class="zh">不能保存，出错的部分自动展开并标红；页面上没有关闭这些内容的开关</span><span class="en">Saving is blocked, and the parts with errors open and turn red. There is no switch to hide them</span></td><td>US-16</td></tr>
+<tr><td>T04</td><td><span class="zh">客服和下载入口</span><span class="en">Support and download links</span></td><td><span class="zh">填写几个链接，其余留空</span><span class="en">Fill in some links and leave the others empty</span></td><td><span class="zh">填了的能打开，留空的不显示，也不留空白</span><span class="en">Filled links open. Empty ones are not shown and leave no gap</span></td><td>US-17</td></tr>
+<tr><td>T05</td><td><span class="zh">站点维护</span><span class="en">Site maintenance</span></td><td><span class="zh">开启并确认保存，再关闭保存</span><span class="en">Turn on, confirm and save; then turn off and save</span></td><td><span class="zh">开启前要再次确认；开启后全站显示维护和填写的提示文字；关闭后恢复正常</span><span class="en">A second confirmation is needed to turn it on. The whole site then shows maintenance with the entered message, and returns to normal when turned off</span></td><td>US-17</td></tr>
+<tr><td>T06</td><td><span class="zh">跑马灯播报中奖</span><span class="en">Wins in the scrolling bar</span></td><td><span class="zh">开启大额中奖播报，和首页大奖榜比对</span><span class="en">Turn on big win broadcast and compare with Recent Big Wins</span></td><td><span class="zh">公告播完接着播中奖记录；记录和用户名隐藏方式与大奖榜一致</span><span class="en">Wins play after the announcements. Entries and name masking match Recent Big Wins</span></td><td>US-18</td></tr>
+<tr><td>T07</td><td><span class="zh">首页布局</span><span class="en">Homepage layout</span></td><td><span class="zh">关闭、上移、下移几个区块，刷新前台</span><span class="en">Hide and reorder several blocks, then refresh the homepage</span></td><td><span class="zh">立即生效；Recent Big Wins、Providers 也能单独开关和移动；楼层区、站点介绍、页脚不能关</span><span class="en">Changes apply immediately. Recent Big Wins and Providers can also be hidden and moved. The game sections area, site introduction and footer cannot be hidden</span></td><td>US-10</td></tr>
+<tr><td>T08</td><td><span class="zh">皮肤到点切换</span><span class="en">Theme schedule</span></td><td><span class="zh">排一套几分钟后开始、再过几分钟结束的皮肤</span><span class="en">Schedule a theme that starts and ends within minutes</span></td><td><span class="zh">到点换上、到期恢复；玩家正在看的页面不被刷新，下次打开时换</span><span class="en">The theme starts and ends on time. The open page is not refreshed; the change shows on the next open</span></td><td>US-11</td></tr>
+<tr><td>T09</td><td><span class="zh">停用生效中的皮肤</span><span class="en">Stop an active theme</span></td><td><span class="zh">点「停用」并确认</span><span class="en">Click Stop and confirm</span></td><td><span class="zh">前台回到日常样式；这条排期不能再启用</span><span class="en">The regular look returns. This schedule cannot be turned on again</span></td><td>US-12</td></tr>
+<tr><td>T10</td><td><span class="zh">楼层上线</span><span class="en">Publish a game section</span></td><td><span class="zh">新增楼层，加游戏，启用并上移</span><span class="en">Add a section, add games, turn it on and move it up</span></td><td><span class="zh">前台按同样的顺序显示；All 只列本楼层的游戏</span><span class="en">The homepage shows it in the same position. All lists only the games in this section</span></td><td>US-01、US-02、US-03、US-06</td></tr>
+<tr><td>T11</td><td><span class="zh">手动顺序与恢复</span><span class="en">Manual order and reset</span></td><td><span class="zh">移动一款游戏，再点「恢复跟随游戏排序」</span><span class="en">Move a game, then click reset to game sort</span></td><td><span class="zh">先变为手动顺序，恢复后按游戏排序重新排列</span><span class="en">The section switches to manual order, then goes back to game sort order</span></td><td>US-04</td></tr>
+<tr><td>T12</td><td><span class="zh">游戏配置联动</span><span class="en">Link with game settings</span></td><td><span class="zh">把楼层里的一款游戏改为不推荐，再改回来</span><span class="en">Set a game in a section to not recommended, then change it back</span></td><td><span class="zh">前台所有楼层都不显示它；改回后回到原来的位置</span><span class="en">The game disappears from all sections, then returns to its original position</span></td><td>US-05</td></tr>
+<tr><td>T13</td><td><span class="zh">弹窗先后顺序</span><span class="en">Pop-up order</span></td><td><span class="zh">用满足多个弹窗条件的玩家进入首页</span><span class="en">Enter the homepage as a player who qualifies for several pop-ups</span></td><td><span class="zh">先弹完合规弹窗，再按后台列表顺序弹活动弹窗，不叠加</span><span class="en">Compliance pop-ups finish first, then promotion pop-ups follow the back-office order. They never stack</span></td><td>US-19、US-20</td></tr>
+<tr><td>T14</td><td><span class="zh">显示方式</span><span class="en">Display frequency</span></td><td><span class="zh">把弹窗依次设为每次进入页面、首次打开、每天首次打开，各进入首页几次</span><span class="en">Set a pop-up to every visit, first open, and first open each day; enter the homepage several times for each</span></td><td><span class="zh">按所选方式弹；次日 00:00（GMT+8）后「每天首次打开」可以再弹</span><span class="en">It appears as set. "First open each day" can appear again after 00:00 (GMT+8)</span></td><td>US-21</td></tr>
+<tr><td>T15</td><td><span class="zh">当日免打扰</span><span class="en">Don't show again today</span></td><td><span class="zh">登录后勾选并关闭弹窗，再回到首页；第二天再进</span><span class="en">Log in, tick the box, close the pop-up and return to the homepage; come back the next day</span></td><td><span class="zh">当天不再弹，次日恢复；游客看不到勾选项</span><span class="en">It stays hidden that day and returns the next day. Guests do not see the box</span></td><td>US-24</td></tr>
+<tr><td>T16</td><td><span class="zh">按钮跳转</span><span class="en">Button links</span></td><td><span class="zh">在活动配置页改按钮文案和链接，保存后点弹窗按钮</span><span class="en">Change a button's text and link on the promotion page, save, then tap the button</span></td><td><span class="zh">5 分钟内生效；按新链接打开，H5 和 App 一致</span><span class="en">The change applies within 5 minutes. The new link opens, the same on H5 and app</span></td><td>US-27、US-34</td></tr>
+<tr><td>T17</td><td><span class="zh">外部链接限制</span><span class="en">External link limits</span></td><td><span class="zh">填白名单外的链接、短链、带会员信息的链接</span><span class="en">Enter a link that is not on the allowlist, a short link, or a link with player data</span></td><td><span class="zh">不能保存，并提示原因</span><span class="en">Saving is blocked and the reason is shown</span></td><td>US-29</td></tr>
+<tr><td>T18</td><td><span class="zh">负责任博彩限制期</span><span class="en">Responsible gaming restriction</span></td><td><span class="zh">用限制期内的玩家进入首页和其他页面</span><span class="en">Use a player under restriction and open the homepage and other pages</span></td><td><span class="zh">活动、奖励、引导类弹窗都不弹；合规弹窗、公告和账户通知照常，公告不带按钮</span><span class="en">No promotion, reward or guide pop-ups. Compliance pop-ups, announcements and account notices still appear; announcements have no button</span></td><td>US-37</td></tr>
+<tr><td>T19</td><td><span class="zh">上线前后比对</span><span class="en">Before and after launch</span></td><td><span class="zh">把上线前的截图和上线后的首页、弹窗、系统参数逐项比对</span><span class="en">Compare the captures taken before launch with the homepage, pop-ups and system parameters after launch</span></td><td><span class="zh">只有 PRD 写明的变化：<br>· Recent Big Wins 移到楼层区之后；App 区块顺序改为和 H5 一致，按技术给的差异清单核对（N46）<br>· 弹窗的四条变更（N127）<br>· 四组系统参数迁到首页配置（N80）</span><span class="en">Only the changes listed in the PRD:<br>· Recent Big Wins moves below the game sections; the app section order now follows H5, check against the list from the tech team (N46)<br>· Four pop-up changes (N127)<br>· Four groups of system parameters move to homepage settings (N80)</span></td><td>US-07、US-15、US-35</td></tr>
+</tbody></table></div>
+
+<h2 id="t4"><span class="zh">4. 异常与边界</span><span class="en">4. Exceptions and boundaries</span></h2>
+<div class="tbl"><table data-fit>
+<thead><tr><th><span class="zh">编号</span><span class="en">ID</span></th><th><span class="zh">情况</span><span class="en">Case</span></th><th><span class="zh">预期结果</span><span class="en">Expected result</span></th></tr></thead>
+<tbody>
+<tr><td>E01</td><td><span class="zh">保存时断网或超时</span><span class="en">No network or timeout while saving</span></td><td><span class="zh">提示保存失败，填写的内容保留；开关和顺序恢复原状</span><span class="en">A failure message is shown and the entered content is kept. Switches and order return to their previous state</span></td></tr>
+<tr><td>E02</td><td><span class="zh">连续点两次「保存」</span><span class="en">Save clicked twice</span></td><td><span class="zh">只保存一次，不生成重复的楼层或排期</span><span class="en">Saved once only, with no duplicate section or schedule</span></td></tr>
+<tr><td>E03</td><td><span class="zh">两人同时改弹窗配置</span><span class="en">Two people edit pop-up settings at the same time</span></td><td><span class="zh">先保存的成功，后保存的提示刷新后重新编辑</span><span class="en">The first save succeeds. The second person is asked to refresh and edit again</span></td></tr>
+<tr><td>E04</td><td><span class="zh">两人同时改首页配置</span><span class="en">Two people edit homepage settings at the same time</span></td><td><span class="zh">布局、皮肤、楼层：以后保存的为准，操作日志有两条记录。基础信息：同一节已被别人改过时保存失败，提示「配置已被他人修改，请刷新后重新编辑」；改的是不同节时都能保存</span><span class="en">Layout, skins and floors: the later save applies, and the log has two entries. Basic information: saving fails with "配置已被他人修改，请刷新后重新编辑" (changed by someone else, refresh and edit again) if the same section was already changed; edits to different sections are both saved</span></td></tr>
+<tr><td>E05</td><td><span class="zh">两条皮肤排期时间相接：一条的结束等于另一条的开始</span><span class="en">Two themes touch: one ends at the exact second the other starts</span></td><td><span class="zh">算重叠，不能保存</span><span class="en">Counted as an overlap; saving is blocked</span></td></tr>
+<tr><td>E06</td><td><span class="zh">皮肤素材、启动页或加载动画加载失败</span><span class="en">Theme, splash screen or loading image fails to load</span></td><td><span class="zh">显示内置素材，不影响进入首页</span><span class="en">The built-in image is shown and the homepage still opens</span></td></tr>
+<tr><td>E07</td><td><span class="zh">所有楼层都停用</span><span class="en">All game sections are turned off</span></td><td><span class="zh">首页不显示楼层区，其他区块照常</span><span class="en">The game sections area is not shown; other blocks are not affected</span></td></tr>
+<tr><td>E08</td><td><span class="zh">楼层可见游戏数刚好等于显示数量；比显示数量多 1 款</span><span class="en">Visible games equal the display limit; one more than the limit</span></td><td><span class="zh">等于时不显示 All；多 1 款时显示 All</span><span class="en">All is not shown at the limit; it is shown with one more game</span></td></tr>
+<tr><td>E09</td><td><span class="zh">分享标题、描述、配图都没填</span><span class="en">Share title, description and image are all empty</span></td><td><span class="zh">用网页标题、SEO 描述和默认配图</span><span class="en">The page title, SEO description and default image are used</span></td></tr>
+<tr><td>E10</td><td><span class="zh">大奖榜没有记录时开启播报</span><span class="en">Broadcast is on but Recent Big Wins is empty</span></td><td><span class="zh">只播公告</span><span class="en">Only announcements play</span></td></tr>
+<tr><td>E11</td><td><span class="zh">弹窗配置读取失败</span><span class="en">Pop-up settings cannot be loaded</span></td><td><span class="zh">合规弹窗照常；活动弹窗按 PRD 8.2 节（异常处理）处理，不影响使用首页</span><span class="en">Compliance pop-ups still appear. Promotion pop-ups follow PRD section 8.2 (exceptions), and the homepage still works</span></td></tr>
+<tr><td>E12</td><td><span class="zh">按钮指向的游戏维护中；按钮指向的游戏已下架</span><span class="en">The linked game is under maintenance; has been removed</span></td><td><span class="zh">维护时关闭弹窗并提示；下架时去游戏大厅</span><span class="en">Maintenance: the pop-up closes with a message. Removed: the game lobby opens</span></td></tr>
+<tr><td>E13</td><td><span class="zh">旧版 App</span><span class="en">Older app version</span></td><td><span class="zh">弹窗沿用原来的方式；没有新皮肤的显示日常样式；不报错、不空白</span><span class="en">Pop-ups work as before, and the regular look is shown if the theme is not included. No errors or blank pages</span></td></tr>
+</tbody></table></div>
+
+<h2 id="t5"><span class="zh">5. 兼容性</span><span class="en">5. Compatibility</span></h2>
+<ul>
+<li><span class="zh">H5：安卓 Chrome、苹果 Safari，以及从桌面图标打开的 PWA。App：iOS、Android 各覆盖平台支持的最低和最新系统版本。</span><span class="en">H5: Chrome on Android, Safari on iPhone, and PWA opened from the home screen. App: the lowest and latest supported versions of iOS and Android.</span></li>
+<li><span class="zh">最窄 320 像素的手机上，英文标题、按钮和「当日免打扰」不截断、不重叠，页面不能左右滚动。</span><span class="en">On phones as narrow as 320 px, English titles, buttons and the "Don't show again today" label are not cut off and do not overlap, and the page does not scroll sideways.</span></li>
+</ul>
+
+<h2 id="t6"><span class="zh">6. 数据与报表核对</span><span class="en">6. Data and report checks</span></h2>
+<ul>
+<li><span class="zh">【日志管理 › 操作日志】：<br>· 首页配置和弹窗管理每次保存都有记录，含操作人、时间（GMT+8）、修改前后的内容<br>· 上线预置的操作人显示「系统初始化」</span><span class="en">Operation logs (日志管理 › 操作日志):<br>· Every save in homepage settings and pop-up management is recorded with the operator, time (GMT+8), and old and new values<br>· Items created at launch show "系统初始化 (System setup)" as the operator</span></li>
+<li><span class="zh">埋点按 PRD 第 7 章逐项核对，剔除机器人和测试数据。</span><span class="en">Check each tracking event in PRD chapter 7, excluding bot and test data.</span></li>
+</ul>
+
+<h2 id="t7"><span class="zh">7. 回归范围</span><span class="en">7. Regression</span></h2>
+<ul>
+<li><span class="zh">游戏管理：游戏配置、游戏类别、类别页、搜索。</span><span class="en">Game management: game settings, categories, category pages and search.</span></li>
+<li><span class="zh">各活动的入口、领取和结果弹窗；充值、提款、KYC 的结果弹窗。</span><span class="en">Promotion entries, claims and result pop-ups; deposit, withdrawal and KYC result pop-ups.</span></li>
+<li><span class="zh">登录、注册、21+ 确认；公告；客服入口；App 下载；站点维护。</span><span class="en">Login, registration and 21+ confirmation; announcements; support links; app download; site maintenance.</span></li>
+<li><span class="zh">系统参数里留在原处的项：VIP 在线客服、WhatsApp、华为商店下载链接、在线客服悬浮按钮、体育系统维护。</span><span class="en">System parameters that stay in place: VIP live chat, WhatsApp, Huawei store link, floating chat button, sports maintenance.</span></li>
+</ul>
+
+<h2 id="t8"><span class="zh">8. 通过标准</span><span class="en">8. Exit criteria</span></h2>
+<ul>
+<li><span class="zh">第 3、4 节全部场景通过，PRD「验收标准」一章逐条满足；遗留问题经产品确认后才可上线。</span><span class="en">All scenarios in sections 3 and 4 pass and every acceptance criterion in the PRD is met. Any open issue needs product approval before release.</span></li>
+</ul>
+
+</article></div>
+</div>
+<script>window.NAV_ROOT = "../";</script>
+<script src="../assets/nav-data.js"></script>
+<script src="../assets/nav.js"></script>
+<script src="../assets/doc-lang.js"></script>
+</body>
+</html>

@@ -5,7 +5,7 @@
    {
      ver: "v1.1",                                        // 需求版本号，和 PRD 需求版本管理表一致
      date: "2026-10-12",                                 // 版本日期
-     page: "prototype/admin/弹窗管理功能-后台XX页面.html",   // 原型页面路径，和 nav-data.js 一致
+     page: "prototype/admin/平台首页配置-后台XX页面.html",   // 原型页面路径，和 nav-data.js 一致
      view: "new",                                        // 修改所在视图（页面没有视图时不写）
      target: "[data-ch='xx-field']",                   // 被修改的元素，CSS 选择器；建议在原型元素上加 data-ch 属性
      title: "XX 下拉",                               // 修改的内容项名称

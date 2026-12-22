@@ -4,30 +4,38 @@
    需求不涉及前台或后台时，删掉对应的三级目录和原型文件；不涉及后台时删掉「后台操作手册」。 */
 window.NAV_DATA = {
   role: "opr",   /* 发布站点的角色：运营 */
-  title: "弹窗管理功能（v1.0）", href: "index.html",
+  title: "平台首页配置（v1.0）", href: "index.html",
   api: "https://oc-feedback.jonathanxu037.workers.dev", oprKey: "opr-7e295e9a66a7f703410b6d0465a447d00dc311f40eb66150",   /* 云端存储接口和运营写入口令；用 .claude/tools/set_cloud_api.ps1 修改 */
-  siteTag: "789Bingo & 789Games & 789Play",   /* 本需求覆盖三站（变更 CH01）；& 两边加空格，让目录栏里过长的标识可以折行，不压住「隐藏」按钮（狗监工戴德林 2026-11-23 点验发现）；规范只有两站写法，三站按两站写法用 & 连接，待规范文档对话补写三站写法。目录栏和产品密码页最上方的站点标识：两站都覆盖 "789Bingo&789Games"；只针对老站 "789Bingo"；只针对新站 "789Games"。新建需求时由 new_requirement.ps1 -Site 写入；不写时退回显示「789BINGO」（只为兼容旧包）（需求包框架规范第 3.2 节） */
+  siteTag: "789Bingo&789Games",   /* 目录栏和产品密码页最上方的站点标识，按需求覆盖的站点选：三站都覆盖 "789Bingo & 789Games & 789Play"（& 两边必须有空格，目录栏才能折行，不会压住「隐藏」按钮）；两站都覆盖 "789Bingo&789Games"；只针对老站 "789Bingo"；只针对新站 "789Games"。新建需求时由 new_requirement.ps1 -Site 写入；不写时退回显示「789BINGO」（只为兼容旧包）（需求包框架规范第 3.2 节） */
   // brand: "【左侧目录栏标题，不写时自动取上面 title 去掉版本号】",   /* 目录栏顶部显示需求标题（需求包框架规范第 3.2 节） */
   showChanges: false,   /* 运营需求确认页是否显示原型修改标注（版本痕迹）：默认 false 不显示，需要时改成 true（需求包框架规范第 6.1 节） */
   roles: [],   /* 入口页「需求与原型中心」只有产品能看 */
-  home: { opr: "docs/弹窗管理功能-需求修改总结.html", dev: "docs/弹窗管理功能-需求要点.html", repo: "docs/弹窗管理功能-需求开发PRD文档.html" },   /* 各角色打开后的默认页；产品是入口页 */
+  home: { opr: "docs/平台首页配置-需求修改总结.html", dev: "docs/平台首页配置-需求要点.html", repo: "docs/平台首页配置-需求开发PRD文档.html" },   /* 各角色打开后的默认页；产品是入口页 */
   children: [
-    { title: "原型页面", href: "prototype/front/弹窗管理功能-Home弹窗队列.html", bar: "#D8242F", children: [
-      { title: "前台页面", href: "prototype/front/弹窗管理功能-Home弹窗队列.html", bar: "#3B82F6", children: [
-        { title: "Home弹窗队列", href: "prototype/front/弹窗管理功能-Home弹窗队列.html", type: "page" }
+    { title: "原型页面", href: "prototype/admin/平台首页配置-后台首页配置.html", bar: "#D8242F", children: [
+      { title: "后台页面", href: "prototype/admin/平台首页配置-后台首页配置.html", bar: "#8C6EDC", children: [
+        { title: "后台首页配置", href: "prototype/admin/平台首页配置-后台首页配置.html", type: "admin", children: [
+          { title: "首页样式", href: "prototype/admin/平台首页配置-后台首页配置.html#style", children: [
+            { title: "基础信息配置", href: "prototype/admin/平台首页配置-后台首页配置.html#style-basic" },
+            { title: "首页布局", href: "prototype/admin/平台首页配置-后台首页配置.html#style-layout" },
+            { title: "页面皮肤", href: "prototype/admin/平台首页配置-后台首页配置.html#style-skin" }
+          ]},
+          { title: "楼层管理", href: "prototype/admin/平台首页配置-后台首页配置.html#list" }
+        ]},
+        { title: "后台弹窗管理", href: "prototype/admin/平台首页配置-后台弹窗管理.html", type: "admin" },
+        { title: "后台活动按钮跳转", href: "prototype/admin/平台首页配置-后台活动按钮跳转.html", type: "admin" },
+        { title: "后台其他菜单改动", href: "prototype/admin/平台首页配置-后台其他菜单改动.html", type: "admin" }
       ]},
-      { title: "后台页面", href: "prototype/admin/弹窗管理功能-后台弹窗中心.html", bar: "#8C6EDC", children: [
-        { title: "后台首页弹窗管理中心", href: "prototype/admin/弹窗管理功能-后台弹窗中心.html", type: "admin" },
-        { title: "后台活动按钮跳转", href: "prototype/admin/弹窗管理功能-后台活动按钮跳转.html", type: "admin" },
-        { title: "后台其他菜单改动", href: "prototype/admin/弹窗管理功能-后台其他菜单改动.html", type: "admin" }
+      { title: "前台页面", href: "prototype/front/平台首页配置-Home弹窗队列.html", bar: "#3B82F6", children: [
+        { title: "Home弹窗队列", href: "prototype/front/平台首页配置-Home弹窗队列.html", type: "page" }
       ]}
     ]},
-    { title: "文档资料", href: "docs/弹窗管理功能-需求修改总结.html", bar: "#2E9A58", children: [
-      { title: "后台操作手册", href: "docs/弹窗管理功能-后台操作手册.html", type: "doc", roles: ["opr"] },
-      { title: "客服QA", href: "docs/弹窗管理功能-客服QA.html", type: "doc", roles: ["opr"] },
-      { title: "需求修改总结", href: "docs/弹窗管理功能-需求修改总结.html", type: "doc", roles: ["opr"] },
-      { title: "运营需求确认", href: "docs/弹窗管理功能-运营需求确认.html", type: "doc", roles: ["opr"] },
-      { title: "文案确认", href: "docs/弹窗管理功能-文案确认.html", type: "doc", roles: ["opr"] }
+    { title: "文档资料", href: "docs/平台首页配置-需求修改总结.html", bar: "#2E9A58", children: [
+      { title: "后台操作手册", href: "docs/平台首页配置-后台操作手册.html", type: "doc", roles: ["opr"] },
+      { title: "客服 QA", href: "docs/平台首页配置-客服QA.html", type: "doc", roles: ["opr"] },
+      { title: "需求修改总结", href: "docs/平台首页配置-需求修改总结.html", type: "doc", roles: ["opr"] },
+      { title: "运营需求确认", href: "docs/平台首页配置-运营需求确认.html", type: "doc", roles: ["opr"] },
+      { title: "文案确认", href: "docs/平台首页配置-文案确认.html", type: "doc", roles: ["opr"] }
     ]}
   ]
 };

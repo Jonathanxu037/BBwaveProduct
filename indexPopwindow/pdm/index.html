@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>弹窗管理功能-需求与原型中心</title>
+<title>平台首页配置-需求与原型中心</title>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -12,28 +12,29 @@
   <div class="home-head">
     <div>
       <h1>需求与原型中心</h1>
-      <p>弹窗管理功能 · 需求包按访问链接的角色显示可查看的页面</p>
+      <p>平台首页配置 · 需求包按访问链接的角色显示可查看的页面</p>
     </div>
     <div class="hbtns"><button class="obtn" type="button" id="ex">全部展开</button><button class="obtn" type="button" id="co">全部收起</button></div>
   </div>
 
   <section class="reqcard">
-    <div class="reqcard-h"><b>弹窗管理功能 · 首页弹窗管理中心：首页弹窗队列后台可配、按钮跳转在各活动配置 · v1.0</b><small>弹窗管理功能功能需求</small></div>
+    <div class="reqcard-h"><b>平台首页配置 · 首页配置与弹窗管理 · v1.0</b><small>平台首页配置功能需求</small></div>
     <div class="reqcard-b">
       <div>
-        <p style="margin:0 0 6px">在 789Bingo、789Games、789Play 三个站的管理后台【活动配置】下各自新增菜单「首页弹窗管理中心」（各站只管本站，没有跨站切换），把首页弹窗（合规置顶组、普通队列弹窗、首页顶部邀请好友提示条）列在一张表里管理：每个弹窗在未登录、登录两种状态下是否展示和显示方式分别设置，拖动或改显示顺序调整弹出顺序，单次上限、点按钮跳走后的处理和「当日免打扰」（只对登录用户）在后台配置；可能在任何页面出现的事件触发弹窗按各自逻辑弹出，不在本菜单管理。弹窗按钮的文案和目的链接地址在【活动中心】各活动配置页的「事件触发信息」里配置（H5、App 用同一个链接，支持站内页面、指定游戏、活动详情和白名单内的站外链接）。活动规则、奖励、名单和素材仍在各活动菜单，不改。</p>
+        <p style="margin:0 0 6px">在 789Bingo、789Games 两站管理后台新增一级菜单【平台配置】：「首页配置」管首页的基础信息、区块、节日皮肤和游戏楼层；「弹窗管理」管首页弹窗的状态、顺序和弹出次数，弹窗按钮的文案和跳转在各活动配置页配置。</p>
         <div class="facts">
           <div><b>1</b><span>前台原型页面</span></div>
-          <div><b>3</b><span>后台原型页面</span></div>
-          <div><b>10</b><span>大功能点</span></div>
-          <div><b>28</b><span>子功能点</span></div>
-          <div><b>54</b><span>本需求规则（N1～N54）</span></div>
-          <div><b>50</b><span>待确认事项（PRD 第 11 章，含已确认 6 条）</span></div>
+          <div><b>4</b><span>后台原型页面</span></div>
+          <div><b>21</b><span>大功能点</span></div>
+          <div><b>65</b><span>子功能点</span></div>
+          <div><b>135</b><span>本需求规则</span></div>
+          <div><b>44</b><span>待确认事项</span></div>
         </div>
-        <p style="margin:0"><span class="warn-2">※ 合规置顶组（强制更新 → 21+ → 协议 → 责任博彩 → 登录后 KYC 提示）固定在所有弹窗之前，弹完前不出现任何营销弹窗和提示条；上线当天与现网一致，只有 N47 列出的六条有意变更；负责任博彩人群不弹营销、奖励、引导类弹窗，合规置顶组、登录公告（不带跳转按钮），以及到账、结果通知和钱包 / 认证 / 系统类事件触发通知照常（PRD「3.3 合规置顶组」N10、N11；「3.8 配置生效与上线初始化」N47；「3.9」N49）。</span></p>
+        <p class="stats-note" style="margin:0 0 8px;font-size:12px;color:#888">统计口径：本需求规则不含整条已删除的编号；待确认事项 = PRD「待确认事项」一章里所有编号表（含技术待确认、改版待确认等，不含衍生方向和未定文案）中还没定下来的条目数；全部确认后这一章删掉，记为 0。</p>
+        <p style="margin:0"><span class="warn-2">※ 合规弹窗固定最先弹出，页脚的牌照和负责任博彩信息不能关、不能删（PRD N42、N67、N90）</span></p>
         <div class="tbl" style="margin-top:12px"><table class="mini">
           <tr><th>版本号</th><th>时间</th><th>修改人</th><th>概述</th></tr>
-          <tr><td>v1.0</td><td>2026-11-20</td><td>Joshua</td><td>创建弹窗管理功能 v1.0</td></tr>
+          <tr><td>v1.0</td><td>2026-12-22</td><td>产品</td><td>创建平台首页配置 v1.0</td></tr>
         </table></div>
       </div>
       <div class="ltree" id="tree"></div>
@@ -72,9 +73,9 @@ document.getElementById("co").onclick = t.collapseAll;
 
 /* 运营需求修改记录：云端优先（读不到云端时用本机缓存），数据与「运营需求确认」页同源，按提交时间倒序 */
 (function () {
-  var CONFIRM = "docs/弹窗管理功能-运营需求确认.html";
+  var CONFIRM = "docs/平台首页配置-运营需求确认.html";
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  var KEY = OCStore.key("弹窗管理功能");
+  var KEY = OCStore.key("平台首页配置");
   function renderLog(S) {
     var V = OCStore.byTime(S && S.versions), body = document.getElementById("ocLog");
     if (!V.length) {
@@ -97,7 +98,7 @@ document.getElementById("co").onclick = t.collapseAll;
       : "";
   }
   OCStore.read(KEY).then(renderLog);
-  OCSync.bar(document.getElementById("logSync"), KEY, "弹窗管理功能", renderLog);   /* 从共享文件夹读取运营提交的版本文件 */
+  OCSync.bar(document.getElementById("logSync"), KEY, "平台首页配置", renderLog);   /* 从共享文件夹读取运营提交的版本文件 */
 })();
 </script>
 </body>

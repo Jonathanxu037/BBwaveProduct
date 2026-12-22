@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>平台首页配置-设计说明</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<!-- 设计说明：给 UI 设计（含菲律宾籍设计人员）看，中英双语（需求包框架规范第 6.5 节）。
+     每段写两份：中文 class="zh"，紧跟英文 class="en"；只写产品层面的设计要求，不出视觉稿。内容以 PRD 和原型为准，冲突时改 PRD 后同步这里。 -->
+<div class="with-nav">
+<div class="desk"><article class="paper">
+
+<h1 class="doc-title"><span class="zh">平台首页配置 · 设计说明 · v1.0</span><span class="en">Platform Homepage Settings · Design Notes · v1.0</span></h1>
+<div class="doc-meta">
+  <span><span class="zh">版本：v1.0</span><span class="en">Version: v1.0</span></span>
+  <span><span class="zh">端：H5 / PWA、iOS、Android（管理后台沿用现有后台样式）</span><span class="en">Platforms: H5 / PWA, iOS, Android (the back office keeps its current style)</span></span>
+  <span><span class="zh">依据：</span><span class="en">Source: </span><a href="平台首页配置-需求开发PRD文档.html"><span class="zh">需求开发 PRD 文档</span><span class="en">PRD (Chinese)</span></a></span>
+</div>
+<hr class="doc-rule">
+<p class="workload" style="background:#FFF8E6;border-left:4px solid #E8A33D;padding:10px 14px;border-radius:6px"><b><span class="zh">设计工作量：前台页面 2 个，弹窗、提示条、动画等元素 6 个，状态合计 11 个（明细见第 3 节）。</span><span class="en">Design workload: 2 screens, 6 pop-ups / toasts / animations, 11 states in total (see Section 3).</span></b></p>
+
+<h2 id="d1"><span class="zh">1. 设计范围</span><span class="en">1. Design scope</span></h2>
+<p class="zh">本次需要设计或修改的页面如下，点页面名称打开可交互原型。原型只表达布局、信息层级和交互，不代表最终视觉。</p>
+<p class="en">The pages below need new or updated designs. Click a page name to open the interactive prototype. Prototypes show layout, information hierarchy and interaction only, not the final visual style.</p>
+<div class="tbl"><table data-fit>
+<thead><tr><th><span class="zh">页面</span><span class="en">Page</span></th><th><span class="zh">端</span><span class="en">Platform</span></th><th><span class="zh">新增 / 修改</span><span class="en">New / Updated</span></th><th><span class="zh">设计要点</span><span class="en">Key points</span></th></tr></thead>
+<tbody>
+<tr><td><span class="zh">首页（区块、楼层、页脚）</span><span class="en">Homepage (blocks, game sections, footer)</span></td><td><span class="zh">H5 / iOS / Android</span><span class="en">H5 / iOS / Android</span></td><td><span class="zh">修改</span><span class="en">Updated</span></td><td><span class="zh">区块可被运营关闭、换顺序，任意组合都不能错位、不留空白；换皮肤时顶栏和背景一起换</span><span class="en">Operators can hide or reorder blocks, so no combination may leave gaps or misaligned blocks. The header and background change with the theme</span></td></tr>
+<tr><td><span class="zh">App 启动页</span><span class="en">App splash screen</span></td><td><span class="zh">iOS / Android</span><span class="en">iOS / Android</span></td><td><span class="zh">修改</span><span class="en">Updated</span></td><td><span class="zh">可在后台换图，给出各尺寸模板</span><span class="en">Replaceable in the back office; provide a template for each size</span></td></tr>
+<tr><td><span class="zh">H5 加载动画</span><span class="en">H5 loading animation</span></td><td><span class="zh">H5</span><span class="en">H5</span></td><td><span class="zh">修改</span><span class="en">Updated</span></td><td><span class="zh">可在后台换图，文件要小</span><span class="en">Replaceable in the back office; keep the file small</span></td></tr>
+<tr><td><a href="../prototype/front/平台首页配置-Home弹窗队列.html"><span class="zh">首页弹窗</span><span class="en">Homepage pop-ups</span></a></td><td><span class="zh">H5 / iOS / Android</span><span class="en">H5 / iOS / Android</span></td><td><span class="zh">修改</span><span class="en">Updated</span></td><td><span class="zh">沿用现有弹窗画面，只加「当日免打扰」勾选、公告按钮和游戏维护提示</span><span class="en">Keep the current pop-up designs; only add the "Don't show again today" checkbox, the announcement button and the game maintenance toast</span></td></tr>
+</tbody></table></div>
+<p class="zh">首页本身没有前台原型，效果看<a href="../prototype/admin/平台首页配置-后台首页配置.html">后台首页配置原型</a>里的顶栏、标签页预览；首页弹窗原型里的首页只是示意底图，现有样式以线上为准。</p>
+<p class="en">There is no player-side prototype for the homepage itself. See the header and browser-tab previews in the <a href="../prototype/admin/平台首页配置-后台首页配置.html">homepage settings prototype</a>. The homepage behind the pop-ups is only a placeholder; the live site is the reference for the current look.</p>
+<h2 id="d2"><span class="zh">2. 设计依据</span><span class="en">2. Design references</span></h2>
+<ul>
+<li><span class="zh">沿用现有设计规范和组件（颜色、字体、按钮、弹窗、图标），不另起风格。节日皮肤参考现有圣诞换肤。</span><span class="en">Follow the existing design system and components (colors, fonts, buttons, pop-ups, icons). Do not introduce a new style. For holiday themes, use the existing Christmas theme as the reference.</span></li>
+<li><span class="zh">前台画面文案以 PRD 附录 C「前台文案中英对照」为准；发布站点的原型已显示英文。</span><span class="en">On-screen copy follows PRD Appendix C (Chinese–English copy list). The published prototype already shows the English copy.</span></li>
+</ul>
+
+<h2 id="d3"><span class="zh">3. 前台页面拆解</span><span class="en">3. Front-end screen breakdown</span></h2>
+<p class="zh">下面拆出全部前台页面，以及弹窗、蒙层、提示条、底部抽屉、加载动画等单独的元素。<br>· 每个页面或元素列出全部状态：默认、空数据、加载中、加载失败、不可点、成功、各类异常等；没有的状态不列<br>· 每个状态写清：出现条件、要传递的信息、要表达的重点</p>
+<p class="en">Below is every front-end screen, plus each separate element such as pop-ups, overlays, toasts, bottom sheets and loading animations.<br>· Each screen or element lists all its states: default, empty, loading, load failed, disabled, success, each error case, etc. States that do not apply are not listed<br>· Each state says when it appears, what information it must show, and what it must emphasize</p>
+<p class="zh">截图来自可交互原型（英文画面，只截手机区域），点图看大图；截图只表达布局和信息，不代表最终视觉。</p>
+<p class="en">Screenshots come from the interactive prototype (English screen, phone area only). Click to enlarge. They show layout and information only, not the final visual style.</p>
+
+<h3 id="d3-1"><span class="zh">3.1 总表</span><span class="en">3.1 Summary</span></h3>
+<div class="tbl"><table data-fit>
+<thead><tr><th><span class="zh">编号</span><span class="en">No.</span></th><th><span class="zh">页面 / 元素</span><span class="en">Screen / element</span></th><th><span class="zh">类型</span><span class="en">Type</span></th><th><span class="zh">新增 / 修改</span><span class="en">New / Updated</span></th><th><span class="zh">状态数</span><span class="en">States</span></th></tr></thead>
+<tbody>
+<tr><td>P01</td><td><span class="zh">首页</span><span class="en">Homepage</span></td><td><span class="zh">页面</span><span class="en">Screen</span></td><td><span class="zh">修改</span><span class="en">Updated</span></td><td>2</td></tr>
+<tr><td>P02</td><td><span class="zh">页脚与站点介绍</span><span class="en">Footer and site introduction</span></td><td><span class="zh">页面区域</span><span class="en">Page area</span></td><td><span class="zh">修改</span><span class="en">Updated</span></td><td>1</td></tr>
+<tr><td>P03</td><td><span class="zh">App 启动页</span><span class="en">App splash screen</span></td><td><span class="zh">页面</span><span class="en">Screen</span></td><td><span class="zh">修改</span><span class="en">Updated</span></td><td>1</td></tr>
+<tr><td>P04</td><td><span class="zh">H5 加载动画</span><span class="en">H5 loading animation</span></td><td><span class="zh">加载动画</span><span class="en">Loading animation</span></td><td><span class="zh">修改</span><span class="en">Updated</span></td><td>1</td></tr>
+<tr><td>P05</td><td><span class="zh">活动弹窗</span><span class="en">Promotion pop-up</span></td><td><span class="zh">弹窗</span><span class="en">Pop-up</span></td><td><span class="zh">修改</span><span class="en">Updated</span></td><td>2</td></tr>
+<tr><td>P06</td><td><span class="zh">公告弹窗</span><span class="en">Announcement pop-up</span></td><td><span class="zh">弹窗</span><span class="en">Pop-up</span></td><td><span class="zh">修改</span><span class="en">Updated</span></td><td>2</td></tr>
+<tr><td>P07</td><td><span class="zh">21+ 确认弹窗</span><span class="en">21+ confirmation pop-up</span></td><td><span class="zh">弹窗</span><span class="en">Pop-up</span></td><td><span class="zh">修改</span><span class="en">Updated</span></td><td>1</td></tr>
+<tr><td>P08</td><td><span class="zh">游戏维护提示</span><span class="en">Game maintenance toast</span></td><td><span class="zh">提示条</span><span class="en">Toast</span></td><td><span class="zh">新增</span><span class="en">New</span></td><td>1</td></tr>
+</tbody></table></div>
+
+<h3 id="d3-p01"><span class="zh">3.2 P01 首页（2 个状态）</span><span class="en">3.2 P01 Homepage (2 states)</span></h3>
+<div class="tbl"><table data-fit>
+<thead><tr><th><span class="zh">状态</span><span class="en">State</span></th><th><span class="zh">出现条件</span><span class="en">When it appears</span></th><th><span class="zh">要传递的信息</span><span class="en">Information to show</span></th><th><span class="zh">要表达的重点</span><span class="en">What to emphasize</span></th><th><span class="zh">原型截图</span><span class="en">Prototype screenshot</span></th></tr></thead>
+<tbody>
+<tr><td><span class="zh">S01 日常样式</span><span class="en">S01 Regular look</span></td><td><span class="zh">没有生效中的皮肤</span><span class="en">No theme is active</span></td><td><span class="zh">顶栏 Logo；开启的区块按后台顺序排列；每层标题、游戏和 All；底部固定为站点介绍和页脚</span><span class="en">Header logo; enabled blocks in the back-office order; each section title, games and All button; site introduction and footer fixed at the bottom</span></td><td><span class="zh">先看到轮播和第一层游戏。关掉任一区块后，上下区块间距保持一致，不留空白。运营上传的 Logo 要看得清</span><span class="en">Banner and first game section come first. When a block is hidden, spacing stays even with no gap. The logo uploaded by Operations must be easy to see</span></td><td><a href="design-shots/P01-S01.png" target="_blank"><img src="design-shots/P01-S01.png" alt="P01-S01" loading="lazy" style="width:120px;max-width:none;border:1px solid #ddd;border-radius:6px"></a></td></tr>
+<tr><td><span class="zh">S02 节日皮肤生效</span><span class="en">S02 Holiday theme active</span></td><td><span class="zh">到了皮肤排期的生效时间</span><span class="en">A scheduled theme is active</span></td><td><span class="zh">内容和 S01 相同；顶栏 Logo、背景、按钮等换成皮肤自带的</span><span class="en">Same content as S01; header logo, background and buttons use the theme</span></td><td><span class="zh">节日气氛，但游戏封面、按钮文字仍要清楚</span><span class="en">Festive, with game covers and button text still easy to read</span></td><td><span class="zh">无前台原型</span><span class="en">No player-side prototype</span></td></tr>
+</tbody></table></div>
+
+<h3 id="d3-p02"><span class="zh">3.3 P02 页脚与站点介绍（1 个状态）</span><span class="en">3.3 P02 Footer and site introduction (1 state)</span></h3>
+<div class="tbl"><table data-fit>
+<thead><tr><th><span class="zh">状态</span><span class="en">State</span></th><th><span class="zh">出现条件</span><span class="en">When it appears</span></th><th><span class="zh">要传递的信息</span><span class="en">Information to show</span></th><th><span class="zh">要表达的重点</span><span class="en">What to emphasize</span></th><th><span class="zh">原型截图</span><span class="en">Prototype screenshot</span></th></tr></thead>
+<tbody>
+<tr><td><span class="zh">S01 默认</span><span class="en">S01 Default</span></td><td><span class="zh">首页最底部，始终显示</span><span class="en">Always shown at the bottom of the homepage</span></td><td><span class="zh">站点介绍长文；21+ 和 PAGCOR 标识与说明；负责任博彩提示和求助方式；牌照号；官媒图标；Terms、Privacy、FAQ；支付和厂商标识；版权</span><span class="en">Site introduction; 21+ and PAGCOR marks with text; responsible gaming message and help contacts; licence number; social icons; Terms, Privacy, FAQ; payment and provider marks; copyright</span></td><td><span class="zh">合规内容必须清楚可读，不能缩得过小或和背景混在一起。官媒、FAQ、支付和厂商标识可能没有，少了几项也要整齐</span><span class="en">Compliance content must be clearly readable, never too small or lost in the background. Social icons, FAQ, payment and provider marks may be missing, and the layout must still look tidy</span></td><td><span class="zh">无前台原型</span><span class="en">No player-side prototype</span></td></tr>
+</tbody></table></div>
+
+<h3 id="d3-p03"><span class="zh">3.4 P03 App 启动页（1 个状态）</span><span class="en">3.4 P03 App splash screen (1 state)</span></h3>
+<div class="tbl"><table data-fit>
+<thead><tr><th><span class="zh">状态</span><span class="en">State</span></th><th><span class="zh">出现条件</span><span class="en">When it appears</span></th><th><span class="zh">要传递的信息</span><span class="en">Information to show</span></th><th><span class="zh">要表达的重点</span><span class="en">What to emphasize</span></th><th><span class="zh">原型截图</span><span class="en">Prototype screenshot</span></th></tr></thead>
+<tbody>
+<tr><td><span class="zh">S01 默认</span><span class="en">S01 Default</span></td><td><span class="zh">打开 App 时</span><span class="en">When the app opens</span></td><td><span class="zh">站点 Logo 和主图</span><span class="en">Site logo and main image</span></td><td><span class="zh">品牌第一印象；节日期间可换成节日主图</span><span class="en">First brand impression; can carry a holiday image</span></td><td><span class="zh">无前台原型</span><span class="en">No player-side prototype</span></td></tr>
+</tbody></table></div>
+
+<h3 id="d3-p04"><span class="zh">3.5 P04 H5 加载动画（1 个状态）</span><span class="en">3.5 P04 H5 loading animation (1 state)</span></h3>
+<div class="tbl"><table data-fit>
+<thead><tr><th><span class="zh">状态</span><span class="en">State</span></th><th><span class="zh">出现条件</span><span class="en">When it appears</span></th><th><span class="zh">要传递的信息</span><span class="en">Information to show</span></th><th><span class="zh">要表达的重点</span><span class="en">What to emphasize</span></th><th><span class="zh">原型截图</span><span class="en">Prototype screenshot</span></th></tr></thead>
+<tbody>
+<tr><td><span class="zh">S01 默认</span><span class="en">S01 Default</span></td><td><span class="zh">打开网站、首页还没加载完时</span><span class="en">While the website is loading</span></td><td><span class="zh">正在加载</span><span class="en">Loading</span></td><td><span class="zh">轻、快，不抢注意力；图片加载失败时用内置动画</span><span class="en">Light and quick; the built-in animation is used if the image fails to load</span></td><td><span class="zh">无前台原型</span><span class="en">No player-side prototype</span></td></tr>
+</tbody></table></div>
+
+<h3 id="d3-p05"><span class="zh">3.6 P05 活动弹窗（2 个状态）</span><span class="en">3.6 P05 Promotion pop-up (2 states)</span></h3>
+<div class="tbl"><table data-fit>
+<thead><tr><th><span class="zh">状态</span><span class="en">State</span></th><th><span class="zh">出现条件</span><span class="en">When it appears</span></th><th><span class="zh">要传递的信息</span><span class="en">Information to show</span></th><th><span class="zh">要表达的重点</span><span class="en">What to emphasize</span></th><th><span class="zh">原型截图</span><span class="en">Prototype screenshot</span></th></tr></thead>
+<tbody>
+<tr><td><span class="zh">S01 没有勾选项</span><span class="en">S01 Without checkbox</span></td><td><span class="zh">游客，或该弹窗没开当日免打扰</span><span class="en">Guest, or the pop-up does not offer the checkbox</span></td><td><span class="zh">活动标题、主图、按钮、×</span><span class="en">Promotion title, image, button, ×</span></td><td><span class="zh">主按钮最突出；按钮文案由运营填写，长短都要放得下</span><span class="en">The main button stands out. Operators write the button text, so both short and long text must fit</span></td><td><a href="design-shots/P05-S01.png" target="_blank"><img src="design-shots/P05-S01.png" alt="P05-S01" loading="lazy" style="width:120px;max-width:none;border:1px solid #ddd;border-radius:6px"></a></td></tr>
+<tr><td><span class="zh">S02 有「当日免打扰」</span><span class="en">S02 With "Don't show again today"</span></td><td><span class="zh">已登录，且该弹窗开了当日免打扰</span><span class="en">Logged in, and the pop-up offers the checkbox</span></td><td><span class="zh">S01 的内容，加勾选框和文字</span><span class="en">S01 plus a checkbox and its label</span></td><td><span class="zh">勾选项在按钮下方，看得见、点得到，但不抢主按钮</span><span class="en">Below the button, visible and easy to tap, but not competing with the main button</span></td><td><a href="design-shots/P05-S02.png" target="_blank"><img src="design-shots/P05-S02.png" alt="P05-S02" loading="lazy" style="width:120px;max-width:none;border:1px solid #ddd;border-radius:6px"></a></td></tr>
+</tbody></table></div>
+
+<h3 id="d3-p06"><span class="zh">3.7 P06 公告弹窗（2 个状态）</span><span class="en">3.7 P06 Announcement pop-up (2 states)</span></h3>
+<div class="tbl"><table data-fit>
+<thead><tr><th><span class="zh">状态</span><span class="en">State</span></th><th><span class="zh">出现条件</span><span class="en">When it appears</span></th><th><span class="zh">要传递的信息</span><span class="en">Information to show</span></th><th><span class="zh">要表达的重点</span><span class="en">What to emphasize</span></th><th><span class="zh">原型截图</span><span class="en">Prototype screenshot</span></th></tr></thead>
+<tbody>
+<tr><td><span class="zh">S01 没有按钮</span><span class="en">S01 Without button</span></td><td><span class="zh">公告没配跳转按钮，或玩家处于负责任博彩状态</span><span class="en">No button is set, or the player is under a responsible gaming status</span></td><td><span class="zh">公告标题、正文、×</span><span class="en">Title, text, ×</span></td><td><span class="zh">正文易读，内容长时可滚动</span><span class="en">Text is easy to read and scrolls when long</span></td><td><a href="design-shots/P06-S01.png" target="_blank"><img src="design-shots/P06-S01.png" alt="P06-S01" loading="lazy" style="width:120px;max-width:none;border:1px solid #ddd;border-radius:6px"></a></td></tr>
+<tr><td><span class="zh">S02 有按钮</span><span class="en">S02 With button</span></td><td><span class="zh">公告配了跳转按钮</span><span class="en">A button is set</span></td><td><span class="zh">S01 的内容，加一个按钮</span><span class="en">S01 plus one button</span></td><td><span class="zh">按钮固定在正文下方，正文滚动时也看得到</span><span class="en">The button stays below the text and remains visible while the text scrolls</span></td><td><a href="design-shots/P06-S02.png" target="_blank"><img src="design-shots/P06-S02.png" alt="P06-S02" loading="lazy" style="width:120px;max-width:none;border:1px solid #ddd;border-radius:6px"></a></td></tr>
+</tbody></table></div>
+
+<h3 id="d3-p07"><span class="zh">3.8 P07 21+ 确认弹窗（1 个状态）</span><span class="en">3.8 P07 21+ confirmation pop-up (1 state)</span></h3>
+<div class="tbl"><table data-fit>
+<thead><tr><th><span class="zh">状态</span><span class="en">State</span></th><th><span class="zh">出现条件</span><span class="en">When it appears</span></th><th><span class="zh">要传递的信息</span><span class="en">Information to show</span></th><th><span class="zh">要表达的重点</span><span class="en">What to emphasize</span></th><th><span class="zh">原型截图</span><span class="en">Prototype screenshot</span></th></tr></thead>
+<tbody>
+<tr><td><span class="zh">S01 默认</span><span class="en">S01 Default</span></td><td><span class="zh">进入首页时最先弹出</span><span class="en">First pop-up when entering the homepage</span></td><td><span class="zh">现有合规说明；左按钮 Exit，右按钮 I Agree</span><span class="en">Current compliance text; "Exit" on the left, "I Agree" on the right</span></td><td><span class="zh">本页不用另外设计，样式以「21岁限制弹窗优化」需求的设计稿为准，两站都没有 ×</span><span class="en">No separate design is needed here. Follow the design in the "21岁限制弹窗优化" (21+ pop-up) requirement; no × on either site</span></td><td><a href="design-shots/P07-S01.png" target="_blank"><img src="design-shots/P07-S01.png" alt="P07-S01" loading="lazy" style="width:120px;max-width:none;border:1px solid #ddd;border-radius:6px"></a></td></tr>
+</tbody></table></div>
+
+<h3 id="d3-p08"><span class="zh">3.9 P08 游戏维护提示（1 个状态）</span><span class="en">3.9 P08 Game maintenance toast (1 state)</span></h3>
+<div class="tbl"><table data-fit>
+<thead><tr><th><span class="zh">状态</span><span class="en">State</span></th><th><span class="zh">出现条件</span><span class="en">When it appears</span></th><th><span class="zh">要传递的信息</span><span class="en">Information to show</span></th><th><span class="zh">要表达的重点</span><span class="en">What to emphasize</span></th><th><span class="zh">原型截图</span><span class="en">Prototype screenshot</span></th></tr></thead>
+<tbody>
+<tr><td><span class="zh">S01 默认</span><span class="en">S01 Default</span></td><td><span class="zh">点弹窗按钮去的游戏正在维护</span><span class="en">The game linked from a pop-up is under maintenance</span></td><td><span class="zh">游戏正在维护</span><span class="en">The game is under maintenance</span></td><td><span class="zh">弹窗关闭后出现，几秒后自动消失，不遮挡操作</span><span class="en">Appears after the pop-up closes, disappears after a few seconds, and does not block the page</span></td><td><a href="design-shots/P08-S01.png" target="_blank"><img src="design-shots/P08-S01.png" alt="P08-S01" loading="lazy" style="width:120px;max-width:none;border:1px solid #ddd;border-radius:6px"></a></td></tr>
+</tbody></table></div>
+
+<h2 id="d4"><span class="zh">4. 交互与动效</span><span class="en">4. Interaction and motion</span></h2>
+<ul>
+<li><span class="zh">弹窗一次只显示一个：当前弹窗关闭后，下一个才出现，不叠加。</span><span class="en">Only one pop-up shows at a time. The next one appears after the current one closes. They never stack.</span></li>
+<li><span class="zh">勾选「当日免打扰」后，点 × 或任何按钮都会记住，当天不再弹。</span><span class="en">Once "Don't show again today" is ticked, closing the pop-up with × or any button hides it for the rest of the day.</span></li>
+<li><span class="zh">皮肤到点切换时，不强制刷新玩家正在看的页面，下次打开或刷新时换。</span><span class="en">When a theme starts or ends, the open page is not refreshed. The new look shows on the next open or refresh.</span></li>
+<li><span class="zh">跑马灯先播公告，再播大奖榜的中奖记录，滚动速度和样式沿用现有。</span><span class="en">The scrolling bar plays announcements first, then wins from Recent Big Wins. Speed and style stay the same.</span></li>
+</ul>
+
+<h2 id="d5"><span class="zh">5. 文案与多语言</span><span class="en">5. Copy and localization</span></h2>
+<ul>
+<li><span class="zh">玩家看到的文字都是英文。英文通常比中文长 30%–50%，按钮、标签、标题要预留空间，长文案允许换行，不能被截断或重叠。</span><span class="en">All player-facing text is in English. English is usually 30–50% longer than Chinese, so leave room in buttons, labels and titles. Long copy may wrap but must not be cut off or overlap.</span></li>
+<li><span class="zh">不要把文字做进图片，方便以后改文案。</span><span class="en">Do not put text inside images, so copy can be changed later.</span></li>
+</ul>
+
+<h2 id="d6"><span class="zh">6. 适配</span><span class="en">6. Screen sizes and devices</span></h2>
+<ul>
+<li><span class="zh">最小宽度 320 像素，不出现横向滚动；弹窗内容过长时，弹窗内部滚动，按钮始终可见。</span><span class="en">Minimum width is 320 px with no horizontal scrolling. When pop-up content is long, it scrolls inside the pop-up and the button stays visible.</span></li>
+<li><span class="zh">启动页主体放在安全区内，避开刘海和底部横条。</span><span class="en">Keep the main content of the splash screen inside the safe area, clear of the notch and the home bar.</span></li>
+<li><span class="zh">只做竖屏手机画面；没有 PC 版本；PWA 和 H5 一样。</span><span class="en">Portrait phone screens only. There is no PC version. PWA is the same as H5.</span></li>
+</ul>
+
+<h2 id="d7"><span class="zh">7. 交付物</span><span class="en">7. Deliverables</span></h2>
+<ul>
+<li><span class="zh">第 3 节各状态的设计稿和切图；弹窗只交付新增部分。</span><span class="en">Designs and exported assets for every state in Section 3. For pop-ups, deliver only the new parts.</span></li>
+<li><span class="zh">后台各图片位的规格表：格式、尺寸、大小上限（见第 8 节），以及每个图片位的内置默认图。</span><span class="en">A spec table for every image slot in the back office: format, dimensions, file size limit (see Section 8), plus the built-in default image for each slot.</span></li>
+<li><span class="zh">每套新皮肤的完整资源包，交技术预置。交付时间和产品另行约定。</span><span class="en">A full asset package for each new theme, handed to Tech. Due dates are agreed separately with Product.</span></li>
+</ul>
+
+<h2 id="d8"><span class="zh">8. 待设计确认</span><span class="en">8. Open questions for design</span></h2>
+<ul>
+<li><span class="zh">各图片位的格式、尺寸和大小上限：Logo、favicon、合规标识、官媒图标、支付标识、二维码、分享配图、启动页、加载动画（PRD Q16）。</span><span class="en">Format, dimensions and file size limit for each image slot: logos, favicon, compliance marks, social icons, payment marks, QR code, share image, splash screen, loading animation (PRD Q16).</span></li>
+</ul>
+
+</article></div>
+</div>
+<script>window.NAV_ROOT = "../";</script>
+<script src="../assets/nav-data.js"></script>
+<script src="../assets/nav.js"></script>
+<script src="../assets/doc-lang.js"></script>
+</body>
+</html>

@@ -1,0 +1,1038 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>平台首页配置-后台首页配置</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+/* 本页自定义类名统一加 hf- 前缀，避免与模板通用样式重名 */
+.bo-tabs[hidden],.bo-menu .i[hidden]{display:none}
+.bo-tabs span{cursor:pointer}.bo-tabs span:hover{color:#409EFF}
+.bo-menu .i.hf-mi{cursor:pointer}
+.hf-sw{all:unset;box-sizing:border-box;display:inline-block;width:40px;height:20px;border-radius:10px;background:#DCDFE6;position:relative;cursor:pointer;vertical-align:middle}
+.hf-sw::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+.hf-sw.on{background:#409EFF}.hf-sw.on::after{left:22px}
+.hf-sw:disabled{opacity:.45;cursor:not-allowed}
+.hf-sw:focus-visible{outline:2px solid #409EFF;outline-offset:2px}
+.hf-cv{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:4px;color:#fff;font-size:11px;font-weight:700}
+.hf-bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:#FAFBFC;border-bottom:1px solid #EBEEF5;padding:10px 14px;font-size:13px;color:#606266}
+.hf-bar b{color:#333}
+.hf-bar .hf-sp{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.hf-tag{display:inline-block;font-size:12px;border-radius:3px;padding:0 6px;line-height:20px;border:1px solid #D9ECFF;background:#ECF5FF;color:#409EFF;white-space:nowrap}
+.hf-tag.m{border-color:#FAECD8;background:#FDF6EC;color:#E6A23C}
+.hf-tag.g{border-color:#E1F3D8;background:#F0F9EB;color:#67C23A}
+.hf-tag.x{border-color:#E9E9EB;background:#F4F4F5;color:#909399}
+.hf-tag.l{border-color:#FDE2E2;background:#FEF0F0;color:#F56C6C}
+.hf-off{color:#F56C6C}
+.hf-on{color:#52C41A}
+.hf-warn{color:#E6A23C}
+.hf-ops .bo-btn.link{padding:0 3px}
+.hf-ops .bo-btn.link:disabled{color:#C0C4CC;opacity:1}
+.hf-empty{text-align:center!important;color:#909399!important;padding:28px 8px!important}
+.bo-dlg.hf-wide{width:min(840px,94vw);max-height:88vh;overflow:auto}
+.bo-dlg.hf-mid{width:min(560px,94vw)}
+.hf-dfil{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hf-dtbl{max-height:46vh;overflow:auto;border:1px solid #EBEEF5}
+.hf-dtbl table{border-collapse:collapse;width:100%;font-size:12.5px}
+.hf-dtbl th,.hf-dtbl td{border:1px solid #EBEEF5;padding:6px 8px;text-align:left;white-space:nowrap;color:#666}
+.hf-dtbl th{background:#FAFAFA;color:#555}
+.hf-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.hf-err{color:#F56C6C;font-size:12px;min-height:18px}
+.hf-ph{padding:28px 14px;color:#606266}
+/* 首页样式 */
+.hf-card{border:1px solid #EBEEF5;border-radius:4px;margin:0 0 16px;background:#fff}
+.hf-card-h{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 14px;border-bottom:1px solid #EBEEF5;background:#FAFBFC}
+.hf-card-h h3{margin:0;font-size:14px;color:#333;display:flex;align-items:center}
+.hf-card-h .hf-sp{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hf-card-b{padding:14px}
+.hf-meta{font-size:12px;color:#909399}
+.bo td.hf-w2{white-space:normal;min-width:190px}
+.hf-sub{font-size:12px;color:#909399;margin-top:2px}
+tr.hf-dim td{background:#FAFAFA}
+tr.hf-fix td{background:#FAFAFA;color:#909399}
+.hf-cur{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:10px 12px;border:1px solid #D9ECFF;background:#F4F9FF;border-radius:4px;margin-bottom:12px;font-size:13px;color:#606266}
+.hf-cur b{color:#333}
+.hf-mocks{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+.hf-mockw{display:grid;gap:4px;font-size:12px;color:#909399;min-width:0}
+.hf-mock{display:flex;align-items:center;gap:8px;background:#1E2235;border-radius:4px;padding:0 10px;height:46px;overflow:hidden;box-sizing:border-box}
+.hf-mock.h5{width:280px;max-width:100%}
+.hf-mock.pc{width:440px;max-width:100%}
+.hf-mock img{max-height:30px;max-width:140px;object-fit:contain}
+.hf-dlogo{display:inline-grid;place-items:center;height:28px;padding:0 10px;border-radius:4px;background:linear-gradient(90deg,#F5B300,#E8590C);color:#fff;font-weight:700;font-size:12px;white-space:nowrap}
+.hf-mb{margin-left:auto;display:flex;gap:6px}
+.hf-mb span{font-size:11px;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:3px;padding:2px 6px;white-space:nowrap}
+.hf-cnt{font-size:12px;color:#909399;width:100%}
+.hf-dirty{font-size:12px;color:#E6A23C}
+.hf-save{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:flex-end;border-top:1px solid #EBEEF5;margin-top:12px;padding-top:12px}
+/* 基础信息配置：分节折叠 */
+.hf-sec{border:1px solid #EBEEF5;border-radius:4px;margin:0 0 10px;background:#fff}
+.hf-sec-h{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 12px;background:#FAFBFC}
+.hf-sec-t{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:#333}
+.hf-sec-t:focus-visible{outline:2px solid #409EFF;outline-offset:2px}
+.hf-sec-t .hf-ar{display:inline-block;font-size:10px;color:#909399;transition:transform .15s}
+.hf-sec:not(.closed) .hf-sec-t .hf-ar{transform:rotate(90deg)}
+.hf-sec-n{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:#409EFF;color:#fff;font-size:11px;padding:0 4px;box-sizing:border-box}
+.hf-sec-s{font-size:12px;color:#909399;font-weight:400}
+.hf-sec-h .hf-sp{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.hf-sec-b{padding:8px 14px 12px;border-top:1px solid #EBEEF5}
+.hf-sec.closed .hf-sec-b{display:none}
+.hf-sec.bad{border-color:#F56C6C}
+.hf-slots{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.hf-slot{display:grid;gap:4px;font-size:12px;color:#606266;width:150px}
+.hf-thumb{display:grid;place-items:center;width:150px;height:64px;border:1px dashed #DCDFE6;border-radius:4px;background:#F5F7FA;font-size:12px;color:#909399;overflow:hidden;box-sizing:border-box;text-align:center}
+.hf-thumb.sq{width:64px}
+.hf-thumb img{max-width:100%;max-height:100%;object-fit:contain}
+.hf-slot .hf-sbtn{display:flex;gap:4px;flex-wrap:wrap}
+.hf-ta{width:100%;max-width:560px;min-height:64px;height:auto;padding:6px 10px;resize:vertical;line-height:1.5;box-sizing:border-box}
+.hf-ta.lg{min-height:120px}
+.hf-inp{width:100%;max-width:560px;box-sizing:border-box}
+.hf-inp.bad,.hf-ta.bad{border-color:#F56C6C}
+.hf-sec table{width:100%}
+.hf-ico{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;color:#fff;font-size:11px;font-weight:700;overflow:hidden}
+.hf-ico img{width:100%;height:100%;object-fit:cover}
+.hf-tabm{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:6px 6px 0 0;background:#E9ECF2;font-size:12px;color:#333;max-width:240px;overflow:hidden;white-space:nowrap}
+.hf-tabm img,.hf-tabm .hf-fv{width:16px;height:16px;flex:none;object-fit:contain}
+.hf-fv{display:inline-block;border-radius:3px;background:linear-gradient(90deg,#F5B300,#E8590C)}
+.hf-jump{font-size:12px}
+.hf-tag[hidden]{display:none}
+.hf-grp{font-size:13px;font-weight:700;color:#409EFF;margin:16px 0 8px;padding-left:8px;border-left:3px solid #409EFF;line-height:18px}
+@media (max-width:640px){.hf-sec-b .frow{grid-template-columns:minmax(0,1fr)}.hf-slot,.hf-thumb{width:130px}}
+</style>
+</head>
+<body>
+<div class="with-nav">
+<div class="adm-stage">
+  <div class="bo">
+    <div class="bo-top1"><span style="font-weight:700;color:#1D6CAE;background:#fff;border-radius:3px;padding:0 8px">当前后台：<span id="boName">789Bingo</span> 管理后台</span><span id="clock">当前时间：2026/12/01 10:30:00</span><span class="sp">简体中文</span><span>运营账号A ▾</span></div>
+    <div class="bo-top2"><span>在线人数<b class="bo-n r">11</b></span><span>当日注册<b class="bo-n g">0</b></span><span>当日充值成功<b class="bo-n g">0</b></span><span>提款<b class="bo-n g">0</b></span><span>风控审核<b class="bo-n g">1</b></span></div>
+    <div class="bo-body">
+      <nav class="bo-menu" aria-label="后台菜单">
+        <div class="mt">菜单 ≡</div>
+        <div class="g">数据报表</div><div class="g">平台概况</div><div class="g">用户管理</div><div class="g">财务管理</div><div class="g">游戏管理</div><div class="g">公告管理</div><div class="g">充值配置</div><div class="g">日志管理</div><div class="g">活动配置</div>
+        <div class="g open glow" data-dev="D33">平台配置</div>
+        <div class="i hf-mi on" id="mHome" data-act="menu" data-v="style" role="link" tabindex="0">首页配置</div>
+        <div class="i hf-mi" id="mPopup" data-act="menu" data-v="popup" role="link" tabindex="0" data-dev="D34">弹窗管理</div>
+        <div class="g">活动中心</div><div class="g">代理结算</div><div class="g">系统管理</div>
+      </nav>
+      <div class="bo-main">
+        <div class="bo-crumb" id="crumb">位置 › 平台配置 › 首页配置</div>
+        <div class="bo-tabs" role="tablist" id="vTabs">
+          <span role="tab" tabindex="0" data-tab="style" class="glow" data-dev="D35">首页样式</span>
+          <span role="tab" tabindex="0" data-tab="list" class="glow" data-dev="D01">楼层管理</span>
+        </div>
+
+        <!-- ============ 无权限 ============ -->
+        <section id="vNoPerm" hidden>
+          <div class="hf-ph"><p class="ui-reqnote">当前账号没有「首页配置」权限：左侧菜单不显示「首页配置」，直接访问时显示无权限。两个标签页不单独分权限。</p><p id="npText">无权限访问该页面，请联系管理员开通</p></div>
+        </section>
+
+        <!-- ============ 首页样式 ============ -->
+        <section id="vStyle" hidden><div class="bo-content" id="sBody"></div></section>
+
+        <!-- ============ 楼层列表 ============ -->
+        <section id="vList" hidden>
+          <div class="bo-filter"><button class="bo-btn n glow" type="button" data-act="newFloor" data-dev="D02" id="btnNew">+ 新增楼层</button></div>
+          <div class="bo-content">
+            <table>
+              <thead><tr>
+                <th data-dev="D04" data-dev-inline><span class="ui-nw">顺序<i class="qm" tabindex="0" data-tip="从上到下即前台首页游戏楼层的显示顺序，用上移、下移调整，立即生效；停用的楼层照常占位。楼层区整体在首页的位置在「首页样式 › 首页布局」里调。">?</i></span></th>
+                <th>楼层名称</th>
+                <th data-dev="D05" data-dev-inline><span class="ui-nw">游戏数<i class="qm" tabindex="0" data-tip="可见游戏数 / 楼层内全部游戏数。可见 = 首页推荐为是且已开启。">?</i></span></th>
+                <th data-dev="D06" data-dev-inline><span class="ui-nw">顺序方式<i class="qm" tabindex="0" data-tip="跟随游戏排序：按游戏配置的游戏排序自动排列；手动顺序：按本楼层调整的顺序，新加入的游戏排在末尾。">?</i></span></th>
+                <th data-dev="D07" data-dev-inline><span class="ui-nw">前台显示<i class="qm" tabindex="0" data-tip="楼层启用且有可见游戏时，前台显示这一层；停用或没有可见游戏时不显示。">?</i></span></th>
+                <th>状态</th><th>更新时间</th><th>操作人</th><th>操作</th>
+              </tr></thead>
+              <tbody id="fBody"></tbody>
+            </table>
+            <div id="fPager"></div>
+            <p class="hf-meta" style="margin:10px 0 0">Recent Games、Recent Big Wins、Providers 不是楼层，在「首页样式 › 首页布局」里开关和排序。示例数据均为虚构。</p>
+          </div>
+        </section>
+
+        <!-- ============ 楼层游戏管理 ============ -->
+        <section id="vGames" hidden>
+          <div class="hf-bar">
+            <button class="bo-btn link" type="button" data-act="back" data-dev="D16">‹ 返回楼层列表</button>
+            <span>楼层：<b id="gName">-</b></span>
+            <span>状态：<b id="gState">-</b></span>
+            <span><span class="ui-nw">顺序方式：<i class="qm" tabindex="0" data-tip="跟随游戏排序：按游戏配置的游戏排序自动排列；手动顺序：按本楼层调整的顺序，新加入的游戏排在末尾。">?</i></span> <span id="gMode" class="hf-tag" data-dev="D30">-</span></span>
+            <span class="hf-sp">
+              <span class="ui-nw"><button class="bo-btn glow" type="button" data-act="restore" id="btnRestore" data-dev="D17">恢复跟随游戏排序</button><i class="qm" tabindex="0" data-tip="本楼层按游戏排序重新排列，手动调整的顺序不保留。">?</i></span>
+              <button class="bo-btn n glow" type="button" data-act="addGames" data-dev="D18">+ 添加游戏</button>
+            </span>
+          </div>
+          <div class="bo-content">
+            <table>
+              <thead><tr>
+                <th>顺序</th><th>游戏封面</th><th>游戏名称</th><th>游戏厂商</th><th>游戏类别</th>
+                <th data-dev="D29" data-dev-inline><span class="ui-nw">游戏排序<i class="qm" tabindex="0" data-tip="游戏配置里的游戏排序，数字大的在前；楼层为跟随游戏排序时按它排列。">?</i></span></th>
+                <th>游戏终端</th>
+                <th data-dev="D20" data-dev-inline><span class="ui-nw">前台显示<i class="qm" tabindex="0" data-tip="不显示时列出全部原因：首页推荐为否、游戏已关闭。厂商维护或禁用时另标「厂商维护」「厂商禁用」，前台按现有首页规则处理。">?</i></span></th>
+                <th>操作</th>
+              </tr></thead>
+              <tbody id="gBody"></tbody>
+            </table>
+            <div id="gPager"></div>
+            <p class="hf-meta" style="margin:10px 0 0">示例数据均为虚构。</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes adm-notes">
+    <h2>后台 · 平台配置 › 首页配置</h2>
+    <p class="sub">新增一级菜单「平台配置」（放在「活动配置」之后），子栏目「首页配置」「弹窗管理」。带淡色光晕的是新增控件。<br>· 首页配置有两个标签页：首页样式、楼层管理<br>· 789Bingo、789Games 功能相同，各自配置<br>· 「游戏管理 › 游戏入口设置」原栏目保留不动</p>
+    <h3>模拟场景与操作</h3>
+    <div class="sim" id="simPanel"></div>
+    <h3>规则批注 · 基础信息配置</h3>
+    <ol>
+      <li><b>整体</b>：首页样式页最上方第一部分；一站一份。<br>· 分 7 组 15 节，各节可折叠：站点 Logo 与网页标题 → 合规与页脚 → SEO 与分享 → 客服与下载 → 站点开关 → 跑马灯播报 → 开屏动画<br>· 整块一个「保存」，有修改时显示「有未保存的修改」，离开时提醒<br>· 只提交改过的节；改过的节已被他人先保存时不保存，提示刷新后重新编辑<br>· 保存前统一校验，有错的节自动展开并标红<span class="ref">PRD N62、N66</span></li>
+      <li><b>H5 页面 Title</b>：即网页标题，同时是 SEO 标题，必填，最多 60 个字符。<span class="ref">PRD N59–N61</span></li>
+      <li><b>Logo 与 favicon</b>：H5、App 各一份（没有 PC 版），另配 favicon（浏览器标签页小图标）；每项都能恢复内置。皮肤生效期间顶栏显示皮肤自带的 Logo。App 桌面图标、添加到桌面的名称不在这里改。<span class="ref">PRD N56–N58</span></li>
+      <li><b>合规内容</b>：可以改，不能删空、不能关闭（合规锁定）。<br>· 包括：21+ 标识和提示语、PAGCOR 标识和监管说明、监管链接、负责任博彩提示语和求助邮箱 / 电话（至少一项）<br>· 标识只能换图或恢复内置<br>· 没有「修改合规内容」权限时本节只读<br>· 合规弹窗归「弹窗管理」<span class="ref">PRD N34、N67</span></li>
+      <li><b>版权与牌照号</b>：页脚版权文字、PAGCOR 牌照号，必填。<span class="ref">PRD N68</span></li>
+      <li><b>官媒</b>：列表，每条名称、图标、链接、是否显示、排序；不显示的条目不出现在前台，列表为空时前台不显示官媒栏。<span class="ref">PRD N69</span></li>
+      <li><b>页脚链接</b>：Terms of Use、Privacy Policy 必填，FAQ 选填（为空不显示）。<span class="ref">PRD N70</span></li>
+      <li><b>支付方式与厂商标识条</b>：支付标识列表（名称、图片、是否显示、排序）；厂商标识只做整条开关。<span class="ref">PRD N71、Q54</span></li>
+      <li><b>SEO 关键词与描述</b>：选填；SEO 标题就是 H5 页面 Title。<span class="ref">PRD N72</span></li>
+      <li><b>平台描述（首页底部 SEO 长文）</b>：首页长文只有这一份，必填；「SEO游戏介绍」里与首页有关的内容并入这里，原处该部分下线，各游戏页 Meta 标题不变。SEO 描述是短摘要，不合并。<span class="ref">PRD N73、Q56</span></li>
+      <li><b>分享卡片</b>：标题、描述、配图，选填；为空时依次用 Title、SEO 描述、默认分享图。<span class="ref">PRD N74</span></li>
+      <li><b>客服</b>：在线客服、Telegram、Viber、Messenger 链接，客服邮箱，服务时间；为空的前台不显示该入口。<span class="ref">PRD N75、N80</span></li>
+      <li><b>App 下载</b>：App Store、Google Play、APK、下载页地址，二维码，下载按钮文字，下载奖励文案；为空的前台不显示该入口，四个地址都为空时不显示下载入口。<span class="ref">PRD N76、N80</span></li>
+      <li><b>站点开关</b>：站点维护开关和维护提示文字；开启时保存前二次确认，提示文字必填；关闭不用确认。没有「修改站点维护」权限时本节只读。上线时从系统参数迁入，原处下线。<span class="ref">PRD N34、N77、N80</span></li>
+      <li><b>跑马灯</b>：内容沿用「公告管理 › 公告配置」，这里只放跳转；「大额中奖播报」开启后，公告播完接着播首页最新大奖榜的中奖记录，门槛和用户名脱敏与大奖榜一致。<span class="ref">PRD N78</span></li>
+      <li><b>开屏与加载动画</b>：App 启动页、H5 加载动画；可选「固定使用本页素材」或「跟随皮肤排期」（皮肤生效且带素材时用皮肤的，否则用本页的）。<span class="ref">PRD N79、Q55</span></li>
+    </ol>
+    <h3>规则批注 · 首页样式</h3>
+    <ol>
+      <li><b>首页布局</b>：列表从上到下即前台首页区块顺序；可开关、可上移下移，立即生效。<br>· 区块开着但没有内容时，前台不显示该区块，能判断的在「前台显示」列写「不显示：没有内容」<br>· 上线按各站现状顺序预置、全部开启<br>· 各端共用一份，某端没有的区块不显示<span class="ref">PRD N37、N38、N43–N46</span></li>
+      <li><b>楼层区</b>：全部游戏楼层作为一个整体区块，不能关闭、只能调位置；楼层内部的顺序和游戏在「楼层管理」里管。<span class="ref">PRD N39</span></li>
+      <li><b>Recent Games</b>：独立区块，可开关、可调位置，只在登录后显示；上线默认在楼层区紧上方。<span class="ref">PRD N40</span></li>
+      <li><b>Recent Big Wins、Providers</b>：都是独立区块，可开关、可调位置。<span class="ref">PRD N41</span></li>
+      <li><b>固定内容</b>：<br>· SEO 介绍、页脚（含 PAGCOR 牌照和负责任博彩信息）：固定在页面底部，不能关闭、不能移动<br>· 顶栏、底部导航：固定，不进列表<br>· 789Games H5 顶部下载提示条：固定在顶栏上方，不进列表<br>· 弹窗：首页布局不影响任何弹窗；21+ 年龄确认、负责任博彩等合规弹窗由「弹窗管理」的合规置顶组固定最先弹出（运营不能调整）<span class="ref">PRD N42</span></li>
+      <li><b>页面皮肤</b>：只能选技术预置的皮肤，生效范围沿用圣诞换肤（全站）。<br>· 可排多条，同站时间段不能重叠<br>· 状态按时间（GMT+8）自动算，到结束时间自动切回默认皮肤，玩家正在浏览时不强制刷新<br>· 默认皮肤即日常样式，不能删除，与「系统参数 › 系统默认皮肤 red / blue」是两个设置<span class="ref">PRD N47–N54</span></li>
+      <li><b>排期操作</b>：<br>· 未开始：可编辑、删除<br>· 生效中：只能改结束时间或停用（立即回默认）；换皮肤或改开始时间要停用后新建<br>· 已结束、已停用：只保留记录<br>· 上线时仍在期内的圣诞皮肤初始化为一条排期，操作人「系统初始化」<span class="ref">PRD N50–N52、N55</span></li>
+      <li><b>操作留痕</b>：基础信息、布局、皮肤排期、楼层的所有保存都记入「日志管理 › 操作日志」。<span class="ref">PRD N36</span></li>
+    </ol>
+    <h3>规则批注 · 楼层管理</h3>
+    <ol>
+      <li><b>位置</b>：平台配置 › 首页配置第二个标签页；两站各自配置；楼层与游戏类别互不相干。<span class="ref">PRD N1、N2</span></li>
+      <li><b>新增楼层</b>：名称必填、只填英文、同站不重名（不区分大小写）；不得含承诺收益、诱导性或针对未成年人的词语，运营自查，系统不校验措辞和英文字符；默认停用、排最后、跟随游戏排序。<span class="ref">PRD N3、N4</span></li>
+      <li><b>楼层顺序</b>：列表顺序即楼层区内从上到下顺序；首层不能上移、末层不能下移；停用楼层照常占位。<span class="ref">PRD N5</span></li>
+      <li><b>启停与删除</b>：停用保留配置、启用回原位；删除二次确认、不能恢复，正在显示的楼层额外提示。<span class="ref">PRD N6、N7</span></li>
+      <li><b>添加游戏</b>：只列首页推荐为是且已开启的游戏；同楼层不重复，可进多个楼层；跨页勾选保留。<span class="ref">PRD N9</span></li>
+      <li><b>顺序方式</b>：跟随游戏排序（数字大的在前）；手动上移 / 下移后改为手动顺序，新游戏排末尾；可一键恢复跟随。<span class="ref">PRD N10–N12</span></li>
+      <li><b>联动</b>：首页推荐改否、关闭游戏 → 所有楼层隐藏、配置保留，改回后原位恢复；删除游戏 → 移出所有楼层；三方维护标「厂商维护」，平台禁用、系统禁用标「厂商禁用」。<span class="ref">PRD N14–N18</span></li>
+      <li><b>不进楼层列表的内容</b>：分类图标条、Recent Games、Recent Big Wins、Providers 不是楼层，在「首页样式 › 首页布局」里开关和排序。<span class="ref">PRD N22、N40、N41</span></li>
+    </ol>
+    <h3>评审待确认</h3>
+    <ol>
+
+      <li><b>图片格式、尺寸、大小上限</b>：各端 Logo、favicon、合规标识、官媒图标、支付标识、二维码、分享配图、开屏和加载动画由设计确定；原型只校验是不是图片。<span class="ref">PRD Q16</span></li>
+      <li><b>厂商标识条 logo 来源</b>：能否直接取「游戏管理 › 厂商设置」里启用的厂商，待技术确认。<span class="ref">PRD Q54</span></li>
+      <li><b>App 启动页生效时间、「SEO游戏介绍」现有范围</b>：待技术确认。<span class="ref">PRD Q55、Q56</span></li>
+      <li><b>各区块内容来源</b>：标「待技术确认」的配置位置由技术核实后补。<span class="ref">PRD Q14</span></li>
+    </ol>
+    <div class="pager"><span></span><span></span></div>
+  </aside>
+</div>
+</div>
+<div id="dlgHost"></div>
+<script>window.NAV_ROOT = "../../";</script>
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script src="../../assets/proto.js"></script>
+<script src="../../assets/pm-data.js"></script>
+<script>
+(function () {
+  P.init({ defaults: { site: "789Bingo", hperm: true, pMaint: true, pComp: true, perm: "edit", load: "ok", now: "2026-12-01 10:30:00" } });
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  var BOTH = "PC,移动端", SITE = P.get("site"), HK = "hc_" + SITE, POPUP = "平台首页配置-后台弹窗管理.html";   /* 首页配置各站一份 */
+  window.addEventListener("proto-change", function (e) { if (e.detail.key === "*") PM.reset(); });
+  var COLORS = ["#C0392B", "#8E44AD", "#2471A3", "#17A589", "#D68910", "#5D6D7E", "#B03A2E", "#1E8449"];
+  var SKINS = [{ id: "xmas", name: "圣诞" }, { id: "cny", name: "春节（示例）" }];   /* 技术预置的皮肤（示例）；默认皮肤不在可排期列表里 */
+  function skinName(id) { for (var i = 0; i < SKINS.length; i++) if (SKINS[i].id === id) return SKINS[i].name; return id; }
+
+  /* ---------- 示例数据（虚构） ---------- */
+  function seed() {
+    var G = [
+      ["Golden Empire", "JILI", "Slot", 9999, BOTH], ["Super Ace", "JILI", "Slot", 9998, BOTH], ["Fortune Gems", "JILI", "Slot", 9998, BOTH],
+      ["Candy Burst", "PG", "Slot", 9990, BOTH], ["Mahjong Ways", "PG", "Slot", 9980, BOTH], ["Lucky Neko", "PG", "Slot", 9970, BOTH],
+      ["Wild Bounty", "PG", "Slot", 9960, "移动端"], ["Treasure Bowl", "JDB", "Slot", 9950, BOTH], ["Money Coming", "JILI", "Slot", 9940, BOTH],
+      ["Crazy Time", "EVO", "Casino", 9930, BOTH], ["Lightning Roulette", "EVO", "Casino", 9920, BOTH], ["Baccarat A", "EVO", "Casino", 9910, BOTH],
+      ["Speed Blackjack", "EVO", "Casino", 9900, "PC"], ["Dragon Tiger", "EVO", "Casino", 9890, BOTH], ["Mega Fishing", "JILI", "Fishing", 9880, BOTH],
+      ["Ocean King", "FC", "Fishing", 9870, BOTH], ["Jackpot Fishing", "JILI", "Fishing", 9860, BOTH], ["Plinko X", "FC", "Arcade", 9850, BOTH],
+      ["Mines Pro", "FC", "Arcade", 9840, BOTH], ["Crash Rocket", "FC", "Arcade", 9830, BOTH], ["Tongits Go", "JILI", "Poker", 9820, BOTH],
+      ["Pusoy Star", "JILI", "Poker", 9810, BOTH], ["Teen Patti", "JDB", "Poker", 9800, "PC"], ["Night Market", "FC", "Slot", 9790, BOTH],
+      ["Boxing King", "JILI", "Slot", 9780, BOTH], ["Pinata Wins", "PG", "Slot", 9770, BOTH], ["Gold Rush", "JDB", "Slot", 9760, BOTH],
+      ["Sic Bo Live", "EVO", "Casino", 9750, BOTH], ["Color Game", "JILI", "Arcade", 9740, BOTH], ["Bingo Carnival", "JILI", "Bingo", 9730, BOTH],
+      ["Lucky Wheel", "FC", "Arcade", 9720, BOTH], ["Royal Fishing", "JDB", "Fishing", 9710, BOTH]
+    ];
+    var games = G.map(function (g, i) { return { id: i + 1, name: g[0], vendor: g[1], cat: g[2], sort: g[3], term: g[4], rec: true, on: true }; });
+    games[30].rec = false; games[31].on = false;
+    function byCat(c) { return games.filter(function (g) { return g.cat === c; }).map(function (g) { return g.id; }); }
+    var T = "2026-12-01 09:00:00", U = "系统初始化";
+    var floors = [
+      { name: "Hot Games", games: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 18, 21, 24, 25, 26, 27] },
+      { name: "New Games", games: [7, 24, 25, 26, 27] },
+      { name: "Slot Games", games: byCat("Slot") },
+      { name: "Casino Games", games: byCat("Casino") },
+      { name: "Arcade Games", games: byCat("Arcade") },
+      { name: "Poker Games", games: byCat("Poker") },
+      { name: "Fishing Games", games: byCat("Fishing") },
+      { name: "Christmas Picks", games: [18, 3, 10], on: false, mode: "manual", t: "2026-12-01 10:12:40", u: "运营账号A" }
+    ].map(function (f, i) { return { id: i + 1, name: f.name, games: f.games, on: f.on !== false, mode: f.mode || "follow", t: f.t || T, u: f.u || U }; });
+    var layout = [
+      { k: "invite", name: "邀请横幅", sub: "邀请好友活动入口横幅", where: "待技术确认（初判：活动配置 › 活动图素材管理）" },
+      { k: "banner", name: "主轮播 Banner", sub: "首页大图轮播", where: "活动配置 › 轮播图素材管理（首页轮播图 / 新版首页轮播图）" },
+      { k: "cat", name: "分类图标条", sub: "Hot、Slot、Casino… 横向图标", where: "游戏管理 › 游戏入口设置 › 游戏类别管理；系统参数管理 › 游戏配置 › 首页游戏分类排序配置" },
+      { k: "mini", name: "三张小横幅", sub: "一排三张小图（789Games 现有；某站没有内容时不显示）", where: "待技术确认" },
+      { k: "notice", name: "跑马灯公告", sub: "滚动公告条", where: "公告管理 › 公告配置 › 平台公告（待技术确认）；大额中奖播报开关在本页「基础信息配置 › 跑马灯播报」" },
+      { k: "recent", name: "Recent Games", sub: "最近玩过，只在登录后显示", where: "无需配置：按玩家自己的游玩记录自动生成" },
+      { k: "floors", name: "楼层区", sub: "全部游戏楼层作为一个整体" },
+      { k: "bigwin", name: "Recent Big Wins", sub: "最新大奖榜", where: "系统参数管理 › 游戏配置 › 排行榜" },
+      { k: "prov", name: "Providers", sub: "游戏厂商栏", where: "游戏管理 › 厂商设置（待技术确认）" }
+    ].map(function (b) { b.on = true; return b; });
+    return {
+      games: games, floors: floors, seq: 100, maint: {}, flags: {},
+      layout: layout, bigwin: true, lmeta: { t: T, u: U },
+      skins: [
+        { id: 1, skin: "xmas", start: "2025-12-01 00:00:00", end: "2026-01-06 23:59:59", t: "2025-11-20 15:00:00", u: "运营账号B" },
+        { id: 2, skin: "xmas", start: "2026-12-01 00:00:00", end: "2027-01-06 23:59:59", t: T, u: U },
+        { id: 3, skin: "cny", start: "2027-01-28 00:00:00", end: "2027-02-12 23:59:59", t: "2026-11-30 16:45:00", u: "运营账号A" }
+      ], skinSeq: 10,
+      basic: seedBasic(null, T, U)
+    };
+  }
+  /* 基础信息配置示例数据（虚构；图片 "demo" 表示示例图，null 表示未上传或用内置） */
+  function seedBasic(old, T, U) {
+    return {
+      title: old ? old.title : "789 Demo: Online Casino Games | Free Spins & Bonus",
+      logo: { h5: old ? old.logo : null, app: null, fav: null },
+      comp: { i21: null, t21: "For 21 years old and above only.", pagI: null, pag: "Regulated by PAGCOR (example text).", reg: "https://example.com/regulator", rg: "Gaming can be addictive. Please play responsibly.", mail: "help@example.com", tel: "" },
+      copy: "Copyright © 2026 " + SITE + ". All rights reserved.", lic: "XXXX-0000",
+      social: [["Facebook", true], ["Instagram", true], ["YouTube", true], ["TikTok", true], ["Telegram", false], ["Viber", true]].map(function (s, i) { return { id: i + 1, name: s[0], icon: "demo", url: "https://example.com/" + s[0].toLowerCase(), on: s[1] }; }),
+      links: { terms: "https://example.com/terms", privacy: "https://example.com/privacy", faq: "" },
+      pay: [["GCash", true], ["Maya", true], ["Bank Transfer", false]].map(function (s, i) { return { id: i + 1, name: s[0], img: "demo", on: s[1] }; }), prov: true,
+      kw: "online casino, slots, fishing games, live casino",
+      desc: "789 Demo is a demo gaming platform for players 21+. Play slots, fishing and live casino games.",
+      long: "789 Demo is a demo online gaming platform (example text). Players can enjoy slots, fishing, arcade and live casino games on H5 and App. For players 21 years old and above only.",
+      share: { title: "", desc: "", img: null },
+      cs: { online: "https://example.com/livechat", tg: "https://t.me/example_cs", viber: "", msgr: "https://m.me/example", mail: "support@example.com", hours: "24/7" },
+      app: { ios: "https://example.com/ios", gp: "", apk: "https://example.com/app.apk", page: "https://example.com/download", qr: null, btn: "Download App", bonus: "" },
+      maint: { on: false, text: "We are under maintenance. Please come back later." },
+      bw: false,
+      splash: { mode: "skin", app: null, h5: null },
+      lseq: 20, t: T || (old && old.t) || "2026-12-01 09:00:00", u: U || (old && old.u) || "系统初始化"
+    };
+  }
+  var db = P.get(HK) || seed();
+  if (!db.basic) { db.basic = seedBasic(db.brand); delete db.brand; }   /* 旧演示数据迁移：原「站点 Logo 与网页标题」并入基础信息 */
+  if (!db.layout.some(function (b) { return b.k === "bigwin"; })) { var fi = db.layout.findIndex(function (b) { return b.k === "floors"; }); db.layout.splice(fi + 1, 0, { k: "bigwin", name: "Recent Big Wins", sub: "最新大奖榜", where: "系统参数管理 › 游戏配置 › 排行榜", on: db.bigwin !== false }); }   /* D3：大奖榜改为独立区块 */
+  function save() { P.set(HK, db); }
+  function now() { return P.get("now"); }
+  function touch(f) { f.t = now(); f.u = "运营账号A"; }
+  function game(id) { for (var i = 0; i < db.games.length; i++) if (db.games[i].id === id) return db.games[i]; return null; }
+  function floor(id) { for (var i = 0; i < db.floors.length; i++) if (db.floors[i].id === id) return db.floors[i]; return null; }
+  function vis(g) { return g.rec && g.on; }
+  function bySort(a, b) { return b.sort - a.sort || a.id - b.id; }   /* 游戏排序数字大的在前；同值先后待核实（Q6），原型按 ID */
+  function fGames(f) { var a = f.games.map(game).filter(Boolean); return f.mode === "follow" ? a.sort(bySort) : a; }
+  function fShow(f) {
+    if (!f.on) return ["不显示：已停用", "hf-off"];
+    var g = fGames(f).filter(vis), pc = g.some(function (x) { return x.term.indexOf("PC") >= 0; }), mb = g.some(function (x) { return x.term.indexOf("移动端") >= 0; });
+    if (mb) return ["显示中", "hf-on"];
+    return ["不显示：无可见游戏", "hf-off"];
+  }
+  function gShow(g) {
+    var r = []; if (!g.rec) r.push("首页推荐为否"); if (!g.on) r.push("游戏已关闭");
+    var m = db.maint[g.vendor] ? "厂商维护" : "";
+    return r.length ? ['<span class="hf-off">不显示：' + r.join("、") + "</span>" + (m ? '<br><span class="hf-warn">' + m + "</span>" : "")] : ['<span class="hf-on">显示中</span>' + (m ? '<br><span class="hf-warn">' + m + "</span>" : "")];
+  }
+  function msg(t, err) { var m = document.createElement("div"); m.className = "bo-msg " + (err ? "err" : "ok"); m.setAttribute("role", "status"); m.textContent = t; document.body.appendChild(m); setTimeout(function () { m.remove(); }, 2000); }
+  function failOnce() { if (!db.flags.fail) return false; db.flags.fail = false; save(); msg("操作失败，请重试", true); return true; }
+
+  /* ---------- 分页条 ---------- */
+  var PG1 = { size: 20, page: 1 }, PG2 = { size: 20, page: 1 }, PG3 = { size: 20, page: 1 }, PG4 = { size: 10, page: 1 };
+  function clamp(total, st) { var n = Math.max(1, Math.ceil(total / st.size)); st.page = Math.min(Math.max(1, st.page), n); return n; }
+  function slice(arr, st) { clamp(arr.length, st); return arr.slice((st.page - 1) * st.size, st.page * st.size); }
+  function pager(box, total, st, cb, dev) {
+    var n = clamp(total, st), h = '<div class="bo-page" role="navigation" aria-label="分页" data-dev="' + dev + '"><span>共 <b>' + total + '</b> 条</span><label>每页 <select aria-label="每页条数">' +
+      [10, 20, 50, 100].map(function (s) { return "<option" + (s === st.size ? " selected" : "") + ">" + s + "</option>"; }).join("") + '</select> 条</label><button type="button" data-p="prev" aria-label="上一页"' + (st.page <= 1 ? " disabled" : "") + ">‹</button>";
+    for (var i = 1; i <= n; i++) {
+      if (n > 7 && i > 2 && i < n - 1 && Math.abs(i - st.page) > 1) { if (!/…$/.test(h)) h += "…"; continue; }
+      h += '<button type="button" data-p="' + i + '"' + (i === st.page ? ' aria-current="page"' : "") + ">" + i + "</button>";
+    }
+    h += '<button type="button" data-p="next" aria-label="下一页"' + (st.page >= n ? " disabled" : "") + '>›</button><label>前往 <input inputmode="numeric" aria-label="前往页码" value="' + st.page + '"> 页</label></div>';
+    box.innerHTML = h;
+    box.querySelector("select").onchange = function () { st.size = +this.value; st.page = 1; cb(); };
+    box.querySelectorAll("button[data-p]").forEach(function (b) { b.onclick = function () { var p = b.dataset.p; st.page = p === "prev" ? st.page - 1 : p === "next" ? st.page + 1 : +p; cb(); }; });
+    box.querySelector("input").onkeydown = function (e) { if (e.key === "Enter") { var v = parseInt(this.value, 10); st.page = isNaN(v) ? st.page : v; cb(); } };
+  }
+
+  /* ---------- 视图 ---------- */
+  var VIEWS = ["style", "list", "games"];
+  var view = "style", cur = 0, listPageBefore = 1, draft = null, errs = {}, openSec = { title: true, logo: true };
+  function setTab(v) {
+    document.querySelectorAll("[data-tab]").forEach(function (t) { var on = t.dataset.tab === (v === "games" ? "list" : v); t.classList.toggle("on", on); t.setAttribute("aria-selected", on); });
+  }
+  function show(v) {
+    if (v === "popup") { location.href = POPUP; return; }
+    var perm = P.get("hperm"), anchor = null;
+    if (/^style-/.test(v)) { anchor = v.slice(6); v = "style"; }   /* 目录栏子项：#style-basic / #style-layout / #style-skin */
+    if (VIEWS.indexOf(v) < 0) v = "style";
+    if (v === "games" && !floor(cur)) v = "list";
+    view = v;
+    var home = true;
+    $("boName").textContent = SITE; $("mPopup").hidden = P.get("perm") === "none";
+    $("npText").textContent = "无权限访问该页面，请联系管理员开通";
+    $("mHome").hidden = !perm;
+    $("mHome").classList.toggle("on", home); 
+    $("vNoPerm").hidden = !(home && !perm);
+    $("vTabs").hidden = !(home && perm);
+    $("vStyle").hidden = !(perm && v === "style");
+    $("vList").hidden = !(perm && v === "list");
+    $("vGames").hidden = !(perm && v === "games");
+    
+    setTab(v);
+    var base = "位置 › " + SITE + " 管理后台 › 平台配置 › ", crumb;
+    
+    if (!perm) crumb = base + "<b>首页配置</b>";
+    else if (v === "style") crumb = base + "首页配置 › <b>首页样式</b>";
+    else if (v === "list") crumb = base + "首页配置 › <b>楼层管理</b>";
+    else crumb = base + "首页配置 › 楼层管理 › <b>" + esc(floor(cur).name) + "</b>";
+    $("crumb").innerHTML = crumb;
+    $("clock").textContent = "当前时间：" + now().replace(/-/g, "/");
+    if (perm && v === "style") { if (!draft) draft = clone(db.basic); drawStyle(); var ca = anchor && $("style-" + anchor); if (ca) ca.scrollIntoView({ block: "start" }); }
+    if (perm && v === "list") drawList();
+    if (perm && v === "games") drawGames();
+    if (location.hash.slice(1) !== v) history.replaceState(null, "", "#" + v);
+    if (window.self !== window.top) window.parent.postMessage({ type: "proto-view", view: v }, "*");
+  }
+  /* 离开首页样式时，基础信息配置有未保存的修改要提醒 */
+  function dirty() { return !!draft && JSON.stringify(draft) !== JSON.stringify(db.basic); }
+  function leave(next) {
+    if (view !== "style" || !dirty()) { draft = null; errs = {}; next(); return; }
+    var m = dialog('<h4>有未保存的修改</h4><p style="margin:0">基础信息配置已修改但还没保存，离开后修改不保留。</p><div class="row2"><button class="bo-btn" type="button" data-cancel>留在本页</button><button class="bo-btn q" type="button" data-dev="D51">不保存，离开</button></div>');
+    m.querySelector(".bo-btn.q").onclick = function () { m.close(); draft = null; errs = {}; next(); };
+  }
+
+  /* ---------- 首页样式 ---------- */
+  function drawStyle() {
+    var st = P.get("load"), box = $("sBody");
+    if (st === "loading") { box.innerHTML = '<p class="hf-empty" style="text-align:center">加载中…</p>'; return; }
+    if (st === "fail") { box.innerHTML = '<p class="hf-empty" style="text-align:center">加载失败 <button class="bo-btn link" type="button" data-act="retry" data-dev="D52">重试</button></p>'; return; }
+    box.innerHTML =
+      '<div class="hf-card glow" id="style-basic"><div class="hf-card-h"><h3>基础信息配置<i class="qm" tabindex="0" data-tip="站点 Logo、网页标题、合规页脚、SEO 与分享、客服与下载、站点开关、跑马灯播报、开屏动画。整块一个「保存」，改完统一保存才生效。一站一份。">?</i></h3><span class="hf-sp"><span class="hf-meta" id="bMeta"></span><button class="bo-btn link" type="button" data-act="secAll" data-v="1">全部展开</button><button class="bo-btn link" type="button" data-act="secAll" data-v="0">全部收起</button></span></div><div class="hf-card-b" id="bBody"></div></div>' +
+      '<div class="hf-card" id="style-layout"><div class="hf-card-h"><h3>首页布局<i class="qm" tabindex="0" data-tip="列表从上到下即前台首页区块顺序，开关和上移下移立即生效。区块开着但没有内容时，前台不显示该区块，「前台显示」列写「不显示：没有内容」。一站一份，各端共用。">?</i></h3><span class="hf-sp hf-meta" id="lMeta"></span></div><div class="hf-card-b"><table><thead><tr>' +
+      '<th>顺序</th><th>区块</th><th data-dev="D36" data-dev-inline><span class="ui-nw">内容在哪里配置<i class="qm" tabindex="0" data-tip="本页只管区块显不显示、排在哪里；区块里的图片、文字、游戏到对应栏目配置。">?</i></span></th><th>前台显示</th><th>显示开关</th><th>操作</th>' +
+      '</tr></thead><tbody id="lBody"></tbody></table><p class="hf-meta" style="margin:10px 0 0">顶栏、底部导航和 789Games H5 顶部下载提示条固定显示，不在列表中；21+ 年龄确认、负责任博彩等合规弹窗由<button class="bo-btn link" type="button" data-act="menu" data-v="popup">弹窗管理</button>的合规置顶组固定最先弹出，不受首页布局影响。</p></div></div>' +
+      '<div class="hf-card" id="style-skin"><div class="hf-card-h"><h3>页面皮肤<i class="qm" tabindex="0" data-tip="只能选择技术预置的皮肤；新皮肤由设计出图、技术打包后才会出现在可选列表里。App 图标、启动页等内置素材要提前随 App 版本发布。">?</i></h3><span class="hf-sp"><button class="bo-btn n glow" type="button" data-act="newSkin" data-dev="D42" id="btnSkin">+ 新增皮肤排期</button></span></div><div class="hf-card-b">' +
+      '<div class="hf-cur" id="skCur" data-dev="D41"></div><table><thead><tr><th>皮肤</th><th>生效开始（GMT+8）</th><th>生效结束（GMT+8）</th>' +
+      '<th data-dev="D43" data-dev-inline><span class="ui-nw">状态<i class="qm" tabindex="0" data-tip="按当前时间自动计算：未开始、生效中、已结束；生效中被停用的显示已停用。">?</i></span></th><th>更新时间</th><th>操作人</th><th>操作</th></tr></thead><tbody id="skBody"></tbody></table><div id="skPager"></div></div></div>' +
+      '<p class="hf-meta" style="margin:0">示例数据均为虚构。</p>';
+    drawBasic(); drawLayout(); drawSkins();
+  }
+  function visFloors() { return db.floors.filter(function (f) { return fShow(f)[1] === "hf-on"; }).length; }
+  function drawLayout() {
+    var L = db.layout, n = L.length, rows = [], no = 0;
+    function sw(on, act, k, dis, name) { return '<button class="hf-sw' + (on ? " on" : "") + '" type="button" role="switch" aria-checked="' + on + '" aria-label="显示 ' + esc(name) + '"' + (dis ? " disabled" : ' data-act="' + act + '" data-k="' + k + '"') + ' data-dev="D37"></button>'; }
+    L.forEach(function (b, k) {
+      no++;
+      var where = b.k === "floors" ? '本页「楼层管理」标签页 <button class="bo-btn link" type="button" data-act="goFloors" data-dev="D36">去配置 ›</button><div class="hf-sub">当前 ' + visFloors() + " 个楼层在前台显示</div>" : esc(b.where);
+      var showTxt = !b.on ? '<span class="hf-off">不显示：已关闭</span>' : b.k === "recent" ? '<span class="hf-on">显示中（仅登录后）</span>' : b.k === "floors" && !visFloors() ? '<span class="hf-off">不显示：没有可显示的楼层</span>' : b.empty ? '<span class="hf-off">不显示：没有内容</span>' : '<span class="hf-on">显示中</span>';
+      var ctl = b.k === "floors" ? sw(true, "", k, true, b.name) + ' <span class="ui-nw"><span class="hf-tag l" data-dev="D39">不能关闭</span><i class="qm" tabindex="0" data-tip="楼层区是首页主要的游戏入口，只能调位置，不能关闭。">?</i></span>' : sw(b.on, "lToggle", k, false, b.name);
+      rows.push('<tr' + (b.on ? "" : ' class="hf-dim"') + "><td>" + no + '</td><td class="hf-w2"><b>' + esc(b.name) + '</b><div class="hf-sub">' + esc(b.sub) + '</div></td><td class="hf-w2">' + where + "</td><td>" + showTxt + "</td><td>" + ctl + '</td><td class="hf-ops">' +
+        '<button class="bo-btn link" type="button" data-act="lUp" data-k="' + k + '" data-dev="D38"' + (k === 0 ? " disabled" : "") + ">上移</button>" +
+        '<button class="bo-btn link" type="button" data-act="lDown" data-k="' + k + '" data-dev="D38"' + (k === n - 1 ? " disabled" : "") + ">下移</button></td></tr>");
+
+    });
+    [["SEO 介绍", "页面底部的站点介绍长文", "本页「基础信息配置 › 平台描述（首页底部 SEO 长文）」", "搜索引擎收录需要，固定在页脚上方，不能关闭、不能移动。"],
+     ["页脚", "含 PAGCOR 牌照和负责任博彩信息", "本页「基础信息配置 › 合规与页脚」（合规内容、版权与牌照号、官媒、页脚链接、支付与厂商标识条）", "含牌照和负责任博彩信息，属于合规必须展示的内容，固定在页面最底部，不能关闭、不能移动。"]].forEach(function (r) {
+      rows.push('<tr class="hf-fix"><td>固定</td><td class="hf-w2"><b>' + r[0] + '</b><div class="hf-sub">' + r[1] + '</div></td><td class="hf-w2">' + r[2] + '</td><td><span class="hf-on">显示中</span></td><td>' + sw(true, "", 0, true, r[0]) +
+        ' <span class="ui-nw"><span class="hf-tag l" data-dev="D39">合规锁定</span><i class="qm" tabindex="0" data-tip="' + r[3] + '">?</i></span></td><td class="hf-meta">-</td></tr>');
+    });
+    $("lBody").innerHTML = rows.join("");
+    $("lMeta").textContent = "最后修改：" + db.lmeta.t + " · " + db.lmeta.u;
+  }
+  function sStat(s) { if (s.stop) return "已停用"; var n = now(); return n < s.start ? "未开始" : n > s.end ? "已结束" : "生效中"; }
+  function activeSkin() { return db.skins.filter(function (s) { return sStat(s) === "生效中"; })[0]; }
+  function drawSkins() {
+    var a = activeSkin();
+    $("skCur").innerHTML = "<span>当前前台皮肤：<b>" + (a ? esc(skinName(a.skin)) : "默认") + "</b>" + (a ? "（" + a.start + " 至 " + a.end + "，到期自动切回默认）" : "（没有生效中的排期）") + "</span>" +
+      '<span class="hf-meta">可选皮肤：默认（日常样式，不能删除）、' + SKINS.map(function (s) { return s.name; }).join("、") + " · 由技术预置</span>";
+    var all = db.skins.slice().sort(function (x, y) { return x.start < y.start ? 1 : x.start > y.start ? -1 : 0; }), rows = slice(all, PG4);
+    var tag = { "未开始": "hf-tag", "生效中": "hf-tag g", "已结束": "hf-tag x", "已停用": "hf-tag x" };
+    $("skBody").innerHTML = rows.length ? rows.map(function (s) {
+      var st = sStat(s), ops = "-";
+      if (st === "未开始") ops = '<button class="bo-btn link" type="button" data-act="editSkin" data-id="' + s.id + '" data-dev="D44">编辑</button><button class="bo-btn link" type="button" data-act="delSkin" data-id="' + s.id + '" data-dev="D44">删除</button>';
+      if (st === "生效中") ops = '<button class="bo-btn link" type="button" data-act="editSkin" data-id="' + s.id + '" data-dev="D44">修改结束时间</button><button class="bo-btn link" type="button" data-act="stopSkin" data-id="' + s.id + '" data-dev="D44">停用</button>';
+      return "<tr><td>" + esc(skinName(s.skin)) + "</td><td>" + s.start + "</td><td>" + s.end + '</td><td><span class="' + tag[st] + '">' + st + "</span></td><td>" + s.t + "</td><td>" + esc(s.u) + '</td><td class="hf-ops">' + ops + "</td></tr>";
+    }).join("") : '<tr><td class="hf-empty" colspan="7">暂无皮肤排期，前台使用默认皮肤。点击「+ 新增皮肤排期」创建</td></tr>';
+    pager($("skPager"), all.length, PG4, drawSkins, "D53");
+  }
+  /* ---------- 基础信息配置 ---------- */
+  /* 分组顺序：站点 Logo 与网页标题放在最上面 */
+  var GROUPS = [
+    { g: "站点 Logo 与网页标题", secs: [{ id: "title", t: "H5 页面 Title（网页标题）", keys: ["title"] }, { id: "logo", t: "Logo 与 favicon", keys: ["logo"] }] },
+    { g: "合规与页脚", secs: [{ id: "comp", t: "合规内容", keys: ["comp"], lock: true }, { id: "copy", t: "版权信息与牌照号", keys: ["copy", "lic"] }, { id: "social", t: "官媒配置", keys: ["social"] }, { id: "links", t: "页脚链接", keys: ["links"] }, { id: "pay", t: "支付方式与厂商标识条", keys: ["pay", "prov"] }] },
+    { g: "SEO 与分享", secs: [{ id: "seo", t: "SEO 关键词与描述", keys: ["kw", "desc"] }, { id: "long", t: "平台描述（首页底部 SEO 长文）", keys: ["long"] }, { id: "share", t: "分享卡片", keys: ["share"] }] },
+    { g: "客服与下载", secs: [{ id: "cs", t: "客服配置", keys: ["cs"] }, { id: "app", t: "App 下载", keys: ["app"] }] },
+    { g: "站点开关", secs: [{ id: "maint", t: "站点维护", keys: ["maint"] }] },
+    { g: "跑马灯播报", secs: [{ id: "marq", t: "跑马灯与大额中奖播报", keys: ["bw"] }] },
+    { g: "开屏动画", secs: [{ id: "splash", t: "开屏与加载动画", keys: ["splash"] }] }
+  ];
+  var SECS = [], upKey = "";
+  GROUPS.forEach(function (g) { g.secs.forEach(function (s) { SECS.push(s); }); });
+  var URL_RE = /^https?:\/\/\S+$/i, IM_RE = /^(https?:\/\/|tg:\/\/|viber:\/\/)\S+$/i, MAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  var DEMO_C = { Facebook: "#1877F2", Instagram: "#C13584", YouTube: "#E62117", TikTok: "#111111", Telegram: "#229ED9", Viber: "#7360F2", GCash: "#0B5FFF", Maya: "#13B26B" };
+  function secOf(p) { var k = p.split(".")[0]; return SECS.filter(function (s) { return s.keys.indexOf(k) >= 0; })[0]; }
+  function gp(o, p) { return p.split(".").reduce(function (a, k) { return a == null ? a : a[k]; }, o); }
+  function sp(o, p, v) { var ks = p.split("."), last = ks.pop(); ks.reduce(function (a, k) { return a[k]; }, o)[last] = v; }
+  function pid(p) { return "bk_" + p.replace(/\./g, "_"); }
+  function locked(id) { return id === "comp" && !P.get("pComp") || id === "maint" && !P.get("pMaint"); }   /* 没有按钮权限的节只读（PRD N34） */
+  function secChanged(s) { return s.keys.some(function (k) { return JSON.stringify(draft[k]) !== JSON.stringify(db.basic[k]); }); }
+  function logoHtml(src) { return src ? '<img src="' + src + '" alt="站点 Logo 预览">' : '<span class="hf-dlogo">内置 Logo</span>'; }
+  function pic(v, name) {
+    if (v === "demo") return '<span class="hf-ico" style="background:' + (DEMO_C[name] || "#909399") + '">' + esc((name || "?").slice(0, 2)) + "</span>";
+    return v ? '<span class="hf-ico"><img src="' + v + '" alt="' + esc(name || "") + '"></span>' : '<span class="hf-meta">未上传</span>';
+  }
+  /* 表单行：o = { req, tip, ph, cnt, ta, lg, dev, help } */
+  function fIn(p, label, o) {
+    o = o || {};
+    var bad = errs[p] ? " bad" : "", attr = ' id="' + pid(p) + '" data-bk="' + p + '" placeholder="' + esc(o.ph || "") + '"' + (o.max ? ' maxlength="' + o.max + '"' : "") + (o.dev ? ' data-dev="' + o.dev + '"' : "");
+    var c = o.ta ? '<textarea class="bo-inp hf-ta' + (o.lg ? " lg" : "") + bad + '"' + attr + "></textarea>" : '<input class="bo-inp hf-inp' + bad + '"' + attr + ">";
+    return '<div class="frow"><label for="' + pid(p) + '">' + (o.req ? '<span class="req">*</span>' : "") + label + (o.tip ? '<i class="qm" tabindex="0" data-tip="' + esc(o.tip) + '">?</i>' : "") + "</label>" +
+      '<div class="fctl">' + c + (o.cnt ? '<div class="hf-cnt" data-cnt="' + p + '" data-max="' + (o.max || "") + '"></div>' : "") + (o.help ? '<div class="fhelp">' + o.help + "</div>" : "") +
+      '<div class="hf-err" data-err="' + p + '">' + (errs[p] || "") + "</div></div></div>";
+  }
+  /* 图片位：o = { sq, clr, dev } */
+  function slot(p, cap, builtin, o) {
+    o = o || {}; var v = gp(draft, p);
+    return '<div class="hf-slot"' + (o.dev ? ' data-dev="' + o.dev + '"' : "") + ">" + esc(cap) + '<span class="hf-thumb' + (o.sq ? " sq" : "") + '">' + (v ? (v === "demo" ? "示例图" : '<img src="' + v + '" alt="' + esc(cap) + '">') : esc(builtin)) + "</span>" +
+      '<span class="hf-sbtn" data-dev="D49"><button class="bo-btn" type="button" data-act="bUp" data-k="' + p + '">上传</button><button class="bo-btn" type="button" data-act="bClr" data-k="' + p + '"' + (v ? "" : " disabled") + ">" + (o.clr || "恢复内置") + "</button></span></div>";
+  }
+  function bsw(p, label, dev) { var on = !!gp(draft, p); return '<button class="hf-sw' + (on ? " on" : "") + '" type="button" role="switch" aria-checked="' + on + '" aria-label="' + esc(label) + '" data-act="bSw" data-k="' + p + '"' + (dev ? ' data-dev="' + dev + '"' : "") + "></button>"; }
+  function listTbl(kind) {
+    var isS = kind === "social", arr = draft[kind], n = arr.length;
+    return "<table><thead><tr><th>顺序</th><th>" + (isS ? "图标" : "图片") + "</th><th>名称</th>" + (isS ? "<th>链接</th>" : "") + "<th>前台显示</th><th>操作</th></tr></thead><tbody>" +
+      (n ? arr.map(function (it, i) {
+        return "<tr" + (it.on ? "" : ' class="hf-dim"') + "><td>" + (i + 1) + "</td><td>" + pic(isS ? it.icon : it.img, it.name) + "</td><td>" + esc(it.name) + "</td>" + (isS ? '<td class="hf-w2" style="word-break:break-all">' + esc(it.url) + "</td>" : "") +
+          "<td>" + bsw(kind + "." + i + ".on", "显示 " + it.name) + '</td><td class="hf-ops"><button class="bo-btn link" type="button" data-act="lEdit" data-l="' + kind + '" data-k="' + i + '">编辑</button><button class="bo-btn link" type="button" data-act="lDel" data-l="' + kind + '" data-k="' + i + '">删除</button>' +
+          '<button class="bo-btn link" type="button" data-act="lMv" data-l="' + kind + '" data-k="' + i + '" data-d="-1"' + (i === 0 ? " disabled" : "") + '>上移</button><button class="bo-btn link" type="button" data-act="lMv" data-l="' + kind + '" data-k="' + i + '" data-d="1"' + (i === n - 1 ? " disabled" : "") + ">下移</button></td></tr>";
+      }).join("") : '<tr><td class="hf-empty" colspan="' + (isS ? 6 : 5) + '">' + (isS ? "暂无官媒账号，前台不显示官媒栏。点击「+ 新增官媒」添加" : "暂无支付标识，前台不显示支付标识。点击「+ 新增支付标识」添加") + "</td></tr>") + "</tbody></table>";
+  }
+  function note(t) { return '<p class="ui-reqnote" style="width:100%;box-sizing:border-box">' + t + "</p>"; }
+  function hint(t) { return '<p class="hf-meta" style="margin:4px 0">' + t + "</p>"; }
+  function body(id) {
+    var d = draft, a = activeSkin();
+    switch (id) {
+      case "title":
+        return fIn("title", "H5 页面 Title", { req: 1, cnt: 1, max: 60, ph: "请输入英文网页标题", dev: "D50", tip: "浏览器标签页和搜索结果里的标题（SEO 标题）。保存后新打开或刷新的页面生效，搜索结果何时更新由搜索引擎决定。不影响游戏页标题和添加到桌面的名称。" }) +
+          '<div class="frow"><span class="fl">标签页预览</span><div class="fctl"><span class="hf-tabm">' + (d.logo.fav ? '<img src="' + d.logo.fav + '" alt="">' : '<span class="hf-fv"></span>') + '<span id="tabPrev"></span></span></div></div>' +
+          note("网页标题同时是 SEO 标题。最多 60 个字符（含空格），超出不能输入（PRD N60）。");
+      case "logo":
+        return '<div class="frow"><span class="fl">顶栏预览</span><div class="fctl"><div class="hf-mocks"><div class="hf-mockw">H5 顶栏<div class="hf-mock h5">' + logoHtml(d.logo.h5) + '<span class="hf-mb"><span>LOG IN</span><span>REGISTER</span></span></div></div>' +
+          '</div>' +
+          (a ? '<div class="fhelp" style="color:#E6A23C">「' + esc(skinName(a.skin)) + "」皮肤生效中，前台顶栏显示皮肤自带的 Logo；皮肤结束后显示这里的 Logo。</div>" : "") + "</div></div>" +
+          '<div class="frow"><span class="fl">各端 Logo<i class="qm" tabindex="0" data-tip="H5、App 各一份，分别显示在各端顶栏；没上传或加载失败时显示内置 Logo。favicon 是浏览器标签页上的小图标。App 桌面图标、添加到桌面的名称不在这里改。">?</i></span><div class="fctl"><div class="hf-slots">' +
+          slot("logo.h5", "H5 Logo", "内置 H5 Logo", { dev: "D48" }) + slot("logo.app", "App Logo", "内置 App Logo", { dev: "D48" }) + slot("logo.fav", "favicon", "内置", { sq: 1, dev: "D54" }) +
+          "</div>" + note("App Logo 指 App 内顶栏的 Logo，不是桌面图标。图片格式、尺寸、大小上限由设计确定（PRD Q16），原型只校验是不是图片。") + "</div></div>";
+      case "comp":
+        return hint("前台始终显示：可以改，不能删空或关闭；标识只能换图或恢复内置。") +
+          '<div class="frow"><span class="fl">合规标识</span><div class="fctl" data-dev="D55"><div class="hf-slots">' + slot("comp.i21", "21+ 标识", "内置 21+ 标识") + slot("comp.pagI", "PAGCOR 标识", "内置 PAGCOR 标识") + "</div></div></div>" +
+          fIn("comp.t21", "21+ 提示语", { req: 1, ta: 1, dev: "D55" }) +
+          fIn("comp.pag", "PAGCOR 监管说明", { req: 1, ta: 1, dev: "D55" }) +
+          fIn("comp.reg", "监管链接", { req: 1, ph: "https://", dev: "D55", tip: "点击 PAGCOR 标识或监管说明时打开的地址。" }) +
+          fIn("comp.rg", "负责任博彩提示语", { req: 1, ta: 1, dev: "D55" }) +
+          fIn("comp.mail", "负责任博彩求助邮箱", { ph: "例：help@example.com", dev: "D55", help: "求助邮箱和求助电话至少填一项。" }) +
+          fIn("comp.tel", "负责任博彩求助电话", { ph: "例：0000-0000", dev: "D55" }) +
+          '<div class="frow"><span class="fl">合规弹窗</span><div class="fctl hf-meta">21+ 年龄确认、负责任博彩等合规弹窗在「弹窗管理」配置，不在这里。<button class="bo-btn link hf-jump" type="button" data-act="menu" data-v="popup">去弹窗管理 ›</button></div></div>';
+      case "copy":
+        return fIn("copy", "版权信息", { req: 1, ph: "例：Copyright © 2026 Brand. All rights reserved.", dev: "D56", tip: "显示在页脚最底部。" }) +
+          fIn("lic", "牌照号 / 备案号", { req: 1, ph: "示例：XXXX-0000", dev: "D56", tip: "PAGCOR 牌照号，显示在页脚合规区。" });
+      case "social":
+        return '<div class="fctl" style="margin:4px 0 8px"><button class="bo-btn n" type="button" data-act="lAdd" data-l="social" data-dev="D57">+ 新增官媒</button><span class="hf-meta">从上到下即前台显示顺序；列表改动点最下方「保存」后生效。</span></div><div data-dev="D57">' + listTbl("social") + "</div>" +
+          note("来源：系统管理 › 系统参数管理 › 推广相关 › 更多联系方式。上线时迁入现有值，以后只在这里改（PRD N80）。Telegram、Viber 同时带入客服配置；WhatsApp、各平台的账号和二维码留在原处。");
+      case "links":
+        return fIn("links.terms", "Terms of Use", { req: 1, ph: "https://", dev: "D58" }) + fIn("links.privacy", "Privacy Policy", { req: 1, ph: "https://", dev: "D58" }) + fIn("links.faq", "FAQ", { ph: "https://（不填时前台不显示）", dev: "D58" });
+      case "pay":
+        return '<div class="fctl" style="margin:4px 0 8px"><button class="bo-btn n" type="button" data-act="lAdd" data-l="pay" data-dev="D59">+ 新增支付标识</button><span class="hf-meta">页脚支付方式标识条，列表从上到下即前台从左到右的顺序。</span></div><div data-dev="D59">' + listTbl("pay") + "</div>" +
+          '<div class="frow"><span class="fl">厂商标识条<i class="qm" tabindex="0" data-tip="页脚展示游戏厂商 logo，内容取自游戏厂商，这里只控制整条是否显示。">?</i></span><div class="fctl">' + bsw("prov", "显示厂商标识条", "D59") + ' <span class="hf-meta">' + (d.prov ? "显示" : "不显示") + "</span></div></div>" +
+          note("厂商 logo 的来源（是否取「游戏管理 › 厂商设置」里启用的厂商）待技术确认（PRD Q54）。");
+      case "seo":
+        return fIn("kw", "SEO 关键词", { cnt: 1, max: 200, ph: "多个用英文逗号隔开", dev: "D60" }) + fIn("desc", "SEO 描述", { cnt: 1, max: 160, ta: 1, dev: "D60", tip: "搜索结果里标题下方的摘要；不填时由搜索引擎自行抓取。" }) +
+          hint("SEO 标题就是第 1 节「H5 页面 Title」，不另设。");
+      case "long":
+        return fIn("long", "平台描述", { req: 1, cnt: 1, max: 5000, ta: 1, lg: 1, dev: "D61", tip: "首页最底部的站点介绍长文；固定显示，不能关闭。" }) +
+          note("「SEO游戏介绍」里与首页有关的内容并入这里，原处该部分下线；各游戏页 Meta 标题不变（PRD N73）。");
+      case "share":
+        return fIn("share.title", "分享标题", { cnt: 1, max: 60, ph: "不填时用 H5 页面 Title", dev: "D62" }) + fIn("share.desc", "分享描述", { cnt: 1, max: 160, ta: 1, ph: "不填时用 SEO 描述", dev: "D62" }) +
+          '<div class="frow"><span class="fl">分享配图</span><div class="fctl" data-dev="D62">' + slot("share.img", "配图", "默认分享图", { clr: "恢复默认" }) + "</div></div>" +
+          hint("玩家把站点链接发到 Facebook、Messenger、Telegram 等时显示的卡片。");
+      case "cs":
+        return fIn("cs.online", "在线客服链接", { ph: "https://", dev: "D63" }) + fIn("cs.tg", "Telegram 客服链接", { ph: "https://t.me/…", dev: "D63" }) + fIn("cs.viber", "Viber 客服链接", { ph: "https:// 或 viber://", dev: "D63" }) + fIn("cs.msgr", "Messenger 链接", { ph: "https://m.me/…", dev: "D63" }) +
+          fIn("cs.mail", "客服邮箱", { ph: "例：support@example.com", dev: "D63" }) + fIn("cs.hours", "服务时间", { ph: "例：24/7 或 09:00–21:00 (GMT+8)", dev: "D63" }) +
+          hint("不填的项前台不显示该入口。") +
+          note("来源：系统管理 › 系统参数管理 › 系统相关配置、推广相关 › 更多联系方式。上线时迁入现有值，以后只在这里改（PRD N80）。VIP 在线客服、在线客服悬浮按钮开关留在原处。");
+      case "app":
+        return fIn("app.ios", "App Store 下载地址", { ph: "https://", dev: "D64" }) + fIn("app.gp", "Google Play 下载地址", { ph: "https://", dev: "D64" }) + fIn("app.apk", "APK 下载地址", { ph: "https://", dev: "D64" }) + fIn("app.page", "下载页地址", { ph: "https://", dev: "D64", tip: "下载按钮和二维码打开的落地页。" }) +
+          '<div class="frow"><span class="fl">下载二维码</span><div class="fctl" data-dev="D64">' + slot("app.qr", "二维码", "未上传", { sq: 1, clr: "删除" }) + '<div class="fhelp">不上传时前台不显示二维码。</div></div></div>' +
+          fIn("app.btn", "下载按钮文字", { ph: "例：Download App", dev: "D64", help: "填了任一下载地址时必填。" }) +
+          fIn("app.bonus", "下载奖励文案", { ph: "不填不显示", dev: "D64", tip: "下载按钮旁的引导文案。只写实际有的奖励，不写承诺收益；系统不检查，保存前请自查。" }) +
+          hint("没填下载地址的入口前台不显示；四个都没填时不显示 App 下载入口。") +
+          note("来源：系统管理 › 系统参数管理 › 系统相关配置 › APP 参数。上线时迁入现有值，以后只在这里改（PRD N80）。华为商店下载链接留在原处。");
+      case "maint":
+        var on0 = db.basic.maint.on;
+        return '<div class="frow"><span class="fl">当前前台</span><div class="fctl">' + (on0 ? '<span class="hf-tag l">维护中</span>' : '<span class="hf-tag g">正常运营</span>') + "</div></div>" +
+          '<div class="frow"><span class="fl">站点维护<i class="qm" tabindex="0" data-tip="开启并保存后，前台全站进入维护，显示维护提示文字；维护期间的表现沿用现有系统维护规则。开启时保存前要二次确认，关闭不用确认。">?</i></span><div class="fctl">' + bsw("maint.on", "站点维护", "D65") +
+          ' <span class="hf-meta">' + (d.maint.on ? "开启（维护）" : "关闭（正常运营）") + (d.maint.on !== on0 ? "，保存后生效" : "") + "</span></div></div>" +
+          fIn("maint.text", "维护提示文字", { req: d.maint.on, ta: 1, cnt: 1, dev: "D65", help: "开启维护时必填。" }) +
+          note("来源：系统管理 › 系统参数管理 › 系统相关配置 › 系统维护开关、维护页面描述。上线时迁入现有值，以后只在这里改（PRD N80）。体育系统维护开关留在原处。");
+      case "marq":
+        return '<div class="frow"><span class="fl">跑马灯内容</span><div class="fctl hf-meta">沿用「公告管理 › 公告配置」，这里不重做。<button class="bo-btn link hf-jump" type="button" data-act="jump" data-v="公告管理 › 公告配置">去公告配置 ›</button></div></div>' +
+          '<div class="frow"><span class="fl">大额中奖播报<i class="qm" tabindex="0" data-tip="开启后，每轮先播公告，再播首页最新大奖榜的中奖记录；门槛和用户名脱敏与大奖榜一致。">?</i></span><div class="fctl">' + bsw("bw", "大额中奖播报", "D66") + ' <span class="hf-meta">' + (d.bw ? "开启" : "关闭") + "</span></div></div>" +
+          note("取首页最新大奖榜的中奖记录，门槛和用户名脱敏与大奖榜一致；每轮先播公告，再播中奖记录（PRD N78）。");
+      case "splash":
+        return '<div class="frow"><span class="fl">素材来源<i class="qm" tabindex="0" data-tip="固定使用本页素材：节日时直接换图并保存。跟随皮肤排期：皮肤生效且皮肤带开屏和加载动画时用皮肤的，否则用本页的。">?</i></span><div class="fctl" role="radiogroup" aria-label="素材来源" data-dev="D67">' +
+          '<label><input type="radio" name="spMode" value="fixed" data-bk="splash.mode"> 固定使用本页素材</label><label><input type="radio" name="spMode" value="skin" data-bk="splash.mode"> 跟随皮肤排期</label>' +
+          (a && d.splash.mode === "skin" ? '<div class="fhelp" style="color:#E6A23C">「' + esc(skinName(a.skin)) + "」皮肤生效中，前台显示皮肤自带的开屏和加载动画（皮肤没带时显示下面的）。</div>" : "") + "</div></div>" +
+          '<div class="frow"><span class="fl">素材</span><div class="fctl" data-dev="D67"><div class="hf-slots">' + slot("splash.app", "App 启动页", "内置启动页") + slot("splash.h5", "H5 加载动画", "内置加载动画") + "</div></div></div>" +
+          note("App 启动页换图后哪次启动生效、是否要随 App 版本发布，待技术确认（PRD Q55）；素材格式和尺寸由设计确定（PRD Q16），原型只校验是不是图片。");
+    }
+    return "";
+  }
+  function summ(id) {
+    var d = draft, n = function (o, ks) { return ks.filter(function (k) { return o[k]; }).length; };
+    switch (id) {
+      case "title": return esc(d.title.length > 48 ? d.title.slice(0, 48) + "…" : d.title || "未填写");
+      case "logo": var u = n(d.logo, ["h5", "app", "fav"]); return u ? "已上传 " + u + " / 3 项，其余用内置" : "全部使用内置";
+      case "comp": return "前台始终显示，不能删空、不能关闭";
+      case "copy": return "牌照号 " + esc(d.lic || "未填写");
+      case "social": return "显示 " + d.social.filter(function (x) { return x.on; }).length + " 条 / 共 " + d.social.length + " 条";
+      case "links": return "Terms of Use、Privacy Policy" + (d.links.faq ? "、FAQ" : "（FAQ 未填，不显示）");
+      case "pay": return "支付标识显示 " + d.pay.filter(function (x) { return x.on; }).length + " 个 · 厂商标识条" + (d.prov ? "显示" : "不显示");
+      case "seo": return "关键词 " + d.kw.length + " 字符 · 描述 " + d.desc.length + " 字符";
+      case "long": return d.long.length + " 字符";
+      case "share": return d.share.title || d.share.desc || d.share.img ? "已单独设置" : "未单独设置，用 Title 和 SEO 描述";
+      case "cs": return "已配置 " + n(d.cs, ["online", "tg", "viber", "msgr", "mail", "hours"]) + " / 6 项";
+      case "app": return "下载地址 " + n(d.app, ["ios", "gp", "apk", "page"]) + " / 4 个";
+      case "maint": return db.basic.maint.on ? '<span class="hf-off">前台维护中</span>' : '<span class="hf-on">前台正常运营</span>';
+      case "marq": return "大额中奖播报" + (d.bw ? "开启" : "关闭");
+      case "splash": return d.splash.mode === "skin" ? "跟随皮肤排期" : "固定使用本页素材";
+    }
+    return "";
+  }
+  function drawBasic() {
+    var box = $("bBody"); if (!box || !draft) return;
+    var no = 0, h = '<p class="hf-meta" style="margin:0 0 4px">前台显示的文字只填英文（系统不校验）；链接以 http:// 或 https:// 开头。各节改完点最下方「保存」统一生效。</p>';
+    GROUPS.forEach(function (g, gi) {
+      h += '<div class="hf-grp"' + (gi ? "" : ' style="margin-top:10px"') + ">" + esc(g.g) + "</div>";
+      g.secs.forEach(function (s) {
+        no++;
+        var open = !!openSec[s.id], bad = Object.keys(errs).some(function (p) { return secOf(p) === s; });
+        h += '<div class="hf-sec' + (open ? "" : " closed") + (bad ? " bad" : "") + '" id="sec-' + s.id + '"><div class="hf-sec-h"><button type="button" class="hf-sec-t" data-act="secT" data-s="' + s.id + '" aria-expanded="' + open + '"><span class="hf-ar">▶</span><span class="hf-sec-n">' + no + "</span>" + esc(s.t) + "</button>" +
+          '<span class="hf-sec-s" id="sum-' + s.id + '"></span><span class="hf-sp">' + (s.lock ? '<span class="hf-tag l" data-dev="D39">合规锁定</span>' : "") + (locked(s.id) ? '<span class="hf-tag x">只读</span>' : "") + (bad ? '<span class="hf-tag l">有错误</span>' : "") + '<span class="hf-tag m" id="chg-' + s.id + '" hidden>有修改</span></span></div>' +
+          '<div class="hf-sec-b">' + (locked(s.id) ? hint("当前账号没有「" + (s.id === "comp" ? "修改合规内容" : "修改站点维护") + "」权限，本节只能查看。") : "") + body(s.id) + "</div></div>";
+      });
+    });
+    h += '<input type="file" accept="image/*" id="bFile" hidden><div class="hf-save"><span class="hf-dirty" id="bDirty"></span><button class="bo-btn q glow" type="button" data-act="saveBasic" id="btnBasic" data-dev="D51">保存</button></div>';
+    box.innerHTML = h;
+    box.querySelectorAll("[data-bk]").forEach(function (el) { var v = gp(draft, el.dataset.bk); if (el.type === "radio") el.checked = el.value === v; else el.value = v == null ? "" : v; });
+    SECS.forEach(function (s) { if (locked(s.id)) $("sec-" + s.id).querySelectorAll(".hf-sec-b input,.hf-sec-b textarea,.hf-sec-b button:not(.hf-jump)").forEach(function (el) { el.disabled = true; }); });
+    $("bFile").onchange = function () { readImg(this, function (r) { sp(draft, upKey, r); drawBasic(); }); };
+    $("bMeta").textContent = "最后修改：" + db.basic.t + " · " + db.basic.u;
+    basicState();
+  }
+  function basicState() {
+    if (!$("bBody") || !draft) return;
+    document.querySelectorAll("#bBody [data-cnt]").forEach(function (el) { el.textContent = "已输入 " + (gp(draft, el.dataset.cnt) || "").length + (el.dataset.max ? " / " + el.dataset.max : "") + " 个字符"; });
+    SECS.forEach(function (s) { var c = $("chg-" + s.id); if (c) c.hidden = !secChanged(s); var m = $("sum-" + s.id); if (m) m.innerHTML = summ(s.id); });
+    var dt = dirty(); $("bDirty").textContent = dt ? "有未保存的修改" : ""; $("btnBasic").disabled = !dt;
+    var tp = $("tabPrev"); if (tp) tp.textContent = draft.title;
+  }
+  function readImg(inp, ok) {
+    var f = inp.files[0]; if (!f) return;
+    if (db.flags.upfail) { db.flags.upfail = false; save(); inp.value = ""; msg("上传失败，请重试", true); return; }
+    if (!/^image\//.test(f.type)) { inp.value = ""; msg("只能上传图片文件", true); return; }
+    var r = new FileReader(); r.onload = function () { inp.value = ""; ok(r.result); }; r.readAsDataURL(f);
+  }
+  function onBk(e) {
+    var el = e.target; if (!el.dataset || !el.dataset.bk || !draft) return;
+    if (el.type === "radio") { if (e.type === "change" && el.checked) { sp(draft, el.dataset.bk, el.value); drawBasic(); } return; }
+    sp(draft, el.dataset.bk, el.value);
+    if (errs[el.dataset.bk]) { delete errs[el.dataset.bk]; el.classList.remove("bad"); var er = document.querySelector('#bBody [data-err="' + el.dataset.bk + '"]'); if (er) er.textContent = ""; }
+    basicState();
+  }
+  document.addEventListener("input", onBk); document.addEventListener("change", onBk);
+  function trimAll(o) { Object.keys(o).forEach(function (k) { if (typeof o[k] === "string") o[k] = o[k].trim(); else if (o[k] && typeof o[k] === "object") trimAll(o[k]); }); }
+  function validate(d) {
+    var e = {};
+    function req(p, m) { if (!gp(d, p)) e[p] = m; }
+    function url(p, re) { var v = gp(d, p); if (v && !(re || URL_RE).test(v)) e[p] = re ? "请输入以 http://、https://、tg:// 或 viber:// 开头的链接" : "请输入以 http:// 或 https:// 开头的链接"; }
+    function mail(p) { var v = gp(d, p); if (v && !MAIL_RE.test(v)) e[p] = "邮箱格式不正确"; }
+    req("title", "请输入 H5 页面 Title");
+    req("comp.t21", "请输入 21+ 提示语"); req("comp.pag", "请输入 PAGCOR 监管说明"); req("comp.reg", "请输入监管链接"); url("comp.reg"); req("comp.rg", "请输入负责任博彩提示语"); mail("comp.mail");
+    if (!d.comp.mail && !d.comp.tel) e["comp.mail"] = "求助邮箱和求助电话至少填一项";
+    req("copy", "请输入版权信息"); req("lic", "请输入牌照号");
+    req("links.terms", "请输入 Terms of Use 链接"); url("links.terms"); req("links.privacy", "请输入 Privacy Policy 链接"); url("links.privacy"); url("links.faq");
+    req("long", "请输入平台描述");
+    url("cs.online"); url("cs.tg", IM_RE); url("cs.viber", IM_RE); url("cs.msgr"); mail("cs.mail");
+    ["ios", "gp", "apk", "page"].forEach(function (k) { url("app." + k); });
+    if ((d.app.ios || d.app.gp || d.app.apk || d.app.page) && !d.app.btn) e["app.btn"] = "已填下载地址，请输入下载按钮文字";
+    if (d.maint.on && !d.maint.text) e["maint.text"] = "开启站点维护时，请输入维护提示文字";
+    return e;
+  }
+  function saveBasic(btn) {
+    var d = clone(draft); trimAll(d);
+    errs = validate(d);
+    var ks = Object.keys(errs);
+    if (ks.length) {
+      ks.forEach(function (p) { openSec[secOf(p).id] = true; });
+      drawBasic(); msg("有 " + ks.length + " 处需要修改，请检查标红的内容", true);
+      var f = document.querySelector("#bBody .hf-sec.bad"); if (f) f.scrollIntoView({ block: "start" });
+      return;
+    }
+    if (d.maint.on && !db.basic.maint.on) {
+      var m = dialog('<h4>确认开启站点维护？</h4><p style="margin:0">保存后全站立即进入维护，玩家看到维护提示文字；其他表现沿用现有系统维护规则。</p><div class="row2"><button class="bo-btn" type="button" data-cancel>取消</button><button class="bo-btn q" type="button" data-dev="D65">确认开启并保存</button></div>');
+      m.querySelector(".bo-btn.q").onclick = function () { m.close(); doSave(d, btn); };
+      return;
+    }
+    doSave(d, btn);
+  }
+  function doSave(d, btn) {
+    btn.disabled = true; btn.textContent = "保存中…";
+    setTimeout(function () {
+      btn.textContent = "保存";
+      if (db.flags.fail) { db.flags.fail = false; save(); btn.disabled = false; msg("保存失败，请重试", true); return; }
+      if (db.flags.taken) { db.flags.taken = false; save(); btn.disabled = false; msg("配置已被他人修改，请刷新后重新编辑", true); return; }
+      var nb = clone(db.basic);   /* 只提交改过的节，没改的节不动（PRD N62） */
+      SECS.forEach(function (s) { if (secChanged(s) && !locked(s.id)) s.keys.forEach(function (k) { nb[k] = d[k]; }); });
+      nb.lseq = d.lseq; nb.t = now(); nb.u = "运营账号A"; db.basic = nb; draft = clone(nb); errs = {}; save(); msg("保存成功"); drawBasic();
+    }, 600);
+  }
+  /* 官媒、支付标识的新增 / 编辑弹窗：确定后只改草稿，点基础信息「保存」才生效 */
+  function listDlg(kind, idx) {
+    var isS = kind === "social", arr = draft[kind], it = idx >= 0 ? arr[idx] : null, img = it ? (isS ? it.icon : it.img) : null;
+    var m = dialog("<h4>" + (it ? "编辑" : "新增") + (isS ? "官媒" : "支付标识") + "</h4>" +
+      '<div class="frow"><label for="lnm"><span class="req">*</span>名称</label><div class="fctl"><input class="bo-inp hf-inp" id="lnm" placeholder="' + (isS ? "例：Facebook" : "例：GCash") + '"><div class="hf-err" id="lnmErr"></div></div></div>' +
+      '<div class="frow"><span class="fl"><span class="req">*</span>' + (isS ? "图标" : "图片") + '</span><div class="fctl"><span class="hf-thumb sq" id="limg"></span><button class="bo-btn" type="button" id="lup">上传图片</button><input type="file" accept="image/*" id="lfile" hidden><div class="hf-err" id="limgErr"></div></div></div>' +
+      (isS ? '<div class="frow"><label for="lurl"><span class="req">*</span>链接</label><div class="fctl"><input class="bo-inp hf-inp" id="lurl" placeholder="https://"><div class="hf-err" id="lurlErr"></div></div></div>' : "") +
+      '<div class="frow"><span class="fl">前台显示</span><div class="fctl"><label><input type="checkbox" id="lon"> 显示</label></div></div>' +
+      '<p class="hf-meta" style="margin:0">确定后回到列表，点基础信息配置的「保存」才生效。</p>' +
+      '<div class="row2"><button class="bo-btn" type="button" data-cancel>取消</button><button class="bo-btn q" type="button">确定</button></div>', "mid");
+    var inN = m.querySelector("#lnm"), inU = m.querySelector("#lurl"), on = m.querySelector("#lon");
+    inN.value = it ? it.name : ""; if (inU) inU.value = it ? it.url : ""; on.checked = it ? it.on : true;
+    function showImg() { m.querySelector("#limg").innerHTML = img ? (img === "demo" ? "示例图" : '<img src="' + img + '" alt="">') : "未上传"; }
+    showImg();
+    m.querySelector("#lup").onclick = function () { m.querySelector("#lfile").click(); };
+    m.querySelector("#lfile").onchange = function () { readImg(this, function (r) { img = r; m.querySelector("#limgErr").textContent = ""; showImg(); }); };
+    m.querySelector(".bo-btn.q").onclick = function () {
+      var nm = inN.value.trim(), u = inU ? inU.value.trim() : "", ok = true;
+      function err(id, t) { m.querySelector("#" + id).textContent = t; ok = false; }
+      ["lnmErr", "limgErr", "lurlErr"].forEach(function (x) { var el = m.querySelector("#" + x); if (el) el.textContent = ""; });
+      if (!nm) err("lnmErr", "请输入名称");
+      else if (arr.some(function (x, i) { return i !== idx && x.name.toLowerCase() === nm.toLowerCase(); })) err("lnmErr", "名称已存在");
+      if (!img) err("limgErr", isS ? "请上传图标" : "请上传图片");
+      if (inU) { if (!u) err("lurlErr", "请输入链接"); else if (!IM_RE.test(u)) err("lurlErr", "请输入以 http://、https://、tg:// 或 viber:// 开头的链接"); }
+      if (!ok) return;
+      var o = it || { id: ++draft.lseq };
+      o.name = nm; o.on = on.checked; if (isS) { o.icon = img; o.url = u; } else o.img = img;
+      if (!it) arr.push(o);
+      m.close(); openSec[kind] = true; drawBasic();
+    };
+  }
+  function norm(v) { if (!v) return ""; v = v.replace("T", " "); if (v.length === 16) v += ":00"; return v; }
+  function skinDlg(s) {
+    var act = s && sStat(s) === "生效中";
+    var m = dialog("<h4>" + (s ? (act ? "修改结束时间" : "编辑皮肤排期") : "新增皮肤排期") + "</h4>" +
+      '<div class="frow"><label for="skSel"><span class="req">*</span>页面皮肤<i class="qm" tabindex="0" data-tip="只能选技术预置的皮肤；默认皮肤是日常样式，不用排期，没有生效中的排期时前台就是默认皮肤。">?</i></label><div class="fctl"><select class="bo-inp" id="skSel" style="width:100%" data-dev="D45"' + (act ? " disabled" : "") + '><option value="">请选择</option>' +
+      SKINS.map(function (x) { return '<option value="' + x.id + '">' + esc(x.name) + "</option>"; }).join("") + "</select></div></div>" +
+      '<div class="frow"><label for="skS"><span class="req">*</span>生效开始（GMT+8）</label><div class="fctl"><input class="bo-inp" type="datetime-local" step="1" id="skS" style="width:100%" data-dev="D46"' + (act ? " disabled" : "") + "></div></div>" +
+      '<div class="frow"><label for="skE"><span class="req">*</span>生效结束（GMT+8）</label><div class="fctl"><input class="bo-inp" type="datetime-local" step="1" id="skE" style="width:100%" data-dev="D46"></div></div>' +
+      '<div class="hf-err" id="skErr"></div>' +
+      '<p class="hf-meta" style="margin:0">' + (act ? "生效中的排期只能修改结束时间；要换皮肤或改开始时间，请先停用再新建。" : "排期不能重叠；到结束时间自动切回默认皮肤；开始时间早于现在时，保存后立即生效。") + "</p>" +
+      '<div class="row2"><button class="bo-btn" type="button" data-cancel>取消</button><button class="bo-btn q" type="button" data-dev="D47">保存</button></div>', "mid");
+    if (s) { m.querySelector("#skSel").value = s.skin; m.querySelector("#skS").value = s.start.replace(" ", "T"); m.querySelector("#skE").value = s.end.replace(" ", "T"); }
+    var b = m.querySelector(".bo-btn.q");
+    b.onclick = function () {
+      var sk = m.querySelector("#skSel").value, a = norm(m.querySelector("#skS").value), e = norm(m.querySelector("#skE").value), n = now(), err = "";
+      if (!sk) err = "请选择页面皮肤";
+      else if (!a) err = "请选择生效开始时间";
+      else if (!e) err = "请选择生效结束时间";
+      else if (e <= a) err = "结束时间必须晚于开始时间";
+      else if (e <= n) err = "结束时间必须晚于当前时间";
+      else {
+        if (!act && a < n) a = n;   /* 开始时间早于当前时间：按保存时刻立即生效（PRD N50） */
+        var o = db.skins.filter(function (x) { return x !== s && !x.stop && a <= x.end && x.start <= e; })[0];
+        if (o) err = "与「" + skinName(o.skin) + "」排期（" + o.start + " 至 " + o.end + "）时间重叠，请调整";
+      }
+      m.querySelector("#skErr").textContent = err; if (err) return;
+      submit(m, function () {
+        if (s) { s.skin = sk; s.start = a; s.end = e; touch(s); }
+        else { var ns = { id: ++db.skinSeq, skin: sk, start: a, end: e }; touch(ns); db.skins.push(ns); }
+        save(); m.close(); msg("保存成功"); drawSkins(); drawBasic();
+      }, b);
+    };
+  }
+
+  /* ---------- 楼层列表 ---------- */
+  function drawList() {
+    var body = $("fBody"), st = P.get("load");
+    $("btnNew").disabled = st === "loading";
+    if (st === "loading") { body.innerHTML = '<tr><td class="hf-empty" colspan="9">加载中…</td></tr>'; $("fPager").innerHTML = ""; return; }
+    if (st === "fail") { body.innerHTML = '<tr><td class="hf-empty" colspan="9">加载失败 <button class="bo-btn link" type="button" data-act="retry" data-dev="D32">重试</button></td></tr>'; $("fPager").innerHTML = ""; return; }
+    var all = db.floors, rows = slice(all, PG1), base = (PG1.page - 1) * PG1.size;
+    body.innerHTML = rows.length ? rows.map(function (f, i) {
+      var k = base + i, g = fGames(f), s = fShow(f);
+      return "<tr><td>" + (k + 1) + "</td><td>" + esc(f.name) + "</td><td>" + g.filter(vis).length + " / " + g.length + "</td>" +
+        '<td><span class="hf-tag' + (f.mode === "manual" ? " m" : "") + '">' + (f.mode === "manual" ? "手动顺序" : "跟随游戏排序") + "</span></td>" +
+        '<td class="' + s[1] + '">' + s[0] + "</td>" +
+        '<td><button class="hf-sw' + (f.on ? " on" : "") + '" type="button" role="switch" aria-checked="' + f.on + '" aria-label="状态 ' + esc(f.name) + '" data-act="toggle" data-id="' + f.id + '" data-dev="D08"></button></td>' +
+        "<td>" + f.t + "</td><td>" + esc(f.u) + '</td><td class="hf-ops">' +
+        '<button class="bo-btn link" type="button" data-act="games" data-id="' + f.id + '" data-dev="D09">游戏管理</button>' +
+        '<button class="bo-btn link" type="button" data-act="editFloor" data-id="' + f.id + '" data-dev="D10">编辑</button>' +
+        '<button class="bo-btn link" type="button" data-act="delFloor" data-id="' + f.id + '" data-dev="D11">删除</button>' +
+        '<button class="bo-btn link" type="button" data-act="fUp" data-k="' + k + '" data-dev="D03"' + (k === 0 ? " disabled" : "") + ">上移</button>" +
+        '<button class="bo-btn link" type="button" data-act="fDown" data-k="' + k + '" data-dev="D03"' + (k === all.length - 1 ? " disabled" : "") + ">下移</button></td></tr>";
+    }).join("") : '<tr><td class="hf-empty" colspan="9">暂无楼层，点击「+ 新增楼层」创建</td></tr>';
+    pager($("fPager"), all.length, PG1, drawList, "D26");
+  }
+
+  function drawGames() {
+    var f = floor(cur); if (!f) { show("list"); return; }
+    $("gName").textContent = f.name; $("gState").textContent = f.on ? "启用" : "停用";
+    $("gMode").textContent = f.mode === "manual" ? "手动顺序" : "跟随游戏排序"; $("gMode").className = "hf-tag" + (f.mode === "manual" ? " m" : "");
+    $("btnRestore").disabled = f.mode !== "manual";
+    var all = fGames(f), rows = slice(all, PG2), base = (PG2.page - 1) * PG2.size;
+    $("gBody").innerHTML = rows.length ? rows.map(function (g, i) {
+      var k = base + i;
+      return "<tr><td>" + (k + 1) + '</td><td><span class="hf-cv" style="background:' + COLORS[g.id % COLORS.length] + '">' + esc(g.name.split(" ")[0].slice(0, 6)) + "</span></td><td>" + esc(g.name) + "</td><td>" + g.vendor + "</td><td>" + g.cat + "</td><td>" + g.sort + "</td><td>" + g.term + "</td><td>" + gShow(g)[0] + "</td>" +
+        '<td class="hf-ops"><button class="bo-btn link" type="button" data-act="gUp" data-k="' + k + '" data-dev="D19"' + (k === 0 ? " disabled" : "") + '>上移</button><button class="bo-btn link" type="button" data-act="gDown" data-k="' + k + '" data-dev="D19"' + (k === all.length - 1 ? " disabled" : "") + '>下移</button><button class="bo-btn link" type="button" data-act="rmGame" data-gid="' + g.id + '" data-dev="D21">移除</button></td></tr>';
+    }).join("") : '<tr><td class="hf-empty" colspan="9">本楼层暂无游戏，点击「+ 添加游戏」添加</td></tr>';
+    pager($("gPager"), all.length, PG2, drawGames, "D27");
+  }
+
+  /* ---------- 弹窗 ---------- */
+  var host = $("dlgHost");
+  function dialog(html, wide) {
+    var m = document.createElement("div"); m.className = "bo-mask";
+    m.innerHTML = '<div class="bo-dlg' + (wide === "mid" ? " hf-mid" : wide ? " hf-wide" : "") + '" role="dialog" aria-modal="true">' + html + "</div>";
+    host.appendChild(m); m.close = function () { m.remove(); };
+    m.querySelectorAll("[data-cancel]").forEach(function (b) { b.onclick = m.close; });
+    return m;
+  }
+  function busy(m, on) { m.querySelectorAll(".row2 button, .hf-foot button").forEach(function (b) { b.disabled = on; }); }
+  function submit(m, ok, okBtn) {
+    busy(m, true); var txt = okBtn.textContent; okBtn.textContent = "提交中…";
+    setTimeout(function () {
+      okBtn.textContent = txt; busy(m, false);
+      if (db.flags.fail) { db.flags.fail = false; save(); msg("保存失败，请重试", true); return; }
+      ok();
+    }, 600);
+  }
+  function confirmBox(title, text, okText, dev, ok) {
+    var m = dialog("<h4>" + title + "</h4><p style=\"margin:0\">" + text + '</p><div class="row2"><button class="bo-btn" type="button" data-cancel>取消</button><button class="bo-btn q" type="button" data-dev="' + dev + '">' + okText + "</button></div>");
+    var b = m.querySelector(".bo-btn.q"); b.onclick = function () { submit(m, function () { m.close(); ok(); }, b); };
+  }
+  function gone(id) {
+    if (!db.flags.gone) return false;
+    db.flags.gone = false; db.floors = db.floors.filter(function (f) { return f.id !== id; }); save();
+    msg("楼层不存在或已被删除", true); show("list"); return true;
+  }
+  function floorDlg(f) {
+    var m = dialog("<h4>" + (f ? "编辑楼层" : "新增楼层") + "</h4>" +
+      '<div class="frow"><label for="fnm"><span class="req">*</span>楼层名称<i class="qm" tabindex="0" data-tip="前台楼层标题，只填英文（系统不校验）；同站内不能重名（不区分大小写）；不得使用承诺收益、诱导性或针对未成年人的词语。">?</i></label><div class="fctl"><input class="bo-inp" id="fnm" maxlength="20" style="width:100%" placeholder="请输入英文楼层名称" data-dev="D12"><div class="hf-err" id="fnmErr"></div></div></div>' +
+      '<div class="frow"><span class="fl">状态</span><div class="fctl" role="radiogroup" aria-label="状态" data-dev="D13"><label><input type="radio" name="fst" value="1"> 启用</label><label><input type="radio" name="fst" value="0"> 停用</label></div></div>' +
+      '<p class="ui-reqnote">名称最多 20 个字符（含空格），超出不能输入（PRD N4）。</p>' +
+      '<div class="row2"><button class="bo-btn" type="button" data-cancel>取消</button><button class="bo-btn q" type="button" data-dev="D14">保存</button></div>');
+    var inp = m.querySelector("#fnm"); inp.value = f ? f.name : "";
+    m.querySelector('input[name=fst][value="' + (f && f.on ? 1 : 0) + '"]').checked = true;
+    inp.focus();
+    var b = m.querySelector(".bo-btn.q");
+    b.onclick = function () {
+      var name = inp.value.trim(), err = m.querySelector("#fnmErr");
+      if (!name) { err.textContent = "请输入楼层名称"; return; }
+      if (db.floors.some(function (x) { return x !== f && x.name.toLowerCase() === name.toLowerCase(); })) { err.textContent = "楼层名称已存在"; return; }
+      err.textContent = "";
+      var on = m.querySelector("input[name=fst]:checked").value === "1";
+      submit(m, function () {
+        if (f && gone(f.id)) { m.close(); return; }
+        if (f) { f.name = name; f.on = on; touch(f); }
+        else { var nf = { id: ++db.seq, name: name, games: [], on: on, mode: "follow" }; touch(nf); db.floors.push(nf); PG1.page = Math.ceil(db.floors.length / PG1.size); }
+        save(); m.close(); msg("保存成功"); drawList();
+      }, b);
+    };
+  }
+  function delDlg(f) {
+    var showing = fShow(f)[1] === "hf-on";
+    confirmBox("删除楼层", "确定删除楼层「" + esc(f.name) + "」？删除后不能恢复；游戏本身和其他楼层不受影响。" + (showing ? '<br><b style="color:#F56C6C">该楼层正在前台显示，删除后首页立即不再显示这一层。</b>' : ""), "确认删除", "D15", function () {
+      if (gone(f.id)) return;
+      db.floors = db.floors.filter(function (x) { return x !== f; }); save(); msg("删除成功"); drawList();
+    });
+  }
+  /* 添加游戏 */
+  function addDlg(f) {
+    var sel = [], fil = { v: "", c: "", k: "" }; PG3.page = 1;
+    var vendors = [], cats = [];
+    db.games.forEach(function (g) { if (vendors.indexOf(g.vendor) < 0) vendors.push(g.vendor); if (cats.indexOf(g.cat) < 0) cats.push(g.cat); });
+    var m = dialog('<h4>添加游戏 · ' + esc(f.name) + '<i class="qm" tabindex="0" data-tip="只能选首页推荐为是且已开启的游戏；已在本楼层的不能重复添加。">?</i></h4>' +
+      '<p style="margin:0;color:#909399;font-size:12px">只列出首页推荐为是且已开启的游戏</p>' +
+      '<div class="hf-dfil"><select class="bo-inp" id="dV" aria-label="游戏厂商" data-dev="D22"><option value="">全部厂商</option>' + vendors.map(function (v) { return "<option>" + v + "</option>"; }).join("") + '</select>' +
+      '<select class="bo-inp" id="dC" aria-label="游戏类别" data-dev="D22"><option value="">全部类别</option>' + cats.map(function (v) { return "<option>" + v + "</option>"; }).join("") + '</select>' +
+      '<input class="bo-inp" id="dK" placeholder="游戏名称" aria-label="关键词" data-dev="D22" style="width:150px">' +
+      '<button class="bo-btn q" type="button" id="dS" data-dev="D23">搜索</button><button class="bo-btn" type="button" id="dR" data-dev="D23">重置</button></div>' +
+      '<div class="hf-dtbl"><table><thead><tr><th>选择</th><th>游戏封面</th><th>游戏名称</th><th>游戏厂商</th><th>游戏类别</th><th>游戏排序</th><th>游戏终端</th></tr></thead><tbody id="dBody"></tbody></table></div>' +
+      '<div id="dPager"></div>' +
+      '<div class="hf-foot"><span id="dCnt">已选 0 款</span><span class="row2"><button class="bo-btn" type="button" data-cancel>取消</button><button class="bo-btn q" type="button" id="dOk" data-dev="D25" disabled>确定</button></span></div>', true);
+    function list() {
+      return db.games.filter(function (g) { return vis(g) && (!fil.v || g.vendor === fil.v) && (!fil.c || g.cat === fil.c) && (!fil.k || g.name.toLowerCase().indexOf(fil.k.toLowerCase()) >= 0); }).sort(bySort);
+    }
+    function draw() {
+      var all = list(), rows = slice(all, PG3);
+      m.querySelector("#dBody").innerHTML = rows.length ? rows.map(function (g) {
+        var inF = f.games.indexOf(g.id) >= 0;
+        return "<tr><td>" + (inF ? '<span style="color:#C0C4CC">已在本楼层</span>' : '<input type="checkbox" data-g="' + g.id + '" data-dev="D24" aria-label="选择 ' + esc(g.name) + '"' + (sel.indexOf(g.id) >= 0 ? " checked" : "") + ">") + '</td><td><span class="hf-cv" style="width:32px;height:32px;background:' + COLORS[g.id % COLORS.length] + '"></span></td><td>' + esc(g.name) + "</td><td>" + g.vendor + "</td><td>" + g.cat + "</td><td>" + g.sort + "</td><td>" + g.term + "</td></tr>";
+      }).join("") : '<tr><td class="hf-empty" colspan="7">没有符合条件的游戏</td></tr>';
+      pager(m.querySelector("#dPager"), all.length, PG3, draw, "D28");
+      m.querySelector("#dCnt").textContent = "已选 " + sel.length + " 款"; m.querySelector("#dOk").disabled = !sel.length;
+    }
+    m.addEventListener("change", function (e) { var id = +e.target.dataset.g; if (!id) return; if (e.target.checked) { if (sel.indexOf(id) < 0) sel.push(id); } else sel = sel.filter(function (x) { return x !== id; }); m.querySelector("#dCnt").textContent = "已选 " + sel.length + " 款"; m.querySelector("#dOk").disabled = !sel.length; });
+    m.querySelector("#dS").onclick = function () { fil = { v: m.querySelector("#dV").value, c: m.querySelector("#dC").value, k: m.querySelector("#dK").value.trim() }; PG3.page = 1; draw(); };
+    m.querySelector("#dR").onclick = function () { m.querySelector("#dV").value = ""; m.querySelector("#dC").value = ""; m.querySelector("#dK").value = ""; fil = { v: "", c: "", k: "" }; PG3.page = 1; draw(); };
+    var ok = m.querySelector("#dOk");
+    ok.onclick = function () {
+      submit(m, function () {
+        if (gone(f.id)) { m.close(); return; }
+        var bad = 0;
+        if (db.flags.invalid && sel.length) { db.flags.invalid = false; var g0 = game(sel[0]); if (g0) g0.rec = false; }   /* 模拟：确定前第 1 款被他人改为首页推荐为否 */
+        var add = sel.map(game).filter(function (g) { if (!g || !vis(g)) { bad++; return false; } return f.games.indexOf(g.id) < 0; }).sort(bySort);
+        add.forEach(function (g) { f.games.push(g.id); });
+        touch(f); save(); m.close(); PG2.page = 1;
+        if (add.length) msg("已添加 " + add.length + " 款游戏");
+        if (bad) setTimeout(function () { msg(bad + " 款游戏已不满足添加条件，未添加", true); }, add.length ? 900 : 0);
+        drawGames();
+      }, ok);
+    };
+    draw();
+  }
+
+  /* ---------- 操作 ---------- */
+  function sk(id) { return db.skins.filter(function (s) { return s.id === id; })[0]; }
+  function lmeta() { touch(db.lmeta); }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-act]"); if (!b || b.disabled) return;
+    var a = b.dataset.act, id = +b.dataset.id, k = +b.dataset.k, f;
+    if (a === "menu") { var v = b.dataset.v; leave(function () { show(v); }); }
+    if (a === "retry") { P.set("load", "ok"); show(view); }
+    /* 首页布局 */
+    if (a === "goFloors") leave(function () { show("list"); });
+    if (a === "lToggle") { var bl = db.layout[k]; if (!bl || bl.k === "floors" || failOnce()) return; bl.on = !bl.on; lmeta(); save(); msg(bl.on ? "已开启" : "已关闭"); drawLayout(); }
+    if (a === "bwToggle") { if (failOnce()) return; db.bigwin = !db.bigwin; lmeta(); save(); msg(db.bigwin ? "已开启" : "已关闭"); drawLayout(); }
+    if (a === "lUp" || a === "lDown") { if (failOnce()) return; var j0 = a === "lUp" ? k - 1 : k + 1, t0 = db.layout[k]; db.layout[k] = db.layout[j0]; db.layout[j0] = t0; lmeta(); save(); msg("顺序已更新"); drawLayout(); }
+    /* 页面皮肤 */
+    if (a === "newSkin") skinDlg(null);
+    if (a === "editSkin") skinDlg(sk(id));
+    if (a === "delSkin") { var s1 = sk(id); confirmBox("删除皮肤排期", "确定删除「" + esc(skinName(s1.skin)) + "」排期（" + s1.start + " 至 " + s1.end + "）？删除后不能恢复。", "确认删除", "D44", function () { db.skins = db.skins.filter(function (x) { return x !== s1; }); save(); msg("删除成功"); drawSkins(); }); }
+    if (a === "stopSkin") { var s2 = sk(id); confirmBox("停用皮肤", "确定停用「" + esc(skinName(s2.skin)) + "」？停用后前台立即恢复默认皮肤，且这条排期不能再启用。", "确认停用", "D44", function () { s2.stop = true; touch(s2); save(); msg("已停用"); drawSkins(); drawBasic(); }); }
+    /* Logo 与标题 */
+    if (a === "secT") { var sid = b.dataset.s; openSec[sid] = !openSec[sid]; $("sec-" + sid).classList.toggle("closed", !openSec[sid]); b.setAttribute("aria-expanded", !!openSec[sid]); }
+    if (a === "secAll") { SECS.forEach(function (s) { openSec[s.id] = b.dataset.v === "1"; }); drawBasic(); }
+    if (a === "bUp") { upKey = b.dataset.k; $("bFile").click(); }
+    if (a === "bClr") { sp(draft, b.dataset.k, null); drawBasic(); }
+    if (a === "bSw") { var pk = b.dataset.k; sp(draft, pk, !gp(draft, pk)); drawBasic(); }
+    if (a === "lAdd") listDlg(b.dataset.l, -1);
+    if (a === "lEdit") listDlg(b.dataset.l, k);
+    if (a === "lDel") { draft[b.dataset.l].splice(k, 1); drawBasic(); }
+    if (a === "lMv") { var la = draft[b.dataset.l], j3 = k + (+b.dataset.d), t3 = la[k]; la[k] = la[j3]; la[j3] = t3; drawBasic(); }
+    if (a === "jump") msg("将打开「" + b.dataset.v + "」");
+    if (a === "saveBasic") saveBasic(b);
+    /* 楼层管理 */
+    if (a === "newFloor") floorDlg(null);
+    if (a === "editFloor") floorDlg(floor(id));
+    if (a === "delFloor") delDlg(floor(id));
+    if (a === "toggle") { f = floor(id); if (gone(id) || failOnce()) return; f.on = !f.on; touch(f); save(); msg(f.on ? "已启用" : "已停用"); drawList(); }
+    if (a === "fUp" || a === "fDown") {
+      var j = a === "fUp" ? k - 1 : k + 1, t = db.floors[k]; db.floors[k] = db.floors[j]; db.floors[j] = t; touch(t); save(); msg("顺序已更新"); drawList();
+    }
+    if (a === "games") { cur = id; listPageBefore = PG1.page; PG2.page = 1; show("games"); }
+    if (a === "back") { PG1.page = listPageBefore; show("list"); }
+    if (a === "gUp" || a === "gDown") {
+      f = floor(cur); var wasFollow = f.mode === "follow";
+      if (wasFollow) { f.games = fGames(f).map(function (g) { return g.id; }); f.mode = "manual"; }
+      var lst = f.games.filter(function (gid) { return game(gid); }), j2 = a === "gUp" ? k - 1 : k + 1, t2 = lst[k]; lst[k] = lst[j2]; lst[j2] = t2; f.games = lst;
+      touch(f); save(); msg(wasFollow ? "本楼层已改为手动顺序" : "顺序已更新"); drawGames();
+    }
+    if (a === "rmGame") {
+      f = floor(cur); var g = game(+b.dataset.gid);
+      confirmBox("移除游戏", "确定将「" + esc(g.name) + "」移出本楼层？游戏本身和其他楼层不受影响。", "确认移除", "D31", function () {
+        f.games = f.games.filter(function (x) { return x !== g.id; }); touch(f); save(); msg("已移除"); drawGames();
+      });
+    }
+    if (a === "restore") {
+      f = floor(cur);
+      confirmBox("恢复跟随游戏排序", "本楼层将按「游戏排序」重新排列，手动调整的顺序不保留。", "确认恢复", "D31", function () { f.mode = "follow"; touch(f); save(); msg("已恢复跟随游戏排序"); drawGames(); });
+    }
+    if (a === "addGames") addDlg(floor(cur));
+  });
+  document.addEventListener("keydown", function (e) { var t = e.target; if ((e.key === "Enter" || e.key === " ") && t.classList && t.classList.contains("hf-mi")) { e.preventDefault(); t.click(); } });
+  document.querySelectorAll("[data-tab]").forEach(function (t) {
+    t.onclick = function () { leave(function () { show(t.dataset.tab); }); };
+    t.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); t.onclick(); } };
+  });
+  window.addEventListener("hashchange", function () { var v = location.hash.slice(1) || "style"; if (v !== view) show(v); });
+
+  /* ---------- 模拟操作面板（演示反馈只在面板里显示） ---------- */
+  function redraw() { save(); show(view); }
+  function findG(name) { return db.games.filter(function (g) { return g.name === name; })[0]; }
+  P.panel($("simPanel"), [
+    { title: "查看哪个站的后台（演示用，两站后台各自独立，页面内没有站点切换）", items: [{ type: "radio", key: "site", tag: "后台", options: [["789Bingo", "789Bingo 管理后台"], ["789Games", "789Games 管理后台"]], change: function () { location.reload(); } }] },
+    { title: "场景 · 首页样式", items: [
+      { type: "button", tag: "首页样式", label: "正常", run: function () { P.set("load", "ok"); show("style"); } },
+      { type: "button", tag: "首页样式", label: "加载中", run: function () { P.set("load", "loading"); show("style"); } },
+      { type: "button", tag: "首页样式", label: "加载失败（点「重试」恢复）", run: function () { P.set("load", "fail"); show("style"); } },
+      { type: "button", tag: "基础信息", label: "选填项全部为空（前台不显示对应入口）", run: function () { var B = db.basic; B.social = []; B.pay = []; B.links.faq = ""; B.kw = ""; B.desc = ""; B.share = { title: "", desc: "", img: null }; Object.keys(B.cs).forEach(function (x) { B.cs[x] = ""; }); B.app = { ios: "", gp: "", apk: "", page: "", qr: null, btn: "", bonus: "" }; B.comp.tel = ""; draft = null; errs = {}; openSec = { social: true, pay: true, cs: true, app: true }; P.set("load", "ok"); save(); show("style"); } },
+      { type: "button", tag: "基础信息", label: "清空必填项后保存（看校验）", run: function () { P.set("load", "ok"); show("style"); if (!draft) return; draft.title = ""; if (!locked("comp")) { draft.comp.t21 = ""; draft.comp.mail = ""; draft.comp.tel = ""; } draft.links.terms = "abc"; drawBasic(); $("btnBasic").click(); } },
+      { type: "button", tag: "基础信息", label: "前台维护中（已保存的状态）", run: function () { db.basic.maint.on = true; draft = null; errs = {}; openSec.maint = true; P.set("load", "ok"); save(); show("style-basic"); var s = $("sec-maint"); if (s) s.scrollIntoView({ block: "start" }); } },
+      { type: "button", tag: "首页布局", label: "主轮播没有素材：有 ⇄ 无", run: function () { var b = db.layout.filter(function (x) { return x.k === "banner"; })[0]; b.empty = !b.empty; P.set("load", "ok"); save(); show("style-layout"); } },
+      { type: "button", tag: "皮肤排期", label: "空列表（清空全部排期）", run: function () { db.skins = []; P.set("load", "ok"); PG4.page = 1; save(); show("style"); } },
+      { type: "radio", key: "now", tag: "当前时间", options: [["2026-12-01 10:30:00", "2026-12-01 10:30（圣诞生效中）"], ["2027-01-07 00:00:00", "2027-01-07 00:00（圣诞到期，自动切回默认）"], ["2027-01-29 08:00:00", "2027-01-29 08:00（春节示例生效中）"]], change: function () { show(view); } }
+    ]},
+    { title: "场景 · 楼层管理", items: [
+      { type: "button", tag: "楼层列表", label: "正常", run: function () { P.set("load", "ok"); show("list"); } },
+      { type: "button", tag: "楼层列表", label: "加载中", run: function () { P.set("load", "loading"); show("list"); } },
+      { type: "button", tag: "楼层列表", label: "加载失败（点「重试」恢复）", run: function () { P.set("load", "fail"); show("list"); } },
+      { type: "button", tag: "楼层列表", label: "空列表（清空全部楼层）", run: function () { db.floors = []; P.set("load", "ok"); PG1.page = 1; save(); show("list"); } },
+      { type: "button", tag: "楼层列表", label: "多页（追加 20 个示例楼层，共 2 页）", run: function () { for (var i = 1; i <= 20; i++) { var nf = { id: ++db.seq, name: "Demo Floor " + db.seq, games: [], on: false, mode: "follow" }; touch(nf); db.floors.push(nf); } P.set("load", "ok"); save(); show("list"); } },
+      { type: "button", tag: "楼层游戏", label: "Hot Games（21 款，2 页）", run: function () { P.set("load", "ok"); var f = db.floors.filter(function (x) { return x.name === "Hot Games"; })[0]; if (f) { cur = f.id; PG2.page = 1; show("games"); } } },
+      { type: "button", tag: "楼层游戏", label: "空楼层（新建一个空楼层并进入）", run: function () { var nf = { id: ++db.seq, name: "Empty Demo " + db.seq, games: [], on: false, mode: "follow" }; touch(nf); db.floors.push(nf); save(); cur = nf.id; show("games"); } }
+    ]},
+    { title: "权限", items: [{ type: "radio", key: "hperm", tag: "账号", options: [[true, "有首页配置权限"], [false, "无首页配置权限"]], change: function () { show("style"); } },
+      { type: "radio", key: "pMaint", tag: "修改站点维护", options: [[true, "有"], [false, "无（该节只读）"]], change: function () { draft = null; errs = {}; openSec.maint = true; show("style"); } },
+      { type: "radio", key: "pComp", tag: "修改合规内容", options: [[true, "有"], [false, "无（该节只读）"]], change: function () { draft = null; errs = {}; openSec.comp = true; show("style"); } }] },
+    { title: "游戏配置联动（模拟在「游戏管理 › 游戏入口设置 › 游戏配置」或「厂商设置」里修改）", items: [
+      { type: "button", tag: "首页推荐", label: "Golden Empire：是 ⇄ 否", run: function () { var g = findG("Golden Empire"); g.rec = !g.rec; redraw(); } },
+      { type: "button", tag: "是否开启", label: "Super Ace：开启 ⇄ 关闭", run: function () { var g = findG("Super Ace"); g.on = !g.on; redraw(); } },
+      { type: "button", tag: "游戏排序", label: "Lucky Neko：9970 → 10000（跟随楼层里排到最前）", run: function () { findG("Lucky Neko").sort = 10000; redraw(); } },
+      { type: "button", tag: "删除游戏", label: "删除 Fortune Gems（移出所有楼层）", run: function () { var g = findG("Fortune Gems"); if (!g) return; db.games = db.games.filter(function (x) { return x !== g; }); db.floors.forEach(function (f) { f.games = f.games.filter(function (x) { return x !== g.id; }); }); redraw(); } },
+      { type: "button", tag: "厂商", label: "FC 三方维护：开 ⇄ 关", run: function () { db.maint.FC = !db.maint.FC; redraw(); } }
+    ]},
+    { title: "注入异常（对下一次操作生效一次）", items: [
+      { type: "button", label: "下一次保存或开关失败", run: function () { db.flags.fail = true; save(); } },
+      { type: "button", label: "下一次保存基础信息时，同一节已被他人先保存", run: function () { db.flags.taken = true; save(); } },
+      { type: "button", label: "下一次上传图片失败（Logo、标识、二维码等）", run: function () { db.flags.upfail = true; save(); } },
+      { type: "button", label: "下一次操作时楼层已被他人删除", run: function () { db.flags.gone = true; save(); } },
+      { type: "button", label: "下一次添加时第 1 款已被改为首页推荐为否", run: function () { db.flags.invalid = true; save(); } }
+    ]},
+    { title: "演示值说明", items: [{ type: "note", text: "示例区块、皮肤、楼层、游戏、网页标题和基础信息（链接、邮箱、牌照号 XXXX-0000、官媒和支付标识的示例图）均为虚构；可选皮肤「春节（示例）」只为演示未开始状态。「游戏排序」数字大的在前，同值时原型按游戏 ID 排（PRD Q6）。" }] },
+    { items: [{ type: "reset" }] }
+  ]);
+
+  show(location.hash.slice(1) || "style");
+})();
+</script>
+</body>
+</html>

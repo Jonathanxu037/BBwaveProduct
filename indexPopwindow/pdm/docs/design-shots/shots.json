@@ -1,0 +1,79 @@
+[
+    {
+        "file":  "P01-S01.png",
+        "state":  "P01 首页 S01 日常样式（示意底图）",
+        "page":  "prototype/front/平台首页配置-Home弹窗队列.html",
+        "steps":  [
+                      "等:300"
+                  ]
+    },
+    {
+        "file":  "P05-S01.png",
+        "state":  "P05 活动弹窗 S01 没有勾选项",
+        "page":  "prototype/front/平台首页配置-Home弹窗队列.html",
+        "steps":  [
+                      "js:var s=PM.load(),c=s[\"789Bingo\"];c.cap.login=0;c.queues.login.forEach(function(i){if(i.k===\"actImg\"){i.on=true;i.today=true;i.freq=\"first\"}if(i.k===\"loginNotice\"){i.on=true}});PM.save(s)",
+                      "js:window.__go=function(t){var n=0;(function f(){var h=document.querySelector(\"#pop h3\"),x;if(++n\u003e60)return;if(h\u0026\u0026new RegExp(t).test(h.textContent))return;x=document.querySelector(\"#pop [data-x]\");var age=document.querySelector(\"#pop [data-dev=D102]\");var b=document.querySelector(\"#pop [data-b]\");if(h){(x\u0026\u0026!age?x:b||x).click()}setTimeout(f,350)})()}",
+                      "js:document.querySelector(\"[data-scene=old]\").click()",
+                      "等:300",
+                      "js:__go(\u0027^(圣诞冠军赛|Crown Rush)\u0027)",
+                      "等:4000"
+                  ]
+    },
+    {
+        "file":  "P05-S02.png",
+        "state":  "P05 活动弹窗 S02 有当日免打扰",
+        "page":  "prototype/front/平台首页配置-Home弹窗队列.html",
+        "steps":  [
+                      "js:var s=PM.load(),c=s[\"789Bingo\"];c.cap.login=0;c.queues.login.forEach(function(i){if(i.k===\"actImg\"){i.on=true;i.today=true;i.freq=\"first\"}if(i.k===\"loginNotice\"){i.on=true}});PM.save(s)",
+                      "js:window.__go=function(t){var n=0;(function f(){var h=document.querySelector(\"#pop h3\"),x;if(++n\u003e60)return;if(h\u0026\u0026new RegExp(t).test(h.textContent))return;x=document.querySelector(\"#pop [data-x]\");var age=document.querySelector(\"#pop [data-dev=D102]\");var b=document.querySelector(\"#pop [data-b]\");if(h){(x\u0026\u0026!age?x:b||x).click()}setTimeout(f,350)})()}",
+                      "js:document.querySelector(\"[data-scene=old]\").click()",
+                      "等:300",
+                      "js:__go(\u0027^(精选活动|Featured Promo)\u0027)",
+                      "等:6000"
+                  ]
+    },
+    {
+        "file":  "P06-S01.png",
+        "state":  "P06 公告弹窗 S01 没有按钮",
+        "page":  "prototype/front/平台首页配置-Home弹窗队列.html",
+        "steps":  [
+                      "js:var s=PM.load(),c=s[\"789Bingo\"];c.cap.login=0;c.queues.login.forEach(function(i){if(i.k===\"actImg\"){i.on=true;i.today=true;i.freq=\"first\"}if(i.k===\"loginNotice\"){i.on=true}});PM.save(s)",
+                      "js:window.__go=function(t){var n=0;(function f(){var h=document.querySelector(\"#pop h3\"),x;if(++n\u003e60)return;if(h\u0026\u0026new RegExp(t).test(h.textContent))return;x=document.querySelector(\"#pop [data-x]\");var age=document.querySelector(\"#pop [data-dev=D102]\");var b=document.querySelector(\"#pop [data-b]\");if(h){(x\u0026\u0026!age?x:b||x).click()}setTimeout(f,350)})()}",
+                      "js:document.querySelector(\"[data-scene=old]\").click()",
+                      "js:P.set(\"ntBtn\",false)",
+                      "js:__go(\u0027^(公告|Announcement)$\u0027)",
+                      "等:7000"
+                  ]
+    },
+    {
+        "file":  "P06-S02.png",
+        "state":  "P06 公告弹窗 S02 有按钮",
+        "page":  "prototype/front/平台首页配置-Home弹窗队列.html",
+        "steps":  [
+                      "js:var s=PM.load(),c=s[\"789Bingo\"];c.cap.login=0;c.queues.login.forEach(function(i){if(i.k===\"actImg\"){i.on=true;i.today=true;i.freq=\"first\"}if(i.k===\"loginNotice\"){i.on=true}});PM.save(s)",
+                      "js:window.__go=function(t){var n=0;(function f(){var h=document.querySelector(\"#pop h3\"),x;if(++n\u003e60)return;if(h\u0026\u0026new RegExp(t).test(h.textContent))return;x=document.querySelector(\"#pop [data-x]\");var age=document.querySelector(\"#pop [data-dev=D102]\");var b=document.querySelector(\"#pop [data-b]\");if(h){(x\u0026\u0026!age?x:b||x).click()}setTimeout(f,350)})()}",
+                      "js:document.querySelector(\"[data-scene=old]\").click()",
+                      "js:__go(\u0027^(公告|Announcement)$\u0027)",
+                      "等:7000"
+                  ]
+    },
+    {
+        "file":  "P07-S01.png",
+        "state":  "P07 21+ 确认弹窗 S01",
+        "page":  "prototype/front/平台首页配置-Home弹窗队列.html",
+        "steps":  [
+                      "js:document.querySelector(\"[data-scene=guestAd]\").click()",
+                      "等:500"
+                  ]
+    },
+    {
+        "file":  "P08-S01.png",
+        "state":  "P08 游戏维护提示 S01",
+        "page":  "prototype/front/平台首页配置-Home弹窗队列.html",
+        "steps":  [
+                      "js:P.toast(\"该游戏维护中（示意）\",20000)",
+                      "等:300"
+                  ]
+    }
+]
