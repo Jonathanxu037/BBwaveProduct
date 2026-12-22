@@ -11,9 +11,9 @@ window.NAV_DATA = {
   roles: [],   /* 入口页「需求与原型中心」只有产品能看 */
   home: { opr: "docs/活动配置操作添加谷歌身份验证-需求修改总结.html", dev: "docs/活动配置操作添加谷歌身份验证-需求要点.html", repo: "docs/活动配置操作添加谷歌身份验证-需求开发PRD文档.html" },   /* 各角色打开后的默认页；产品是入口页 */
   children: [
-    { title: "原型页面", href: "prototype/admin/活动配置操作添加谷歌身份验证-后台权限管理页面.html", bar: "#D8242F", children: [
-      { title: "后台页面", href: "prototype/admin/活动配置操作添加谷歌身份验证-后台权限管理页面.html", bar: "#8C6EDC", children: [
-        { title: "后台权限管理页面", href: "prototype/admin/活动配置操作添加谷歌身份验证-后台权限管理页面.html", type: "admin" }
+    { title: "原型页面", href: "prototype/admin/活动配置操作添加谷歌身份验证-后台操作加固管理页面.html", bar: "#D8242F", children: [
+      { title: "后台页面", href: "prototype/admin/活动配置操作添加谷歌身份验证-后台操作加固管理页面.html", bar: "#8C6EDC", children: [
+        { title: "后台操作加固管理页面", href: "prototype/admin/活动配置操作添加谷歌身份验证-后台操作加固管理页面.html", type: "admin" }
       ]}
     ]},
     { title: "文档资料", href: "docs/活动配置操作添加谷歌身份验证-需求要点.html", bar: "#2E9A58", children: [
