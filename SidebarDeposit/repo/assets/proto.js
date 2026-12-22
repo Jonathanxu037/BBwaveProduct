@@ -128,7 +128,9 @@
   try { if (q) sessionStorage.setItem("proto-lang", q[1]); mode = q ? q[1] : sessionStorage.getItem("proto-lang"); } catch (e) { mode = q && q[1]; }
   var preview = !!mode; mode = mode || window.PROTO_LANG || "zh";
   if (mode !== "en") return;
-  var D = window.PROTO_EN || {}, exact = {}, pats = [], missing = {}, bd = null;
+  var D = window.PROTO_EN || {}, exact = {}, pats = [], missing = {}, bd = null, DONE = {};
+  /* 英文里的「（示意）」只是给运营看的标记（文案确认页据此列出待确认文案），画面上不显示 */
+  function clean(s) { return String(s).replace(/\s*[（(]\s*(示意|placeholder)\s*[)）]\s*/gi, " ").replace(/\s{2,}/g, " ").trim(); }   /* 「（示意）」「(placeholder)」都不上画面 */
   Object.keys(D).forEach(function (k) {
     if (!/\{\w+\}/.test(k)) { exact[k.trim()] = D[k]; return; }
     var names = [], pat = "^" + k.trim().replace(/[.*+?^$()|[\]\\]/g, "\\$&").replace(/\{(\w+)\}/g, function (_, n) { names.push(n); return "(.+?)"; }) + "$";
@@ -137,21 +139,27 @@
   var CJK = /[㐀-鿿　-〿！-｠]/;
   /* 返回译文；null 表示不需要翻译（没有中文）；undefined 表示对照表里没有 */
   function tr(s) {
-    var t = String(s).trim(); if (!t || !CJK.test(t)) return null;
-    var out = exact[t];
+    var t = String(s).trim(); if (!t || !CJK.test(t) || DONE[t]) return null;   /* 已经换好的译文（可能带中文字符，如品牌名）不再当成漏翻 */
+    var out = exact[t], part = null;
+    /* 带变量的条目：变量里的中文也必须有英文。某条模板匹配上但变量仍是中文（如「每天 3 {p} 次」被「{p} 次」先匹配，得到「每天 3 eggs」）时，
+       继续试后面的模板；都不行时算漏翻（本地预览红框标出、计入条数；发布站点先显示这条半翻译结果）。2026-12-09 */
     if (out == null) for (var i = 0; i < pats.length; i++) {
       var m = pats[i].re.exec(t); if (!m) continue;
-      out = pats[i].v.replace(/\{(\w+)\}/g, function (all, n) { var j = pats[i].names.indexOf(n); if (j < 0) return all; var x = tr(m[j + 1]); return x == null ? m[j + 1] : x === undefined ? m[j + 1] : x; });
-      break;
+      var bad = false, keep = Object.assign({}, missing);
+      var res = pats[i].v.replace(/\{(\w+)\}/g, function (all, n) { var j = pats[i].names.indexOf(n); if (j < 0) return all; var x = tr(m[j + 1]); if (x === undefined) { bad = true; return m[j + 1]; } return x == null ? m[j + 1] : x; });
+      missing = keep;   /* 试模板时变量产生的漏翻记录不留，最后按整条统计 */
+      if (!bad) { out = res; break; }
+      if (part == null) part = res;
     }
-    if (out == null) { missing[t] = 1; return undefined; }
+    if (out == null) { missing[t] = 1; if (preview || part == null) return undefined; out = part; }
+    out = clean(out); DONE[out] = 1;
     return String(s).replace(t, out);
   }
   var ATTRS = ["placeholder", "title", "aria-label", "alt", "value"];
   function miss(el) { if (preview && el && el.classList) el.classList.add("en-miss"); }
   function walk(n) {
     if (n.nodeType === 3) { var r = tr(n.nodeValue); if (r) n.nodeValue = r; else if (r === undefined) miss(n.parentNode); return; }
-    if (n.nodeType !== 1 || n.tagName === "SCRIPT" || n.tagName === "STYLE" || (n.classList && n.classList.contains("ui-reqnote"))) return;   /* 需求说明文字不翻译 */
+    if (n.nodeType !== 1 || n.tagName === "SCRIPT" || n.tagName === "STYLE" || (n.classList && (n.classList.contains("ui-reqnote") || n.classList.contains("ui-devtag")))) return;   /* 需求说明文字、研发说明标签不翻译 */
     ATTRS.forEach(function (a) {
       if (a === "value" && !(n.tagName === "BUTTON" || (n.tagName === "INPUT" && /^(button|submit|reset)$/i.test(n.type)))) return;
       var v = n.getAttribute(a); if (!v) return;

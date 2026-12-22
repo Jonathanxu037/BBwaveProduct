@@ -70,16 +70,23 @@
 #kycSettle{position:absolute;inset:30px 0 0;z-index:25;background:rgba(6,4,20,.5);display:grid;place-items:center}#kycSettle div{padding:14px 18px;border-radius:14px;background:rgba(20,14,48,.95);color:#fff;font-size:13px;font-weight:700}
 #kycScr{position:absolute;inset:30px 0 0;z-index:26;background:#0d1426;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:30px;text-align:center}#kycScr h4{margin:0;font-size:20px}
 #kycSettle[hidden],#kycScr[hidden]{display:none}
+/* N16：不支持刷新余额、但支持未结算判断的厂商，到账后自动刷新游戏页面（显示现有 loading 页，不播放 loading 动画） */
+#reloadScr{position:absolute;inset:0;z-index:9;background:#0d1426;display:grid;place-items:center;font-size:14px;font-weight:700;color:#cfd6e6}#reloadScr[hidden]{display:none}
 #kycScr button{all:unset;padding:11px 20px;border-radius:22px;background:linear-gradient(90deg,var(--d-or),var(--d-or2));cursor:pointer;font-weight:700}
 #pay.gs-done .qr,#pay.gs-done .payinfo{display:none}#pay.gs-done #payDone{display:flex}
 #doneClose{all:unset;padding:10px 26px;border-radius:20px;background:linear-gradient(90deg,var(--d-or),var(--d-or2));color:#fff;font-weight:800;cursor:pointer}#doneClose[hidden]{display:none}
 #kyc{position:absolute;inset:0;z-index:5;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:20px;border-radius:18px 18px 0 0}#kyc[hidden]{display:none}
+/* N20：合规类拦截显示在最上层，盖住充值弹窗；期间浮标隐藏 */
+#comply{position:absolute;inset:30px 0 0;z-index:40;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:24px}#comply[hidden]{display:none}
+#comply .cbox{background:#1c1440;border:1px solid #a47bff;border-radius:16px;padding:18px;display:grid;gap:12px;width:100%;color:#fff}
+#comply h3{margin:0;font-size:17px}#comply p{margin:0;font-size:13px;color:#d6d0f0}
+#comply button{all:unset;text-align:center;height:38px;line-height:38px;border-radius:19px;cursor:pointer;font-weight:700;background:linear-gradient(90deg,var(--d-or),var(--d-or2))}
 #kyc .dlg{background:#fff;color:var(--d-ink);border-color:var(--d-line)}#kyc p{margin:0;font-size:12.5px;color:var(--d-mut)}
 #kyc .gs-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}#kyc .gs-row button{all:unset;text-align:center;height:38px;line-height:38px;border-radius:19px;cursor:pointer;font-weight:700;border:1px solid var(--d-line)}#kyc #kycGo{background:linear-gradient(90deg,var(--d-or),var(--d-or2));color:#fff;border:0}
 </style>
 </head>
 <body>
-<!-- 前台原型：游戏内充值弹窗（依据 Claire《游戏中半屏充值功能需求》）。手机画面中文，打包时按 assets/proto-en.js 显示英文。 -->
+<!-- 前台原型：游戏内充值弹窗（依据《游戏中半屏充值功能需求》）。手机画面中文，打包时按 assets/proto-en.js 显示英文。 -->
 <div class="with-nav">
 <div class="stage">
   <div class="app" role="region" aria-label="手机画面">
@@ -87,40 +94,42 @@
     <div id="game">
       <img class="bg" src="../../assets/img/game-wukong.png" alt="">
       <div id="gbal">₱500.00</div>
-      <button type="button" id="float" aria-label="打开快捷侧边栏"><img class="cat-f" src="../../assets/img/cat-float-toss.gif" alt="" draggable="false"><img class="cat-t" src="../../assets/img/cat-tuck-wave.gif" alt="" draggable="false"></button>
-      <div id="mask" class="off"></div>
-      <section id="sheet" class="glow" role="dialog" aria-modal="true" aria-label="充值">
-        <div class="hd"><div class="grab"></div><h3>充值</h3><div class="sub">选择支付方式，立即充值</div><button type="button" class="x" id="close" aria-label="关闭">×</button></div>
+      <button type="button" id="float" data-dev="D27" aria-label="打开快捷侧边栏"><img class="cat-f" src="../../assets/img/cat-float-toss.gif" alt="" draggable="false"><img class="cat-t" src="../../assets/img/cat-tuck-wave.gif" alt="" draggable="false"></button>
+      <div id="reloadScr" data-dev="D47" hidden>正在加载 Black Wukong…</div>
+      <div id="mask" data-dev="D28" class="off"></div>
+      <section id="sheet" data-dev="D70" class="glow" role="dialog" aria-modal="true" aria-label="充值">
+        <div class="hd"><div class="grab"></div><h3>充值</h3><div class="sub">选择支付方式，立即充值</div><button type="button" class="x" id="close" data-dev="D29" aria-label="关闭">×</button></div>
         <div class="bd" id="form">
-          <div class="sec">支付方式<a href="javascript:void(0)" id="viewAll">查看全部 ›</a></div>
+          <div class="sec">支付方式<a href="javascript:void(0)" id="viewAll" data-dev="D30">查看全部 ›</a></div>
           <div class="pays" id="pays"></div>
-          <div id="promoBox"><div class="sec">优惠活动</div><button type="button" class="gs-coupon" id="promo" aria-pressed="false"></button></div>
-          <div class="gs-ptitle" id="ptitle" hidden>继续游戏，精彩不停！</div>
+          <div id="promoBox"><div class="sec">优惠活动</div><button type="button" class="gs-coupon" id="promo" data-dev="D32" aria-pressed="false"></button></div>
+          <div class="gs-ptitle" id="ptitle" data-dev="D33" hidden>继续游戏，精彩不停！</div>
           <div class="sec">充值金额</div>
-          <div class="amt"><span class="p">₱</span><input id="amount" inputmode="numeric" placeholder="限额 100 ~ 50,000" aria-label="充值金额"><span class="lspin" id="spin">+1 幸运转盘</span><button type="button" class="clr" id="clr" aria-label="清空金额">×</button></div>
-          <div class="recv" id="recv">至少到账 <b>₱0.00</b> ⓘ</div>
+          <div class="amt"><span class="p">₱</span><input id="amount" data-dev="D34" inputmode="numeric" placeholder="限额 100 ~ 50,000" aria-label="充值金额"><span class="lspin" id="spin" data-dev="D35">+1 幸运转盘</span><button type="button" class="clr" id="clr" data-dev="D36" aria-label="清空金额">×</button></div>
+          <div class="recv" id="recv" data-dev="D37">至少到账 <b>₱0.00</b> ⓘ</div>
           <div class="qamt" id="qamt"></div>
-          <label class="terms"><input type="checkbox" id="agree" checked> <span>我已阅读并同意</span><a href="javascript:void(0)">《充值条款》</a></label>
+          <label class="terms"><input type="checkbox" id="agree" data-dev="D39" checked> <span>我已阅读并同意</span><a href="javascript:void(0)">《充值条款》</a></label>
         </div>
-        <div class="ft"><button type="button" id="submit">提交</button></div>
-        <div id="kyc" hidden><div class="dlg" role="dialog" aria-modal="true"><h3 id="kycT">请尽快完成账户认证</h3><p id="kycP">请在 3 天内完成认证（沿用现有提醒，示意）</p><div class="gs-row"><button type="button" id="kycLater" data-cancel>稍后</button><button type="button" id="kycGo">立即认证</button></div></div></div>
+        <div class="ft"><button type="button" id="submit" data-dev="D40">提交</button></div>
+        <div id="kyc" hidden><div class="dlg" role="dialog" aria-modal="true"><h3 id="kycT">请尽快完成账户认证</h3><p id="kycP">请尽快完成账户认证（沿用现有提醒，示意）</p><div class="gs-row"><button type="button" id="kycLater" data-dev="D41" data-cancel>稍后</button><button type="button" id="kycGo" data-dev="D42">立即认证</button></div></div></div>
       </section>
     </div>
     <div id="pay" hidden>
-      <div class="gs-tabs" id="payTabs"><button type="button" id="tabGame">游戏 · Black Wukong</button><button type="button" class="cur">支付页</button></div>
-      <div class="appbar" id="payBar" hidden><button type="button" id="payBack" aria-label="返回">‹</button><span>支付页</span></div>
+      <div class="gs-tabs" id="payTabs"><button type="button" id="tabGame" data-dev="D46">游戏 · Black Wukong</button><button type="button" class="cur">支付页</button></div>
+      <div class="appbar" id="payBar" hidden><button type="button" id="payBack" data-dev="D43" aria-label="返回">‹</button><span>支付页</span></div>
       <div class="qr" id="qr" aria-label="支付二维码（示意）"></div>
-      <div id="payDone"><span id="doneP">正在返回游戏…</span><button type="button" id="doneClose" hidden>关闭此页面</button></div>
+      <div id="payDone"><span id="doneP" data-dev="D45">正在返回游戏…</span><button type="button" id="doneClose" data-dev="D44" hidden>关闭页面</button></div>
       <div class="payinfo"><span id="payM">请使用 GCash 扫描二维码完成支付</span><span>订单金额</span><b id="payA">₱500.00</b><span class="ui-reqnote">二维码由支付渠道提供，页面内容按目前接入的三方支付流程显示。</span></div>
     </div>
-    <div id="kycSettle" hidden><div>正在结算游戏余额…</div></div>
-    <div id="kycScr" hidden><h4>身份认证页</h4><p class="ui-reqnote">原型示意：实际跳到平台现有 KYC 页，已离开当前游戏。</p><button type="button" id="kycBack">重新进入 Black Wukong</button></div>
-    <div class="toast" id="toast" role="status" hidden></div>
+    <div id="kycSettle" data-dev="D15" hidden><div>正在结算游戏余额…</div></div>
+    <div id="kycScr" hidden><h4>身份认证页</h4><p class="ui-reqnote">原型示意：实际跳到平台现有 KYC 页，已离开当前游戏。</p><button type="button" id="kycBack" data-dev="D25">重新进入 Black Wukong</button></div>
+    <div id="comply" hidden><div class="cbox" role="alertdialog" aria-modal="true"><h3>提醒</h3><p>根据 PAGCOR 规定，请先完成身份认证后再继续游戏。</p><button type="button" id="complyGo" data-dev="D18">立即认证</button></div></div>
+    <div class="toast" id="toast" data-dev="D26" role="status" hidden></div>
   </div>
 
   <aside class="notes">
     <h2>游戏内充值弹窗</h2>
-    <p class="sub">入口：游戏页侧边栏的「充值」（Deposit）。本需求把原来的全屏充值改为充值弹窗：不退出游戏、游戏不刷新，内容沿用现有充值页（依据 Claire《游戏中半屏充值功能需求》）。原型分两页演示，实际是在同一个游戏页面上打开。带淡色光晕的是本需求新增的控件。</p>
+    <p class="sub">入口：游戏页侧边栏的 Deposit（充值）。原来点 Deposit 跳到钱包充值页，本需求改为在游戏上方打开充值弹窗：不退出、不刷新游戏，内容沿用现有充值页（依据《游戏中半屏充值功能需求》）。原型分两页演示，实际在同一游戏页上打开。带淡色光晕的是本需求新增的控件。</p>
     <h3>模拟场景</h3>
     <div class="sim">
       <button type="button" data-go="sheet"><span class="simtag">状态</span>充值弹窗已打开</button>
@@ -131,14 +140,34 @@
     <div class="sim" id="simPanel"></div>
     <h3>规则批注</h3>
     <ol>
-      <li><b>打开</b>：点侧边栏「充值」→ 侧边栏收起 → 充值弹窗从底部升起，高度固定为游戏页面高度的 2/3，不随内容变化，内容超出时在弹窗内滚动（小屏手机同样适用）；打开前不做游戏结算；游戏保留在底层不关闭、不刷新，上方加半透明遮罩不能操作；浮标贴到所在一侧的屏幕边，显示贴边状态的动图（仍然显示，不消失）。横屏时逻辑和竖屏一致（从底部升起、高度固定为游戏页面的 2/3、内容超出在弹窗内滚动、游戏保留在底层），具体布局由 UI 出横屏适配设计。<span class="ref">PRD 规则 N14 · F07-01 打开与关闭充值弹窗</span></li>
-      <li><b>内容</b>：支付方式、优惠活动（Promotions）券、充值金额、快捷金额、赠送和幸运转盘标签、限额、条款、提交全部沿用现有充值页，不新增配置；内容在弹窗内滚动，提交按钮固定在底部。优惠活动（Promotions）区和 Wallet 充值页同一位置、同一逻辑：首存和每日存送同时开启时只显示首存券；只有每日存送时显示每日存送券，玩家点券上的圆圈自行选择是否申请，再点取消，不申请也能充值；都没有存送活动时整个区换成普通标题语「继续游戏，精彩不停！」（英文 Keep the game going!），可在模拟面板切换。画面里的支付方式、金额和标签只是示意，以现有充值设置为准（HOT 角标按现状固定在 +200）。<span class="ref">PRD 规则 N15 · F07-02 充值内容与提交</span></li>
-      <li><b>校验</b>：没填金额、也没点快捷金额之前，提交按钮置灰不能点；点了快捷金额或输入金额后可点，清空金额后重新置灰。超出限额提示「请输入 100-50,000 之间的金额」（现有文案，数值随渠道变化）；提交中按钮置灰防重复。<span class="ref">PRD 规则 N15 · F07-02 充值内容与提交</span><span class="ref">PRD 8. 接口与异常 · F07-02</span></li>
-      <li><b>二维码支付</b>：下单成功后弹窗收起，打开二维码支付页：H5 新开浏览器标签页，原游戏标签页保持打开；APP 用独立支付页、WebView 或外部浏览器（按支付方式现有的打开方式），原游戏页面保持。H5 支付页被浏览器拦截时弹窗保持打开，提示「支付页面打开失败，请重试」。支付页的有效期、提示文案和结果页按目前接入的三方支付流程和规则显示，原型文案只是示意。<span class="ref">PRD 规则 N16 · F07-03 二维码支付与返回原游戏</span></li>
-      <li><b>返回原游戏</b>：支付完成后回到原游戏，不跳大厅、不重新加载：H5 回跳到「支付完成」中间页，自动关闭新标签页回到原游戏标签页，浏览器不允许自动关闭时提示「请返回游戏页面，到账后余额会自动更新」并给「关闭此页面」按钮（中间页不知道订单结果，支付失败、取消或二维码过期后渠道也可能回跳到这里，所以文案保持中性，不写「支付已完成」）；在 TG / Facebook 内置浏览器、小程序或已安装的 PWA 中，支付页在系统浏览器打开，付完款中间页只显示文字、不提供进入平台的入口，玩家切回原 App / PWA 继续游戏（PRD 5.1）；回跳地址不带登录 token 和玩家身份信息（其他参数由技术按当前平台规则处理）；APP 打开支付页付款后要玩家手动切回 APP（现状，-2207 等）。不弹现有的「Payment Information」和「充值返回弹窗」，也不弹充值成功提示；游戏页内不弹到账推送，只进站内信；充值后触发的营销和引导弹窗（首充转盘、6954 充返转盘等）在玩家回到平台页面后才显示，达到后台「新用户强制 KYC 设置」投注笔数上限后的强制 KYC 等合规拦截照常在游戏内弹出；到账判定和入账按现有系统逻辑处理；到账后平台通知厂商把游戏内显示的余额刷新为充值后余额，不退出游戏；不支持刷新的厂商到账后自动刷新游戏页面（当前局未结算时等结算后再刷新；刷新前充值弹窗或客服对话窗正打开时，等玩家关闭后再刷新；只重新加载当前游戏，不重新做准入校验和各类引导，不播放小猫开车 loading 动画（显示现有 loading 页），不影响自动展开机会）；玩家充值后立刻离开当前游戏时，先离开结算再到账同步。<span class="ref">PRD 规则 N16、N13 · F07-03 二维码支付与返回原游戏</span></li>
-      <li><b>首充后</b>：新用户在充值弹窗里完成首充后，可以继续当前游戏，游戏页上不弹首充转盘和 PWA / APP 引导；关闭游戏回到平台原生页面后，再按平台规则显示。<span class="ref">PRD 规则 N16</span></li>
-      <li><b>KYC 提醒与首存券</b>：未认证或 KYC 审核中的玩家输入金额或提交时，按现有充值 KYC 规则处理（受后台「系统参数 › 充值提款 › 实名验证」和 3 天规则控制），提醒显示在充值弹窗上方：现有规则允许「稍后」时，点「稍后」或右上角 × 只关闭提醒、留在弹窗，不自动提交，由玩家自己再点提交（这次打开弹窗内不再重复提醒）；现有规则阻断时（如注册满 72 小时仍未认证、充值要求实名）只显示「立即认证」，不能提交；KYC 审核中只显示「KYC 审核中」提示，不能提交（三种情况模拟面板可切换）。点「立即认证」先显示「正在结算游戏余额…」，结算同步后跳到 KYC 页，等同离开游戏（原型用「身份认证页」示意）。每次打开弹窗重新拉取优惠券资格，首充后不再显示首存券。<span class="ref">PRD 规则 N15 · F07-02 充值内容与提交</span></li>
-      <li><b>关闭</b>：点右上角 × 或点上方遮罩，立即关闭回到游戏；侧边栏为收起状态，浮标回到原位置完整显示；已填写的金额不保留；自动展开机会不变。弹窗打开期间浮标贴边显示（沿用游戏页记住的一侧和高度），点贴边的浮标 → 弹窗关闭、侧边栏展开。<span class="ref">PRD 规则 N14、N5、N8 · F07-01、F03-02</span></li>
+      <li><b>打开</b>：点 Deposit → 侧边栏收起 → 充值弹窗从底部升起，高度固定为游戏页面的 2/3，内容超出时在弹窗内滚动（小屏、横屏同样适用，横屏布局由 UI 出适配设计）。打开前不结算；游戏保留在底层，不关闭、不刷新；上方加半透明遮罩，不能操作游戏。弹窗打开期间浮标贴边显示（第 9 条）。<span class="ref">PRD 规则 N14 · F07-01 打开与关闭充值弹窗</span></li>
+      <li><b>内容</b>：支付方式、优惠活动（Promotions）、充值金额、快捷金额、赠送和幸运转盘标签、限额、条款、Submit（提交）全部沿用现有 Wallet 充值页，不新增配置；Submit 固定在底部。优惠活动区的位置、显示内容、默认选中和多活动并存全部沿用 Wallet 充值页现状；玩家点券上的圆圈申请，再点取消，不申请也能充值。没有任何可用的充值优惠时，整个区换成标题语「继续游戏，精彩不停！」。画面里的支付方式、金额、券面和标签都是示意（HOT 角标按现状固定在 +200），模拟面板的三种活动情况不代表实际规则。<span class="ref">PRD 规则 N15 · F07-02 充值内容与提交</span></li>
+      <li><b>提交校验</b>：没填金额、也没点快捷金额时 Submit 置灰；填了后可点，清空后重新置灰。限额和超限提示沿用现有充值页；提交中按钮置灰，防重复提交。<span class="ref">PRD 规则 N15 · F07-02 充值内容与提交</span></li>
+      <li><b>KYC 提醒</b>：未认证或 KYC 审核中的玩家输入金额或提交时，按现有充值 KYC 规则在弹窗上方提醒：
+        <table><tr><th>现有规则</th><th>提醒和结果</th></tr>
+          <tr><td>允许稍后</td><td>点「稍后」（Later）或 × 只关闭提醒、留在弹窗，不自动提交；再次提交是否再提醒，按现有规则</td></tr>
+          <tr><td>阻断</td><td>只显示「立即认证」（Verify Now），不能提交</td></tr>
+          <tr><td>KYC 审核中</td><td>只显示「KYC 审核中」，不能提交</td></tr>
+        </table>
+        点 Verify Now：先结算同步（显示「正在结算游戏余额…」），再跳 KYC 页，等同离开游戏（原型用「身份认证页」示意）；正在使用免费次数时，提示「免费次数使用中，请用完后再试」，KYC 提醒保持显示，不结算、不离开；平台对该厂商没有免费次数判断方案时不判断该条件，按正常退出处理。每次打开弹窗都重新拉取优惠资格，首充成功后不再显示首存券。<span class="ref">PRD 规则 N15、N13 · F07-02 充值内容与提交</span></li>
+      <li><b>二维码支付</b>：下单成功后弹窗收起，打开二维码支付页：H5 新开浏览器标签页；APP 按该支付方式现有的打开方式（独立支付页、WebView 或外部浏览器）。原游戏页面始终保持。H5 支付页被浏览器拦截时，弹窗保持打开，提示「支付页面打开失败，请重试」；下单失败按现有充值文案提示。支付页内容按三方支付流程显示，原型文案是示意。<span class="ref">PRD 规则 N16 · F07-03 二维码支付与返回原游戏</span></li>
+      <li><b>返回原游戏</b>：全程不跳大厅；回跳地址不带登录 token（登录凭证）和玩家身份信息。
+        <table><tr><th>运行环境</th><th>付完款后</th></tr>
+          <tr><td>H5 手机系统浏览器</td><td>回跳「支付完成」中间页，自动关闭新标签页、回到原游戏；不能自动关闭时显示「请返回游戏页面，到账后余额会自动更新」和「关闭页面」</td></tr>
+          <tr><td>H5 由第三方唤起支付应用（如 GCash、Maya）</td><td>点「确定 / 完成」后，渠道支持回跳时经「支付完成」中间页回到原游戏标签页；不支持回跳时玩家切回浏览器</td></tr>
+          <tr><td>TG / Facebook 内置浏览器、小程序、已安装的 PWA</td><td>支付页在系统浏览器打开；中间页只显示上面那句文字，不显示按钮和平台入口；玩家切回原 App / PWA</td></tr>
+          <tr><td>APP</td><td>优先自动返回原游戏（返回方式由技术确定）；无法自动返回时玩家手动切回，原游戏保持</td></tr>
+        </table>
+        中间页不知道订单结果（支付失败、取消或二维码过期也可能回跳到这里），所以文案不写「支付已完成」。<span class="ref">PRD 规则 N16 · F07-03</span><span class="ref">PRD 5.1 运行环境与支付页打开方式</span></li>
+      <li><b>到账后的游戏内余额</b>：到账判定和入账沿用现有逻辑，到账后按厂商能力处理（模拟面板「厂商刷新能力」可切换）：
+        <table><tr><th>厂商能力</th><th>到账后</th></tr>
+          <tr><td>支持刷新余额</td><td>通知厂商把游戏内余额刷新为充值后余额，不退出游戏</td></tr>
+          <tr><td>不支持刷新、支持未结算判断</td><td>自动刷新游戏页面：只重新加载当前游戏，显示现有 loading 页、不播放 loading 动画，不重做准入校验，不影响自动展开机会</td></tr>
+          <tr><td>不支持未结算判断（新接入厂商默认）</td><td>不自动重新加载，游戏内余额下次进入游戏时更新</td></tr>
+        </table>
+        通知厂商刷新失败或超时：按第二行或第三行处理（看是否支持未结算判断）。自动刷新要等以下情况结束后再进行：当前局未结算、充值弹窗或客服对话窗打开、老虎机自动旋转中、侧边栏展开、退出确认或准入拦截提示显示；同一游戏会话内多笔到账合并为一次刷新。自动刷新失败或超时 → 跳平台首页，提示「游戏暂时不可用，余额已保留在账户中」。玩家充值后立刻离开当前游戏时，先离开结算，再到账同步。<span class="ref">PRD 规则 N16、N13 · F07-03</span></li>
+      <li><b>到账后不弹的内容</b>：不弹现有的「Payment Information」（支付信息）弹窗、「充值返回弹窗」和充值成功提示；到账推送只进站内信。首充转盘、PWA / APP 引导、6954 充返转盘等营销和引导弹窗，等玩家回到平台原生页面后再按现有规则显示；强制 KYC、自我限制、PAGCOR 提示等合规类拦截照常在游戏内弹出。<span class="ref">PRD 规则 N16 · F07-03</span></li>
+      <li><b>关闭</b>：点 × 或上方遮罩立即关闭，回到游戏；侧边栏为收起状态，浮标回原位置完整显示；已填金额不保留；自动展开机会不变。弹窗打开期间浮标贴边显示（沿用游戏页记住的一侧和高度），点它 → 弹窗关闭、侧边栏展开。不能关闭的情况：Submit 提交中（等待下单返回）×、遮罩和浮标都不响应；KYC 提醒显示期间遮罩和浮标不可点。合规类拦截盖在弹窗之上，期间浮标隐藏，关闭后恢复原状态。<span class="ref">PRD 规则 N14、N5、N8、N16、N20 · F07-01、F03-02</span></li>
     </ol>
     <div class="pager"><a href="游戏快捷侧边栏-游戏页快捷侧边栏.html">← 上一页：游戏页快捷侧边栏</a><span></span></div>
   </aside>
@@ -150,17 +179,17 @@
 <script src="../../assets/proto-en.js"></script>
 <script src="../../assets/proto.js"></script>
 <script>
-P.init({ defaults: { platform: "H5", small: false, promoMode: "both", kycMode: "none", noClose: false, inApp: false, payBlocked: false, orderFail: false, balance: 500 } });
+P.init({ defaults: { platform: "H5", small: false, promoMode: "both", kycMode: "none", noClose: false, inApp: false, payBlocked: false, orderFail: false, vendorMode: "refresh", balance: 500 } });
 var $ = function (id) { return document.getElementById(id); };
 /* 示意数据：以现有充值设置为准 */
 var PAYS = ["GCash", "QR Ph", "Maya", "coins.ph", "DitoCash", "银行卡", "USDT", "更多"];
 var AMTS = [[100], [200, "HOT", "#FF3B30"], [300], [500], [1000], [2000], [5000], [10000, "VIP", "#7b3fe4"], [50000]];
 var MIN = 100, MAX = 50000, pay = 0, view = "sheet", busy = false, lastAmt = 0;
 function money(v) { return "₱" + Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
-PAYS.forEach(function (n, i) { var b = document.createElement("button"); b.type = "button"; b.textContent = n; b.onclick = function () { pay = i; drawPays(); }; $("pays").appendChild(b); });
+PAYS.forEach(function (n, i) { var b = document.createElement("button"); b.type = "button"; b.textContent = n; b.setAttribute("data-dev", "D31"); b.onclick = function () { pay = i; drawPays(); }; $("pays").appendChild(b); });
 function drawPays() { [].forEach.call($("pays").children, function (b, i) { b.setAttribute("aria-pressed", i === pay); }); $("spin").hidden = pay !== 0; $("payM").textContent = "请使用 " + PAYS[pay] + " 扫描二维码完成支付"; }
 AMTS.forEach(function (a) {
-  var b = document.createElement("button"); b.type = "button"; b.dataset.v = a[0]; b.textContent = "+" + a[0].toLocaleString("en-US");
+  var b = document.createElement("button"); b.type = "button"; b.dataset.v = a[0]; b.setAttribute("data-dev", "D38"); b.textContent = "+" + a[0].toLocaleString("en-US");
   if (a[1]) { var i = document.createElement("i"); i.textContent = a[1]; i.style.background = a[2]; b.appendChild(i); }
   b.onclick = function () { $("amount").value = a[0]; drawAmt(); kycCheck(); }; $("qamt").appendChild(b);
 });
@@ -168,7 +197,7 @@ function drawAmt() {
   var v = $("amount").value.replace(/[^0-9]/g, "").slice(0, 6); $("amount").value = v;
   [].forEach.call($("qamt").children, function (b) { b.setAttribute("aria-pressed", b.dataset.v === v); });
   $("recv").innerHTML = "至少到账 <b>" + money(+v || 0) + "</b> ⓘ";
-  $("submit").disabled = busy || !$("agree").checked || !v;   /* N15：没填金额、也没点快捷金额时 Submit 置灰 */
+  $("submit").disabled = busy || !v;   /* N15：没填金额、也没点快捷金额时 Submit 置灰 */
 }
 $("amount").addEventListener("input", function () { drawAmt(); if ($("amount").value) kycCheck(); }); $("agree").addEventListener("change", drawAmt);
 $("clr").onclick = function () { $("amount").value = ""; drawAmt(); };
@@ -176,7 +205,8 @@ $("clr").onclick = function () { $("amount").value = ""; drawAmt(); };
 ["qr"].forEach(function (id) { var q = $(id); for (var i = 0; i < 441; i++) { var r = Math.floor(i / 21), c = i % 21, f = (r < 7 && c < 7) || (r < 7 && c > 13) || (r > 13 && c < 7); var e = document.createElement("i"); if (f ? ((r % 6 === 0 || c % 6 === 0 || (r % 7 > 1 && r % 7 < 5 && c % 7 > 1 && c % 7 < 5)) ? 0 : 1) : ((r * 7 + c * 13) % 3)) e.className = "w"; q.appendChild(e); } });
 
 function size() { document.querySelector(".app").style.height = P.get("small") ? "670px" : ""; drawPromo(); }
-/* N15：优惠活动（Promotions）区沿用现有充值页逻辑——首存与每日存送同时开启时只显示首存券；只有每日存送时显示每日存送券，玩家自行勾选是否申请；都没有存送活动时整个区换成普通标题语。券面数值为示意 */
+/* N15：优惠活动（Promotions）区的显示、默认选中和多活动并存规则全部沿用 Wallet 充值页现状（以实测为准），这里三种情况只是示意；
+   玩家自行勾选是否申请；没有任何可用的充值优惠时整个区换成普通标题语。券面数值为示意 */
 var applied = false, lastMode = "";
 function drawPromo() {
   var m = P.get("promoMode") || "both", pr = $("promo");
@@ -197,18 +227,22 @@ function show(v) {
   if (window.self !== window.top) window.parent.postMessage({ type: "proto-view", view: v }, "*");
 }
 function closeSheet() { $("amount").value = ""; drawAmt(); $("kyc").hidden = true; kycSeen = false; show("game"); }
-$("close").onclick = closeSheet;
-$("mask").onclick = closeSheet;
+/* N16：Submit 提交中（等待下单返回）× 和上方遮罩不可点，点浮标也不关闭弹窗，直到下单返回 */
+$("close").onclick = function () { if (busy) return; closeSheet(); };
+$("mask").onclick = function () { if (busy || !$("kyc").hidden) return; closeSheet(); };   /* N20：KYC 提醒显示期间，上方遮罩不响应 */
 /* N5：弹窗打开时点贴边的浮标 → 弹窗关闭、侧边栏展开；其余时候点浮标回到游戏页展开侧边栏（原型分两页演示） */
-$("float").onclick = function () { if (view === "sheet") closeSheet(); setTimeout(function () { location.href = "游戏快捷侧边栏-游戏页快捷侧边栏.html#sb"; }, 200); };
+$("float").onclick = function () { if (!$("kyc").hidden) return;   /* N20：KYC 提醒显示期间，浮标不可点击 */
+  if (busy && view === "sheet") return; if (view === "sheet") closeSheet(); setTimeout(function () { location.href = "游戏快捷侧边栏-游戏页快捷侧边栏.html#sb"; }, 200); };
+/* N20：合规类拦截显示在最上层，盖住充值弹窗，期间浮标隐藏、不能点击；关闭后恢复原来的状态（原型示意：点「立即认证」关闭） */
+$("complyGo").onclick = function () { $("comply").hidden = true; $("float").hidden = false; };
 /* N2：浮标沿用游戏页记住的一侧和高度 */
 (function () { var fp = P.get("floatPos"); if (fp) { $("float").classList.toggle("L", !!fp.L); if (fp.fy) $("float").style.top = fp.fy + "px"; } })();
-/* N15：未认证或审核中的玩家输入金额或提交时，按现有充值 KYC 规则处理（受「系统参数 › 充值提款 › 实名验证」和 3 天规则控制）。
-   remind：允许稍后，点「稍后」或 × 只关闭提醒、留在弹窗，不自动提交；本次打开弹窗内不再重复提醒。
+/* N15：未认证或审核中的玩家输入金额或提交时，按现有充值 KYC 规则处理（沿用当前平台的验证逻辑）。
+   remind：允许稍后，点「稍后」或 × 只关闭提醒、留在弹窗，不自动提交；再次提交时是否再提醒按现有充值 KYC 规则，原型按模拟状态 kycRemindAgain 判断。
    block：现有规则阻断，只显示「立即认证」，不能提交。review：KYC 审核中，只显示审核中提示，不能提交。 */
 var kycSeen = false;
 var KYC_TXT = {
-  remind: ["请尽快完成账户认证", "请在 3 天内完成认证（沿用现有提醒，示意）", "稍后", true],
+  remind: ["请尽快完成账户认证", "请尽快完成账户认证（沿用现有提醒，示意）", "稍后", true],
   block: ["请先完成账户认证", "完成认证后才能充值（沿用现有提醒，示意）", "", true],
   review: ["KYC 审核中", "您的认证资料正在审核中，审核通过后才能充值（沿用现有提示，示意）", "知道了", false]
 };
@@ -223,13 +257,15 @@ function kycShow() {
 function kycCheck(onSubmit) {
   var m = P.get("kycMode");
   if (!KYC_TXT[m]) return false;
-  if (m === "remind") { if (kycSeen) return false; kycShow(); return true; }
+  if (m === "remind") { if (kycSeen && !(onSubmit && P.get("kycRemindAgain"))) return false; kycShow(); return true; }   /* 输入金额时只提醒一次；提交时按当前模拟状态判断是否再提醒 */
   if (onSubmit || !kycSeen) kycShow();   /* 阻断、审核中：每次提交都拦下 */
   return true;
 }
 $("kycLater").onclick = function () { $("kyc").hidden = true; };   /* 稍后 / 知道了 / ×：只关闭提醒、留在弹窗，由玩家自己再点提交 */
 /* Verify Now：先结算同步（显示「正在结算游戏余额…」），再跳 KYC 页，等同离开游戏 */
 $("kycGo").onclick = function () {
+  /* N13：免费次数使用中，Verify Now 同样拦截：不结算、不离开当前游戏，KYC 提醒保持显示、留在弹窗 */
+  if (P.get("freeSpin")) { P.toast("免费次数使用中，请用完后再试"); return; }
   $("kyc").hidden = true; $("kycSettle").hidden = false;
   setTimeout(function () { $("kycSettle").hidden = true; $("amount").value = ""; drawAmt(); kycSeen = false; show("game"); $("kycScr").hidden = false; }, 1200);
 };
@@ -238,7 +274,7 @@ $("submit").onclick = function () {
   if (busy || $("submit").disabled) return;
   if (kycCheck(true)) return;
   var v = +$("amount").value;
-  if (!(v >= MIN && v <= MAX)) { P.toast("请输入 100-50,000 之间的金额"); return; }
+  if (!(v >= MIN && v <= MAX)) { P.toast("请输入 100 ~ 50,000 之间的金额"); return; }
   busy = true; $("submit").textContent = "提交中…"; drawAmt();
   setTimeout(function () {
     busy = false; $("submit").textContent = "提交"; drawAmt();
@@ -249,9 +285,21 @@ $("submit").onclick = function () {
 };
 function backToGame(paid) {
   $("amount").value = ""; drawAmt(); $("pay").classList.remove("gs-done"); show("game");
-  /* N16：到账后游戏内余额刷新为充值后余额（示意；不支持刷新的厂商实际是自动刷新游戏页面） */
-  if (paid === true && lastAmt) { setTimeout(function () { P.set("balance", P.get("balance") + lastAmt); lastAmt = 0; var g = $("gbal"); g.textContent = money(P.get("balance")); g.classList.remove("flash"); void g.offsetWidth; g.classList.add("flash"); }, 900); }
+  /* N16：到账后按厂商能力处理（K1）：refresh 通知厂商刷新余额；reload 不支持刷新、支持未结算判断 → 自动刷新游戏页面（显示现有 loading 页，不播放 loading 动画）；
+     deferred 不支持未结算判断（新厂商默认）→ 不自动重新加载，游戏内余额下次进入游戏时更新，游戏内不弹提示 */
+  if (paid === true && lastAmt) {
+    var amt = lastAmt, vm = P.get("vendorMode") || "refresh"; lastAmt = 0;
+    setTimeout(function () {
+      if (vm === "deferred") { P.note("已到账：该厂商不支持未结算判断，游戏页面不自动重新加载，游戏内余额仍显示旧值，下次进入游戏时更新；游戏内不弹提示", vendorRow()); return; }
+      P.set("balance", P.get("balance") + amt);
+      function flash() { var g = $("gbal"); g.textContent = money(P.get("balance")); g.classList.remove("flash"); void g.offsetWidth; g.classList.add("flash"); }
+      if (vm === "reload") { $("reloadScr").hidden = false; setTimeout(function () { $("reloadScr").hidden = true; flash(); }, 1200); P.note("已到账：该厂商不支持刷新余额，自动刷新游戏页面（显示现有 loading 页，不播放 loading 动画），刷新后显示最新余额", vendorRow()); return; }
+      flash();
+    }, 900);
+  }
 }
+/* 模拟面板里「厂商刷新能力」所在的一行（演示反馈显示在它下面） */
+function vendorRow() { return [].filter.call(document.querySelectorAll("#simPanel label"), function (l) { return l.textContent.indexOf("厂商刷新能力") >= 0; })[0] || null; }
 /* N16：H5 支付完成后回跳到「支付完成」中间页，自动关闭新标签页回到原游戏；不能自动关闭时提示玩家关闭此页面 */
 function payDone() {
   if (view !== "pay" || P.get("platform") !== "H5") { backToGame(true); return; }
@@ -266,25 +314,29 @@ $("tabGame").onclick = backToGame; $("payBack").onclick = backToGame;
 
 P.panel($("simPanel"), [
   { title: "切换端", items: [{ type: "select", key: "platform", label: "端", options: [["H5", "H5（新标签页）"], ["iOS", "iOS 原生（独立支付页 / WebView / 外部浏览器）"], ["Flutter", "Flutter 安卓（同上）"]] }] },
-  { title: "弹窗高度（固定 2/3 屏）", items: [
-    { type: "check", key: "small", label: "小屏手机（游戏页面高约 640 像素，内容超出 2/3 时弹窗内滚动）" },
+  { title: "弹窗高度（固定为游戏页面的 2/3）", items: [
+    { type: "check", key: "small", label: "小屏手机（游戏页面高约 640 像素，内容在弹窗内滚动）" },
   ] },
   { title: "充值活动（沿用现有逻辑）", items: [
-    { type: "select", key: "promoMode", label: "当前开启的存送活动", options: [["both", "首存和每日存送都开启（只显示首存）"], ["daily", "只有每日存送（玩家自行选择是否申请）"], ["none", "都没有（优惠活动区换成普通标题语）"]] }
+    { type: "select", key: "promoMode", label: "当前可用的充值优惠（示意，以 Wallet 充值页现状为准）", options: [["both", "首存和每日存送都开启"], ["daily", "只有每日存送"], ["none", "没有任何可用的充值优惠（优惠活动区换成普通标题语）"]] }
   ] },
   { title: "注入异常", items: [
-    { type: "select", key: "kycMode", label: "玩家 KYC 状态（输入金额或提交时按现有充值 KYC 规则）", options: [["none", "已认证（不提醒）"], ["remind", "未认证，现有规则允许稍后（稍后 / × 只关闭提醒）"], ["block", "未认证，现有规则阻断（如满 72 小时、充值要求实名；只显示立即认证）"], ["review", "KYC 审核中（只显示审核中，不能提交）"]] },
+    { type: "select", key: "kycMode", label: "玩家 KYC 状态", options: [["none", "已认证（不提醒）"], ["remind", "未认证，现有规则允许稍后"], ["block", "未认证，现有规则阻断"], ["review", "KYC 审核中"]] },
+    { type: "check", key: "kycRemindAgain", label: "允许稍后时，再次提交仍提醒（示意，按现有规则）" },
+    { type: "check", key: "freeSpin", label: "正在使用免费次数" },
+    { type: "button", label: "弹出合规类拦截（强制 KYC / 自我限制 / PAGCOR 提示）", run: function () { $("comply").hidden = false; $("float").hidden = true; } },
     { type: "check", key: "payBlocked", label: "H5 支付页被浏览器拦截" },
     { type: "check", key: "orderFail", label: "下单失败（沿用现有提示，示意）" }
   ] },
   { title: "支付结果", items: [
-    { type: "button", label: "支付完成（H5 回跳中间页并自动关闭标签页；APP 手动切回）", run: function () { payDone(); } },
+    { type: "select", key: "vendorMode", label: "厂商刷新能力（到账后游戏内余额怎么更新）", options: [["refresh", "支持刷新余额"], ["reload", "不支持刷新、支持未结算判断"], ["deferred", "不支持未结算判断（新接入厂商默认）"]] },
+    { type: "button", label: "支付完成", run: function () { payDone(); } },
     { type: "check", key: "noClose", label: "浏览器不允许自动关闭标签页" },
-    { type: "check", key: "inApp", label: "在 TG / Facebook 内置浏览器、小程序或已安装的 PWA 中（支付页在系统浏览器打开）" },
+    { type: "check", key: "inApp", label: "在 TG / Facebook 内置浏览器、小程序或已安装的 PWA 中" },
     { type: "button", label: "切回原 App / PWA（原游戏保持）", run: function () { backToGame(true); } },
     { type: "button", label: "取消支付并回到原游戏", run: function () { backToGame(); } }
   ] },
-  { title: "演示值说明", items: [{ type: "note", text: "限额 100 ~ 50,000、支付方式、快捷金额、首存和每日存送活动内容均为示意，实际以现有充值设置为准。支付完成后游戏内不弹任何提示；到账后游戏内余额刷新为充值后余额（原型在回到游戏后把余额加上充值金额并闪一下示意；不支持刷新余额的厂商实际是到账后自动刷新游戏页面）。" }] },
+  { title: "演示值说明", items: [{ type: "note", text: "限额 100 ~ 50,000、支付方式、快捷金额和优惠活动都是示意，以现有充值设置为准。到账演示：支持刷新余额时，余额加上充值金额并闪一下；支持未结算判断时，先显示现有 loading 页再显示新余额；不支持未结算判断时，余额保持旧值。通知厂商刷新失败或超时不单独演示。" }] },
   { items: [{ type: "reset" }] }
 ]);
 window.addEventListener("proto-change", function (e) { if (e.detail.key === "kycMode" || e.detail.key === "*") { kycSeen = false; $("kyc").hidden = true; } if (e.detail.key === "small" || e.detail.key === "promoMode") size(); if (e.detail.key === "platform") show(view); });

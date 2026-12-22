@@ -10,6 +10,16 @@
 .ph{height:220px;border-radius:12px;background:#2a2340;position:relative;overflow:hidden;color:#fff;font-size:12px}
 .ph .g{position:absolute;inset:0;display:grid;place-items:start center;padding-top:14px;opacity:.75}
 .ph .sh{position:absolute;left:0;right:0;bottom:0;background:#fff;color:#333;border-radius:10px 10px 0 0;display:grid;place-items:center;font-weight:700;border-top:3px solid #FF7A2F}
+.kp table{table-layout:fixed}
+.kp th{white-space:normal}
+.kp td{white-space:normal;overflow-wrap:anywhere}
+.kp{margin:4px 0 6px}
+@media (max-width:600px){.kp,.layers{grid-column:1/-1}}
+.layers{display:grid;gap:3px;max-width:420px;margin:2px 0 6px;font-size:12.5px}
+.layers div{border:1px solid var(--line);border-radius:4px;padding:3px 10px;background:var(--panel-2)}
+.layers .top{background:#FDF6F6;border-color:#D9A0A0}
+.layers .low{background:var(--panel);color:var(--muted)}
+.layers .cap{border:0;background:none;padding:0;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -17,68 +27,155 @@
 <div class="desk"><article class="paper">
 
 <h1 class="doc-title">游戏快捷侧边栏 · 需求要点 · v1.2</h1>
-<div class="doc-meta"><span>版本：v1.2</span><span>端：H5、iOS 原生、Flutter（安卓）、管理后台</span><span>依据：<a href="游戏快捷侧边栏-需求开发PRD文档.html">需求开发 PRD 文档</a></span></div>
+<div class="doc-meta"><span>版本：v1.2</span><span>端：H5、iOS 原生、Flutter（安卓）、管理后台（PC 版页面不在范围）</span><span>依据：<a href="游戏快捷侧边栏-需求开发PRD文档.html">需求开发 PRD 文档</a></span></div>
 <hr class="doc-rule">
 
 <h2 id="k1">一句话需求</h2>
-<div class="oneline">在 H5、iOS、Flutter 三端的游戏页新增可拖动的浮标（两个站点共用）和快捷侧边栏（由现有 G 图标悬浮快捷按钮优化升级而来；含 Home、Deposit、CS（客服）、Mini Banner、推荐游戏），每款游戏首次点退出时自动展开侧边栏，点推荐游戏直接切换游戏；点 Deposit 时不退出游戏，在游戏上方打开充值弹窗，内容沿用现有充值页，支付完回到原游戏；管理后台新增「活动配置 › 游戏快捷侧边栏管理」页面，配置开关、Mini Banner 和推荐游戏。</div>
+<div class="oneline">在 H5、iOS、Flutter 三端的游戏页新增可拖动的浮标（789Bingo、789games 两个站点共用）和快捷侧边栏（由现有 G 图标悬浮快捷按钮优化升级而来；含 Home、Deposit、CS（客服）、Mini Banner、推荐游戏），每款游戏首次点退出时自动展开侧边栏，点推荐游戏直接切换游戏；点 Deposit 时不退出游戏，在游戏上方打开充值弹窗，内容沿用现有充值页，支付完回到原游戏；管理后台新增「活动配置 › 游戏快捷侧边栏管理」页面，配置开关、Mini Banner 和推荐游戏。</div>
 
 <h2 id="k2">业务流程</h2>
 <div class="flow">
-  <div class="fs key"><div class="no">1</div><div><b>进入游戏</b>：loading 页播放动画 → loading 完成进入游戏页，浮标显示（默认右侧上方，不贴顶）</div></div>
+  <div class="fs key"><div class="no">1</div><div><b>进入游戏</b>：准入校验通过 → loading 页播放 loading 动画 → 进入游戏页，显示浮标（默认屏幕右侧上方）</div></div>
   <div class="fa">↓</div>
-  <div class="fs"><div class="no">2</div><div><b>点浮标</b>：侧边栏在浮标一侧展开</div></div>
+  <div class="fs"><div class="no">2</div><div><b>展开侧边栏</b>：点浮标 → 侧边栏在浮标所在一侧展开</div></div>
   <div class="fa">↓</div>
-  <div class="fs"><div class="no">3</div><div><b>Home / Banner（选择活动）/ 推荐游戏</b>：先结算同步余额 → 再跳转；点 CS 从底部打开客服对话窗，不结算</div></div>
+  <div class="fs"><div class="no">3</div><div><span class="vmark" data-v="v1.2"><b>离开当前游戏</b>：点推荐游戏（先做准入校验，不通过不结算）/ Home / Mini Banner（选择活动）<button class="vtag" data-v="v1.2">v1.2</button></span> → 结算同步余额 → 跳转（见下方「离开分支」）</div></div>
   <div class="fa">↓</div>
-  <div class="fs"><div class="no">4</div><div><b>Deposit</b>：不结算 → 充值弹窗 → Submit → 弹窗收起，打开支付页（H5 新标签页）→ 付完自动关闭标签页，回原游戏</div></div>
+  <div class="fs"><div class="no">4</div><div><b>不离开游戏</b>：点 CS → 底部打开客服对话窗；点 Mini Banner（自定义链接）→ 新标签页打开链接；都不结算</div></div>
   <div class="fa">↓</div>
-  <div class="fs key"><div class="no">5</div><div><b>首次退出</b>：退出确认 + 自动展开侧边栏</div></div>
+  <div class="fs"><div class="no">5</div><div><b>游戏内充值</b>：点 Deposit → 充值弹窗（不结算）→ Submit → 弹窗收起，打开支付页 → 付完回原游戏 → 到账后更新游戏内余额</div></div>
+  <div class="fa">↓</div>
+  <div class="fs key"><div class="no">6</div><div><b>首次退出</b>：弹出现有退出确认，同时自动展开侧边栏（见下方「首次退出分支」）</div></div>
 </div>
+
+<h3>离开分支（只适用于从侧边栏发起的离开，按当前局状态）</h3>
 <div class="brs">
-  <div class="bc"><h5>A - 首次退出后点推荐游戏</h5><p class="s"><b>直接进入所选游戏</b><small>不经过大厅</small></p></div>
-  <div class="bc"><h5>B - 取消退出</h5><p class="s"><b>侧边栏同时收起</b><small>再次退出不再展开</small></p></div>
-  <div class="bc br"><h5>C - 当前局未结算</h5><p class="s"><b>loading（加载）蒙层等结算</b><small>结算完成后再离开</small></p></div>
+  <div class="bc"><h5>A - 当前局已结算</h5><p class="s"><b>结算同步</b><small>显示「正在结算游戏余额…」</small></p><p class="d">↓</p><p class="s"><b>跳转</b><small>进入新游戏 / 平台首页 / 活动详情页</small></p></div>
+  <div class="bc"><h5>B - 当前局未结算</h5><p class="s"><b>「本局结算中…」蒙层</b><small>等本局结算完成</small></p><p class="d">↓</p><p class="s"><b>结算同步 → 跳转</b><small>需要玩家操作才能结束的局、等待超时：取消离开，留在当前游戏（见 F04）</small></p></div>
+  <div class="bc br"><h5>C - 失败</h5><p class="s"><b>未离开时失败</b><small>留在当前游戏，提示「余额同步失败，请稍后重试」</small></p><p class="d">↓</p><p class="s"><b>新游戏启动失败</b><small>回原游戏，提示「所选游戏暂时不可用，请换一款试试」</small></p><p class="d">↓</p><p class="s"><b>回原游戏也失败</b><small>跳平台首页，提示「游戏暂时不可用，余额已保留在账户中」</small></p></div>
+</div>
+
+<h3>首次退出分支（按玩家选择）</h3>
+<div class="brs">
+  <div class="bc"><h5>A - 点推荐游戏 / Home / Mini Banner（选择活动）</h5><p class="s"><b>开始结算时关闭退出确认</b><small>按离开分支处理，直接进入目标，不经过大厅</small></p></div>
+  <div class="bc"><h5>B - 取消退出 / 点收起按钮</h5><p class="s"><b>侧边栏和退出确认一起关闭</b><small>留在当前游戏；再次退出不再自动展开；不自动展开时若侧边栏已手动展开，弹出退出确认的同时收起，取消后不自动展开</small></p></div>
+  <div class="bc br"><h5>C - 确认退出</h5><p class="s"><b>按现有退出流程</b><small>沿用现有退出结算，不显示本需求的蒙层和提示</small></p></div>
 </div>
 
 <h2 id="k3">开发功能点</h2>
 <div class="fpcard" id="F01"><h3><span class="code">F01</span>浮标<a href="游戏快捷侧边栏-需求开发PRD文档.html#F01">查看 PRD ›</a></h3><div class="fpgrid">
-  <b>要做什么</b><ul><li>后台总开关开时显示，初始在屏幕右侧上方、不贴顶（三端一致），有完整显示、拖动、贴边三种状态，各状态使用设计提供的素材；平台 loading 页结束、进入游戏页后显示，厂商游戏自己的加载画面期间也显示；配置读取失败不显示。</li><li>浮标和侧边栏互相切换：侧边栏展开时不显示浮标，收起后回原位置完整显示；充值弹窗、客服对话窗打开期间浮标贴边显示，点它会关闭弹窗并展开侧边栏。</li><li>全屏拖动（拖动时切换为拖动状态），松手吸附较近一侧，高度不变；记住吸附的一侧和高度，换游戏、刷新后沿用。</li><li>3 秒无操作贴到所在一侧的屏幕边、只露出一部分，切换为贴边状态；点击先恢复再展开。</li><li>进入游戏的 loading 页（准入校验通过后才显示）：播放动画，loading 完成即进入游戏页、显示浮标，不因动画延长加载时间；素材和动效由设计提供；总开关关闭、配置读取失败、素材加载失败、减少动态效果时不播放。</li><li>横屏由 UI 出适配设计，逻辑同竖屏；浮标、loading 动画和侧边栏跟随节日换肤更换素材；配色和尺寸按设计标准。</li></ul>
-  <b>公式</b><div class="formula">拖动 ＝ 移动距离 ≥ 5 像素；吸附左侧 ＝ 浮标中心 x &lt; 屏幕宽 ÷ 2</div>
+  <b>要做什么</b><ul>
+  <li>显示：后台总开关开时，平台 loading 页结束、进入游戏页后显示；厂商游戏自己的加载画面期间也显示。初始位置在屏幕右侧上方、不贴顶，三端一致。</li>
+  <li>不显示：总开关关、配置读取失败<span class="vmark" data-v="v1.2">、试玩模式、送审版本号的 APP（侧边栏同样不显示）<button class="vtag" data-v="v1.2">v1.2</button></span>。</li>
+  <li>三种状态：完整显示、拖动、贴边，各用设计提供的素材。</li>
+  <li>拖动：全屏可拖，松手吸附较近一侧、高度不变；记住吸附侧和高度，换游戏、刷新后沿用。</li>
+  <li>闲置贴边：3 秒无操作贴到所在一侧屏幕边、只露出一部分；点击先恢复完整显示，再展开侧边栏。</li>
+  <li>与侧边栏、弹窗切换：侧边栏展开时不显示浮标，收起后回原位置；充值弹窗、客服对话窗打开期间浮标贴边显示，点它关闭弹窗并展开侧边栏。</li>
+  <li>loading 动画：准入校验通过后在 loading 页播放，loading 完成即进入游戏页，不延长加载时间；素材和动效由设计提供。以下情况不播放：总开关关、配置读取失败、素材加载失败、手机开启减少动态效果<span class="vmark" data-v="v1.2">、试玩模式、送审版本号的 APP<button class="vtag" data-v="v1.2">v1.2</button></span>、切换失败回原游戏、到账后自动刷新游戏页面。</li>
+  <li>横屏：浮标、侧边栏、loading 动画、充值弹窗、客服对话窗逻辑同竖屏，布局由 UI 出横屏适配设计。浮标、loading 动画、侧边栏跟随节日换肤更换素材；配色和尺寸按设计标准。</li></ul>
+  <b>公式</b><div class="formula">拖动 ＝ 按下后移动距离 ≥ 5 像素（&lt; 5 像素按点击）；吸附左侧 ＝ 松手时浮标中心 x &lt; 屏幕宽 ÷ 2</div>
   <b>涉及端</b><div class="ends"><span>C 端</span><span>后端（配置）</span></div></div></div>
 <div class="fpcard" id="F02"><h3><span class="code">F02</span>快捷侧边栏<a href="游戏快捷侧边栏-需求开发PRD文档.html#F02">查看 PRD ›</a></h3><div class="fpgrid">
-  <b>要做什么</b><ul><li>跟随浮标一侧展开（拖到左侧时适配左侧布局），超出屏幕自动上移；没有品牌标题栏，从收起按钮开始，整体按点击手感放大（尺寸以设计稿为准）。</li><li>收起：收起按钮、点外部（退出确认显示时除外）、点 Deposit 或 CS；前两种收起后浮标回原位置，点 Deposit 或 CS 收起后浮标贴边。</li><li>Home 先结算同步，再跳平台首页。</li><li>CS（替换原 Reload）：平台在线客服对话窗从底部弹出，高度固定为游戏页面 1/2，打开的客服和首页客服挂件相同，地址不拼 token；退出确认显示时点 CS 一并关闭退出确认；游戏不退出、不结算、不刷新；× 或遮罩关闭，再次打开沿用对话；加载失败显示「客服暂时无法连接，请稍后再试」和「重试」。</li><li>游戏页浮层层级（从上到下）：合规类拦截（强制 KYC、自我限制、PAGCOR）＞ 结算蒙层 ＞ KYC 提醒 / 准入拦截提示 ＞ 充值弹窗 / 客服对话窗 ＞ 退出确认 ＞ 侧边栏 ＞ 浮标；合规类拦截显示期间浮标和侧边栏隐藏、不可点，关闭后恢复；中奖弹幕不遮挡浮标。</li></ul>
-  <b>公式</b><div class="formula">无</div>
+  <b>要做什么</b><ul>
+  <li>展开：贴浮标所在一侧展开（在左侧时布局左右镜像），超出屏幕自动上移。从上到下：收起按钮、Home / Deposit / CS、Mini Banner、推荐游戏；没有品牌标题栏，尺寸以设计稿为准。</li>
+  <li><span class="vmark" data-v="v1.2">按钮显示：Glife / Maya 会员被设为不可在平台充提款时，隐藏 Deposit；后台「在线客服悬浮按钮开关」关闭时不显示 CS。<button class="vtag" data-v="v1.2">v1.2</button></span></li>
+  <li>收起：点收起按钮或侧边栏外区域 → 浮标回原位置（退出确认显示时点外部不收起）；点 Deposit 或 CS → 浮标贴边。其他收起情况见 PRD N5。</li>
+  <li>Home：先结算同步，再跳平台首页。</li>
+  <li>CS（替换原 Reload）：从底部打开平台在线客服对话窗，高度为游戏页面的 1/2，和首页客服挂件是同一个客服；游戏不退出、不结算、不刷新。× 或上方遮罩关闭，再次打开沿用对话。退出确认显示时点 CS，退出确认一并关闭。客服地址不带登录 token。加载失败显示「客服暂时无法连接，请稍后再试」和「重试」。</li>
+  <li><span class="vmark" data-v="v1.2">游戏页浮层层级见下图；上层显示时下层不能点，例外两个：① 充值弹窗或客服对话窗打开期间，贴边浮标可点；② 首次退出自动展开时，退出确认和侧边栏都可操作。另外：弹窗类合规拦截显示期间浮标和侧边栏隐藏，关闭后恢复，自我限制为 toast 时不影响；KYC 提醒、准入拦截提示显示期间浮标不可点；等级升级弹窗遇充值弹窗或客服对话窗打开时，延后到关闭后再弹；中奖弹幕不遮挡浮标。<button class="vtag" data-v="v1.2">v1.2</button></span></li></ul>
+  <b>浮层层级</b><div class="layers">
+    <div class="cap">从上到下</div>
+    <div class="top">合规类拦截（强制 KYC、自我限制、PAGCOR 提示）</div>
+    <div>结算蒙层（「正在结算游戏余额…」「本局结算中…」）</div>
+    <div>KYC 提醒 / 准入拦截提示</div>
+    <div>充值弹窗 / 客服对话窗</div>
+    <div>平台现有的等级升级弹窗</div>
+    <div>退出确认</div>
+    <div>快捷侧边栏</div>
+    <div>浮标</div>
+    <div class="low">厂商游戏画面（含厂商自己的弹窗）</div>
+  </div>
+  <b>公式</b><div class="formula">-</div>
   <b>涉及端</b><div class="ends"><span>C 端</span></div></div></div>
 <div class="fpcard" id="F03"><h3><span class="code">F03</span>退出自动展开<a href="游戏快捷侧边栏-需求开发PRD文档.html#F03">查看 PRD ›</a></h3><div class="fpgrid">
-  <b>要做什么</b><ul><li>首次退出 / 关闭（第三方游戏厂商提供的退出、关闭或 Home 按钮，安卓 APP 返回键；浏览器返回不算）：现有退出确认 + 自动展开。</li><li>取消退出或点收起按钮：侧边栏和退出确认一起关闭，留在游戏。</li><li>机会按「玩家 + 游戏」记录，刷新不重置，换游戏或从大厅重进才重置。</li><li>退出入口和退出确认页面不改；平台拦截不到退出按钮的厂商不触发自动展开，按厂商现有行为退出。</li></ul>
-  <b>公式</b><div class="formula">自动展开 ＝ 总开关开 且 自动展开开关开 且 平台能拦截该厂商的退出按钮 且 本游戏机会未使用</div>
+  <b>要做什么</b><ul>
+  <li>触发：在当前游戏首次点厂商提供的退出、关闭或 Home 按钮，或安卓 APP 返回键 → 弹出现有退出确认，同时自动展开侧边栏。浏览器返回、关闭标签页不触发。之后按「首次退出分支」处理。</li>
+  <li><span class="vmark" data-v="v1.2">机会：每款游戏、每次进入游戏 1 次；刷新页面不重置；换游戏或从任意入口重新进入游戏时重置；记录方式由技术确定。<button class="vtag" data-v="v1.2">v1.2</button></span></li>
+  <li>不触发：平台拦截不到退出按钮的厂商（按厂商现有行为退出）；自动展开开关关；总开关关（玩家在游戏中时被关闭的，第一次点退出照常弹退出确认、隐藏浮标、不消耗机会）。</li>
+  <li>安卓 APP 返回键：充值弹窗、客服对话窗或侧边栏打开时先关闭它们，不弹退出确认、不消耗机会；自动展开状态下等同取消退出。</li>
+  <li>退出入口和退出确认的样式、文案、交互都不改。</li></ul>
+  <b>公式</b><div class="formula">自动展开 ＝ 总开关开 且 配置读取成功 且 自动展开开关开 且 平台能拦截该厂商的退出按钮 且 本游戏机会未使用<span class="vmark" data-v="v1.2"> 且 非试玩模式 且 非送审版本号的 APP<button class="vtag" data-v="v1.2">v1.2</button></span></div>
   <b>涉及端</b><div class="ends"><span>C 端</span></div></div></div>
 <div class="fpcard" id="F04"><h3><span class="code">F04</span>推荐游戏与游戏切换<a href="游戏快捷侧边栏-需求开发PRD文档.html#F04">查看 PRD ›</a></h3><div class="fpgrid">
-  <b>要做什么</b><ul><li>2 列 × 3.5 个，只显示图标，可滑动；每批加载 10 个，滚动到底加载更多，加载完显示「没有更多了」。</li><li>点击锁定，只处理第一次；列表在每次展开侧边栏时按当前玩家过滤掉进不去的游戏（需 KYC、首充后要求去 PWA / APP 等），全被过滤时显示「暂无可用游戏」；拦截提示里点引导按钮时先结算再离开；点击时仍校验状态（维护 / 下架提示后刷新列表）和准入（列表没及时同步时，按现有弹窗拦截，不结算、不退出）；启动失败或超时回原游戏；回原游戏也失败时不再重试，跳平台首页并提示「游戏暂时不可用，余额已保留在账户中」。</li><li>过滤项还包括：单款未开启、游戏终端不含移动端、所属供应商不支持未结算判断的游戏。</li><li>排序和展示数量以玩家本次进入游戏时读取的配置为准，展开时只按当前游戏状态和准入重新过滤；后台关闭总开关对在线玩家立即生效（下一次展开、点推荐游戏、Home 或 Deposit 时收起侧边栏、隐藏浮标）。</li><li>未结算时显示 loading 蒙层，等结算完再切换；需要玩家操作才能结束的局（如 Pok Deng 补牌、21 点要牌）不显示蒙层，提示「请先完成本局，再切换」；等待超过平台现有退出结算超时，提示「本局尚未结束，请完成后再试」，留在当前游戏。</li></ul>
-  <b>公式</b><div class="formula">推荐列表 ＝ 后台排序中 状态正常 且 支持移动端 且 当前玩家可以进入 且 ≠ 当前游戏 的前 N 个（N ＝ 展示数量）</div>
+  <b>要做什么</b><ul>
+  <li>展示：2 列 × 3.5 个，只显示图标，可上下滑动；每批 10 个，滚动到底加载下一批，全部加载完显示「没有更多了」<span class="vmark" data-v="v1.2">（总数不超过 10 个时不显示）<button class="vtag" data-v="v1.2">v1.2</button></span>；全部被过滤时显示「暂无可用游戏」。</li>
+  <li>数据：排序和展示数量取本次进入游戏时读取的配置；每次展开侧边栏按当前玩家准入重新过滤（见公式）；不按游戏状态过滤，不做游戏状态相关开发。</li>
+  <li>点击：只处理第一次点击，先做准入校验（沿用平台现有）。不通过 → 弹现有拦截提示，不结算、不退出，提示关闭后刷新列表；提示里点引导按钮 → 先结算再离开（免费次数使用中时提示免费次数，拦截提示保持显示）。通过 → 按「离开分支」结算后直接进入所选游戏。</li>
+  <li><span class="vmark" data-v="v1.2">启动失败：新游戏启动失败、启动超时或按平台现有规则不可进入（如维护、下架）→ 回原游戏，只提示「所选游戏暂时不可用，请换一款试试」，余额与切换前一致；该游戏在本次进入游戏期间移出推荐区，下次进入恢复。<button class="vtag" data-v="v1.2">v1.2</button></span>回原游戏也失败 → 不再重试，跳平台首页，提示「游戏暂时不可用，余额已保留在账户中」。</li>
+  <li>当前局未结算：显示「本局结算中…」蒙层，结算完再切换；所属供应商不支持未结算判断的，不显示蒙层，直接结算后离开。需要玩家操作才能结束的局（如 Pok Deng 补牌、21 点要牌）不显示蒙层，提示「请先完成本局再试」，取消切换；等待时间超过平台现有的退出结算超时时长时，提示「本局尚未结束，请完成后再试」，留在当前游戏。</li></ul>
+  <b>公式</b><div class="formula">推荐列表 ＝ 后台排序中同时满足「≠ 当前游戏 且 当前玩家准入满足 且 所属供应商支持未结算判断」的前 N 个（N ＝ 展示数量）</div>
   <b>涉及端</b><div class="ends"><span>C 端</span><span>后端</span></div></div></div>
 <div class="fpcard" id="F05"><h3><span class="code">F05</span>Mini Banner<a href="游戏快捷侧边栏-需求开发PRD文档.html#F05">查看 PRD ›</a></h3><div class="fpgrid">
-  <b>要做什么</b><ul><li>只显示 1 张后台上传的图，不轮播。</li><li>选择活动：先结算，再跳活动详情页。自定义链接：H5 新标签页、APP 系统浏览器打开，不离开游戏、不结算，不拼接 token；可填任何域名。</li><li>关闭、未配置、活动下架、图片失败时隐藏。</li></ul>
-  <b>公式</b><div class="formula">显示 ＝ 是否展示开 且 有图 且 跳转目标有效</div>
+  <b>要做什么</b><ul>
+  <li>只显示 1 张后台单独上传的图，不轮播。</li>
+  <li>隐藏：是否展示关闭、未配置图片或跳转目标、所选活动不在展示（活动开关关、超出显示时间或活动类别关）、图片加载失败。</li>
+  <li>选择活动：点击时再校验活动状态；已结束 → 隐藏并提示「活动已结束」，不结算；仍在展示 → 先结算，再进活动详情页（按玩家当前语言，没有该语言素材时进后台所选语系）。</li>
+  <li>自定义链接：H5 新标签页、APP 系统浏览器打开，不离开游戏、不结算；链接原样打开，不拼接 token；可填任何域名。</li></ul>
+  <b>公式</b><div class="formula">显示 ＝ 是否展示开 且 <span class="vmark" data-v="v1.2">已上传图片且加载成功<button class="vtag" data-v="v1.2">v1.2</button></span> 且 跳转目标有效</div>
   <b>涉及端</b><div class="ends"><span>C 端</span></div></div></div>
 <div class="fpcard" id="F06"><h3><span class="code">F06</span>离开当前游戏的余额保障<a href="游戏快捷侧边栏-需求开发PRD文档.html#F06">查看 PRD ›</a></h3><div class="fpgrid">
-  <b>要做什么</b><ul><li>推荐游戏、Home、Banner（选择活动）、确认退出都先结算同步。</li><li>处理中屏蔽其他离开操作；新用户转盘的免费次数使用中不结算、不离开；砸金蛋、Spin、转盘等活动相关的处理由技术按当前平台逻辑。</li><li>未离开时失败留在原游戏；新游戏启动失败回原游戏。Deposit、CS 不在此列。</li><li>充值后立刻离开：先离开结算，再到账同步，新游戏显示到账后余额；奖券会话由技术按当前平台逻辑处理。</li></ul>
-  <b>公式</b><div class="formula">执行跳出 ＝ 当前局已结算 且 余额同步成功</div>
+  <b>要做什么</b><ul>
+  <li><span class="vmark" data-v="v1.2">侧边栏发起的离开（推荐游戏、Home、Mini Banner 选择活动、准入引导按钮、Verify Now）：先按平台现有方式结算同步，再跳出；期间显示「正在结算游戏余额…」，屏蔽侧边栏和其他离开操作。<button class="vtag" data-v="v1.2">v1.2</button></span></li>
+  <li><span class="vmark" data-v="v1.2">确认退出及平台其他离开入口：只沿用现有退出流程，不新增提示、蒙层和屏蔽。<button class="vtag" data-v="v1.2">v1.2</button></span></li>
+  <li><span class="vmark" data-v="v1.2">失败：未离开时失败 → 留在当前游戏，提示「余额同步失败，请稍后重试」；网络超时或中断时以实际结算结果为准，已结算成功则继续离开。<button class="vtag" data-v="v1.2">v1.2</button></span></li>
+  <li>免费次数：免费次数（Free Spin）使用中，侧边栏发起的离开都提示「免费次数使用中，请用完后再试」，不结算、不离开；推荐游戏先做准入校验、Mini Banner（选择活动）先校验活动状态，通过后再判断免费次数；从准入拦截提示或 KYC 提醒发起时，提示保持显示；平台对该厂商已有判断方案的沿用现有方案，没有判断方案的不判断该条件，按正常退出处理；确认退出不新增拦截。砸金蛋、Spin、转盘等活动相关问题由技术按当前平台逻辑处理（范围以 PRD 名词说明为准）。</li>
+  <li>充值后立刻离开：先离开结算，再到账同步，新游戏显示到账后余额；从 My Rewards（奖券）进入的游戏由技术按当前平台逻辑处理。</li>
+  <li>Deposit、CS 不离开游戏，不结算。</li></ul>
+  <b>公式</b><div class="formula">执行跳出 ＝ 未被准入、活动状态、免费次数拦截 且 当前局已结算 且 余额同步成功</div>
   <b>涉及端</b><div class="ends"><span>C 端</span><span>后端</span></div></div></div>
 <div class="fpcard" id="F07"><h3><span class="code">F07</span>游戏内充值弹窗<a href="游戏快捷侧边栏-需求开发PRD文档.html#F07">查看 PRD ›</a></h3><div class="fpgrid">
-  <b>要做什么</b><ul><li>点 Deposit：侧边栏收起，弹窗从底部升起，游戏不关闭、不刷新、不结算。</li><li>内容和下单全部复用现有充值页，不新增配置；优惠活动（Promotions）区的显示、默认选中和多个活动并存的规则全部沿用 Wallet 充值页现状；没有任何可用的充值优惠（含充值活动、新用户充值活动计划）时显示「继续游戏，精彩不停！」（Keep the game going!）。</li><li>没填金额、也没点快捷金额之前 Submit 置灰。</li><li>Submit 后弹窗收起，打开二维码支付页：H5 新开浏览器标签页，APP 用独立支付页、WebView 或外部浏览器（页面内容按三方支付流程）；H5 付完回跳「支付完成」中间页，自动关闭新标签页回原游戏（不能关闭时提示玩家关闭）；TG / Facebook 内置浏览器、小程序、PWA 中支付页在系统浏览器打开，中间页只显示文字、不给平台入口（PRD 5.1）；中间页文案为中性的「请返回游戏页面，到账后余额会自动更新」；回跳地址不带 token，前端只传类型标识，由后端拼本站固定地址；不弹 Payment Information、充值返回弹窗和推送。</li><li>未认证或审核中的玩家按现有充值 KYC 规则处理（受「实名验证」开关和 3 天规则控制：允许 Later 时留在弹窗，阻断时不能提交）；首充后可继续当前游戏，首充转盘、6954 充返转盘等营销和引导弹窗回到平台页面后再显示；达到后台「新用户强制 KYC 设置」投注笔数上限后的强制 KYC 等合规拦截照常在游戏内弹出。</li><li>到账后游戏内余额刷新为充值后余额；不支持刷新的厂商到账后自动刷新游戏页面（当前局未结算、自动旋转进行中，或弹窗、侧边栏、退出确认、准入拦截提示显示时，等结束或关闭后再刷新；同一游戏会话内多笔到账合并为一次刷新；只重新加载当前游戏，不重新做准入和引导，不播 loading 动画；刷新失败或超时跳平台首页并提示「游戏暂时不可用，余额已保留在账户中」）。任何入口下的订单在游戏中到账都按此处理。</li><li>点 × 或上方遮罩随时关闭；安卓返回键先关弹窗，不弹退出确认。</li></ul>
-  <b>公式</b><div class="formula">弹窗高度 ＝ 游戏页面高度 × 2/3（固定，不随内容变化）；超出部分在弹窗内滚动；横屏时逻辑同竖屏，布局由 UI 出横屏适配设计</div>
+  <b>要做什么</b><ul>
+  <li>打开：点 Deposit → 侧边栏收起（退出确认显示时一并关闭）→ 弹窗从底部升起；游戏不关闭、不刷新、不结算。</li>
+  <li>关闭：点 × 或上方遮罩随时关闭<span class="vmark" data-v="v1.2">（Submit 提交中除外：等待下单返回期间 ×、上方遮罩和贴边浮标都不能关闭弹窗）<button class="vtag" data-v="v1.2">v1.2</button></span>；安卓返回键先关弹窗，不弹退出确认。</li>
+  <li>内容：全部沿用现有充值页（与 Wallet 充值页一致），不新增配置；优惠活动（Promotions）区的显示、默认选中和多活动并存沿用 Wallet 充值页。没有任何可用充值优惠（<span class="vmark" data-v="v1.2">首存、每日存送、<button class="vtag" data-v="v1.2">v1.2</button></span>充值活动、新用户充值活动计划都没有）时，显示「继续游戏，精彩不停！」（Keep the game going!）。</li>
+  <li>Submit：没填金额、也没点快捷金额时置灰。</li>
+  <li><span class="vmark" data-v="v1.2">KYC：沿用当前平台的验证逻辑；允许 Later 时留在弹窗，阻断时不能提交；点 Verify Now 先结算再离开。<button class="vtag" data-v="v1.2">v1.2</button></span></li>
+  <li>支付与返回：Submit 后弹窗收起，按下表打开支付页<span class="vmark" data-v="v1.2">；支付页和回跳地址不带登录 token 和玩家身份信息<button class="vtag" data-v="v1.2">v1.2</button></span>。中间页能自动关闭时先显示「正在返回游戏…」（文案待确认，见 PRD 12.1）；不能自动关闭时显示「请返回游戏页面，到账后余额会自动更新」和「关闭页面」按钮。</li>
+  <li>不弹：Payment Information、充值返回弹窗、到账推送、充值成功提示；首充转盘、返水与充返转盘等营销和引导弹窗回到平台页面后再显示；<span class="vmark" data-v="v1.2">强制 KYC 等合规拦截照常在游戏内弹出<button class="vtag" data-v="v1.2">v1.2</button></span>。</li>
+  <li><span class="vmark" data-v="v1.2">到账后游戏内余额：按下表；自动刷新要等当前局结算、自动旋转停止，以及充值弹窗、客服对话窗、侧边栏、退出确认、准入拦截提示关闭后再执行；同一游戏会话内多笔到账合并为一次；刷新失败或超时跳平台首页，提示「游戏暂时不可用，余额已保留在账户中」。<button class="vtag" data-v="v1.2">v1.2</button></span>任何入口下的订单在游戏中到账都按此处理。</li></ul>
+  <b>支付返回</b><div class="tbl kp"><table>
+    <colgroup><col style="width:30%"><col style="width:24%"><col style="width:46%"></colgroup>
+    <tr><th>运行环境</th><th>支付页打开</th><th>付完后</th></tr>
+    <tr><td>H5 手机浏览器</td><td>新标签页</td><td>回跳「支付完成」中间页，自动关闭标签页回原游戏；关不掉时提示玩家关闭</td></tr>
+    <tr><td>H5 唤起支付应用（如 GCash、Maya）</td><td>支付应用</td><td>点「确定 / 完成」后，渠道支持回跳时经「支付完成」中间页回到原游戏标签页；不支持回跳时玩家手动切回浏览器，原游戏标签页保持；不留空白标签页</td></tr>
+    <tr><td>TG / Facebook 内置浏览器、小程序、PWA</td><td>系统浏览器</td><td>中间页只显示文字、不给平台入口；玩家切回原 App / PWA</td></tr>
+    <tr><td>APP</td><td>独立支付页、WebView 或外部浏览器</td><td>优先自动返回原游戏（返回方式由技术确定）；无法自动返回时手动切回，原游戏保持</td></tr>
+  </table></div>
+  <b>到账刷新</b><div class="tbl kp"><table>
+    <colgroup><col style="width:38%"><col style="width:62%"></colgroup>
+    <tr><th>厂商能力</th><th>到账后游戏内余额</th></tr>
+    <tr><td>支持刷新余额</td><td>通知厂商刷新（验收先按到账后 5 秒内，研发确认时限后更新）；通知失败或超时时，按下面两行之一处理</td></tr>
+    <tr><td>不支持刷新、支持未结算判断</td><td>自动刷新游戏页面（只重新加载当前游戏，不重做准入和引导，不播 loading 动画）</td></tr>
+    <tr><td>不支持未结算判断（新厂商默认）</td><td>不自动重新加载，下次进入游戏时更新</td></tr>
+    <tr><td>转账钱包厂商（研发确认是否有）</td><td>到账金额留在平台钱包，下次进入游戏时更新</td></tr>
+  </table></div>
+  <b>公式</b><div class="formula">弹窗高度 ＝ 游戏页面高度 × 2/3（固定，不随内容变化）；内容超出时在弹窗内滚动</div>
   <div></div>
   <div class="sheetdemo"><div class="ph"><div class="g">游戏（不刷新）</div><div class="sh" style="height:66.7%">内容少：仍是 2/3</div></div><div class="ph"><div class="g">游戏（不刷新）</div><div class="sh" style="height:66.7%">内容多：2/3，内部滚动</div></div></div>
   <b>涉及端</b><div class="ends"><span>C 端</span><span>后端（专用回跳地址）</span></div></div></div>
 <div class="fpcard" id="F08"><h3><span class="code">F08</span>后台游戏快捷侧边栏管理<a href="游戏快捷侧边栏-需求开发PRD文档.html#F08">查看 PRD ›</a></h3><div class="fpgrid">
-  <b>要做什么</b><ul><li>每个站点在自己的后台配置，页面不区分站点；保存时校验版本，防止多人覆盖。</li><li>两个开关、Mini Banner（跳转方式、活动或链接、图片）、推荐游戏（展示数量、添加、排序、删除、位次提示）；推荐游戏列表和添加弹窗都按页码分页，默认每页 20 条。</li><li>吸底「重置」「保存配置」，保存时校验。</li></ul>
+  <b>要做什么</b><ul>
+  <li>每个站点在自己的后台配置，页面不区分站点。</li>
+  <li>配置项：两个开关（总开关、退出时自动展开）；Mini Banner（是否展示、跳转方式、活动或链接、图片）；推荐游戏（展示数量、添加、排序、删除）。</li>
+  <li>推荐游戏不显示游戏状态；位次只按排序算：前 N 个显示「前台第 1–N 位」，之后显示「超出展示数量」。推荐游戏列表和添加弹窗按页码分页，默认每页 20 条。</li>
+  <li>吸底「重置」「保存配置」，保存时校验；总开关关闭时不校验 Mini Banner 和推荐游戏。</li>
+  <li>生效：保存后新进入游戏的玩家用新配置，已在游戏中的玩家下次进入游戏时生效。<span class="vmark" data-v="v1.2">总开关关闭例外：在线玩家下一次展开侧边栏或点侧边栏里任一按钮时，侧边栏收起、浮标隐藏，这次操作不执行；已打开的充值弹窗不受影响，可继续提交。<button class="vtag" data-v="v1.2">v1.2</button></span></li>
+  <li><span class="vmark" data-v="v1.2">多人同时编辑：后保存的人提示刷新后再改，不覆盖别人的配置；保存记入后台现有操作日志。<button class="vtag" data-v="v1.2">v1.2</button></span></li></ul>
   <b>公式</b><div class="formula">展示数量 ∈ 整数 [1, 30]；链接 ＝ 以 http:// 或 https:// 开头 且 无空格</div>
   <b>涉及端</b><div class="ends"><span>后台前端</span><span>后端</span></div></div></div>
 <div class="fpcard" id="F09"><h3><span class="code">F09</span>数据埋点<a href="游戏快捷侧边栏-需求开发PRD文档.html#F09">查看 PRD ›</a></h3><div class="fpgrid">
-  <b>要做什么</b><ul><li>按 PRD 7.3 上报全部事件，带公共参数。</li><li>订单结果按 orderId 关联现有订单状态统计。</li></ul>
-  <b>公式</b><div class="formula">推荐点击率 ＝ rec_click ÷ rec_impression</div>
+  <b>要做什么</b><ul><li><span class="vmark" data-v="v1.2">按 PRD 第 7 章事件清单上报；参数、统计口径和数据核对按平台现有逻辑。<button class="vtag" data-v="v1.2">v1.2</button></span></li></ul>
+  <b>公式</b><div class="formula">-</div>
   <b>涉及端</b><div class="ends"><span>C 端</span><span>后端</span></div></div></div>
 
 </article></div>

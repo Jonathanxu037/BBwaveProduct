@@ -10,7 +10,7 @@
 <div class="with-nav">
 <div class="desk"><article class="paper qa">
 
-<h1 class="doc-title">游戏快捷侧边栏 · 客服 QA<span class="qa-sub">In-game Quick Sidebar · Customer Service Q&amp;A</span></h1>
+<h1 class="doc-title">游戏快捷侧边栏 · 客服 QA<span class="qa-sub">Game Shortcut Sidebar · Customer Service Q&amp;A</span></h1>
 <div class="doc-meta"><span>版本 / Version：v1.2</span><span>适用 / For：客服 Customer Service</span><span>依据 / Based on：PRD、后台操作手册 Admin Manual</span></div>
 <div class="qa-lang" role="group" aria-label="语言 Language">
   <button type="button" data-l="both" aria-pressed="true">双语 Bilingual</button>
@@ -20,64 +20,59 @@
 <hr class="doc-rule">
 
 <h2 id="q0">适用范围 <span class="en-t">Scope</span></h2>
-<div class="bi"><div class="zh">H5 和 APP（iOS、安卓）的游戏页，从本功能上线起；原来游戏里的 G 图标按钮升级为新的悬浮快捷按钮；旧版本 APP 仍显示 G 图标，更新到最新版本后才有新按钮。</div><div class="en">Game pages on H5 and the APP (iOS and Android), from the launch of this feature. The old G button in games is upgraded to the new floating quick button; older app versions still show the G button until the app is updated.</div></div>
+<div class="bi"><div class="zh">本功能上线后，H5（含电脑浏览器）、iOS APP、安卓 APP 里的第三方游戏页。原来游戏里的 G 图标升级为浮标（游戏页上的悬浮按钮）；低于最低支持版本的 APP 仍显示 G 图标；平台单独的 PC 版页面不在本功能范围。</div><div class="en">Third-party game pages on H5 (including desktop browsers) and the iOS and Android apps, from the launch of this feature. The old G button in games is replaced by a floating button; app versions below the minimum supported version still show the G button. The platform's separate PC site pages are not covered by this feature.</div></div>
 
 <h2 id="q1">这次改了什么 <span class="en-t">What changed</span></h2>
-<div class="bi"><div class="zh">玩家在游戏里能看到一个悬浮快捷按钮，点开是快捷侧边栏：可以回平台首页、充值、联系客服（CS）、看活动、直接换游戏。在每款游戏第一次点退出时，侧边栏会自动展开推荐游戏。点「充值」不用退出游戏，会在游戏上方打开充值弹窗（占屏幕 2/3），提交后在新页面扫码付款，付完回到原游戏。运营在后台关闭时玩家看不到这个按钮。</div><div class="en">Players see a floating quick button in the game. Tapping it opens a quick sidebar to go Home, make a deposit, contact customer service (CS), view a promotion, or switch games directly. The first time a player taps Exit in each game, the sidebar opens automatically with recommended games. Tapping Deposit opens a deposit panel over the game (2/3 of the screen) without leaving it; after submitting, the QR payment opens in a new page, and the player returns to the same game after paying. If Operations turns the feature off, the button is not shown.</div></div>
+<div class="bi"><div class="zh">玩家点游戏里的浮标，打开快捷侧边栏，可以：回平台首页（Home）、充值（Deposit）、联系客服（CS）、看活动（Mini Banner）、直接换推荐游戏。点 Deposit 不退出游戏，在游戏上方打开充值弹窗，付完款回到原游戏；点 CS 在游戏里打开客服对话窗。<span class="vmark" data-v="v1.2">每次进入一款游戏后，第一次点退出时侧边栏自动展开一次，推荐其他游戏。<button class="vtag" data-v="v1.2">v1.2</button></span>运营在后台关闭本功能后，玩家看不到浮标<span class="vmark" data-v="v1.2">；关闭时正在游戏中的玩家，下一次展开侧边栏或点侧边栏里任一按钮时，浮标和侧边栏消失（已打开的充值弹窗可以继续提交）<button class="vtag" data-v="v1.2">v1.2</button></span>。</div><div class="en">Players tap the floating button in a game to open the quick sidebar. From there they can go Home, make a Deposit, contact customer service (CS), view a promotion (Mini Banner), or switch to a recommended game. Deposit opens a deposit window over the game without leaving it, and the player returns to the same game after paying. CS opens a chat window in the game. <span class="vmark" data-v="v1.2">Each time a player enters a game, the sidebar opens once by itself the first time they tap Exit, to recommend other games.<button class="vtag" data-v="v1.2">v1.2</button></span> If Operations turns the feature off, players don't see the floating button<span class="vmark" data-v="v1.2">. Players already in a game lose the button and sidebar the next time they open the sidebar or tap any sidebar button (a deposit window that is already open can still be submitted)<button class="vtag" data-v="v1.2">v1.2</button></span>.</div></div>
 
 <h2 id="q2">客服核查步骤 <span class="en-t">How to check</span></h2>
 <ol class="qa-steps">
-  <li class="bi"><div class="zh"><b>功能是否开启</b>：玩家所在站点的后台「活动配置 › 游戏快捷侧边栏管理」，看「启用游戏快捷侧边栏」是否开启。</div><div class="en"><b>Is the feature on</b>: In the Admin of the player's site, 活动配置 › 游戏快捷侧边栏管理 (Promotions › Game Quick Sidebar), check that 启用游戏快捷侧边栏 (Enable sidebar) is on.</div></li>
-  <li class="bi"><div class="zh"><b>充值订单</b>：按现有充值核查方式查订单状态和到账时间。</div><div class="en"><b>Deposit order</b>: Check the order status and credit time the same way as any other deposit.</div></li>
-  <li class="bi"><div class="zh"><b>余额</b>：查玩家资金明细，确认换游戏前后余额是否一致。</div><div class="en"><b>Balance</b>: Check the player's fund details to confirm the balance is the same before and after switching games.</div></li>
+  <li class="bi"><div class="zh"><b>功能是否开启</b>：在玩家所在站点的后台「活动配置 › 游戏快捷侧边栏管理」，看「启用游戏快捷侧边栏」是否开启。</div><div class="en"><b>Is the feature on</b>: In the back office of the player's site, open 活动配置 › 游戏快捷侧边栏管理 (Activity Config › Game Shortcut Sidebar Management) and check that 启用游戏快捷侧边栏 (Enable Game Shortcut Sidebar) is on.</div></li>
+  <li class="bi"><div class="zh"><b>充值订单</b>：按现有充值核查方式，查订单状态和到账时间。</div><div class="en"><b>Deposit order</b>: Check the order status and credit time the same way as any other deposit.</div></li>
+  <li class="bi"><div class="zh"><b>余额</b>：查玩家资金明细，核对离开或换游戏前后的余额。</div><div class="en"><b>Balance</b>: Check the player's fund details and compare the balance before and after leaving or switching games.</div></li>
 </ol>
 
 <h2 id="q3">问答 <span class="en-t">Q&amp;A</span></h2>
+<p class="bi"><span class="zh"><span class="vmark" data-v="v1.2">下面各问没有写「转交」的，按客服现有排障和转交流程处理。<button class="vtag" data-v="v1.2">v1.2</button></span></span><span class="en"><span class="vmark" data-v="v1.2">Where a question has no Escalate row, follow the existing customer service troubleshooting and escalation process.<button class="vtag" data-v="v1.2">v1.2</button></span></span></p>
 <section class="qa-card" id="qa1">
   <h3><span class="qa-no">1</span><span class="bi-inline"><span class="zh">我在游戏里充值成功了，为什么游戏里的余额没变？</span><span class="en">I deposited in the game, but my game balance didn't change. Why?</span></span></h3>
   <div class="qa-row"><b>回复玩家<small>Reply</small></b>
-    <div class="bi"><div class="en qa-reply">Your deposit is credited to your account once the payment succeeds, and your game balance then updates automatically without leaving the game. Some games reload the page automatically to show the new balance. If the current round hasn't finished, or the deposit or chat window is still open, the balance updates after the round ends or the window is closed. If it still doesn't show, please send us your account, order number, deposit time and game name.<button type="button" class="qa-copy">复制 Copy</button></div>
-    <div class="zh">支付成功后充值会到账到您的账户，到账后游戏内余额会自动更新，不用退出游戏。部分游戏会自动重新加载页面来显示新余额；如果当前局还没结束，或充值、客服窗口还开着，会在本局结束或关闭窗口后更新。如果仍未显示，请把您的账号、订单号、充值时间和游戏名称发给我们。</div></div></div>
+    <div class="bi"><div class="en qa-reply">Once your payment succeeds, the deposit is credited to your account and your game balance updates without leaving the game. Some games reload the page once to show the new balance; this waits until the current round ends and any open window is closed. <span class="vmark" data-v="v1.2">A few games show the new balance only the next time you enter a game.<button class="vtag" data-v="v1.2">v1.2</button></span> If your balance still hasn't updated, please send us your account, order number, deposit time and game name.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">支付成功后充值金额会进入您的账户，游戏内余额会更新，不用退出游戏。部分游戏会自动重新加载一次页面来显示新余额，会等当前局结束、打开的窗口关闭后再加载。<span class="vmark" data-v="v1.2">个别游戏要在您下次进入游戏时才显示新余额。<button class="vtag" data-v="v1.2">v1.2</button></span>如果余额仍没更新，请把您的账号、订单号、充值时间和游戏名称发给我们。</div></div></div>
   <div class="qa-row"><b>客服核查<small>Check</small></b>
-    <div class="bi"><div class="zh">① 查订单是否成功、是否已到账；② 已到账的，确认玩家当前局已结算、充值弹窗和客服窗口都已关闭；③ 都满足后游戏内仍显示旧余额（包括游戏页面已自动刷新过）时，记录账号、订单号、充值时间和游戏名称。</div><div class="en">① Check whether the order succeeded and was credited. ② If credited, confirm the current round has been settled and the deposit and chat windows are closed. ③ If all of these are true and the game still shows the old balance (including after the game page reloaded by itself), note the account, order number, deposit time and game name.</div></div></div>
+    <div class="bi"><div class="zh">① 查订单是否成功、是否已到账。② 已到账的，以下情况会延后更新，属正常：到账后需要自动重新加载页面的游戏，遇到当前局未结算<span class="vmark" data-v="v1.2">、自动旋转进行中，充值弹窗、客服对话窗、侧边栏、退出确认或准入拦截提示正在显示（结束或关闭后更新）；所属供应商不支持未结算判断的游戏，下次进入游戏时才更新<button class="vtag" data-v="v1.2">v1.2</button></span>。<span class="vmark" data-v="v1.2">③ 以上都排除后，游戏内仍显示旧余额（包括页面已自动重新加载过），按客服现有排障流程处理。<button class="vtag" data-v="v1.2">v1.2</button></span></div><div class="en">① Check whether the order succeeded and was credited. ② If credited, a delayed update is normal when: for games that reload the page after crediting, the current round isn't settled<span class="vmark" data-v="v1.2">, auto-spin is running, or the deposit window, chat window, sidebar, exit prompt or entry-restriction prompt is open (it updates after they end or close); or the game's provider can't detect unsettled rounds, in which case the balance updates the next time the player enters a game<button class="vtag" data-v="v1.2">v1.2</button></span>. <span class="vmark" data-v="v1.2">③ If none of these apply and the game still shows the old balance (including after the page reloaded by itself), follow the existing troubleshooting process.<button class="vtag" data-v="v1.2">v1.2</button></span></div></div></div>
   <div class="qa-row"><b>转交<small>Escalate</small></b>
-    <div class="bi"><div class="zh">订单成功但未到账，按现有充值问题转交流程处理；符合核查第 ③ 步的情况转技术。</div><div class="en">If the order succeeded but was not credited, follow the existing deposit escalation process; in the case described in step ③, escalate to Tech.</div></div></div>
+    <div class="bi"><div class="zh">订单成功但未到账：按现有充值问题转交流程处理。</div><div class="en">Order succeeded but not credited: follow the existing deposit escalation process.</div></div></div>
 </section>
 <section class="qa-card" id="qa2">
   <h3><span class="qa-no">2</span><span class="bi-inline"><span class="zh">我点了充值的「提交」，付款页没打开。</span><span class="en">I tapped Submit to deposit, but the payment page didn't open.</span></span></h3>
   <div class="qa-row"><b>回复玩家<small>Reply</small></b>
-    <div class="bi"><div class="en qa-reply">The payment page opens in a new tab, and your browser may have blocked it. Please allow pop-ups for our site and tap Submit again, or deposit from the Wallet page.<button type="button" class="qa-copy">复制 Copy</button></div>
-    <div class="zh">付款页面会在新标签页打开，可能被浏览器拦截了。请允许本站弹出窗口后再点一次「提交」，也可以到钱包页充值。</div></div></div>
+    <div class="bi"><div class="en qa-reply">The payment page opens in a new browser tab, and your browser may have blocked it. Please allow pop-ups for our site and tap Submit again, or deposit from the Wallet page.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">付款页会在浏览器新标签页打开，可能被浏览器拦截了。请允许本站弹出窗口后再点一次「提交」，也可以到钱包页充值。</div></div></div>
   <div class="qa-row"><b>客服核查<small>Check</small></b>
-    <div class="bi"><div class="zh">确认玩家使用的浏览器；查是否生成了未支付订单。多次提交都没付款时，可能已达到未处理订单上限，按现有规则处理。</div><div class="en">Confirm which browser the player uses; check whether an unpaid order was created. If the player submitted several times without paying, the unpaid-order limit may have been reached; handle it under the existing rules.</div></div></div>
-  <div class="qa-row"><b>转交<small>Escalate</small></b>
-    <div class="bi"><div class="zh">多名玩家反映同一浏览器打不开时转技术。</div><div class="en">If several players report the same browser fails, escalate to Tech.</div></div></div>
+    <div class="bi"><div class="zh">确认玩家是在浏览器（H5）里玩、用的哪个浏览器；查是否生成了未支付订单。<span class="vmark" data-v="v1.2">多次提交都没付款的，按现有充值规则处理。<button class="vtag" data-v="v1.2">v1.2</button></span></div><div class="en">Confirm the player is playing in a browser (H5) and which browser it is; check whether an unpaid order was created. <span class="vmark" data-v="v1.2">If the player submitted several times without paying, handle it under the existing deposit rules.<button class="vtag" data-v="v1.2">v1.2</button></span></div></div></div>
 </section>
 <section class="qa-card" id="qa3">
   <h3><span class="qa-no">3</span><span class="bi-inline"><span class="zh">我从侧边栏换了游戏，余额会不会少？</span><span class="en">I switched games from the sidebar. Will I lose any balance?</span></span></h3>
   <div class="qa-row"><b>回复玩家<small>Reply</small></b>
-    <div class="bi"><div class="en qa-reply">No. Before you switch, the system finishes the current round and syncs your balance, then takes it to the new game. If the new game can't start, you'll be returned to the previous game with your balance kept.<button type="button" class="qa-copy">复制 Copy</button></div>
-    <div class="zh">不会。换游戏前系统会先结算当前局并同步余额，再带到新游戏。如果新游戏打不开，会回到原来的游戏，余额保留。</div></div></div>
+    <div class="bi"><div class="en qa-reply">No. Before switching, <span class="vmark" data-v="v1.2">the system waits for the current round to settle and syncs your balance<button class="vtag" data-v="v1.2">v1.2</button></span>, then carries it into the new game. If the new game can't be opened, you'll return to your previous game with your balance kept<span class="vmark" data-v="v1.2"> and see "This game is temporarily unavailable. Please try another." That game is removed from your recommendations until you next enter a game<button class="vtag" data-v="v1.2">v1.2</button></span>.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">不会。换游戏前，系统会<span class="vmark" data-v="v1.2">先等当前局结算完成并同步余额<button class="vtag" data-v="v1.2">v1.2</button></span>，再带入新游戏。新游戏打不开时，您会回到原来的游戏，余额保留<span class="vmark" data-v="v1.2">，并看到「所选游戏暂时不可用，请换一款试试」；这款游戏会移出推荐区，下次进入游戏时恢复<button class="vtag" data-v="v1.2">v1.2</button></span>。</div></div></div>
   <div class="qa-row"><b>客服核查<small>Check</small></b>
     <div class="bi"><div class="zh">查资金明细，核对切换前后的余额。</div><div class="en">Check fund details and compare the balance before and after the switch.</div></div></div>
-  <div class="qa-row"><b>转交<small>Escalate</small></b>
-    <div class="bi"><div class="zh">余额对不上时转技术，附玩家账号、两款游戏名称和切换时间。</div><div class="en">If the balance doesn't match, escalate to Tech with the player account, both game names and the switch time.</div></div></div>
 </section>
 <section class="qa-card" id="qa4">
   <h3><span class="qa-no">4</span><span class="bi-inline"><span class="zh">我一点退出就弹出一个侧边栏，怎么关掉？</span><span class="en">A sidebar pops up when I tap Exit. How do I close it?</span></span></h3>
   <div class="qa-row"><b>回复玩家<small>Reply</small></b>
-    <div class="bi"><div class="en qa-reply">It only appears the first time you tap Exit in each game, to recommend other games. Cancel or confirm the exit as usual; tapping Exit again in the same game won't show it. You can also tap the sidebar's collapse button to close both the sidebar and the exit prompt and keep playing.<button type="button" class="qa-copy">复制 Copy</button></div>
-    <div class="zh">它只在每款游戏里第一次点退出时出现，用来推荐其他游戏。照常取消或确认退出即可；同一款游戏再点退出不会再出现。也可以点侧边栏的收起按钮，侧边栏和退出提示会一起关闭，继续游戏。</div></div></div>
+    <div class="bi"><div class="en qa-reply"><span class="vmark" data-v="v1.2">Each time you enter a game, the sidebar opens once the first time you tap Exit<button class="vtag" data-v="v1.2">v1.2</button></span>, to suggest other games. Cancel or confirm the exit as usual, or tap the sidebar's collapse button to close both and keep playing. <span class="vmark" data-v="v1.2">It won't open again on Exit until you re-enter the game.<button class="vtag" data-v="v1.2">v1.2</button></span><button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh"><span class="vmark" data-v="v1.2">每次进入一款游戏后，第一次点退出时侧边栏会出现一次<button class="vtag" data-v="v1.2">v1.2</button></span>，用来推荐其他游戏。照常取消或确认退出即可；也可以点侧边栏的收起按钮，侧边栏和退出提示一起关闭，继续游戏。<span class="vmark" data-v="v1.2">重新进入这款游戏之前，再点退出不会再出现。<button class="vtag" data-v="v1.2">v1.2</button></span></div></div></div>
   <div class="qa-row"><b>客服核查<small>Check</small></b>
     <div class="bi"><div class="zh">无需核查。</div><div class="en">No check needed.</div></div></div>
-  <div class="qa-row"><b>转交<small>Escalate</small></b>
-    <div class="bi"><div class="zh">同一游戏反复弹出时转技术。</div><div class="en">If it appears repeatedly in the same game, escalate to Tech.</div></div></div>
 </section>
 <section class="qa-card" id="qa5">
-  <h3><span class="qa-no">5</span><span class="bi-inline"><span class="zh">我打开充值时游戏还在跑，错过了下注。</span><span class="en">The game kept running while I had the deposit panel open, and I missed a bet.</span></span></h3>
+  <h3><span class="qa-no">5</span><span class="bi-inline"><span class="zh">我打开充值时游戏还在跑，错过了下注。</span><span class="en">The game kept running while I had the deposit window open, and I missed a bet.</span></span></h3>
   <div class="qa-row"><b>回复玩家<small>Reply</small></b>
-    <div class="bi"><div class="en qa-reply">The game keeps running in the background while the deposit panel is open, so you won't lose your game. For live games, we suggest depositing between rounds.<button type="button" class="qa-copy">复制 Copy</button></div>
-    <div class="zh">充值弹窗打开时游戏会在后面继续运行，这样您不会丢失游戏进度。真人游戏建议在两局之间充值。</div></div></div>
+    <div class="bi"><div class="en qa-reply">While the deposit window is open, your game stays open behind it and is not closed or reloaded. For live games, we suggest depositing between rounds.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">充值弹窗打开期间，游戏留在弹窗后面，不会被关闭或重新加载。真人游戏建议在两局之间充值。</div></div></div>
   <div class="qa-row"><b>客服核查<small>Check</small></b>
     <div class="bi"><div class="zh">查该局投注记录是否正常。</div><div class="en">Check that the bet record for that round is normal.</div></div></div>
   <div class="qa-row"><b>转交<small>Escalate</small></b>
@@ -87,161 +82,163 @@
 <section class="qa-card" id="qa6">
   <h3><span class="qa-no">6</span><span class="bi-inline"><span class="zh">我在游戏里首充成功了，为什么没看到首充转盘？</span><span class="en">I made my first deposit in the game. Why didn't I see the first-deposit spin?</span></span></h3>
   <div class="qa-row"><b>回复玩家<small>Reply</small></b>
-    <div class="bi"><div class="en qa-reply">Depositing in the game won't interrupt your play. Your first-deposit rewards and any related steps will show up when you close the game and return to the main page.<button type="button" class="qa-copy">复制 Copy</button></div>
-    <div class="zh">在游戏里充值不会打断您的游戏。首充奖励和相关引导会在您关闭游戏、回到平台主页面后显示。</div></div></div>
+    <div class="bi"><div class="en qa-reply">To avoid interrupting your game, promotion pop-ups such as the first-deposit spin don't appear inside the game. They appear under the usual rules after you close the game and return to the platform.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">为了不打断游戏，首充转盘等活动弹窗不在游戏里弹出，会在您关闭游戏、回到平台页面后按现有规则显示。</div></div></div>
   <div class="qa-row"><b>客服核查<small>Check</small></b>
-    <div class="bi"><div class="zh">查订单是否成功、是否为首充；首充转盘是否已在玩家回到平台页面后出现。</div><div class="en">Check that the order succeeded and was a first deposit, and whether the spin appeared after the player returned to the main page.</div></div></div>
+    <div class="bi"><div class="zh">查订单是否成功、是否为首充；玩家回到平台页面后首充转盘是否出现。</div><div class="en">Check that the order succeeded and was a first deposit, and whether the spin appeared after the player returned to the platform.</div></div></div>
   <div class="qa-row"><b>转交<small>Escalate</small></b>
-    <div class="bi"><div class="zh">回到平台页面后仍没有转盘时转运营。</div><div class="en">If the spin still doesn't appear on the main page, escalate to Operations.</div></div></div>
+    <div class="bi"><div class="zh">回到平台页面后仍没有首充转盘时，转运营。</div><div class="en">If the spin still doesn't appear on the platform, escalate to Operations.</div></div></div>
 </section>
 <section class="qa-card" id="qa7">
   <h3><span class="qa-no">7</span><span class="bi-inline"><span class="zh">我在游戏里点推荐游戏，提示要先认证，游戏还能继续玩吗？</span><span class="en">I tapped a recommended game and was asked to verify my account. Can I keep playing my current game?</span></span></h3>
   <div class="qa-row"><b>回复玩家<small>Reply</small></b>
-    <div class="bi"><div class="en qa-reply">Yes. You stay in your current game and your balance isn't affected. To play the recommended game, please complete account verification first.<button type="button" class="qa-copy">复制 Copy</button></div>
-    <div class="zh">可以。您会留在当前游戏，余额不受影响。要玩推荐的游戏，请先完成账户认证。</div></div></div>
+    <div class="bi"><div class="en qa-reply">Yes. You stay in your current game and your balance isn't affected. To play that game, please complete account verification first.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">可以。您会留在当前游戏，余额不受影响。要玩那款游戏，请先完成账户认证。</div></div></div>
   <div class="qa-row"><b>客服核查<small>Check</small></b>
-    <div class="bi"><div class="zh">按现有 KYC 核查方式查玩家的认证状态。通常需要认证的游戏不会出现在推荐区，出现时是列表还没同步，玩家下次展开侧边栏就会更新。</div><div class="en">Check the player's verification status as usual. Games that need verification normally don't appear in the recommendations; if one does, the list hadn't refreshed yet and will update the next time the sidebar is opened.</div></div></div>
-  <div class="qa-row"><b>转交<small>Escalate</small></b>
-    <div class="bi"><div class="zh">认证已完成仍被拦截时转技术。</div><div class="en">If the player is verified but still blocked, escalate to Tech.</div></div></div>
+    <div class="bi"><div class="zh">按现有 KYC 核查方式查玩家的认证状态。玩家在提示里点「立即认证」时，会先结算当前游戏再进入认证页。需要认证的游戏通常不在推荐区；出现时是列表还没同步，提示关闭后推荐列表会刷新。</div><div class="en">Check the player's verification status the usual way. If the player taps Verify Now in the prompt, the current game is settled before the verification page opens. Games that need verification normally aren't recommended; if one appears, the list hadn't synced yet, and it refreshes after the prompt is closed.</div></div></div>
 </section>
 <section class="qa-card" id="qa8">
-  <h3><span class="qa-no">8</span><span class="bi-inline"><span class="zh">我在 Telegram / Facebook / Maya / GLife 小程序里玩游戏，充值付完款后停在一个「请返回游戏页面」的页面，回不去游戏。</span><span class="en">I play inside Telegram / Facebook / the Maya or GLife mini app. After paying, I'm stuck on a "Please return to the game" page and can't get back to my game.</span></span></h3>
+  <h3><span class="qa-no">8</span><span class="bi-inline"><span class="zh">我在 Telegram / Facebook / Maya / Glife 小程序里玩游戏，充值付完款后停在一个「请返回游戏页面」的页面，回不去游戏。</span><span class="en">I play inside Telegram / Facebook / the Maya or Glife mini app. After paying, I'm stuck on a "Please return to the game" page and can't get back to my game.</span></span></h3>
   <div class="qa-row"><b>回复玩家<small>Reply</small></b>
-    <div class="bi"><div class="en qa-reply">The payment page opened in your phone's browser, so please switch back to Telegram / Facebook / Maya / GLife (or the installed PWA) to continue your game. If the game has been closed, please open it again in the original app; your balance is based on the credited deposit. Your balance updates in the game after the deposit is credited.<button type="button" class="qa-copy">复制 Copy</button></div>
-    <div class="zh">付款页是在手机浏览器里打开的，请切回 Telegram / Facebook / Maya / GLife（或已安装的 PWA）继续游戏。如果游戏已关闭，请在原 App 里重新进入游戏，余额以到账为准。到账后游戏内余额会自动更新。</div></div></div>
+    <div class="bi"><div class="en qa-reply">The payment page opened in your phone's browser. Please switch back to Telegram / Facebook / Maya / Glife (or the installed PWA) to continue your game. If the game was closed, open it again in that app. <span class="vmark" data-v="v1.2">Your deposit goes to your account balance. Your game balance updates by itself, or in a few games, the next time you enter a game.<button class="vtag" data-v="v1.2">v1.2</button></span><button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">付款页是在手机浏览器里打开的，请切回 Telegram / Facebook / Maya / Glife（或已安装的 PWA）继续游戏。如果游戏已关闭，请在原 App 里重新进入。<span class="vmark" data-v="v1.2">充值到账后进入您的账户余额；游戏内余额会自动更新，个别游戏在您下次进入游戏时更新。<button class="vtag" data-v="v1.2">v1.2</button></span></div></div></div>
   <div class="qa-row"><b>客服核查<small>Check</small></b>
-    <div class="bi"><div class="zh">查订单是否成功、是否已到账。提醒玩家不要在手机浏览器里重新登录平台再玩，回到原来的 App 即可。</div><div class="en">Check whether the order succeeded and was credited. Remind the player not to log in again in the phone browser; just return to the original app.</div></div></div>
+    <div class="bi"><div class="zh">查订单是否成功、是否已到账。提醒玩家回到原来的 App 即可，不要在手机浏览器里重新登录平台再玩。</div><div class="en">Check whether the order succeeded and was credited. Remind the player to return to the original app instead of logging in again in the phone browser.</div></div></div>
   <div class="qa-row"><b>转交<small>Escalate</small></b>
-    <div class="bi"><div class="zh">订单成功但未到账，按现有充值问题转交流程处理。</div><div class="en">If the order succeeded but was not credited, follow the existing deposit escalation process.</div></div></div>
+    <div class="bi"><div class="zh">订单成功但未到账：按现有充值问题转交流程处理。</div><div class="en">Order succeeded but not credited: follow the existing deposit escalation process.</div></div></div>
 </section>
 <section class="qa-card" id="qa9">
   <h3><span class="qa-no">9</span><span class="bi-inline"><span class="zh">为什么我的 APP 里还是旧的 G 图标按钮？</span><span class="en">Why does my app still show the old G button?</span></span></h3>
   <div class="qa-row"><b>回复玩家<small>Reply</small></b>
-    <div class="bi"><div class="en qa-reply">Your app version is older. Please update the app to the latest version to use the new floating quick button and in-game deposit.<button type="button" class="qa-copy">复制 Copy</button></div>
-    <div class="zh">您的 App 版本较旧。请更新到最新版本，就能使用新的悬浮快捷按钮和游戏内充值。</div></div></div>
+    <div class="bi"><div class="en qa-reply">Your app version is out of date. Please update to the latest version to get the new floating button and in-game deposit.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">您的 App 版本较旧，请更新到最新版本，就能使用新的浮标和游戏内充值。</div></div></div>
   <div class="qa-row"><b>客服核查<small>Check</small></b>
-    <div class="bi"><div class="zh">请玩家提供 App 版本号，对照技术给出的最低支持版本。</div><div class="en">Ask for the app version and compare it with the minimum supported version provided by Tech.</div></div></div>
-  <div class="qa-row"><b>转交<small>Escalate</small></b>
-    <div class="bi"><div class="zh">已是最新版本仍显示 G 图标时转技术。</div><div class="en">If the app is up to date but still shows the G button, escalate to Tech.</div></div></div>
+    <div class="bi"><div class="zh">请玩家提供 App 版本号，对照技术给出的最低支持版本。</div><div class="en">Ask for the app version and compare it with the minimum supported version from Tech.</div></div></div>
 </section>
 
 <section class="qa-card" id="qa10">
   <h3><span class="qa-no">10</span><span class="bi-inline"><span class="zh">我在游戏里充值后接着玩，突然弹出要我认证账户，关不掉。</span><span class="en">After depositing in the game I kept playing, and now a verification pop-up appeared that I can't close.</span></span></h3>
   <div class="qa-row"><b>回复玩家<small>Reply</small></b>
-    <div class="bi"><div class="en qa-reply">This is a required account verification under regulations. Please complete it as prompted; your balance is safe and you can continue playing after verification.<button type="button" class="qa-copy">复制 Copy</button></div>
-    <div class="zh">这是监管要求的账户认证，请按提示完成。您的余额不受影响，认证后即可继续游戏。</div></div></div>
+    <div class="bi"><div class="en qa-reply">This account verification is required. Please complete it as prompted. Your balance is not affected.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">这是必须完成的账户认证，请按提示完成。您的余额不受影响。</div></div></div>
   <div class="qa-row"><b>客服核查<small>Check</small></b>
-    <div class="bi"><div class="zh">首充用户玩三方游戏达到后台设定的笔数后会弹强制 KYC，属现有合规规则，游戏内充值也一样。按现有 KYC 流程跟进。</div><div class="en">First-time depositors get a mandatory KYC prompt after a set number of bets in third-party games. This is an existing compliance rule and also applies to in-game deposits. Follow the usual KYC process.</div></div></div>
-  <div class="qa-row"><b>转交<small>Escalate</small></b>
-    <div class="bi"><div class="zh">认证已通过仍反复弹出时转技术。</div><div class="en">If it keeps appearing after verification is approved, escalate to Tech.</div></div></div>
+    <div class="bi"><div class="zh"><span class="vmark" data-v="v1.2">未完成认证的玩家按平台现有验证规则弹出强制 KYC<button class="vtag" data-v="v1.2">v1.2</button></span>，游戏内充值后同样适用。按现有 KYC 流程跟进。</div><div class="en"><span class="vmark" data-v="v1.2">Players who haven't completed verification get a mandatory KYC prompt under the platform's existing verification rules<button class="vtag" data-v="v1.2">v1.2</button></span>, including after an in-game deposit. Follow the usual KYC process.</div></div></div>
 </section>
 <section class="qa-card" id="qa11">
   <h3><span class="qa-no">11</span><span class="bi-inline"><span class="zh">游戏里的 CS 按钮是做什么的？点了会退出游戏吗？</span><span class="en">What does the CS button in the game do? Will it take me out of the game?</span></span></h3>
   <div class="qa-row"><b>回复玩家<small>Reply</small></b>
-    <div class="bi"><div class="en qa-reply">CS opens our live chat at the bottom of the screen so you can talk to us without leaving the game. Your game and balance are not affected; close the chat to keep playing.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="bi"><div class="en qa-reply">CS opens our live chat at the bottom of the screen, so you can contact us without leaving the game. Your game and balance are not affected. Close the chat to keep playing.<button type="button" class="qa-copy">复制 Copy</button></div>
     <div class="zh">CS 会在屏幕下方打开在线客服对话，不用退出游戏就能联系我们。您的游戏和余额不受影响，关掉对话就能继续玩。</div></div></div>
   <div class="qa-row"><b>客服核查<small>Check</small></b>
-    <div class="bi"><div class="zh">游戏内 CS 和平台在线客服是同一套客服系统，玩家的对话记录可以在客服后台查到。</div><div class="en">In-game CS uses the same live chat system as the platform, so the conversation can be found in the support back office.</div></div></div>
-  <div class="qa-row"><b>转交<small>Escalate</small></b>
-    <div class="bi"><div class="zh">玩家反馈点 CS 后对话窗打不开，或一直提示「客服暂时无法连接，请稍后再试」时转技术。</div><div class="en">If the player says the chat won't open or keeps showing "Customer service is unavailable right now. Please try again later.", escalate to Tech.</div></div></div>
+    <div class="bi"><div class="zh">游戏内 CS 和平台在线客服是同一套客服系统，对话记录在客服后台可以查到。</div><div class="en">In-game CS uses the same live chat system as the platform, so the conversation can be found in the support back office.</div></div></div>
 </section>
 <section class="qa-card" id="qa12">
   <h3><span class="qa-no">12</span><span class="bi-inline"><span class="zh">游戏里充值时为什么看不到每日存送的券？</span><span class="en">Why can't I see the daily deposit bonus when I deposit in the game?</span></span></h3>
   <div class="qa-row"><b>回复玩家<small>Reply</small></b>
-    <div class="bi"><div class="en qa-reply">The bonuses shown when you deposit in the game are exactly the same as on the Wallet deposit page, including which bonus is shown and which is selected by default. If the daily deposit bonus isn't shown on the Wallet page either, it isn't available to your account right now.<button type="button" class="qa-copy">复制 Copy</button></div>
-    <div class="zh">游戏内充值显示的优惠和钱包充值页完全一致，包括显示哪些优惠、默认选中哪个。如果钱包充值页也没有每日存送，说明您的账户当前不能参加。</div></div></div>
+    <div class="bi"><div class="en qa-reply">The bonuses in the in-game deposit window are the same as on the Wallet deposit page, including which one is selected by default. If the daily deposit bonus isn't on the Wallet page either, your account isn't eligible for it right now.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">游戏内充值显示的优惠和钱包充值页完全一致，包括默认选中哪个。如果钱包充值页也没有每日存送，说明您的账户当前不能参加。</div></div></div>
   <div class="qa-row"><b>客服核查<small>Check</small></b>
-    <div class="bi"><div class="zh">请玩家对比钱包充值页：两边一致属正常，按现有充值活动规则解释（查玩家是否已首存、相关活动是否开启）。没有任何可用的充值优惠时，优惠活动区显示「Keep the game going!」，属正常。</div><div class="en">Ask the player to compare with the Wallet deposit page. If both are the same, this is normal; explain it under the existing deposit promotion rules (check whether the player has made a first deposit and whether the promotions are on). If no deposit bonus is available, "Keep the game going!" is shown in the Promotions section instead, which is normal.</div></div></div>
-  <div class="qa-row"><b>转交<small>Escalate</small></b>
-    <div class="bi"><div class="zh">游戏内充值弹窗和钱包充值页显示的优惠不一致时转技术。</div><div class="en">If the bonuses in the in-game deposit panel differ from the Wallet deposit page, escalate to Tech.</div></div></div>
+    <div class="bi"><div class="zh">请玩家对比钱包充值页：两边一致属正常，按现有充值活动规则解释（查玩家是否已首存、每日存送活动是否开启）。没有任何可用的充值优惠时，优惠活动区显示「Keep the game going!」，属正常。</div><div class="en">Ask the player to compare with the Wallet deposit page. If both match, this is normal; explain it under the existing deposit promotion rules (check whether the player has made a first deposit and whether the daily deposit bonus is on). If no deposit bonus is available, the Promotions section shows "Keep the game going!", which is normal.</div></div></div>
 </section>
 <section class="qa-card" id="qa13">
   <h3><span class="qa-no">13</span><span class="bi-inline"><span class="zh">游戏里原来的 Reload（刷新）按钮去哪了？</span><span class="en">Where is the Reload button in the game?</span></span></h3>
   <div class="qa-row"><b>回复玩家<small>Reply</small></b>
-    <div class="bi"><div class="en qa-reply">The game sidebar no longer has a Reload button; it has been replaced by CS (customer service). After your deposit is credited, the balance in the game updates automatically. For some games, the game page reloads automatically to show the new balance. If the balance still hasn't changed, please send us your account, order number, deposit time and game name, and we will check it for you.<button type="button" class="qa-copy">复制 Copy</button></div>
-    <div class="zh">游戏侧边栏不再有 Reload（刷新）按钮，原来的位置换成了 CS（在线客服）。充值到账后，游戏里的余额会自动更新；部分游戏会自动刷新游戏页面来显示最新余额。如果余额还是没变，请把您的账号、订单号、充值时间和游戏名称发给我们，我们帮您查。</div></div></div>
+    <div class="bi"><div class="en qa-reply">The Reload button has been replaced by CS (customer service). You don't need to reload: after your deposit is credited, your game balance updates by itself<span class="vmark" data-v="v1.2">, or in a few games, the next time you enter a game<button class="vtag" data-v="v1.2">v1.2</button></span>. If your balance still hasn't updated, please send us your account, order number, deposit time and game name.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">Reload（刷新）按钮已换成 CS（在线客服），不需要手动刷新：充值到账后，游戏内余额会自动更新<span class="vmark" data-v="v1.2">，个别游戏在您下次进入游戏时更新<button class="vtag" data-v="v1.2">v1.2</button></span>。如果余额还是没变，请把您的账号、订单号、充值时间和游戏名称发给我们。</div></div></div>
   <div class="qa-row"><b>客服核查<small>Check</small></b>
-    <div class="bi"><div class="zh">同第 1 问。</div><div class="en">Same as Q1.</div></div></div>
+    <div class="bi"><div class="zh">同第 1 问。</div><div class="en">Same as question 1.</div></div></div>
   <div class="qa-row"><b>转交<small>Escalate</small></b>
-    <div class="bi"><div class="zh">同第 1 问。</div><div class="en">Same as Q1.</div></div></div>
+    <div class="bi"><div class="zh">同第 1 问。</div><div class="en">Same as question 1.</div></div></div>
 </section>
 <section class="qa-card" id="qa14">
   <h3><span class="qa-no">14</span><span class="bi-inline"><span class="zh">为什么推荐区里没有某款游戏，和朋友看到的不一样？</span><span class="en">Why is a game missing from my recommendations, and why is my list different from my friend's?</span></span></h3>
   <div class="qa-row"><b>回复玩家<small>Reply</small></b>
-    <div class="bi"><div class="en qa-reply">The recommendations only show games you can enter right now. Games under maintenance, unavailable games, the game you're playing, and games that need extra steps for your account (such as account verification) are not shown, so each player's list can be different.<button type="button" class="qa-copy">复制 Copy</button></div>
-    <div class="zh">推荐区只显示您当前可以进入的游戏。维护中、暂不可用的游戏，您正在玩的游戏，以及您的账户还需要先完成某些步骤（如账户认证）才能进入的游戏都不会显示，所以每个人看到的可能不一样。</div></div></div>
+    <div class="bi"><div class="en qa-reply">Recommendations don't include the game you're playing, games your account can't enter yet (for example, before account verification), or games that don't support quick switching, so each player's list can differ. <span class="vmark" data-v="v1.2">A game that failed to open is also removed from your list until you next enter a game.<button class="vtag" data-v="v1.2">v1.2</button></span><button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">推荐区不显示您正在玩的游戏、您的账户暂时不能进入的游戏（如需先完成账户认证），以及暂不支持快速切换的游戏，所以每个人看到的可能不一样。<span class="vmark" data-v="v1.2">点了没能打开的游戏，也会移出推荐区，下次进入游戏时恢复。<button class="vtag" data-v="v1.2">v1.2</button></span></div></div></div>
   <div class="qa-row"><b>客服核查<small>Check</small></b>
-    <div class="bi"><div class="zh">查这款游戏是否在维护或下架，玩家是否需要先完成 KYC 等准入要求。</div><div class="en">Check whether the game is under maintenance or offline, and whether the player needs to meet requirements such as KYC first.</div></div></div>
-  <div class="qa-row"><b>转交<small>Escalate</small></b>
-    <div class="bi"><div class="zh">游戏状态正常、玩家也满足准入要求，仍长期不显示时转技术。</div><div class="en">If the game is available and the player meets the requirements but it still never shows, escalate to Tech.</div></div></div>
+    <div class="bi"><div class="zh">查玩家是否需要先完成 KYC 等准入要求；请运营确认这款游戏是否在后台推荐游戏列表里、是否排在展示数量以内。</div><div class="en">Check whether the player must first meet an entry requirement such as KYC; ask Operations whether the game is in the back-office recommended games list and ranked within the display count.</div></div></div>
 </section>
 
 <section class="qa-card" id="qa15">
   <h3><span class="qa-no">15</span><span class="bi-inline"><span class="zh">游戏侧边栏里为什么没有 CS 按钮？</span><span class="en">Why is there no CS button in the game sidebar?</span></span></h3>
   <div class="qa-row"><b>回复玩家<small>Reply</small></b>
-    <div class="bi"><div class="en qa-reply">Live chat in the game sidebar is turned off for now. Please contact us from the platform home page, and we'll be happy to help.<button type="button" class="qa-copy">复制 Copy</button></div>
-    <div class="zh">游戏侧边栏里的在线客服暂时没有开放，请从平台首页联系我们，我们会尽快帮您处理。</div></div></div>
+    <div class="bi"><div class="en qa-reply">Live chat isn't available in the game sidebar right now. <span class="vmark" data-v="v1.2">Please contact us through the customer service button on the platform home page<button class="vtag" data-v="v1.2">v1.2</button></span>, and we'll be happy to help.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">游戏侧边栏里的在线客服暂时没有开放，<span class="vmark" data-v="v1.2">请从平台首页的客服入口联系我们<button class="vtag" data-v="v1.2">v1.2</button></span>，我们很乐意帮您。</div></div></div>
   <div class="qa-row"><b>客服核查<small>Check</small></b>
-    <div class="bi"><div class="zh">后台「在线客服悬浮按钮开关」关闭时，侧边栏不显示 CS，属正常。</div><div class="en">When the Live Chat floating button switch is off in the back office, the sidebar doesn't show CS. This is expected.</div></div></div>
-  <div class="qa-row"><b>转交<small>Escalate</small></b>
-    <div class="bi"><div class="zh">开关已打开但仍不显示时转技术。</div><div class="en">If the switch is on but CS still doesn't show, escalate to Tech.</div></div></div>
+    <div class="bi"><div class="zh">后台「在线客服悬浮按钮开关」关闭时，侧边栏不显示 CS，属正常。<span class="vmark" data-v="v1.2">这个开关是否也会隐藏首页客服入口，待研发确认（PRD 第 12 章 Q2）。<button class="vtag" data-v="v1.2">v1.2</button></span></div><div class="en">When the Live Chat floating button switch is off in the back office, the sidebar doesn't show CS. This is expected. <span class="vmark" data-v="v1.2">Whether this switch also hides the customer service button on the home page is pending confirmation by R&amp;D (PRD Chapter 12, Q2).<button class="vtag" data-v="v1.2">v1.2</button></span></div></div></div>
 </section>
 
 <section class="qa-card" id="qa16">
   <h3><span class="qa-no">16</span><span class="bi-inline"><span class="zh">付完款停在支付页面 / 浏览器里，怎么回到游戏？</span><span class="en">After paying, I'm stuck on the payment page or in the browser. How do I get back to my game?</span></span></h3>
   <div class="qa-row"><b>回复玩家<small>Reply</small></b>
-    <div class="bi"><div class="en qa-reply">It depends on where you play. In a phone browser (such as Safari or Chrome): tap "Close this page" or switch back to the tab with your game. In the 789 app: switch back to the 789 app manually; your game is still open there. In Telegram, Facebook or the installed PWA: switch back to that app. Your game balance updates automatically after the deposit is credited.<button type="button" class="qa-copy">复制 Copy</button></div>
-    <div class="zh">要看您在哪里玩：用手机浏览器（如 Safari、Chrome）玩的，点「关闭此页面」或切回原来的游戏标签页；用 789 APP 玩的，手动切回 789 APP，游戏还开着；在 Telegram、Facebook 或已安装的 PWA 里玩的，切回对应的 App 即可（见第 8 问）。到账后游戏内余额会自动更新。</div></div></div>
+    <div class="bi"><div class="en qa-reply">It depends on where you play. In a phone browser (such as Safari or Chrome): tap "Close this page", or switch back to your game tab. <span class="vmark" data-v="v1.2">In our app: some payment methods take you back to the game automatically; if not, switch back to our app, and your game is still open.<button class="vtag" data-v="v1.2">v1.2</button></span> If you paid in a wallet app such as GCash or Maya: tap Confirm / Done; if you aren't taken back, switch back to your browser or <span class="vmark" data-v="v1.2">our app<button class="vtag" data-v="v1.2">v1.2</button></span>. Your game balance updates after the deposit is credited<span class="vmark" data-v="v1.2">, or in a few games, the next time you enter a game<button class="vtag" data-v="v1.2">v1.2</button></span>.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">要看您在哪里玩：用手机浏览器（如 Safari、Chrome）玩的，点「关闭页面」或切回原来的游戏标签页；<span class="vmark" data-v="v1.2">用平台 App 玩的，部分支付方式付款后会自动回到游戏，没有自动回去时请切回平台 App，游戏还开着；<button class="vtag" data-v="v1.2">v1.2</button></span>在 GCash、Maya 等钱包 App 里付款的，付完点「确定 / 完成」，没有自动回到游戏就切回浏览器或<span class="vmark" data-v="v1.2">平台 App<button class="vtag" data-v="v1.2">v1.2</button></span>。到账后游戏内余额会更新<span class="vmark" data-v="v1.2">，个别游戏在您下次进入游戏时更新<button class="vtag" data-v="v1.2">v1.2</button></span>。</div></div></div>
   <div class="qa-row"><b>客服核查<small>Check</small></b>
-    <div class="bi"><div class="zh">查订单是否成功、是否已到账。</div><div class="en">Check whether the order succeeded and was credited.</div></div></div>
+    <div class="bi"><div class="zh">查订单是否成功、是否已到账。<span class="vmark" data-v="v1.2">玩家在 Telegram、Facebook、小程序或 PWA 里玩的，用第 8 问回复。<button class="vtag" data-v="v1.2">v1.2</button></span></div><div class="en">Check whether the order succeeded and was credited. <span class="vmark" data-v="v1.2">For players in Telegram, Facebook, a mini app or the PWA, use the reply in question 8.<button class="vtag" data-v="v1.2">v1.2</button></span></div></div></div>
   <div class="qa-row"><b>转交<small>Escalate</small></b>
-    <div class="bi"><div class="zh">订单成功但未到账，按现有充值问题转交流程处理。</div><div class="en">If the order succeeded but was not credited, follow the existing deposit escalation process.</div></div></div>
+    <div class="bi"><div class="zh">订单成功但未到账：按现有充值问题转交流程处理。</div><div class="en">Order succeeded but not credited: follow the existing deposit escalation process.</div></div></div>
 </section>
 <section class="qa-card" id="qa17">
-  <h3><span class="qa-no">17</span><span class="bi-inline"><span class="zh">悬浮快捷按钮挡住了游戏按钮怎么办？</span><span class="en">The floating quick button is covering a game button. What can I do?</span></span></h3>
+  <h3><span class="qa-no">17</span><span class="bi-inline"><span class="zh">浮标挡住了游戏按钮怎么办？</span><span class="en">The floating button is covering a game button. What can I do?</span></span></h3>
   <div class="qa-row"><b>回复玩家<small>Reply</small></b>
-    <div class="bi"><div class="en qa-reply">Press and hold the floating button to drag it to any height on the left or right side of the screen. When you let go, it snaps to the nearest edge, and it stays in that position the next time you enter a game. If you don't touch it for 3 seconds, it also tucks into the edge of the screen with only part of it showing.<button type="button" class="qa-copy">复制 Copy</button></div>
-    <div class="zh">按住悬浮快捷按钮可以拖到屏幕左边或右边任意高度，松手会自动靠边，下次进游戏会记住位置；3 秒不操作会自动缩到屏幕边只露一点。</div></div></div>
+    <div class="bi"><div class="en qa-reply">Press and hold the floating button to drag it to any height on the left or right side of the screen. When you let go, it snaps to the nearest side and stays there the next time you enter a game. After 3 seconds without a tap, it also tucks into the screen edge with only part of it showing.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">按住浮标可以拖到屏幕左边或右边任意高度，松手后自动靠到较近的一边，下次进游戏会记住位置；3 秒不操作会自动缩到屏幕边，只露出一部分。</div></div></div>
   <div class="qa-row"><b>客服核查<small>Check</small></b>
     <div class="bi"><div class="zh">无需核查。</div><div class="en">No check needed.</div></div></div>
-  <div class="qa-row"><b>转交<small>Escalate</small></b>
-    <div class="bi"><div class="zh">拖不动或位置不记忆时转技术（附账号、设备型号、游戏名称）。</div><div class="en">If the button can't be dragged or its position isn't remembered, escalate to Tech (with the account, device model and game name).</div></div></div>
 </section>
 <section class="qa-card" id="qa18">
-  <h3><span class="qa-no">18</span><span class="bi-inline"><span class="zh">换游戏时提示「免费次数使用中」「余额同步失败」「暂时不可用」等是什么意思？</span><span class="en">What do messages like "Free Spin in use", "Balance sync failed" or "temporarily unavailable" mean when I switch games?</span></span></h3>
+  <h3><span class="qa-no">18</span><span class="bi-inline"><span class="zh">换游戏时提示「免费次数使用中」「余额同步失败」「暂时不可用」等是什么意思？</span><span class="en">What do messages like "Free Spins in use", "Balance sync failed" or "temporarily unavailable" mean when I switch games?</span></span></h3>
   <div class="qa-row"><b>回复玩家<small>Reply</small></b>
-    <div class="bi"><div class="en qa-reply">"Free Spin in use": please use up your free spins before switching. "Balance sync failed": you stay in the current game and your balance isn't affected; please try again in a moment. "Please finish the current round before switching" or "The current round isn't over yet": finish the round, then switch. "This game is under maintenance" or "This game is unavailable": please choose another game. "This game is temporarily unavailable. Please try another.": the new game couldn't start, so you were taken back to your previous game with your balance kept. "The game is temporarily unavailable. Your balance is safe in your account.": you were taken to the home page and your balance is kept in your account.<button type="button" class="qa-copy">复制 Copy</button></div>
-    <div class="zh">「免费次数使用中，用完后再切换」：请先用完免费次数再换游戏。「余额同步失败，请稍后重试」：您仍留在当前游戏，余额不受影响，请稍后再试，不用反复连续点。「请先完成本局，再切换」「本局尚未结束，请完成后再试」：请先玩完这一局再换。「该游戏当前维护中」「该游戏暂不可用」：请换别的游戏。「所选游戏暂时不可用，请换一款试试」：新游戏没能打开，已自动回到原来的游戏，余额保留。「游戏暂时不可用，余额已保留在账户中」：已回到平台首页，余额保留在您的账户里。</div></div></div>
+    <div class="bi"><div class="en qa-reply">"Free Spins in use": use up your free spins first, then switch. "Balance sync failed": you're still in your current game and your balance isn't affected; please try again in a moment. "Please finish the current round first" or "The current round isn't over yet": finish the round, then switch. "This game is temporarily unavailable. Please try another.": the new game couldn't open, so you're back in your previous game with your balance kept<span class="vmark" data-v="v1.2">; that game is removed from your recommendations until you next enter a game, so please choose another one<button class="vtag" data-v="v1.2">v1.2</button></span>. "The game is temporarily unavailable. Your balance is safe in your account.": you've been taken to the home page, and your balance is in your account.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">「免费次数使用中，请用完后再试」：请先用完免费次数再换游戏。「余额同步失败，请稍后重试」：您仍在当前游戏，余额不受影响，请稍后再试。「请先完成本局再试」「本局尚未结束，请完成后再试」：请先玩完这一局再换。「所选游戏暂时不可用，请换一款试试」：新游戏没能打开，已回到原来的游戏，余额保留<span class="vmark" data-v="v1.2">；这款游戏会移出推荐区，下次进入游戏时恢复，请先换别的游戏<button class="vtag" data-v="v1.2">v1.2</button></span>。「游戏暂时不可用，余额已保留在账户中」：已回到平台首页，余额在您的账户里。</div></div></div>
   <div class="qa-row"><b>客服核查<small>Check</small></b>
-    <div class="bi"><div class="zh">查资金明细，确认余额与提示发生前一致；维护或下架的，查该游戏当前状态。</div><div class="en">Check fund details to confirm the balance is the same as before the message; for maintenance or unavailable games, check the game's current status.</div></div></div>
-  <div class="qa-row"><b>转交<small>Escalate</small></b>
-    <div class="bi"><div class="zh">多次提示「余额同步失败」，或余额对不上时转技术（附账号、游戏名称、时间）。</div><div class="en">If "Balance sync failed" appears repeatedly, or the balance doesn't match, escalate to Tech (with the account, game name and time).</div></div></div>
+    <div class="bi"><div class="zh">查资金明细，确认余额与提示出现前一致<span class="vmark" data-v="v1.2">。提示「所选游戏暂时不可用」的，确认玩家已回到原游戏；玩家从大厅也进不去这款游戏时，按平台现有进入游戏问题处理<button class="vtag" data-v="v1.2">v1.2</button></span>。</div><div class="en">Check fund details to confirm the balance is the same as before the message<span class="vmark" data-v="v1.2">. For "This game is temporarily unavailable", confirm the player is back in the previous game; if the player can't open that game from the lobby either, handle it as a normal game-entry issue<button class="vtag" data-v="v1.2">v1.2</button></span>.</div></div></div>
 </section>
 <section class="qa-card" id="qa19">
   <h3><span class="qa-no">19</span><span class="bi-inline"><span class="zh">充值到账后，游戏页面自己刷新了一次，正常吗？</span><span class="en">After my deposit was credited, the game page reloaded by itself. Is that normal?</span></span></h3>
   <div class="qa-row"><b>回复玩家<small>Reply</small></b>
-    <div class="bi"><div class="en qa-reply">Yes. Some games can't update the balance inside the game, so the page reloads once automatically after your deposit is credited to show your new balance. It waits until the current round ends, and your balance is not affected.<button type="button" class="qa-copy">复制 Copy</button></div>
-    <div class="zh">正常。部分游戏不能在游戏里直接更新余额，充值到账后会自动重新加载一次页面来显示最新余额；会等当前局结束后再刷新，余额不受影响。</div></div></div>
+    <div class="bi"><div class="en qa-reply">Yes. Some games can't update the balance inside the game, so the page reloads once after your deposit is credited to show your new balance. It waits until the current round ends, and your balance is not affected.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">正常。部分游戏不能在游戏里直接更新余额，充值到账后会自动重新加载一次页面来显示新余额；会等当前局结束后再加载，余额不受影响。</div></div></div>
   <div class="qa-row"><b>客服核查<small>Check</small></b>
-    <div class="bi"><div class="zh">查订单是否已到账、刷新后显示的余额是否正确。</div><div class="en">Check that the order was credited and that the balance shown after the reload is correct.</div></div></div>
-  <div class="qa-row"><b>转交<small>Escalate</small></b>
-    <div class="bi"><div class="zh">刷新后余额仍不对，或同一笔到账反复刷新时转技术（附账号、订单号、游戏名称、时间）。</div><div class="en">If the balance is still wrong after the reload, or the page keeps reloading for the same deposit, escalate to Tech (with the account, order number, game name and time).</div></div></div>
+    <div class="bi"><div class="zh">查订单是否已到账、重新加载后显示的余额是否正确。</div><div class="en">Check that the order was credited and that the balance shown after the reload is correct.</div></div></div>
+</section>
+<section class="qa-card" id="qa20">
+  <h3><span class="qa-no">20</span><span class="bi-inline"><span class="zh"><span class="vmark" data-v="v1.2">游戏侧边栏里为什么没有「充值」按钮？<button class="vtag" data-v="v1.2">v1.2</button></span></span><span class="en"><span class="vmark" data-v="v1.2">Why is there no Deposit button in the game sidebar?<button class="vtag" data-v="v1.2">v1.2</button></span></span></span></h3>
+  <div class="qa-row"><b>回复玩家<small>Reply</small></b>
+    <div class="bi"><div class="en qa-reply"><span class="vmark" data-v="v1.2">Your account can't deposit on our platform right now, so the game sidebar doesn't show Deposit, the same as the Wallet page. Please deposit through the Glife / Maya mini app as usual.<button class="vtag" data-v="v1.2">v1.2</button></span><button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh"><span class="vmark" data-v="v1.2">您的账户目前不能在平台内充值，所以游戏侧边栏不显示「充值」按钮，和钱包页一致。请在 Glife / Maya 小程序里按原来的方式充值。<button class="vtag" data-v="v1.2">v1.2</button></span></div></div></div>
+  <div class="qa-row"><b>客服核查<small>Check</small></b>
+    <div class="bi"><div class="zh"><span class="vmark" data-v="v1.2">① 查玩家是否为 Glife / Maya 会员；② 按客服现有核查方式，查后台「Glife 会员 / Maya 会员是否可以在平台充提款」中玩家所属会员类型的开关：设为不可以时，这类会员的侧边栏不显示 Deposit，属正常；③ 请玩家确认钱包页是否也没有充值入口。<button class="vtag" data-v="v1.2">v1.2</button></span></div><div class="en"><span class="vmark" data-v="v1.2">① Check whether the player is a Glife / Maya member. ② Using the existing checks, look at the back-office switch for the player's member type (whether Glife members / Maya members can deposit and withdraw on the platform): if it is set to No, those members don't see Deposit in the sidebar, which is expected. ③ Ask the player whether the Wallet page also has no deposit option.<button class="vtag" data-v="v1.2">v1.2</button></span></div></div></div>
+</section>
+<section class="qa-card" id="qa21">
+  <h3><span class="qa-no">21</span><span class="bi-inline"><span class="zh"><span class="vmark" data-v="v1.2">我在游戏里看不到浮标。<button class="vtag" data-v="v1.2">v1.2</button></span></span><span class="en"><span class="vmark" data-v="v1.2">I can't see the floating button in the game.<button class="vtag" data-v="v1.2">v1.2</button></span></span></span></h3>
+  <div class="qa-row"><b>回复玩家<small>Reply</small></b>
+    <div class="bi"><div class="en qa-reply"><span class="vmark" data-v="v1.2">The floating button isn't shown in demo mode or while the feature is turned off. It's also hidden while an account verification or another required notice is on screen, and comes back after you close it. Please make sure your app is updated to the latest version. If you still can't see it, please send us your account, device model, app version and game name.<button class="vtag" data-v="v1.2">v1.2</button></span><button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh"><span class="vmark" data-v="v1.2">试玩模式下或功能暂时关闭时，不显示浮标；账户认证等必须处理的提示显示期间，浮标也会隐藏，关闭提示后恢复。也请确认 App 已更新到最新版本。如果仍看不到，请把您的账号、设备型号、App 版本和游戏名称发给我们。<button class="vtag" data-v="v1.2">v1.2</button></span></div></div></div>
+  <div class="qa-row"><b>客服核查<small>Check</small></b>
+    <div class="bi"><div class="zh"><span class="vmark" data-v="v1.2">以下情况不显示浮标，都属正常：① 后台「启用游戏快捷侧边栏」已关闭；② 玩家在试玩模式；③ 强制 KYC、自我限制或 PAGCOR 提示正以弹窗显示（关闭后恢复；自我限制只是 toast（短暂提示条）时不隐藏）；④ App 低于最低支持版本（显示旧的 G 图标，见第 9 问），或是应用商店送审版本；⑤ 侧边栏配置读取失败（游戏照常运行）。<button class="vtag" data-v="v1.2">v1.2</button></span></div><div class="en"><span class="vmark" data-v="v1.2">The floating button is not shown in these cases, all expected: ① 启用游戏快捷侧边栏 (Enable Game Shortcut Sidebar) is off in the back office; ② the player is in demo mode; ③ a mandatory KYC, self-limit or PAGCOR pop-up is on screen (it comes back after the pop-up closes; a self-limit toast doesn't hide it); ④ the app is below the minimum supported version (it shows the old G button, see question 9) or is the version under app store review; ⑤ the sidebar settings failed to load (the game still runs normally).<button class="vtag" data-v="v1.2">v1.2</button></span></div></div></div>
+</section>
+<section class="qa-card" id="qa22">
+  <h3><span class="qa-no">22</span><span class="bi-inline"><span class="zh"><span class="vmark" data-v="v1.2">我点侧边栏的 Home，为什么去了平台首页，没回到进游戏前的页面？<button class="vtag" data-v="v1.2">v1.2</button></span></span><span class="en"><span class="vmark" data-v="v1.2">I tapped Home in the sidebar. Why did it take me to the home page instead of the page I was on before the game?<button class="vtag" data-v="v1.2">v1.2</button></span></span></span></h3>
+  <div class="qa-row"><b>回复玩家<small>Reply</small></b>
+    <div class="bi"><div class="en qa-reply"><span class="vmark" data-v="v1.2">Home in the game sidebar always syncs your game balance and then takes you to the platform home page, not the page you were on before. This is expected, and your balance is not affected.<button class="vtag" data-v="v1.2">v1.2</button></span><button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh"><span class="vmark" data-v="v1.2">游戏侧边栏的 Home 会先同步您的游戏余额，再回到平台首页，不回到您进入游戏前的页面。这是正常的，余额不受影响。<button class="vtag" data-v="v1.2">v1.2</button></span></div></div></div>
+  <div class="qa-row"><b>客服核查<small>Check</small></b>
+    <div class="bi"><div class="zh"><span class="vmark" data-v="v1.2">查资金明细，确认离开游戏前后余额一致。<button class="vtag" data-v="v1.2">v1.2</button></span></div><div class="en"><span class="vmark" data-v="v1.2">Check fund details to confirm the balance is the same before and after leaving the game.<button class="vtag" data-v="v1.2">v1.2</button></span></div></div></div>
 </section>
 
 <h2 id="q4">转交与升级 <span class="en-t">Escalation</span></h2>
 <div class="tbl"><table class="qa-tbl">
   <thead><tr><th>情况 <small>Situation</small></th><th>转给 <small>To</small></th></tr></thead>
   <tbody>
-    <tr><td class="bi"><div class="zh">换游戏或退出后余额对不上（收集玩家账号、游戏名称、时间、截图）</div><div class="en">Balance mismatch after switching or exiting (collect account, game names, time, screenshots)</div></td><td class="bi"><div class="zh">技术</div><div class="en">Tech</div></td></tr>
-    <tr><td class="bi"><div class="zh">充值订单成功但未到账（收集订单号、充值时间、金额、支付方式截图）</div><div class="en">Order succeeded but not credited (collect order number, time, amount, payment screenshot)</div></td><td class="bi"><div class="zh">按现有充值流程</div><div class="en">Existing deposit process</div></td></tr>
-    <tr><td class="bi"><div class="zh">侧边栏打不开、活动图片不显示</div><div class="en">Sidebar won't open, promotion image not showing</div></td><td class="bi"><div class="zh">运营先核对后台配置；配置正常仍有问题时转技术</div><div class="en">Operations checks the admin settings first; if the settings are correct but the problem remains, escalate to Tech</div></td></tr>
+    <tr><td class="bi"><div class="zh">充值订单成功但未到账（收集订单号、充值时间、金额、支付截图）</div><div class="en">Order succeeded but not credited (collect order number, time, amount, payment screenshot)</div></td><td class="bi"><div class="zh">按现有充值问题转交流程</div><div class="en">Existing deposit escalation process</div></td></tr>
+    <tr><td class="bi"><div class="zh">玩家因充值时错过下注要求补偿（第 5 问）；回到平台后仍没有首充转盘（第 6 问）</div><div class="en">Player asks for compensation for a missed bet (Q5); first-deposit spin still missing on the platform (Q6)</div></td><td class="bi"><div class="zh">运营</div><div class="en">Operations</div></td></tr>
+    <tr><td class="bi"><div class="zh">本页、PRD 和知识库都没写到的问题（不自行答复）</div><div class="en">Questions not covered by this page, the PRD or the knowledge base (don't answer on your own)</div></td><td class="bi"><div class="zh">运营</div><div class="en">Operations</div></td></tr>
+    <tr><td class="bi"><div class="zh">侧边栏打不开、活动图片不显示</div><div class="en">Sidebar won't open, or promotion image not showing</div></td><td class="bi"><div class="zh">运营先核对后台配置；配置正常仍有问题时<span class="vmark" data-v="v1.2">按客服现有排障和转交流程<button class="vtag" data-v="v1.2">v1.2</button></span></div><div class="en">Operations checks the back-office settings first; if the settings are correct, <span class="vmark" data-v="v1.2">follow the existing troubleshooting and escalation process<button class="vtag" data-v="v1.2">v1.2</button></span></div></td></tr>
+    <tr><td class="bi"><div class="zh">换游戏或退出后余额对不上；各问中没写转交的情况</div><div class="en">Balance mismatch after switching or exiting; questions above with no Escalate row</div></td><td class="bi"><div class="zh"><span class="vmark" data-v="v1.2">按客服现有排障和转交流程<button class="vtag" data-v="v1.2">v1.2</button></span></div><div class="en"><span class="vmark" data-v="v1.2">Existing troubleshooting and escalation process<button class="vtag" data-v="v1.2">v1.2</button></span></div></td></tr>
   </tbody>
 </table></div>
 
-<h2 id="q5">资料未覆盖的问题 <span class="en-t">Not covered yet</span></h2>
-<ul class="qa-open">
-  <li class="bi"><div class="zh">暂无。遇到 PRD 和知识库都没写到的问题，统一转运营确认，不自行答复。</div><div class="en">None yet. For questions not covered by the PRD or knowledge base, escalate to Operations instead of answering.</div></li>
-</ul>
 
 </article></div>
 </div>
@@ -262,7 +259,7 @@
   /* 复制英文回复 */
   document.addEventListener("click", function (e) {
     var b = e.target.closest(".qa-copy"); if (!b) return;
-    var box = b.parentNode.cloneNode(true); box.querySelector(".qa-copy").remove();
+    var box = b.parentNode.cloneNode(true); box.querySelectorAll(".qa-copy, .vtag").forEach(function (x) { x.remove(); });   /* 版本标签不进复制内容 */
     var text = box.textContent.trim();
     function done(ok) { b.textContent = ok ? "已复制 Copied" : "复制失败 Failed"; setTimeout(function () { b.textContent = "复制 Copy"; }, 1500); }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallback(text)); });

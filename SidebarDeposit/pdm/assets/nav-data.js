@@ -40,11 +40,14 @@ window.NAV_DATA = {
         { title: "13. 各角色协作 Tips", href: "docs/游戏快捷侧边栏-需求开发PRD文档.html#c13" },
         { title: "附录 A 评审清单核对", href: "docs/游戏快捷侧边栏-需求开发PRD文档.html#appA" },
         { title: "附录 B 原型对照表", href: "docs/游戏快捷侧边栏-需求开发PRD文档.html#appB" },
-        { title: "附录 C 前台文案中英对照", href: "docs/游戏快捷侧边栏-需求开发PRD文档.html#appC" }
+        { title: "附录 C 前台文案中英对照", href: "docs/游戏快捷侧边栏-需求开发PRD文档.html#appC" },
+        { title: "附录 D 页面控件说明", href: "docs/游戏快捷侧边栏-需求开发PRD文档.html#appD" }
       ]},
       { title: "开发自查清单", href: "docs/游戏快捷侧边栏-开发自查清单.html", type: "doc", roles: ["dev"] },
+      { title: "设计说明", href: "docs/游戏快捷侧边栏-设计说明.html", type: "doc", roles: ["dev"] },   /* 给 UI 设计看，中英双语（需求包框架规范第 6.5 节） */
+      { title: "测试说明", href: "docs/游戏快捷侧边栏-测试说明.html", type: "doc", roles: ["dev"] },   /* 给测试看，中英双语（需求包框架规范第 6.5 节） */
       { title: "后台操作手册", href: "docs/游戏快捷侧边栏-后台操作手册.html", type: "doc", roles: ["opr"] },
-      { title: "客服QA", href: "docs/游戏快捷侧边栏-客服QA.html", type: "doc", roles: ["opr"] },
+      { title: "客服 QA", href: "docs/游戏快捷侧边栏-客服QA.html", type: "doc", roles: ["opr"] },
       { title: "需求修改总结", href: "docs/游戏快捷侧边栏-需求修改总结.html", type: "doc", roles: ["opr"] },
       { title: "运营需求确认", href: "docs/游戏快捷侧边栏-运营需求确认.html", type: "doc", roles: ["opr"] },
       { title: "文案确认", href: "docs/游戏快捷侧边栏-文案确认.html", type: "doc", roles: ["opr"] }

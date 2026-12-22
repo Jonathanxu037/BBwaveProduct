@@ -18,7 +18,7 @@
 #gmenu{all:unset;position:absolute;left:8px;bottom:70px;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;cursor:pointer;font-size:20px}
 #gbar{position:absolute;left:0;right:0;bottom:118px;height:58px;background:rgba(20,16,12,.94);display:flex;justify-content:space-around;align-items:center}
 #gbar button{all:unset;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 50% 28%,#fff,#e9dfd2 60%,#cdbba4);color:#3b2f25;display:grid;place-items:center;cursor:pointer;font-size:18px}
-#float{all:unset;position:absolute;z-index:6;width:60px;height:60px;cursor:pointer;touch-action:none;user-select:none;display:block;box-sizing:border-box;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45));transition:left .35s cubic-bezier(.34,1.4,.64,1),top .35s,transform .3s,opacity .2s}
+#float{all:unset;position:absolute;z-index:4;width:60px;height:60px;cursor:pointer;touch-action:none;user-select:none;display:block;box-sizing:border-box;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45));transition:left .35s cubic-bezier(.34,1.4,.64,1),top .35s,transform .3s,opacity .2s}
 #float.drag{transition:none}
 #float img{position:absolute;pointer-events:none;user-select:none;-webkit-user-drag:none}
 #float .cat-f{left:-13px;top:-24px;height:100px}
@@ -58,7 +58,7 @@
 #cfm .gs-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 #cfm .gs-row button{all:unset;height:42px;border-radius:21px;cursor:pointer;font-weight:800;text-align:center;line-height:42px}
 #cfmKeep{background:linear-gradient(90deg,var(--g-purple),var(--g-green))}#cfmExit{border:1px solid rgba(255,255,255,.4);line-height:40px!important}
-/* N20 游戏页浮层层级（从上到下）：合规类拦截 > 结算蒙层 > KYC 提醒 / 准入拦截提示 > 充值弹窗 / 客服对话窗 > 退出确认 > 侧边栏 > 浮标 */
+/* N20 游戏页浮层层级（从上到下）：合规类拦截 > 结算蒙层 > KYC 提醒 / 准入拦截提示 > 充值弹窗 / 客服对话窗 > 平台现有的等级升级弹窗 > 退出确认 > 侧边栏 > 浮标 */
 #comply{position:absolute;inset:30px 0 0;z-index:40;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:24px}
 #comply .cbox{background:#1c1440;border:1px solid #a47bff;border-radius:16px;padding:18px;display:grid;gap:12px;width:100%;color:#fff}
 #comply h3{margin:0;font-size:17px}#comply p{margin:0;font-size:13px;color:#d6d0f0}
@@ -87,7 +87,7 @@
 #cs .cs-ft button{all:unset;cursor:pointer;padding:0 14px;border-radius:16px;background:#7b3fe4;color:#fff;font-size:13px;line-height:30px}
 .cs-err{margin:auto;text-align:center;font-size:13px;color:#666;display:grid;gap:10px;justify-items:center}
 .cs-err button{all:unset;cursor:pointer;padding:6px 16px;border-radius:14px;background:#7b3fe4;color:#fff}
-/* N19：进入游戏 loading 页的小猫开车动画（图层按原图半尺寸 535×410 排版，外层缩放） */
+/* N19：进入游戏 loading 页的 loading 动画（示意；图层按原图半尺寸 535×410 排版，外层缩放） */
 #lcar{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 #lcMove{position:absolute;left:0;top:0;width:535px;height:410px;transform-origin:0 0;will-change:transform}
 #lcFlip,#lcBob{position:absolute;inset:0}#lcFlip{transform:scaleX(-1)}
@@ -112,67 +112,101 @@
     <div id="game">
       <img id="gbg" src="../../assets/img/game-wukong.png" alt="">
       <div id="gph" hidden><b id="gphName"></b><small class="ui-reqnote">游戏画面由厂商提供。</small></div>
-      <div id="gbal">₱500.00</div>
+      <div id="gbal" data-dev="D14">₱500.00</div>
       <div id="gbar" hidden>
-        <button type="button" aria-label="说明">ⓘ</button><button type="button" aria-label="声音">♪</button><button type="button" aria-label="投注记录">☰</button><button type="button" id="gExit" aria-label="退出游戏">⌂</button>
+        <button type="button" aria-label="说明">ⓘ</button><button type="button" aria-label="声音">♪</button><button type="button" aria-label="投注记录">☰</button><button type="button" id="gExit" data-dev="D12" aria-label="退出游戏">⌂</button>
       </div>
-      <button type="button" id="gmenu" aria-label="菜单">≡</button>
-      <div id="cfm" hidden><div class="box" role="dialog" aria-modal="true"><h4 id="cfmT"></h4><p>将返回大厅。</p><div class="gs-row"><button type="button" id="cfmKeep">继续游戏</button><button type="button" id="cfmExit">退出</button></div></div></div>
+      <button type="button" id="gmenu" data-dev="D13" aria-label="菜单">≡</button>
+      <div id="cfm" hidden><div class="box" role="dialog" aria-modal="true"><h4 id="cfmT"></h4><p>将返回大厅。</p><div class="gs-row"><button type="button" id="cfmKeep" data-dev="D10">继续游戏</button><button type="button" id="cfmExit" data-dev="D11">退出</button></div></div></div>
       <div id="outside" hidden></div>
-      <button type="button" id="float" class="glow" aria-label="打开快捷侧边栏"><img class="cat-f" id="catF" src="../../assets/img/cat-float-toss.gif" alt="" draggable="false"><img class="cat-d" id="catD" src="../../assets/img/cat-drag.gif" alt="" draggable="false"><img class="cat-t" id="catT" src="../../assets/img/cat-tuck-wave.gif" alt="" draggable="false"></button>
-      <div id="sb" class="R glow" hidden>
-        <button type="button" id="sbClose" aria-label="收起侧边栏">»</button>
-        <div class="qa3"><button type="button" id="qHome" aria-label="首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 10.6 12 3.5l8.8 7.1" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.2c0 .7.5 1.2 1.2 1.2h3.6v-5.2a1.7 1.7 0 0 1 3.4 0v5.2h3.6c.7 0 1.2-.5 1.2-1.2V10L12 5z" fill="#fff"/></svg></button><button type="button" id="qDep" aria-label="充值"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="14" rx="3" fill="#fff"/><path d="M5 6l10.5-3.2c1-.3 1.9.3 2.1 1.2L18 6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><rect x="14.5" y="10.5" width="7" height="5" rx="2.5" fill="#e2700c"/><circle cx="17.2" cy="13" r="1.2" fill="#fff"/></svg></button><button type="button" id="qCs" aria-label="客服"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 13.5V12a7.5 7.5 0 0 1 15 0v1.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><rect x="2.8" y="12.3" width="4.6" height="6.8" rx="1.8" fill="#fff"/><rect x="16.6" y="12.3" width="4.6" height="6.8" rx="1.8" fill="#fff"/><path d="M18.9 19.1c0 1.5-1.7 2.4-4.4 2.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><text x="12" y="17.6" font-size="6.4" font-weight="900" fill="#fff" text-anchor="middle" font-family="Arial">CS</text></svg></button></div>
-        <button type="button" id="ban" aria-label="查看活动"><i>›</i></button>
+      <button type="button" id="float" data-dev="D01" class="glow" aria-label="打开快捷侧边栏"><img class="cat-f" id="catF" src="../../assets/img/cat-float-toss.gif" alt="" draggable="false"><img class="cat-d" id="catD" src="../../assets/img/cat-drag.gif" alt="" draggable="false"><img class="cat-t" id="catT" src="../../assets/img/cat-tuck-wave.gif" alt="" draggable="false"></button>
+      <div id="sb" data-dev="D72" class="R glow" hidden>
+        <button type="button" id="sbClose" data-dev="D02" aria-label="收起侧边栏">»</button>
+        <div class="qa3"><button type="button" id="qHome" data-dev="D03" aria-label="首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 10.6 12 3.5l8.8 7.1" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.2c0 .7.5 1.2 1.2 1.2h3.6v-5.2a1.7 1.7 0 0 1 3.4 0v5.2h3.6c.7 0 1.2-.5 1.2-1.2V10L12 5z" fill="#fff"/></svg></button><button type="button" id="qDep" data-dev="D04" aria-label="充值"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="14" rx="3" fill="#fff"/><path d="M5 6l10.5-3.2c1-.3 1.9.3 2.1 1.2L18 6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><rect x="14.5" y="10.5" width="7" height="5" rx="2.5" fill="#e2700c"/><circle cx="17.2" cy="13" r="1.2" fill="#fff"/></svg></button><button type="button" id="qCs" data-dev="D05" aria-label="客服"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 13.5V12a7.5 7.5 0 0 1 15 0v1.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><rect x="2.8" y="12.3" width="4.6" height="6.8" rx="1.8" fill="#fff"/><rect x="16.6" y="12.3" width="4.6" height="6.8" rx="1.8" fill="#fff"/><path d="M18.9 19.1c0 1.5-1.7 2.4-4.4 2.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><text x="12" y="17.6" font-size="6.4" font-weight="900" fill="#fff" text-anchor="middle" font-family="Arial">CS</text></svg></button></div>
+        <button type="button" id="ban" data-dev="D06" aria-label="查看活动"><i>›</i></button>
         <div id="recWrap"></div>
       </div>
-      <div id="settle" hidden><div id="settleT">正在结算游戏余额…</div></div>
+      <div id="settle" data-dev="D15" hidden><div id="settleT">正在结算游戏余额…</div></div>
       <div id="csMask" hidden></div>
-      <div id="cs" class="glow" role="dialog" aria-modal="true" aria-label="在线客服" hidden><div class="cs-hd"><span>在线客服</span><button type="button" id="csX" aria-label="关闭">×</button></div><div class="cs-bd" id="csBody"></div><div class="cs-ft" id="csFt"><input id="csIn" placeholder="请输入您的问题" aria-label="请输入您的问题"><button type="button" id="csSend">发送</button></div></div>
+      <div id="cs" data-dev="D71" class="glow" role="dialog" aria-modal="true" aria-label="在线客服" hidden><div class="cs-hd"><span>在线客服</span><button type="button" id="csX" data-dev="D19" aria-label="关闭">×</button></div><div class="cs-bd" id="csBody"></div><div class="cs-ft" id="csFt"><input id="csIn" data-dev="D20" placeholder="请输入您的问题" aria-label="请输入您的问题"><button type="button" id="csSend" data-dev="D21">发送</button></div></div>
     </div>
-    <div class="scr" id="sLoad" hidden><div id="lcar" class="glow" hidden><div id="lcMove"><div id="lcFlip"><div id="lcBob"><img src="../../assets/img/loading-car.png" alt="" draggable="false"><img id="lcPaw" src="../../assets/img/loading-paw.png" alt="" draggable="false"><img id="lcGls" src="../../assets/img/loading-glasses.png" alt="" draggable="false"></div></div></div><div id="lcFx"></div></div><div class="gi" id="sLoadI"></div><h4 id="sLoadT"></h4><div class="ldbar"><i id="ldBarI"></i></div><span class="ldpct" id="ldPct">0%</span></div>
-    <div class="scr" id="sLobby" hidden><h4 id="sLobbyT">已退出到大厅</h4><p id="sLobbyP"></p><button type="button" id="reenter"></button></div>
-    <div id="gate" hidden><div class="dlg" role="dialog" aria-modal="true"><h3>提醒</h3><p>根据 PAGCOR 规定，请先完成身份认证后再进入该游戏。</p><div class="gs-row"><button type="button" id="gateNo" data-cancel>取消</button><button type="button" id="gateGo">立即认证</button></div></div></div>
-    <div id="comply" hidden><div class="cbox" role="alertdialog" aria-modal="true"><h3>提醒</h3><p>根据 PAGCOR 规定，请先完成身份认证后再继续游戏。</p><button type="button" id="complyGo">立即认证</button></div></div>
-    <div class="toast" id="toast" role="status" hidden></div>
+    <div class="scr" id="sLoad" hidden><div id="lcar" data-dev="D24" class="glow" hidden><div id="lcMove"><div id="lcFlip"><div id="lcBob"><img src="../../assets/img/loading-car.png" alt="" draggable="false"><img id="lcPaw" src="../../assets/img/loading-paw.png" alt="" draggable="false"><img id="lcGls" src="../../assets/img/loading-glasses.png" alt="" draggable="false"></div></div></div><div id="lcFx"></div></div><div class="gi" id="sLoadI"></div><h4 id="sLoadT"></h4><div class="ldbar"><i id="ldBarI"></i></div><span class="ldpct" id="ldPct">0%</span></div>
+    <div class="scr" id="sLobby" hidden><h4 id="sLobbyT">已退出到大厅</h4><p id="sLobbyP"></p><button type="button" id="reenter" data-dev="D25"></button></div>
+    <div id="gate" hidden><div class="dlg" role="dialog" aria-modal="true"><h3>提醒</h3><p id="gateP">根据 PAGCOR 规定，请先完成身份认证后再进入该游戏。</p><div class="gs-row"><button type="button" id="gateNo" data-dev="D16" data-cancel>取消</button><button type="button" id="gateGo" data-dev="D17">立即认证</button></div></div></div>
+    <div id="comply" hidden><div class="cbox" role="alertdialog" aria-modal="true"><h3>提醒</h3><p>根据 PAGCOR 规定，请先完成身份认证后再继续游戏。</p><button type="button" id="complyGo" data-dev="D18">立即认证</button></div></div>
+    <div class="toast" id="toast" data-dev="D26" role="status" hidden></div>
   </div>
 
   <aside class="notes">
     <h2>游戏页快捷侧边栏</h2>
-    <p class="sub">入口：H5、iOS、Flutter 三端进入任意游戏后的游戏页。本需求是对现有 G 图标悬浮快捷按钮的优化升级，三端同期上线；Home 跳转平台首页；游戏菜单和退出入口由第三方游戏厂商提供，退出确认沿用线上（原型仅示意）。带淡色光晕的是本需求新增的控件。</p>
+    <p class="sub">入口：H5、iOS、Flutter 三端进入任意游戏后的游戏页。本需求把现有 G 图标悬浮快捷按钮升级为浮标和侧边栏，三端同期上线。游戏菜单、退出入口由第三方游戏厂商提供，退出确认沿用线上，原型里只是示意。带淡色光晕的是本需求新增的控件。</p>
     <h3>会话状态</h3>
     <div class="st-box" id="stBox"></div>
     <h3>模拟场景</h3>
     <div class="sim">
       <button type="button" id="simExit"><span class="simtag">操作</span>模拟点游戏菜单里的「退出」</button>
-      <button type="button" id="simClose"><span class="simtag">操作</span>模拟点厂商关闭 / Home 按钮</button>
-      <button type="button" id="simAppBack"><span class="simtag">操作</span>模拟按安卓 APP 返回键（先关弹窗、再收侧边栏，都没开时才触发退出）</button>
-      <button type="button" id="simComply"><span class="simtag">操作</span>模拟弹出合规类拦截（强制 KYC / 自我限制 / PAGCOR）</button>
+      <button type="button" id="simClose"><span class="simtag">操作</span>模拟点厂商的关闭 / Home 按钮</button>
+      <button type="button" id="simAppBack"><span class="simtag">操作</span>模拟按安卓 APP 返回键（处理顺序见第 11 条）</button>
+      <button type="button" id="simComply"><span class="simtag">操作</span>模拟弹出合规类拦截（强制 KYC / 自我限制 / PAGCOR 提示）</button>
       <button type="button" id="simBack"><span class="simtag">操作</span>模拟点浏览器返回（不触发自动展开）</button>
-      <button type="button" id="simTuck"><span class="simtag">操作</span>让浮标立即进入闲置贴边状态（跳过 3 秒）</button><button type="button" id="simBurst"><span class="simtag">操作</span>从头播放一次完整显示状态的动图（示意）</button>
+      <button type="button" id="simTuck"><span class="simtag">操作</span>浮标立即贴边（跳过 3 秒等待）</button><button type="button" id="simBurst"><span class="simtag">操作</span>重播一次完整显示状态的动图（示意）</button>
     </div>
     <h3>模拟操作</h3>
     <div class="sim" id="simPanel"></div>
-    <h3>埋点事件（演示）</h3>
-    <div id="evlog">—</div>
+    <h3>埋点事件（演示，只列事件名）</h3>
+    <div id="evlog">-</div>
     <h3>规则批注</h3>
     <ol>
-      <li><b>浮标</b>：后台总开关开启时进入游戏显示在屏幕右侧上方（三端一致，与顶部保留安全距离、不贴顶），图案为小猫形象（不带 BIG WIN 文字），完整显示、拖动、贴边三种状态各用一套动图（原型里的动图为示意，内容和动效由设计统一确定）；关闭或配置接口失败时不显示。<span class="ref">PRD 规则 N1 · F01-01 浮标显示与开关</span></li>
-      <li><b>拖动吸边</b>：移动 ≥ 5 像素算拖动，松手吸附到较近一侧，高度不变；记住吸附的一侧和高度，换游戏、刷新后沿用。<span class="ref">PRD 规则 N2 · F01-02 拖动与自动吸边</span></li>
-      <li><b>闲置贴边</b>：3 秒无操作贴到屏幕边、只露出一部分，换成贴边状态的动图；贴边前的动效播放期间浮标照常可点、可拖动，拖动、点击后重新计时 3 秒；点击先恢复再展开（仅原型演示用：鼠标移入贴边的小猫会恢复完整显示，方便看动图，不是需求）。浮标和侧边栏互相切换：侧边栏展开时不显示浮标；充值弹窗、客服对话窗打开时浮标贴边，点它关闭弹窗并展开侧边栏。动图内容、过渡动效和露出宽度由设计统一确定，原型里的动画为示意。<span class="ref">PRD 规则 N3、N5 · F01-03 闲置贴边</span></li>
-      <li><b>进入游戏 loading 动画</b>：准入校验通过后显示 loading 页并播放小猫开车动画，loading 完成即进入游戏页、显示浮标，不因动画延长加载时间。（仅原型演示用：打开这个原型页和每次刷新浏览器时都会先播放一遍，不是需求。）动画的内容、分段、时长和与进度的对应关系由设计统一确定，原型里的动画为示意。总开关关闭、配置读取失败、素材加载失败、手机开启「减少动态效果」时不播放（后两种可在模拟面板勾选）；启动失败时动画停止，回到原游戏不再播放。<span class="ref">PRD 规则 N19 · F01-04 进入游戏 loading 动画</span></li>
-      <li><b>侧边栏</b>：跟随浮标所在一侧展开，拖到左侧时贴左侧展开并适配左侧布局，从上到下为收起按钮、Home / 充值 / CS（客服）、Mini Banner、推荐游戏；点外部区域收起（退出确认显示时除外）。<span class="ref">PRD 规则 N4 · F02-01 侧边栏结构与展开位置</span><span class="ref">PRD 规则 N5 · F02-02 展开与收起</span></li>
-      <li><b>游戏页浮层层级</b>：从上到下依次为合规类拦截（强制 KYC、自我限制、PAGCOR 提示）＞ 结算蒙层 ＞ KYC 提醒 / 准入拦截提示 ＞ 充值弹窗 / 客服对话窗 ＞ 退出确认 ＞ 侧边栏 ＞ 浮标。合规类拦截显示期间，浮标和侧边栏隐藏、不可点，拦截关闭后恢复原来的状态（模拟场景可点「模拟弹出合规类拦截」演示）；中奖弹幕不遮挡浮标。充值弹窗、客服对话窗打开期间贴边的浮标显示在遮罩上方（见第 3 条）。<span class="ref">PRD 规则 N20 · F02-02 游戏页浮层层级</span></li>
-      <li><b>Home</b>：先显示「正在结算游戏余额…」，同步完成后跳首页。<b>CS（客服，替换原刷新余额）</b>：侧边栏收起，平台在线客服对话窗从底部弹出，高度固定为游戏页面的 1/2，打开的客服和首页客服挂件相同（欢迎语按平台现有规则显示），游戏不退出、不结算、不刷新；退出确认显示时点 CS 一并关闭退出确认；可点选语言、问题类型、常见问题、转人工客服，也可以输入发送；点 × 或上方遮罩关闭，再次打开沿用之前的对话；客服加载失败时窗内显示「客服暂时无法连接，请稍后再试」和「重试」（模拟面板可勾选演示）；后台「在线客服悬浮按钮开关」关闭时侧边栏不显示 CS（模拟面板可勾选演示）。充值到账后游戏内余额按 PRD N16 实时刷新，侧边栏不再提供刷新余额。新用户转盘奖励的免费次数（Free Spin）使用中时提示「免费次数使用中，用完后再切换」，不离开。<span class="ref">PRD 规则 N6、N18、N13 · F02-03、F06-01</span></li>
-      <li><b>充值</b>：侧边栏收起，打开充值弹窗，不做结算（跳到「游戏内充值弹窗」原型页演示，原型分两页，实际游戏不刷新）。<span class="ref">PRD 规则 N14 · F07-01 打开与关闭充值弹窗</span></li>
-      <li><b>首次退出 / 关闭</b>：第三方游戏厂商提供的退出、关闭或 Home 按钮（原型里的退出按钮只是示意）、安卓 APP 返回键都会触发，浏览器返回不触发；退出确认弹出的同时自动展开；取消退出或点侧边栏收起按钮时，侧边栏和退出确认一起关闭，留在当前游戏；同一游戏再次退出不再展开；刷新页面不重置；平台拦截不到退出按钮的厂商不触发自动展开。安卓 APP 返回键先关闭当前浮层，不弹退出确认、不消耗自动展开机会：客服对话窗（或充值弹窗）打开时先关闭弹窗；侧边栏展开时先收起侧边栏（退出确认同时显示时一并关闭）；都没打开时才按退出处理；loading 页期间按现有 loading 页的返回键行为处理。弹窗打开时游戏菜单被遮罩挡住，点不到厂商的退出、关闭或 Home 按钮。<span class="ref">PRD 规则 N7 · F03-01 首次退出自动展开</span><span class="ref">PRD 规则 N8 · F03-02 自动展开机会记录与重置</span></li>
-      <li><b>加载更多</b>：推荐区首次显示 10 个，滚动到底自动加载下一批 10 个（也可点「加载更多」），加载中显示「加载中…」，全部加载完显示「没有更多了」，加载失败显示「加载失败，点击重试」；最多到后台展示数量，每次展开侧边栏从第一批重新显示。<span class="ref">PRD 4.1 列表分页 · F04-01</span></li>
-      <li><b>推荐游戏</b>：2 列 × 3.5 个，只显示图标；过滤维护、下架（含已停用）、所属供应商不支持未结算判断的游戏和当前游戏，并按当前玩家过滤掉进不去的游戏（如需 KYC，模拟面板可勾选演示）；维护白名单内的玩家，维护中的游戏按可进入显示，点击时也按可进入处理，不提示、不清除（模拟面板可勾选演示）；连点只处理第一次；点击时先校验：维护中提示「该游戏当前维护中」、已下架或已停用提示「该游戏暂不可用」，提示后刷新列表清除这些游戏，列表解锁；列表没及时同步、点到准入校验不通过的游戏（如需 KYC、余额超阈值须在 PWA 投注）时按现有弹窗拦截，不结算、不退出当前游戏，列表解锁；免费次数使用中、结算或同步失败时提示后留在当前游戏，列表解锁、可再点。新游戏启动失败或超时 → 回原游戏并提示「所选游戏暂时不可用，请换一款试试」；重新进入原游戏也失败（原游戏维护或下架、启动失败或超时、余额同步回原供应商失败）→ 不再重试，跳转平台首页，提示「游戏暂时不可用，余额已保留在账户中」，余额以平台钱包为准，不丢失、不重复；重新进入原游戏不重新做准入校验、不播放 loading 动画（模拟面板可勾选演示）。<span class="ref">PRD 规则 N9 · F04-01 推荐列表数据规则</span><span class="ref">PRD 规则 N10 · F04-02 点击推荐游戏切换</span></li>
-      <li><b>未结算</b>：已投注、当前局未结算时触发离开，显示「本局结算中…」半透明蒙层，结算后再离开；需要玩家操作才能结束的局（如 Pok Deng 补牌、21 点要牌或停牌、老虎机奖励小游戏里的选择，由研发按厂商列出）不显示蒙层、不屏蔽操作，提示「请先完成本局，再切换」，取消这次离开；等待结算超过平台现有退出结算超时（时长由技术在提测说明写明）→ 关闭蒙层，提示「本局尚未结束，请完成后再试」，留在当前游戏，自动展开机会不变（两种情况模拟面板可勾选演示）。<span class="ref">PRD 规则 N11 · F04-03 当前局未结算时切换</span></li>
-      <li><b>Mini Banner</b>：只显示 1 张，不轮播；选择活动：先结算再跳活动详情页；自定义链接：新标签页（APP 为系统浏览器）打开，不离开游戏、不结算。<span class="ref">PRD 规则 N12 · F05-01、F05-02</span></li>
-      <li><b>加载期间</b>：平台 loading 页期间不显示浮标；loading 结束、进入游戏页后显示；厂商游戏自己的加载画面期间照常显示，可以展开侧边栏。<span class="ref">PRD 规则 N1、N19 · F01-01</span></li>
-      <li><b>按钮配色和尺寸</b>：原型里的颜色和尺寸只是示意，具体配色和所有尺寸由设计按自己的标准决定；横屏游戏由 UI 出适配设计，逻辑和竖屏一致；小猫浮标、loading 动画和侧边栏跟随节日换肤更换素材。</li>
-      <li><b>后台联动</b>：在「后台游戏快捷侧边栏管理」原型保存的配置，会直接用在本页（同一浏览器标签页内）。</li>
+      <li><b>浮标显示</b>：后台总开关开启时，平台 loading 页结束、进入游戏页后显示浮标，默认在屏幕右侧上方（不贴顶，三端一致）。平台 loading 页期间不显示；厂商游戏自己的加载画面期间照常显示，可以展开侧边栏。总开关关闭、配置读取失败、试玩模式（游客试玩）、送审版本号的 APP：不显示浮标和侧边栏，也不触发退出自动展开和闲置贴边。浮标有完整显示、拖动、贴边三种状态，各用一套设计素材，原型里的动图是示意。<span class="ref">PRD 规则 N1 · F01-01 浮标显示与开关</span></li>
+      <li><b>拖动吸边</b>：按下后移动 ≥ 5 像素算拖动，显示拖动状态；&lt; 5 像素算点击。松手后吸附到较近一侧的屏幕边，高度不变，上下保留安全边距。记住吸附的一侧和高度，换游戏、刷新后沿用。<span class="ref">PRD 规则 N2 · F01-02 拖动与自动吸边</span></li>
+      <li><b>闲置贴边</b>：连续 3 秒无操作，浮标贴到所在一侧的屏幕边、只露出一部分，显示贴边状态。贴边过程中照常可点、可拖动。拖动、点击、侧边栏收起、弹窗关闭后重新计时；侧边栏展开、充值弹窗或客服对话窗打开期间不计时。贴边状态下点击，先恢复完整显示再展开侧边栏。露出宽度和动效以设计稿为准。（仅原型演示：鼠标移入贴边的浮标会恢复完整显示，不是需求。）<span class="ref">PRD 规则 N3 · F01-03 闲置贴边</span></li>
+      <li><b>侧边栏</b>：跟随浮标所在一侧贴屏幕边展开，在左侧时按左侧布局适配。从上到下：收起按钮、Home / Deposit / CS（客服）、Mini Banner、推荐游戏。<span class="ref">PRD 规则 N4 · F02-01 侧边栏结构与展开位置</span></li>
+      <li><b>展开与收起</b>：展开：点浮标；每款游戏首次退出时自动展开（第 10 条）。收起：点收起按钮、点侧边栏外区域（退出确认显示时除外）、点 Deposit 或 CS、离开当前游戏，其他情况见 N5。侧边栏展开时不显示浮标。点 Deposit 或 CS 收起后，弹窗打开期间浮标贴边显示在上方遮罩之上，点它 → 弹窗关闭、侧边栏展开；弹窗关闭后浮标回原位置完整显示。<span class="ref">PRD 规则 N5 · F02-02 展开与收起</span></li>
+      <li><b>进入游戏 loading 动画</b>：准入校验通过后，平台 loading 页播放 loading 动画；loading 完成即进入游戏页，不等动画播完。启动失败或超时时动画立即停止。以下情况不播放，显示现有 loading 页：总开关关闭、配置读取失败、试玩模式、送审版本号的 APP、素材加载失败、手机开启「减少动态效果」、推荐游戏切换失败回原游戏、到账后自动刷新游戏页面。动画内容、分段和时长由设计确定，原型是示意。（仅原型演示：打开或刷新本页时先播放一遍，不是需求。）<span class="ref">PRD 规则 N19 · F01-04 进入游戏 loading 动画</span></li>
+      <li><b>浮层层级</b>：从上到下为合规类拦截 ＞ 结算蒙层 ＞ KYC 提醒 / 准入拦截提示 ＞ 充值弹窗 / 客服对话窗 ＞ 平台现有的等级升级弹窗 ＞ 退出确认 ＞ 侧边栏 ＞ 浮标；厂商游戏自己的弹窗属于游戏画面，在最下方。上层显示时下层不能点，例外：① 弹窗打开期间贴边浮标可点（第 5 条）；② 自动展开时退出确认和侧边栏同时显示、都能操作，互不遮挡（原型里退出确认避开侧边栏，位置是示意）。等级升级弹窗沿用现网，充值弹窗或客服对话窗打开期间延后到关闭后再弹。弹窗类合规拦截显示期间，浮标和侧边栏隐藏，关闭后恢复原状态；toast 形式的自我限制提示不隐藏。中奖弹幕不遮挡浮标。<span class="ref">PRD 规则 N20 · F02-02 展开与收起</span></li>
+      <li><b>Home / CS</b>：Home：先结算同步（显示「正在结算游戏余额…」），再跳平台首页。CS（替换原刷新余额按钮 Reload）：侧边栏收起，在线客服对话窗从底部弹出，高度为游戏页面的 1/2，和首页客服挂件是同一个客服；不退出、不结算、不刷新游戏。点 × 或上方遮罩关闭，再次打开沿用之前的对话。加载失败时窗内显示「客服暂时无法连接，请稍后再试」和「重试」。后台「在线客服悬浮按钮开关」关闭时不显示 CS。<span class="ref">PRD 规则 N6、N18 · F02-03 快捷功能 Home / CS</span></li>
+      <li><b>Deposit</b>：侧边栏收起，打开充值弹窗，不结算（原型跳到「游戏内充值弹窗」页演示，实际在同一游戏页上打开）。「Glife 会员 / Maya 会员是否可以在平台充提款」开关设为不可以时，该类会员不显示 Deposit，其余快捷功能照常。<span class="ref">PRD 规则 N14、N6 · F07-01 打开与关闭充值弹窗</span></li>
+      <li><b>首次退出自动展开</b>：厂商的退出、关闭或 Home 按钮（平台能拦截到的）和安卓 APP 返回键会触发；浏览器返回不触发；平台拦截不到的厂商不触发。每款游戏每次进入有 1 次机会：首次退出时弹出退出确认，同时自动展开侧边栏，机会标为已使用；同一游戏再次退出不再展开；刷新页面不重置。不自动展开时点退出，侧边栏若已手动展开，弹出退出确认的同时收起，取消退出后不自动展开。之后的操作：
+        <table><tr><th>玩家操作</th><th>结果</th></tr>
+          <tr><td>取消退出 / 点收起按钮</td><td>退出确认和侧边栏一起关闭，留在当前游戏</td></tr>
+          <tr><td>点推荐游戏、Home、Mini Banner（选择活动）</td><td>开始结算时关闭退出确认；被准入校验或免费次数拦截时两者都保留；结算或同步失败时退出确认恢复显示</td></tr>
+          <tr><td>点 Mini Banner（自定义链接）</td><td>退出确认保留</td></tr>
+          <tr><td>点 Deposit、CS</td><td>退出确认一并关闭，等同取消退出</td></tr>
+          <tr><td>确认退出</td><td>按平台现有退出流程（含现有结算），不显示本需求新增的蒙层和提示</td></tr>
+        </table>
+        充值弹窗、客服对话窗或拦截提示打开时，游戏菜单被遮罩挡住，点不到厂商的退出按钮。<span class="ref">PRD 规则 N7 · F03-01 首次退出自动展开</span><span class="ref">PRD 规则 N8 · F03-02 自动展开机会记录与重置</span></li>
+      <li><b>安卓 APP 返回键</b>：按当前状态依次处理，有浮层时先处理浮层，不弹退出确认、不消耗自动展开机会：
+        <table><tr><th>当前状态</th><th>按返回键</th></tr>
+          <tr><td>合规类拦截</td><td>按现有合规拦截的返回键行为</td></tr>
+          <tr><td>loading 页</td><td>按现有 loading 页的返回键行为</td></tr>
+          <tr><td>结算蒙层</td><td>无效</td></tr>
+          <tr><td>准入拦截提示</td><td>关闭提示</td></tr>
+          <tr><td>充值弹窗 / 客服对话窗</td><td>关闭弹窗（键盘弹起时先收起键盘）</td></tr>
+          <tr><td>侧边栏展开</td><td>收起侧边栏；自动展开状态下等同取消退出，和退出确认一起关闭</td></tr>
+          <tr><td>只有退出确认（非自动展开）</td><td>按现有退出确认的返回键行为</td></tr>
+          <tr><td>以上都没有</td><td>按退出处理（第 10 条）</td></tr>
+        </table><span class="ref">PRD 规则 N7 · F03-01 首次退出自动展开</span></li>
+      <li><b>推荐列表</b>：2 列，首屏 3.5 行，只显示图标。按本次进入游戏时读取的后台排序，过滤三类后取前 N 个（N = 后台展示数量）：玩家正在玩的游戏、玩家准入不满足的游戏（如需 KYC）、所属供应商不支持未结算判断的游戏（示例 Lucky Fishing）。不按游戏状态过滤。为空显示「暂无可用游戏」；首批加载失败显示「游戏加载失败」和「重试」。分批加载：首批 10 个，滚动到底自动加载下一批 10 个，也可点「加载更多」；加载中显示「加载中…」，全部加载完显示「没有更多了」（总数不超过 10 个时不显示），失败显示「加载失败，点击重试」。每次展开侧边栏从第一批重新显示。<span class="ref">PRD 规则 N9 · F04-01 推荐列表数据规则</span><span class="ref">PRD 4.1 列表分页</span></li>
+      <li><b>点推荐游戏</b>：只处理第一次点击，切换完成或失败前列表锁定。本需求不做游戏状态相关的校验，点击时只做准入校验：
+        <table><tr><th>情况</th><th>结果</th></tr>
+          <tr><td>准入校验不通过（如需 KYC、余额超过设定金额须在 PWA / APP 投注）</td><td>按现有方式弹拦截提示，不结算、不离开，列表解锁；提示关闭后刷新列表，被拦的游戏按当前准入状态不再显示（N9）。点提示里的引导按钮（立即认证、去 PWA / APP）先结算同步再离开（免费次数使用中时提示免费次数，拦截提示保持显示），H5 点「去 PWA / APP」后原标签页跳平台首页</td></tr>
+          <tr><td>准入校验通过</td><td>结算同步（第 14 条）后直接进入所选游戏，新游戏的自动展开机会可用</td></tr>
+          <tr><td>新游戏启动失败、超时，或按平台现有规则不可进入（如维护、下架）</td><td>回原游戏（不弹准入引导、不播放 loading 动画），只提示「所选游戏暂时不可用，请换一款试试」，侧边栏保持展开并解锁，余额与切换前一致；该游戏本次进入游戏期间移出推荐区，排在后面的游戏补位</td></tr>
+          <tr><td>回原游戏也失败（启动失败或超时、余额同步回原供应商失败、账号状态或合规限制不通过）</td><td>不再重试，跳平台首页，提示「游戏暂时不可用，余额已保留在账户中」；余额以平台钱包为准</td></tr>
+        </table><span class="ref">PRD 规则 N10 · F04-02 点击推荐游戏切换</span></li>
+      <li><b>离开前结算</b>：只适用于侧边栏发起的离开（推荐游戏、Home、Mini Banner 选择活动、准入引导按钮、充值弹窗的 Verify Now，见游戏内充值弹窗页）；确认退出沿用现有退出流程，不受本条影响。
+        <table><tr><th>当前状态</th><th>结果</th></tr>
+          <tr><td>当前局已结算</td><td>显示「正在结算游戏余额…」，同步完成后离开</td></tr>
+          <tr><td>已投注、当前局未结算</td><td>显示「本局结算中…」半透明蒙层，结算后再同步、离开</td></tr>
+          <tr><td>当前局需要玩家操作才能结束（如 Pok Deng 补牌、21 点要牌或停牌、老虎机奖励小游戏，由研发按厂商列出）</td><td>不显示蒙层，提示「请先完成本局再试」，取消离开</td></tr>
+          <tr><td>等待结算超过平台现有退出结算超时</td><td>关闭蒙层，提示「本局尚未结束，请完成后再试」，留在当前游戏，自动展开机会不变</td></tr>
+          <tr><td>结算或余额同步失败</td><td>关闭蒙层，提示「余额同步失败，请稍后重试」，留在当前游戏</td></tr>
+          <tr><td>正在使用免费次数（Free Spin）</td><td>提示「免费次数使用中，请用完后再试」，不结算、不离开；推荐游戏先做准入校验、Mini Banner（选择活动）先校验活动状态，通过后才判断免费次数；从准入拦截提示发起时提示保持显示；平台对该厂商已有判断方案的沿用现有方案，没有判断方案的不判断该条件，按正常退出处理</td></tr>
+        </table>
+        因「需要玩家操作」或「等待超时」取消离开时，退出确认一并关闭、侧边栏收起，让玩家操作本局。留在当前游戏的情况，推荐列表都解锁、可再点。<span class="ref">PRD 规则 N11 · F04-03 当前局未结算时切换</span><span class="ref">PRD 规则 N13 · F06-01 离开前结算与余额同步</span></li>
+      <li><b>Mini Banner</b>：只显示 1 张，不轮播。选择活动：点击时再校验活动状态，已结束 → 提示「活动已结束」并隐藏 Mini Banner，不结算、不离开；仍在展示 → 结算同步后进活动详情页。自定义链接：新标签页（APP 为系统浏览器）打开，提示「已打开跳转链接」，不离开、不结算。<span class="ref">PRD 规则 N12 · F05-01、F05-02</span></li>
+      <li><b>视觉</b>：原型里的颜色和尺寸只是示意，配色和所有尺寸由设计确定；横屏游戏由 UI 出适配设计，逻辑和竖屏一致；浮标、loading 动画和侧边栏跟随节日换肤更换素材。</li>
+      <li><b>后台配置生效</b>：玩家进入游戏时读取已保存的配置，游戏中后台改配置从下次进入游戏起生效。总开关关闭例外：在线玩家下一次展开侧边栏或点侧边栏任一按钮时，侧边栏收起、浮标隐藏，这次操作不执行；已打开的充值弹窗不受影响；之后第一次退出时不自动展开、不消耗机会，退出确认照常弹出。（原型演示：「后台游戏快捷侧边栏管理」原型保存的配置在同一浏览器标签页内用于本页；改配置后点「从大厅重新进入当前游戏」看效果。）<span class="ref">PRD 规则 N17 · F08-04 保存与重置</span></li>
     </ol>
     <div class="pager"><span></span><a href="游戏快捷侧边栏-游戏内充值弹窗.html">下一页：游戏内充值弹窗 →</a></div>
   </aside>
@@ -188,38 +222,64 @@
 var IMG = "../../assets/img/";
 var GAMES = {
   wukong: { n: "Black Wukong", img: "game-wukong.png" }, "dragon-tiger": { n: "D Dragon Tiger" }, "pok-deng": { n: "D Pok Deng" }, "sic-bo": { n: "D Sic Bo" },
-  "crazy-time": { n: "Crazy Time", st: "maintenance" }, "fortune-goddess": { n: "Fortune Goddess" }, "fortune-gems": { n: "Fortune Gems" }, "fortune-bingo": { n: "Fortune Bingo" },
-  "fortune-gems-2": { n: "Fortune Gems 2" }, "super-ace-deluxe": { n: "Super Ace Deluxe" }, "super-ace-joker": { n: "Super Ace Joker" }, "money-coming": { n: "Money Coming", st: "offline" },
-  "lucky-fishing": { n: "Lucky Fishing", st: "nosettle" }   /* 所属供应商不支持未结算判断：前台推荐区始终不展示（列表未同步时也不混入） */
+  "crazy-time": { n: "Crazy Time", noImg: true }, "fortune-goddess": { n: "Fortune Goddess" }, "fortune-gems": { n: "Fortune Gems" }, "fortune-bingo": { n: "Fortune Bingo" },
+  "fortune-gems-2": { n: "Fortune Gems 2" }, "super-ace-deluxe": { n: "Super Ace Deluxe" }, "super-ace-joker": { n: "Super Ace Joker" }, "money-coming": { n: "Money Coming", noImg: true },
+  "lucky-fishing": { n: "Lucky Fishing", noImg: true, nosettle: true }   /* 所属供应商不支持未结算判断：前台推荐区始终不展示 */
 };
-function gImg(id) { var g = GAMES[id]; return g.img ? IMG + g.img : (g.st || id.indexOf("demo-") === 0 ? "" : IMG + "games/" + id + ".png"); }
+/* noImg：示例里没有游戏图标素材，用名称首字母示意 */
+function gImg(id) { var g = GAMES[id]; return g.img ? IMG + g.img : (g.noImg || id.indexOf("demo-") === 0 ? "" : IMG + "games/" + id + ".png"); }
 var DEF_CFG = { enabled: true, autoExpand: true, showBanner: true, bType: "promo", bPromo: "friday-jackpot-drop", bImg: IMG + "banner-1.png", bLink: "", count: 10,
   rec: ["dragon-tiger", "pok-deng", "sic-bo", "crazy-time", "money-coming", "fortune-goddess", "lucky-fishing", "fortune-gems", "fortune-bingo", "fortune-gems-2", "super-ace-deluxe", "super-ace-joker"] };
-P.init({ defaults: { loadFast: false, loadSlow: false, lcAssetFail: false, reduceMotion: false, recEmpty: false, recMany: false, moreFail: false, cfg1: null, game: "wukong", balance: 500, used: {}, cfgFail: false, listErr: false, unsettled: false, needAction: false, settleTimeout: false, unsynced: false, syncFail: false, nextFail: false, backFail: false, whitelist: false } });
+P.init({ defaults: { loadFast: false, loadSlow: false, lcAssetFail: false, reduceMotion: false, recEmpty: false, recMany: false, moreFail: false, cfg1: null, game: "wukong", balance: 500, used: {}, cfgFail: false, listErr: false, unsettled: false, needAction: false, settleTimeout: false, syncFail: false, nextFail: false, backFail: false } });
 function cfg() { return P.get("cfg1") || DEF_CFG; }
 function setCfg(k, v) { var c = JSON.parse(JSON.stringify(cfg())); c[k] = v; P.set("cfg1", c); }
+/* N17：进入游戏时读取一次已保存的配置（本次进入游戏的配置 sessCfg），游戏中后台改配置从下次进入游戏起生效；总开关关闭例外（见 offCheck） */
+function scfg() { return P.get("sessCfg") || cfg(); }
+function takeCfg() { P.set("sessCfg", JSON.parse(JSON.stringify(cfg()))); }
 
 /* ===== 页面状态 ===== */
 var $ = function (id) { return document.getElementById(id); };
-var S = { shown: 10, open: false, cs: false, comply: false, mode: null, fx: 0, fy: 56, tucked: false, lock: false, busy: false, cfm: false, refreshed: false, retryOk: false, closedAfterAuto: false, screen: "game" };
+var S = { shown: 10, open: false, cs: false, comply: false, mode: null, fx: 0, fy: 56, tucked: false, lock: false, busy: false, cfm: false, retryOk: false, closedAfterAuto: false, screen: "game",
+  offPending: false,   /* N17：玩家在游戏中时后台关闭了总开关，等下一次展开侧边栏或点侧边栏任一按钮时才生效 */
+  failed: {},          /* N10：本次进入游戏期间启动失败的推荐游戏，从推荐列表移除（前端本地记录），下次进入游戏恢复 */
+  blocked: {},         /* N10：准入拦截提示关闭后刷新推荐列表，被拦的游戏不再出现 */
+  gateId: null, banHide: false };
 var FS = 60, M = 8, TW = 58, idleT = null, tuckT = null, waveT = null, lastVis = false, log = [];
 function W() { return $("game").clientWidth; } function H() { return $("game").clientHeight; }
-function ev(name) { log.unshift(new Date().toTimeString().slice(0, 8) + "  " + name); log = log.slice(0, 10); $("evlog").textContent = log.join("\n"); }
-function enabled() { return !P.get("cfgFail") && cfg().enabled !== false; }
-function autoOn() { return enabled() && cfg().autoExpand !== false; }
+/* 埋点演示只列事件名，参数和取值按平台现有逻辑，不在原型演示 */
+function ev(name) { name = String(name).split(" ")[0]; log.unshift(new Date().toTimeString().slice(0, 8) + "  " + name); log = log.slice(0, 10); $("evlog").textContent = log.join("\n"); }
+/* 配置层面是否开启（loading 动画用）；游戏中关闭总开关时，生效前仍按开启处理 */
+function enabled() { return !P.get("cfgFail") && (S.offPending || scfg().enabled !== false); }
+/* 浮标和侧边栏是否显示：另外排除试玩模式（N1）和送审版本号的 APP（第 0 章） */
+function sbOn() { return enabled() && !P.get("demoMode") && !P.get("reviewApp"); }
+function autoOn() { return sbOn() && scfg().autoExpand !== false; }
+/* N17：游戏中关闭了总开关 → 这次展开或点侧边栏按钮时收起侧边栏、隐藏浮标，这次操作不执行（返回 true） */
+function offCheck() {
+  if (!S.offPending) return false;
+  S.offPending = false; clearIdle();
+  var sc = JSON.parse(JSON.stringify(scfg())); sc.enabled = false; P.set("sessCfg", sc);   /* 总开关关闭对本次进入游戏生效 */
+  if (S.open) { S.open = false; S.mode = null; ev("sidebar_close closeBy=switch_off"); }
+  render(); return true;
+}
+/* 游戏中改「启用游戏快捷侧边栏」：关闭时先挂起，下一次操作才生效；开启或不在游戏页时直接生效 */
+function setEn(v) {
+  if (!v && S.screen === "game" && sbOn()) S.offPending = true; else S.offPending = false;
+  setCfg("enabled", v);
+}
+function hid(id) { return !!S.failed[id] || !!S.blocked[id]; }
 function used() { return !!(P.get("used") || {})[P.get("game")]; }
 function setUsed(v) { var u = JSON.parse(JSON.stringify(P.get("used") || {})); u[P.get("game")] = v; P.set("used", u); }
 function money(v) { return "₱" + Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 
 function recList() {
-  var c = cfg(), unsync = P.get("unsynced") && !S.refreshed;
+  var c = scfg();
   if (P.get("recEmpty")) return [];
-  if (P.get("recMany")) { var base = (c.rec || []).filter(function (id) { return GAMES[id] && canShow(GAMES[id], false) && id !== P.get("game"); }); for (var i = 1; i <= 30; i++) { var did = "demo-" + i; GAMES[did] = GAMES[did] || { n: "Demo " + i }; base.push(did); } return base.slice(0, 30); }
-  return (c.rec || []).filter(function (id) { var g = GAMES[id]; return g && id !== P.get("game") && canShow(g, unsync) && !(P.get("kycFilter") && id === "fortune-bingo"); }).slice(0, c.count || 10);   /* 玩家进不去的游戏（示意：Fortune Bingo 需要 KYC）不出现在推荐区 */
+  if (P.get("recMany")) { var base = (c.rec || []).filter(function (id) { return GAMES[id] && canShow(GAMES[id]) && id !== P.get("game") && !(P.get("kycFilter") && id === "fortune-bingo") && !hid(id); }); for (var i = 1; i <= 30; i++) { var did = "demo-" + i; GAMES[did] = GAMES[did] || { n: "Demo " + i }; if (!hid(did)) base.push(did); } return base.slice(0, 30); }
+  return (c.rec || []).filter(function (id) { var g = GAMES[id]; return g && id !== P.get("game") && canShow(g) && !(P.get("kycFilter") && id === "fortune-bingo") && !hid(id); }).slice(0, c.count || 10);   /* 玩家准入不满足的游戏（示意：Fortune Bingo 需要 KYC）不出现在推荐区 */
 }
-/* N9：维护中、已下架（含已停用）不展示；维护白名单内的玩家，维护中的游戏按可进入显示；所属供应商不支持未结算判断的游戏始终不展示 */
-function playable(g) { return !g.st || (g.st === "maintenance" && P.get("whitelist")); }
-function canShow(g, unsync) { if (g.st === "nosettle") return false; return unsync ? true : playable(g); }
+/* N9：不按游戏状态过滤（本需求不做游戏状态相关的处理）；只排除所属供应商不支持未结算判断的游戏、玩家正在玩的游戏和当前玩家准入不满足的游戏；
+   N10：本次进入游戏期间启动失败的游戏、准入拦截后被拦的游戏也移除（hid） */
+function canShow(g) { return !g.nosettle; }
 
 /* ===== 渲染 ===== */
 function render() {
@@ -227,18 +287,19 @@ function render() {
   $("gbg").hidden = P.get("game") !== "wukong"; $("gph").hidden = P.get("game") === "wukong";
   $("gph").style.background = img ? "url('" + img + "') center/cover" : "#333"; $("gphName").textContent = g.n;
   $("gbal").textContent = money(P.get("balance"));
-  var on = enabled();
+  var on = sbOn();   /* 总开关关闭、配置读取失败、试玩模式时不显示浮标和侧边栏（N1） */
   $("float").hidden = !on || S.screen !== "game" || S.comply;   /* N20：合规类拦截显示期间浮标和侧边栏隐藏、不可点，关闭后恢复 */
   $("comply").hidden = !S.comply;
   $("float").classList.toggle("hide", !!S.open);
   $("float").classList.toggle("over", !!S.cs);   /* N5：客服对话窗打开期间贴边的浮标在遮罩上方，点它关闭弹窗并展开侧边栏 */   /* N5：浮标和侧边栏互相切换，侧边栏展开时不显示浮标，收起后才显示；客服对话窗打开期间浮标贴边显示 */
   var L = S.fx + FS / 2 < W() / 2;
   var tuck = (S.tucked || S.cs) && !S.open;
-  var x = tuck ? (L ? TW - FS : W() - TW) : S.fx;   /* N3：贴边时换成小猫探头挥手动图，只露出约 58 像素宽 */
+  var x = tuck ? (L ? TW - FS : W() - TW) : S.fx;   /* N3：贴边时换成贴边状态动图（示意），只露出约 58 像素宽 */
   $("float").classList.toggle("tuck", !!tuck); $("float").classList.toggle("L", L); $("float").classList.toggle("R", !L);
   $("float").style.left = x + "px"; $("float").style.top = S.fy + "px";
   /* 侧边栏 */
   $("qCs").hidden = !!P.get("csSwitchOff");   /* 在线客服悬浮按钮开关关闭时，侧边栏不显示 CS */
+  $("qDep").hidden = !!P.get("glifeNoDep");   /* N6：「Glife 会员 / Maya 会员是否可以在平台充提款」两个开关，对应会员类型设为不可以时，该类会员的侧边栏不显示 Deposit */
   var sb = $("sb"); sb.hidden = !on || S.comply; sb.className = (L ? "L" : "R") + " glow";
   $("sbClose").textContent = L ? "‹" : "›";
   var h = sb.offsetHeight || 420, top = Math.max(10, Math.min(H() - h - 10, S.fy - 10));
@@ -246,26 +307,34 @@ function render() {
   var cx = (L ? S.fx + FS / 2 : S.fx + FS / 2 - (W() - sb.offsetWidth)), cy = S.fy + FS / 2 - top;
   sb.style.clipPath = "circle(" + (S.open ? 1100 : 0) + "px at " + cx + "px " + cy + "px)";
   sb.style.pointerEvents = S.open ? "auto" : "none";
-  $("outside").hidden = !S.open || S.comply;
-  /* Banner：所选活动已下架或结束时隐藏（后台原型可模拟） */
-  var c = cfg(), showBan = c.showBanner !== false && c.bImg && (c.bType === "link" ? !!c.bLink : !!c.bPromo && P.get("promoEnded") !== c.bPromo);
+  /* N20 例外②：自动展开时退出确认和侧边栏同时显示、都可以操作，退出确认的弹窗避开侧边栏（优先放在侧边栏下方，放不下时放在另一侧；位置为示意） */
+  var bx = document.querySelector("#cfm .box"); bx.style.top = bx.style.left = bx.style.right = "";
+  if (S.cfm && S.open) {
+    var bh = bx.offsetHeight || 160, below = top + h + 12;
+    if (below + bh <= H() - 10) bx.style.top = Math.max(below, H() * 0.42) + "px";
+    else if (L) { bx.style.left = (sb.offsetWidth + 12) + "px"; bx.style.right = "12px"; }
+    else { bx.style.right = (sb.offsetWidth + 12) + "px"; bx.style.left = "12px"; }
+  }
+  $("outside").hidden = !S.open || S.comply || S.cfm;   /* N20 例外②：自动展开时退出确认和侧边栏都可以操作，外部点击层不能盖住退出确认 */
+  /* Banner：所选活动已下架或结束时隐藏（后台原型可模拟）；点击时发现活动已结束也隐藏（N12，banHide） */
+  var c = scfg(), showBan = c.showBanner !== false && c.bImg && (c.bType === "link" ? !!c.bLink : !!c.bPromo && P.get("promoEnded") !== c.bPromo && !S.banHide);
   $("ban").hidden = !showBan; if (showBan) $("ban").style.backgroundImage = "url('" + c.bImg + "')";
   /* 推荐 */
   var wrap = $("recWrap");
-  if (P.get("listErr") && !S.retryOk) wrap.innerHTML = '<div class="recmsg">游戏加载失败<button type="button" id="retry">重试</button></div>';
+  if (P.get("listErr") && !S.retryOk) wrap.innerHTML = '<div class="recmsg">游戏加载失败<button type="button" id="retry" data-dev="D09">重试</button></div>';
   else {
     var list = recList(), st = $("rec") ? $("rec").scrollTop : 0;
     if (!list.length) wrap.innerHTML = '<div class="recmsg">暂无可用游戏</div>';
     else {
       wrap.innerHTML = '<div id="rec"><div id="recGrid"' + (S.lock ? ' class="lock"' : "") + "></div></div>";
       list.slice(0, S.shown).forEach(function (id) {
-        var b = document.createElement("button"); b.type = "button"; b.dataset.id = id; b.setAttribute("aria-label", GAMES[id].n);
+        var b = document.createElement("button"); b.type = "button"; b.dataset.id = id; b.setAttribute("data-dev", "D07"); b.setAttribute("aria-label", GAMES[id].n);
         var im = gImg(id); if (im) b.style.backgroundImage = "url('" + im + "')"; else b.textContent = GAMES[id].n.split(" ").map(function (w) { return w[0]; }).join("").slice(0, 2);
         $("recGrid").appendChild(b);
       });
       /* 加载更多（PRD 4.1 列表分页）：每批 10 个，滚动到底自动加载，最多到后台展示数量 */
       if (list.length > BATCH) {
-        var mb = document.createElement("button"); mb.type = "button"; mb.className = "ui-loadmore gs-more"; mb.id = "more";
+        var mb = document.createElement("button"); mb.type = "button"; mb.className = "ui-loadmore gs-more"; mb.id = "more"; mb.setAttribute("data-dev", "D08");
         if (S.shown >= list.length) { mb.textContent = "没有更多了"; mb.disabled = true; }
         else mb.textContent = S.moreLoading ? "加载中…" : S.moreErr ? "加载失败，点击重试" : "加载更多";
         $("rec").appendChild(mb);
@@ -282,7 +351,9 @@ function render() {
   $("stBox").innerHTML = "<div><span>当前游戏</span><b>" + g.n + "</b></div>" +
     "<div><span>退出自动展开机会</span><b>" + (!autoOn() ? "未启用" : used() ? "已使用" : "可用") + "</b></div>" +
     "<div><span>侧边栏</span><b>" + (S.open ? (S.mode === "auto" ? "已展开（自动）" : "已展开（手动）") : "已收起") + "</b></div>" +
-    "<div><span>浮标</span><b>" + (!on || S.open || S.comply ? "不显示" : (S.tucked || S.cs) ? "贴边" : "完整显示") + "</b></div>";
+    "<div><span>浮标</span><b>" + (!on || S.open || S.comply ? "不显示" : (S.tucked || S.cs) ? "贴边" : "完整显示") + "</b></div>" +
+    (S.offPending ? "<div><span>后台总开关</span><b>已关闭，下一次操作生效</b></div>" : "") +
+    (!S.offPending && JSON.stringify(cfg()) !== JSON.stringify(scfg()) ? "<div><span>后台配置</span><b>已修改，重新进入游戏后生效</b></div>" : "");
   /* 浮标每次显示（进入游戏、侧边栏或弹窗关闭后、从贴边恢复）时播放一次撒金币和钞票 */
   var vis = on && S.screen === "game" && !S.open && !S.cs && !S.tucked && !S.comply;
   if (vis && !lastVis) setTimeout(burst, 380);
@@ -293,9 +364,9 @@ function render() {
 /* N3：拖动、点击后重新计时；贴边前的动效期间按下浮标、展开侧边栏、打开客服对话窗时取消这次贴边 */
 function clearIdle() { clearTimeout(idleT); clearTimeout(tuckT); idleT = tuckT = null; }
 function armIdle() { clearIdle(); idleT = setTimeout(autoTuck, 3000); }
-/* N3：自动贴边前先播放小猫扬起金币和钞票的动画，播完再贴边 */
-function autoTuck() { if (S.open || S.cs || S.tucked || S.comply || S.screen !== "game") return; burst(); clearTimeout(tuckT); tuckT = setTimeout(function () { tuckT = null; if (!S.open && !S.cs && S.screen === "game") { S.tucked = true; ev("float_tuck side=" + (S.fx + FS / 2 < W() / 2 ? "left" : "right")); render(); } }, 1300); }
-/* 小猫向上扬金币和钞票：动图 cat-float-toss.gif 每 2 秒循环一次；浮标每次显示时、每次自动贴边前从头播放 */
+/* N3：自动贴边前先播放完整显示状态的动画（示意），播完再贴边 */
+function autoTuck() { if (!sbOn() || S.open || S.cs || S.tucked || S.comply || S.screen !== "game") return;   /* 浮标不显示时（总开关关闭、试玩模式等）不触发贴边、不记 float_tuck */ burst(); clearTimeout(tuckT); tuckT = setTimeout(function () { tuckT = null; if (!S.open && !S.cs && S.screen === "game") { S.tucked = true; ev("float_tuck side=" + (S.fx + FS / 2 < W() / 2 ? "left" : "right")); render(); } }, 1300); }
+/* 完整显示状态动图（示意）：cat-float-toss.gif 每 2 秒循环一次；浮标每次显示时、每次自动贴边前从头播放 */
 function burst() {
   var f = $("float"); if (f.hidden || f.classList.contains("hide")) return;
   var cat = $("catF"); cat.src = cat.src.split("?")[0] + "?r=" + Date.now();
@@ -309,28 +380,38 @@ function loadMore() {
   S.moreLoading = true; S.moreErr = false; render();
   setTimeout(function () { S.moreLoading = false; if (P.get("moreFail")) { S.moreErr = true; P.set("moreFail", false); } else S.shown = Math.min(list.length, S.shown + BATCH); render(); }, 600);
 }
-function openSb(mode) { var sbEl = $("sb"); sbEl.classList.add("opening"); setTimeout(function () { sbEl.classList.remove("opening"); }, 400);   /* 展开动画期间不响应点击，避免点浮标的同一下落到侧边栏按钮上 */
+function openSb(mode) { if (offCheck()) return;   /* N17：游戏中关闭了总开关，这次展开不执行，隐藏浮标 */
+  var sbEl = $("sb"); sbEl.classList.add("opening"); setTimeout(function () { sbEl.classList.remove("opening"); }, 400);   /* 展开动画期间不响应点击，避免点浮标的同一下落到侧边栏按钮上 */
   S.shown = BATCH; S.moreErr = false; S.open = true; S.mode = mode; S.tucked = false; clearIdle(); ev("sidebar_open mode=" + mode); if (recList().length) ev("rec_impression ×" + Math.min(7, recList().length)); render(); }
 function closeSb(by) { if (!S.open) return; var auto = S.mode === "auto"; S.open = false; S.mode = null; if (auto) S.closedAfterAuto = true; ev("sidebar_close closeBy=" + by); armIdle(); render(); }
 
 /* ===== 离开当前游戏前结算（N13 / N11） ===== */
 /* 没离开当前游戏就中止（免费次数、需要玩家操作的局、结算超时、结算或同步失败）：留在当前游戏，推荐列表解锁、可再点（N10） */
 function abortLeave(msg) { S.busy = false; S.lock = false; P.toast(msg); render(); }
+/* N11：需要玩家操作的局、等待本局结算超时取消离开时，退出确认弹窗正显示则一并关闭，侧边栏收起，让玩家可以操作本局 */
+function abortRound(msg) {
+  if (!S.cfm) { abortLeave(msg); return; }
+  S.busy = false; S.lock = false; S.cfm = false; ev("exit_cancel sidebarOpen=" + !!S.open);
+  if (S.open) closeSb("exit_cancel"); else render();
+  P.toast(msg);
+}
 function leave(fn, isExit, action) {
   if (S.busy) return;
-  if (P.get("freeSpin") && !isExit) { ev("freespin_block action=" + (action || "rec")); abortLeave("免费次数使用中，用完后再切换"); return; }   /* N13：免费次数使用中不结算、不离开 */
+  if (P.get("freeSpin") && !isExit) { ev("freespin_block action=" + (action || "rec")); abortLeave("免费次数使用中，请用完后再试"); return; }   /* N13：免费次数使用中不结算、不离开 */
   /* N11：需要玩家操作才能结束的局，不显示蒙层、不屏蔽操作，取消这次离开 */
-  if (P.get("needAction")) { abortLeave("请先完成本局，再切换"); return; }
+  if (P.get("needAction")) { abortRound("请先完成本局再试"); return; }
   S.busy = true;
+  /* 附表二：拦截检查通过、开始结算时关闭退出确认；结算或同步失败时恢复显示；需要玩家操作或超时取消离开时按 N11 一并关闭 */
+  var heldCfm = S.cfm; if (heldCfm) { S.cfm = false; render(); }
   var unsettled = P.get("unsettled") || P.get("settleTimeout");
   $("settleT").textContent = unsettled ? "本局结算中…" : "正在结算游戏余额…"; $("settle").hidden = false;
   setTimeout(function () {
     /* N11：等待本局结算超过平台现有退出结算超时 → 关闭蒙层，留在当前游戏，自动展开机会不变 */
-    if (P.get("settleTimeout")) { $("settle").hidden = true; abortLeave("本局尚未结束，请完成后再试"); return; }
+    if (P.get("settleTimeout")) { $("settle").hidden = true; S.cfm = heldCfm; abortRound("本局尚未结束，请完成后再试"); return; }
     if (unsettled) $("settleT").textContent = "正在结算游戏余额…";
     setTimeout(function () {
       $("settle").hidden = true; S.busy = false;
-      if (P.get("syncFail")) { abortLeave("余额同步失败，请稍后重试"); return; }
+      if (P.get("syncFail")) { S.cfm = heldCfm; abortLeave("余额同步失败，请稍后重试"); return; }
       fn();
     }, 700);
   }, unsettled ? 1600 : 0);
@@ -340,12 +421,15 @@ function leave(fn, isExit, action) {
 (function () {
   var f = $("float"), sx, sy, ox, oy, moved, wasTucked, down = false;
   f.addEventListener("pointerdown", function (e) {
+    if (!$("gate").hidden) return;   /* N20：KYC 提醒或准入拦截提示显示期间，浮标不可点击 */
+    if (S.busy) return;              /* N20：结算蒙层显示期间，浮标不可点击 */
+    if (S.cfm && !S.open) return;    /* N20：退出确认 ＞ 侧边栏 ＞ 浮标，退出确认显示期间浮标不可点击 */
     if (S.cs) { csClose("float"); openSb("manual"); return; }   /* N5：弹窗打开时点贴边的浮标 → 弹窗关闭、侧边栏展开 */
     down = true; clearIdle(); wasTucked = S.tucked; moved = false;
     if (S.tucked) { S.tucked = false; render(); }
     sx = e.clientX; sy = e.clientY; ox = S.fx; oy = S.fy; f.setPointerCapture(e.pointerId);
   });
-  /* 仅原型演示用（不是需求）：鼠标移入贴边的小猫 → 恢复完整显示（扬金币和钞票动图）；移出后重新计时 3 秒再贴边 */
+  /* 仅原型演示用（不是需求）：鼠标移入贴边的浮标 → 恢复完整显示；移出后重新计时 3 秒再贴边 */
   f.addEventListener("pointerenter", function (e) {
     if (e.pointerType !== "mouse") return;
     clearIdle();
@@ -377,10 +461,12 @@ function leave(fn, isExit, action) {
 function exitTap() {
   $("gbar").hidden = true;
   if (S.screen !== "game") return;
+  offCheck();   /* N17：游戏中关闭了总开关 → 不再自动展开，浮标隐藏，退出按现有流程 */
   var first = autoOn() && !used();
   ev("exit_tap isFirst=" + first);
   S.cfm = true;
   if (first) { setUsed(true); if (!S.open) openSb("auto"); else { S.mode = "auto"; render(); } return; }
+  if (S.open) { closeSb("exit_confirm"); return; }   /* 不自动展开时，侧边栏已手动展开：弹出退出确认的同时收起，取消后不自动展开 */
   render();
 }
 $("gmenu").onclick = function () { $("gbar").hidden = !$("gbar").hidden; };
@@ -391,16 +477,19 @@ function menuBlocked(btn) {
   if (why) P.note(why + "：弹窗打开时游戏菜单被遮罩挡住，点不到厂商的退出、关闭或 Home 按钮，不执行", btn);
   return !!why;
 }
-$("simExit").onclick = function () { if (menuBlocked(this)) return; P.note("已模拟：点退出", this); exitTap(); };
-$("simClose").onclick = function () { if (menuBlocked(this)) return; P.note("已模拟：厂商关闭 / Home 按钮", this); exitTap(); };
+/* 侧边栏展开时游戏区域被外部点击层挡住，点游戏区域会先收起侧边栏，点不到厂商按钮（避免模拟出现实中不会出现的状态） */
+function sbBlocked(btn) { if (S.open && !S.cfm) { P.note("侧边栏展开中：点游戏区域会先收起侧边栏，点不到厂商的退出、关闭或 Home 按钮", btn); return true; } return false; }
+$("simExit").onclick = function () { if (menuBlocked(this) || sbBlocked(this)) return; P.note("已模拟：点退出", this); exitTap(); };
+$("simClose").onclick = function () { if (menuBlocked(this) || sbBlocked(this)) return; P.note("已模拟：厂商关闭 / Home 按钮", this); exitTap(); };
 /* N7：安卓 APP 返回键先关闭当前浮层（不弹退出确认、不消耗自动展开机会），都没打开时才按退出处理 */
 $("simAppBack").onclick = function () {
   if (S.screen === "loading") { P.note("loading 页期间按现有 loading 页的返回键行为处理", this); return; }
   if (S.screen !== "game") { P.note("当前不在游戏页，按平台页面现有返回键行为处理", this); return; }
   if (S.comply) { P.note("合规类拦截按现有规则处理返回键（原型不关闭）", this); return; }
-  if (S.busy) { P.note("正在结算，期间屏蔽其他操作", this); return; }
-  if (!$("gate").hidden) { $("gate").hidden = true; P.note("返回键：先关闭准入拦截提示，留在当前游戏", this); return; }
+  if (S.busy) { P.note("结算蒙层期间返回键无效", this); return; }
+  if (!$("gate").hidden) { gateClose(); P.note("返回键：先关闭准入拦截提示，留在当前游戏（推荐列表刷新，被拦的游戏不再出现）", this); return; }
   if (S.cs) { csClose("back"); P.note("返回键：先关闭客服对话窗，不弹退出确认、不消耗自动展开机会", this); return; }
+  if (S.open && S.cfm && S.mode === "auto") { S.cfm = false; ev("exit_cancel sidebarOpen=true"); closeSb("exit_cancel"); P.note("返回键：自动展开状态下等同取消退出，退出确认和侧边栏一起关闭，留在当前游戏", this); return; }
   if (S.open) { if (S.cfm) { S.cfm = false; ev("exit_cancel sidebarOpen=true"); } closeSb("back"); P.note("返回键：先收起侧边栏，不弹退出确认、不消耗自动展开机会", this); return; }
   if (S.cfm) { S.cfm = false; ev("exit_cancel sidebarOpen=false"); render(); P.note("返回键：退出确认显示时按现有行为关闭退出确认（示意）", this); return; }
   P.note("返回键：没有打开的浮层，按退出处理", this); exitTap();
@@ -411,24 +500,27 @@ $("complyGo").onclick = function () { S.comply = false; armIdle(); render(); }; 
 $("simBack").onclick = function () { P.note("浏览器返回无法拦截，按浏览器行为离开页面，不自动展开（原型不实际离开）", this); };
 $("simTuck").onclick = function () { if (S.open || S.cs || S.comply) { P.note(S.open ? "侧边栏展开期间不显示浮标，收起后才显示" : S.comply ? "合规类拦截显示期间浮标隐藏" : "客服对话窗打开期间浮标已贴边显示，关闭后回到原位置", this); return; } clearIdle(); autoTuck(); P.note("浮标贴到屏幕边，换成贴边状态的动图（示意）", this); };
 $("cfmKeep").onclick = function () { S.cfm = false; ev("exit_cancel sidebarOpen=" + !!S.open); if (S.open && S.mode === "auto") closeSb("exit_cancel"); else render(); };
+/* N13：确认退出只沿用平台现有退出流程（含现有结算），不显示本需求新增的蒙层和提示，不受「注入异常」里未结算、结算超时、同步失败等模拟项影响（原型直接示意退出到大厅） */
 $("cfmExit").onclick = function () {
-  leave(function () { S.cfm = false; S.open = false; S.mode = null; S.screen = "lobby"; ev("exit_confirm"); showScr("已退出到大厅", ""); }, true);   /* 确认退出按现有退出流程，不检查免费次数 */
+  if (S.busy) return;
+  clearIdle(); S.cfm = false; S.open = false; S.mode = null; S.screen = "lobby"; ev("exit_confirm"); showScr("已退出到大厅", "");
+  P.note("确认退出：按平台现有退出流程结算后回到大厅，不显示本需求新增的蒙层和提示（N13，示意）", $("simExit"));
 };
 $("outside").onclick = function () { if (S.cfm) return; closeSb("outside"); };
 $("sbClose").onclick = function () { if (S.cfm && S.mode === "auto") { S.cfm = false; ev("exit_cancel sidebarOpen=true"); } closeSb("button"); };
-/* 退出确认显示时点 CS 或 Deposit：一并关闭退出确认，记 exit_cancel */
+/* 退出确认显示时点 CS 或 Deposit：一并关闭退出确认 */
 function dropCfm() { if (!S.cfm) return; S.cfm = false; ev("exit_cancel sidebarOpen=true"); }
 
 /* ===== 快捷功能 ===== */
-$("qHome").onclick = function () { ev("quick_action_click action=home"); leave(function () { S.open = false; S.screen = "home"; showScr("平台首页", ""); }, false, "home"); };
+$("qHome").onclick = function () { if (S.busy || offCheck()) return; ev("quick_action_click action=home"); leave(function () { S.open = false; S.screen = "home"; showScr("平台首页", ""); }, false, "home"); };
 /* ===== CS 客服对话窗（N18）：从底部弹出，高度固定为游戏页面的 1/2，不退出、不结算 ===== */
 function csMsg(who, txt) { var d = document.createElement("div"); d.className = "cs-msg " + who; d.textContent = txt; $("csBody").appendChild(d); $("csBody").scrollTop = $("csBody").scrollHeight; return d; }
-function csChips(list, fn) { var w = document.createElement("div"); w.className = "cs-chips"; list.forEach(function (t) { var b = document.createElement("button"); b.type = "button"; b.textContent = t; b.onclick = function () { w.remove(); csMsg("me", t); setTimeout(function () { fn(t); }, 300); }; w.appendChild(b); }); $("csBody").appendChild(w); $("csBody").scrollTop = $("csBody").scrollHeight; }
+function csChips(list, fn) { var w = document.createElement("div"); w.className = "cs-chips"; list.forEach(function (t) { var b = document.createElement("button"); b.type = "button"; b.textContent = t; b.setAttribute("data-dev", "D22"); b.onclick = function () { w.remove(); csMsg("me", t); setTimeout(function () { fn(t); }, 300); }; w.appendChild(b); }); $("csBody").appendChild(w); $("csBody").scrollTop = $("csBody").scrollHeight; }
 function csStart() {
   var b = $("csBody"); b.innerHTML = "";
   if (P.get("csFail")) {   /* 客服地址未配置或加载失败 */
     $("csFt").hidden = true;
-    b.innerHTML = '<div class="cs-err"><span>客服暂时无法连接，请稍后再试</span><button type="button" id="csRetry">重试</button></div>';
+    b.innerHTML = '<div class="cs-err"><span>客服暂时无法连接，请稍后再试</span><button type="button" id="csRetry" data-dev="D23">重试</button></div>';
     $("csRetry").onclick = function () { P.set("csFail", false); csStart(); };
     ev("cs_open result=fail"); return;
   }
@@ -446,7 +538,7 @@ function csStart() {
 function csOpen() { clearIdle(); S.cs = true; $("csMask").hidden = false; $("cs").hidden = false; if (!$("csBody").children.length || P.get("csFail")) csStart(); render(); }
 function csClose(by) { if (!S.cs) return; S.cs = false; $("csMask").hidden = true; $("cs").hidden = true; ev("cs_close closeBy=" + by); armIdle(); render(); }
 $("qCs").onclick = function () {
-  if (S.busy) return;
+  if (S.busy || offCheck()) return;   /* N17：游戏中关闭了总开关，这次操作不执行 */
   ev("quick_action_click action=cs"); dropCfm(); closeSb("cs"); clearIdle();
   setTimeout(csOpen, 200);   /* 不离开游戏、不结算；再次打开沿用之前的对话 */
 };
@@ -454,15 +546,18 @@ $("csX").onclick = function () { csClose("button"); };
 $("csMask").onclick = function () { csClose("mask"); };
 $("csSend").onclick = function () { var v = $("csIn").value.trim(); if (!v) return; csMsg("me", v); $("csIn").value = ""; setTimeout(function () { csMsg("bot", "已收到您的问题，客服正在处理，请稍候…"); }, 400); };
 $("qDep").onclick = function () {
-  if (S.busy) return;
+  if (S.busy || offCheck()) return;
   ev("quick_action_click action=deposit"); dropCfm(); closeSb("deposit");
   P.set("depFrom", "sidebar");
   setTimeout(function () { location.href = "游戏快捷侧边栏-游戏内充值弹窗.html#sheet"; }, 250);
 };
 $("ban").onclick = function () {
-  var c = cfg(), url = c.bType === "link" ? c.bLink : "https://789bingo.com/promo/" + c.bPromo;
+  if (S.busy || offCheck()) return;
+  var c = scfg(), url = c.bType === "link" ? c.bLink : "https://789bingo.com/promo/" + c.bPromo;
   ev("banner_click linkType=" + (c.bType === "link" ? "custom" : "detail"));
-  if (c.bType === "link") { P.toast("已在新标签页打开跳转链接"); return; }   /* N12：自定义链接新标签页（APP 为系统浏览器）打开，不离开游戏、不结算 */
+  if (c.bType === "link") { P.toast("已打开跳转链接"); return; }   /* N12：自定义链接新标签页（APP 为系统浏览器）打开，不离开游戏、不结算 */
+  /* N12：选择活动点击时再校验一次活动状态，已结束 → 提示并隐藏 Mini Banner，不结算、不离开当前游戏 */
+  if (P.get("banEndClick")) { S.banHide = true; render(); P.toast("活动已结束"); return; }
   leave(function () { S.open = false; S.cfm = false; S.screen = "promo"; showScr(c.bType === "link" ? "跳转链接" : "活动详情页", url); }, false, "banner");
 };
 
@@ -471,20 +566,24 @@ $("recWrap").addEventListener("click", function (e) {
   if (e.target.id === "retry") { S.retryOk = true; render(); return; }
   if (e.target.id === "more") { loadMore(); return; }
   var b = e.target.closest("button[data-id]"); if (!b || S.lock || S.busy) return;
+  if (offCheck()) return;   /* N17：游戏中关闭了总开关，这次切换不执行 */
   var id = b.dataset.id, g = GAMES[id];
   ev("rec_click toGameId=" + id + " mode=" + (S.mode || "manual"));
-  /* N10 ①：维护中或已下架（含已停用）→ 提示后刷新列表，清除这些游戏；维护白名单内的玩家点维护中的游戏按可进入处理，不提示、不清除 */
-  if (!playable(g)) { var off = g.st !== "maintenance"; ev("switch_blocked toGameId=" + id + " reason=" + (off ? "offline" : "maintenance")); S.refreshed = true; P.toast(off ? "该游戏暂不可用" : "该游戏当前维护中"); render(); return; }
-  if (P.get("gateFail")) { ev("switch_blocked toGameId=" + id + " reason=kyc"); $("gate").hidden = false; return; }   /* N10 ②：准入校验不通过，不结算、不退出当前游戏，列表不锁 */
+  /* N10：本需求不做游戏状态相关的校验和提示，只做准入校验；游戏能否进入沿用平台现有处理 */
+  if (P.get("gateFail") || P.get("gatePwa")) { gateShow(id); return; }   /* N10 ②：准入校验不通过，不结算、不退出当前游戏，列表不锁 */
   S.lock = true; render();
   leave(function () {
-    var fail = P.get("nextFail");
-    loadGame(id, fail, function () {
+    var fail = P.get("nextFail");   /* "timeout" = 启动超时；其他真值 = 启动失败（含按平台现有规则不可进入，如维护、下架） */
+    loadGame(id, !!fail, function () {
+      var code = fail === "timeout" ? "launch_timeout" : "launch_fail";
       P.set("nextFail", false); S.lock = false;
-      /* N10：重新进入原游戏也失败（原游戏维护或下架、启动失败或超时、余额同步回原供应商失败）→ 不再重试，跳平台首页；余额以平台钱包为准 */
+      /* K2：启动失败、启动超时、返回不可进入都一样：该游戏在本次进入游戏期间从推荐列表移除，下次进入游戏恢复 */
+      S.failed[id] = true;
+      /* N10：重新进入原游戏也失败（启动失败或超时、余额同步回原供应商失败，或服务端校验账号状态、合规限制不通过）→ 不再重试，跳平台首页；余额以平台钱包为准 */
       if (P.get("backFail")) { S.open = false; S.screen = "home"; ev("game_switch_result result=fail errorCode=back_to_origin_fail"); showScr("平台首页", ""); P.toast("游戏暂时不可用，余额已保留在账户中"); return; }
-      /* 回原游戏：不重新做准入校验、不播放 loading 动画，侧边栏保持展开并解锁，原游戏的机会状态不变 */
-      S.screen = "game"; S.open = true; ev("game_switch_result result=fail"); render();
+      /* 回原游戏：不弹准入引导（服务端照常校验账号状态和合规限制）、不播放 loading 动画，侧边栏保持展开并解锁，原游戏的机会状态不变；
+         只提示下面这句，不叠加平台现有提示 */
+      S.screen = "game"; S.open = true; ev("game_switch_result result=fail errorCode=" + code); ev("loading_anim result=skipped reason=switch_back"); render();
       P.toast("所选游戏暂时不可用，请换一款试试");
     }, true);
   }, false, "rec");
@@ -494,11 +593,11 @@ $("recWrap").addEventListener("click", function (e) {
 function showScr(t, p) { $("sLobbyT").textContent = t; $("sLobbyP").textContent = p; $("reenter").textContent = "重新进入 " + GAMES[P.get("game")].n; render(); }
 $("reenter").onclick = function () { loadGame(P.get("game"), false, null, false); };
 
-/* ===== N19：进入游戏 loading 页的小猫开车动画 ===== */
-/* 推荐游戏切换、从大厅进入共用。小猫的位置跟随 loading 进度：进度 100% 时刚好开到浮标位置，随后进入游戏页、显示浮标。
+/* ===== N19：进入游戏 loading 页的 loading 动画（示意） ===== */
+/* 推荐游戏切换、从大厅进入共用。动画主体的位置跟随 loading 进度：进度 100% 时刚好开到浮标位置，随后进入游戏页、显示浮标。
    演示用的加载进度由下面模拟；各段动画占进度的多少由设计和研发定，这里只是示意 */
 function loadGame(id, fail, onFail, isSwitch, isReload) {
-  var g = GAMES[id]; clearIdle(); S.cfm = false; S.open = false; S.cs = false; S.screen = "loading";
+  var g = GAMES[id]; clearIdle(); S.cfm = false; S.open = false; S.cs = false; S.screen = "loading"; S.offPending = false; takeCfg();   /* N17：新进入游戏按最新保存的配置 */
   $("csMask").hidden = true; $("cs").hidden = true;
   $("sLoadT").textContent = "正在加载 " + g.n + "…"; var im = gImg(id); $("sLoadI").style.backgroundImage = im ? "url('" + im + "')" : "";
   render(); lcStart();
@@ -510,20 +609,23 @@ function loadGame(id, fail, onFail, isSwitch, isReload) {
     if (fail && f >= 0.75) { lcEnd(); onFail(); return; }   /* 启动失败或超时：动画立即停止，按 N10 回原游戏，回去时不再播放 */
     lcFrame(p);
     if (f < 1) { setTimeout(tick, 30); return; }   /* 用定时器而不是 requestAnimationFrame：页面在后台时也能走完 */
-    P.set("game", id); S.lock = false; S.mode = null; S.closedAfterAuto = false; S.refreshed = false; S.tucked = false; if (!isReload) setUsed(false);   /* N8：刷新页面不影响自动展开机会 */
-    lcEnd(); S.screen = "game"; if (isSwitch) ev("game_switch_result result=success"); ev("sidebar_float_impression"); ev("loading_anim result=" + (LC.on ? "played" : "skipped")); armIdle(); render();
+    P.set("game", id); S.lock = false; S.mode = null; S.closedAfterAuto = false; S.tucked = false; S.failed = {}; S.blocked = {}; if (!isReload) setUsed(false);   /* N8：刷新页面不影响自动展开机会；N10：启动失败、准入拦截后移除的推荐游戏只在本次进入游戏期间隐藏，下次进入游戏时恢复 */
+    var played = LC.on; lcEnd(); S.screen = "game"; if (isSwitch) ev("game_switch_result result=success");
+    if (sbOn()) { ev("sidebar_float_impression"); armIdle(); }   /* PRD 第 7 章：浮标显示时才上报；总开关关闭、试玩模式等不显示浮标时不记浮标事件、不触发贴边 */
+    ev("loading_anim result=" + (played ? "played" : "skipped reason=" + LC.why)); render();   /* PRD 第 7 章：不播放时也上报，带不播放原因 reason */
   })();
 }
 /* 图层坐标按原图半尺寸（535×410，车头朝左）；外层左右镜像后车头朝右。所有动画都暂停，按进度 p（0–1）定位到 p × 1000 */
-var LC = { anims: [], on: false, coin: 0, toLeft: false };
+var LC = { anims: [], on: false, why: "", coin: 0, toLeft: false };
 function lcTf(x, y, s) { return "translate(" + x + "px," + y + "px) scale(" + s + ")"; }
 function lcAnim(el, k) { var a = el.animate(k, { duration: 1000, fill: "both" }); a.pause(); LC.anims.push(a); return a; }
 function lcStop() { LC.anims.forEach(function (a) { a.cancel(); }); LC.anims = []; $("lcFx").innerHTML = ""; }
 function lcEnd() { lcStop(); LC.on = false; $("lcar").hidden = true; $("sLoad").classList.remove("lc-on"); }
 function lcStart() {
   lcStop(); var sl = $("sLoad"); LC.coin = 0; $("ldBarI").style.width = "0%"; $("ldPct").textContent = "0%";
-  /* 不播放、沿用现有 loading 页：总开关关闭或配置读取失败、素材加载失败、手机开启「减少动态效果」 */
-  LC.on = enabled() && !P.get("lcAssetFail") && !P.get("reduceMotion") && !!$("lcMove").animate;
+  /* 不播放、沿用现有 loading 页：总开关关闭或配置读取失败、试玩模式、送审版本号的 APP、素材加载失败、手机开启「减少动态效果」；LC.why 是埋点 loading_anim 的 reason */
+  LC.why = P.get("cfgFail") ? "config_fail" : !enabled() ? "switch_off" : P.get("demoMode") ? "trial" : P.get("reviewApp") ? "review_version" : (P.get("lcAssetFail") || !$("lcMove").animate) ? "asset_fail" : P.get("reduceMotion") ? "reduce_motion" : "";
+  LC.on = !LC.why;
   if (!LC.on) { $("lcar").hidden = true; sl.classList.remove("lc-on"); return; }
   $("lcar").hidden = false; sl.classList.add("lc-on");
   var k = Math.min(0.42, sl.clientWidth * 0.4 / 425), y0 = sl.clientHeight * 0.4 - 205 * k;
@@ -531,7 +633,7 @@ function lcStart() {
   var tx = gr.left - lr.left + S.fx + FS / 2, ty = gr.top - lr.top + S.fy + FS / 2, s1 = 0.17;
   var x0 = -110 * k, x1 = tx - 535 * s1 / 2, y1 = ty - 410 * s1 / 2;
   LC.toLeft = tx < x0 + 535 * k / 2;
-  /* ① 0–20%：从屏幕左侧开进来，只露出车头和小猫，周围没有金币和钞票；⑤ 68–100%：开向浮标位置，逐渐缩小到浮标大小 */
+  /* ① 0–20%：从屏幕左侧开进来，只露出动画主体的前部，周围没有金币和钞票；⑤ 68–100%：开向浮标位置，逐渐缩小到浮标大小 */
   lcAnim($("lcMove"), [{ transform: lcTf(-560 * k, y0, k), offset: 0 }, { transform: lcTf(x0, y0, k), offset: .2, easing: "linear" }, { transform: lcTf(x0, y0, k), offset: .68, easing: "ease-in-out" },
     { transform: lcTf((x0 + x1) / 2, Math.min(y0, y1) - 30, (k + s1) / 2), offset: .84 }, { transform: lcTf(x1, y1, s1), offset: 1 }]);
   /* 浮标在左侧：开车前先掉头 */
@@ -549,7 +651,7 @@ function lcFrame(p) {
   $("ldBarI").style.width = Math.round(p * 100) + "%"; $("ldPct").textContent = Math.round(p * 100) + "%";
   if (!LC.on) return;
   LC.anims.forEach(function (a) { a.currentTime = p * 1000; });
-  /* 开进来和开车途中车身轻微颠簸；进度停住时小猫停在当前位置 */
+  /* 开进来和开车途中车身轻微颠簸；进度停住时动画主体停在当前位置 */
   $("lcBob").style.transform = (p < .2 || p > .68) ? "translateY(" + (-4 * Math.abs(Math.sin(p * 90))).toFixed(1) + "px)" : "none";
   /* 开车途中（70%–98%）车尾撒出金币和钞票 */
   while (p > .7 + LC.coin * .024 && p < .98) { LC.coin++; lcCoin(LC.coin); }
@@ -566,49 +668,56 @@ function lcCoin(n) {
 
 /* ===== 模拟操作面板 ===== */
 P.panel($("simPanel"), [
-  { title: "切换后台配置项（改的是已保存的配置）", items: [
-    { type: "check", key: "_en", label: "启用游戏快捷侧边栏", change: function (v) { setCfg("enabled", v); } },
+  { title: "后台配置（改已保存的配置，下次进入游戏生效；总开关关闭例外）", items: [
+    { type: "check", key: "_en", label: "启用游戏快捷侧边栏", change: function (v) { setEn(v); } },   /* 游戏中取消勾选 = 在线时后台关闭总开关（N17） */
     { type: "check", key: "_au", label: "启用退出时自动展开", change: function (v) { setCfg("autoExpand", v); } },
-    { type: "check", key: "_bn", label: "Mini Banner 是否展示", change: function (v) { setCfg("showBanner", v); } }
+    { type: "check", key: "_bn", label: "Mini Banner 是否展示", change: function (v) { setCfg("showBanner", v); } },
+    { type: "button", label: "从大厅重新进入当前游戏（按最新配置）", run: function () { if (S.screen !== "loading") loadGame(P.get("game"), false, null, false); } }
   ] },
   { title: "推荐列表数据", items: [
-    { type: "check", key: "recMany", label: "多批：推荐 30 个游戏（不足部分用示例游戏补齐，展示数量按 30 演示），看加载更多和「没有更多了」" },
-    { type: "check", key: "recEmpty", label: "空列表：没有可用的推荐游戏" },
+    { type: "check", key: "recMany", label: "推荐 30 个游戏（展示数量按 30 演示，不足用示例游戏补齐），看分批加载" },
+    { type: "check", key: "recEmpty", label: "没有可用的推荐游戏" },
     { type: "button", label: "下一次加载更多失败", run: function () { P.set("moreFail", true); } }
   ] },
   { title: "进入游戏 loading 动画（N19）", items: [
-    { type: "button", label: "从大厅进入当前游戏（播放 loading 开车动画）", run: function () { if (S.screen !== "loading") loadGame(P.get("game"), false, null, false); } },
+    { type: "button", label: "从大厅进入当前游戏（播放 loading 动画）", run: function () { if (S.screen !== "loading") loadGame(P.get("game"), false, null, false); } },
     { type: "check", key: "loadFast", label: "游戏加载较快（约 1.5 秒）" },
     { type: "check", key: "loadSlow", label: "游戏加载较慢（约 7 秒，进度在 60% 后变慢）" },
     { type: "check", key: "lcAssetFail", label: "动画素材加载失败（不播放，只显示现有 loading 页）" },
     { type: "check", key: "reduceMotion", label: "手机开启了「减少动态效果」（不播放）" },
-    { type: "note", text: "默认加载时长约 4 秒，演示用；动画为示意。点推荐游戏切换时也会播放；总开关关闭、配置读取失败时不播放。" }
+    { type: "note", text: "演示加载时长默认约 4 秒，动画是示意。推荐游戏切换时同样播放；不播放的情况见规则批注第 6 条（试玩模式、送审版本号的 APP 在「注入异常」里勾选）。" }
   ] },
   { title: "注入异常", items: [
-    { type: "check", key: "cfgFail", label: "侧边栏配置接口失败" },
+    { type: "check", key: "cfgFail", label: "侧边栏配置读取失败" },
     { type: "check", key: "unsettled", label: "当前局已投注、未结算" },
-    { type: "check", key: "needAction", label: "当前局需要玩家操作才能结束（如 Pok Deng 补牌、21 点要牌或停牌、老虎机奖励小游戏里的选择）：提示后取消离开" },
-    { type: "check", key: "settleTimeout", label: "当前局结算超时（超过平台现有退出结算超时）：关闭蒙层，留在当前游戏" },
-    { type: "check", key: "syncFail", label: "结算 / 余额同步失败" },
-    { type: "check", key: "kycFilter", label: "当前玩家未完成 KYC（需要 KYC 的 Fortune Bingo 不出现在推荐区）" },
-    { type: "check", key: "gateFail", label: "列表没及时同步，点推荐游戏时准入校验不通过（如需先完成 KYC）" },
-    { type: "check", key: "csFail", label: "客服地址未配置或客服对话窗加载失败" },
+    { type: "check", key: "needAction", label: "当前局需要玩家操作才能结束（如 Pok Deng 补牌）" },
+    { type: "check", key: "settleTimeout", label: "等待本局结算超时" },
+    { type: "check", key: "syncFail", label: "结算或余额同步失败" },
+    { type: "check", key: "kycFilter", label: "玩家未完成 KYC（需要 KYC 的 Fortune Bingo 不出现在推荐区）" },
+    { type: "check", key: "gateFail", label: "点推荐游戏时准入校验不通过：需先完成 KYC（展开侧边栏后玩家状态变化）" },
+    { type: "check", key: "gatePwa", label: "点推荐游戏时准入校验不通过：余额超过设定金额，须在 PWA / APP 投注" },
+    { type: "check", key: "demoMode", label: "试玩模式（游客试玩）" },
+    { type: "check", key: "reviewApp", label: "送审版本号的 APP" },
+    { type: "check", key: "glifeNoDep", label: "Glife / Maya 会员，对应开关设为不可以在平台充提款（不显示 Deposit）" },
+    { type: "check", key: "banEndClick", label: "点 Mini Banner（选择活动）时活动已结束", change: function (v) { if (!v) S.banHide = false; } },
+    { type: "button", label: "玩家在游戏中时后台关闭总开关", run: function () { if (!sbOn()) return; P.set("_en", false); var cb = enCheckbox(); if (cb) cb.checked = false; setEn(false); } },
+    { type: "check", key: "csFail", label: "客服地址未配置或加载失败" },
     { type: "check", key: "csSwitchOff", label: "后台关闭「在线客服悬浮按钮开关」（侧边栏不显示 CS）" },
-    { type: "check", key: "freeSpin", label: "当前游戏在使用新用户转盘的免费次数" },
-    { type: "check", key: "unsynced", label: "推荐列表未同步（混入维护中的 Crazy Time 和已下架的 Money Coming）" },
-    { type: "check", key: "whitelist", label: "当前玩家在维护白名单内（维护中的 Crazy Time 按可进入显示，点击也按可进入处理）" },
-    { type: "check", key: "listErr", label: "推荐列表加载失败" },
-    { type: "button", label: "下一次切换时新游戏启动失败", run: function () { P.set("nextFail", true); } },
-    { type: "check", key: "backFail", label: "新游戏启动失败后，重新进入原游戏也失败（跳平台首页，提示余额已保留）" },
-    { type: "note", text: "后台推荐列表里的 Lucky Fishing 所属供应商不支持未结算判断，前台推荐区始终不展示。" }
+    { type: "check", key: "freeSpin", label: "正在使用免费次数" },
+    { type: "check", key: "listErr", label: "推荐列表首批加载失败" },
+    { type: "button", label: "下一次切换：新游戏启动失败（含维护、下架等不可进入）", run: function () { P.set("nextFail", "fail"); } },
+    { type: "button", label: "下一次切换：新游戏启动超时", run: function () { P.set("nextFail", "timeout"); } },
+    { type: "check", key: "backFail", label: "切换失败后回原游戏也失败（含账号状态或合规限制不通过）" },
+    { type: "note", text: "结算类异常（未结算、需玩家操作、结算超时、同步失败）只对侧边栏发起的离开生效，确认退出不受影响。示例 Lucky Fishing 所属供应商不支持未结算判断，前台推荐区始终不展示。" }
   ] },
-  { title: "演示值说明", items: [{ type: "note", text: "演示余额 ₱500.00；游戏、活动、图片均为示意数据；跳转首页、活动页只显示示意画面，不真实跳转。在当前游戏刷新页面，自动展开机会保持不变（演示 N8）。" }] },
+  { title: "演示值说明", items: [{ type: "note", text: "演示余额 ₱500.00；游戏、活动、图片都是示意数据；跳首页、活动页只显示示意画面。在当前游戏刷新页面，自动展开机会不变（N8）。" }] },
   { items: [{ type: "reset" }] }
 ]);
 function syncChecks() { var c = cfg(); P.set("_en", c.enabled !== false); P.set("_au", c.autoExpand !== false); P.set("_bn", c.showBanner !== false); }
 window.addEventListener("proto-change", function (e) {
   if (e.detail.key === "listErr") S.retryOk = false;
-  if (e.detail.key === "unsynced") S.refreshed = false;
+  if ((e.detail.key === "gateFail" || e.detail.key === "gatePwa") && !e.detail.value) S.blocked = {};   /* N9：准入状态变化（取消模拟拦截）后，被拦的游戏重新按当前准入状态显示 */
+  if (e.detail.key === "*") { S.blocked = {}; S.failed = {}; }
   render();
 });
 document.querySelectorAll("#simPanel input[type=checkbox]").forEach(function (cb) { cb.addEventListener("change", render); });
@@ -616,16 +725,32 @@ document.querySelectorAll("#simPanel input[type=checkbox]").forEach(function (cb
 /* 初始化 */
 (function () { var c = cfg(); P.get("_en") === undefined; ["_en", "_au", "_bn"].forEach(function (k, i) { var v = [c.enabled, c.autoExpand, c.showBanner][i] !== false; var box = [].filter.call(document.querySelectorAll("#simPanel label"), function (l) { return l.textContent.indexOf(["启用游戏快捷侧边栏", "启用退出时自动展开", "Mini Banner 是否展示"][i]) >= 0; })[0]; if (box) box.querySelector("input").checked = v; }); })();
 var FP = P.get("floatPos"); S.fx = FP && FP.L ? M : W() - FS - M; if (FP) S.fy = FP.fy;
-$("gateNo").onclick = function () { $("gate").hidden = true; };
-$("gateGo").onclick = function () { $("gate").hidden = true; leave(function () { S.open = false; S.screen = "home"; showScr("身份认证页", ""); }, false, "rec"); };
+function enCheckbox() { var l = [].filter.call(document.querySelectorAll("#simPanel label"), function (x) { return x.textContent.indexOf("启用游戏快捷侧边栏") >= 0; })[0]; return l && l.querySelector("input"); }
+/* N10 准入拦截提示：KYC 引导「立即认证」；余额超过设定金额须在 PWA / APP 投注时引导「去 PWA / APP」（文案沿用现有拦截弹窗，这里是示意） */
+function gateShow(id) {
+  var pwa = !P.get("gateFail") && P.get("gatePwa");
+  S.gateId = id; S.gateType = pwa ? "pwa" : "kyc";
+  $("gateP").textContent = pwa ? "您的余额已超过设定金额，请在 PWA / APP 中继续游戏。" : "根据 PAGCOR 规定，请先完成身份认证后再进入该游戏。";
+  $("gateGo").textContent = pwa ? "去 PWA / APP" : "立即认证";
+  ev("switch_blocked toGameId=" + id + " reason=" + (pwa ? "pwa_balance" : "kyc")); $("gate").hidden = false;
+}
+/* N10：拦截提示关闭后刷新推荐列表，被拦的游戏不再出现 */
+function gateClose() { $("gate").hidden = true; if (S.gateId) { S.blocked[S.gateId] = true; S.gateId = null; } render(); }
+$("gateNo").onclick = gateClose;
+/* N10：点引导按钮先按 N13 结算同步再离开（离开来源记 guide，免费次数使用中同样拦截）；H5 点「去 PWA / APP」后原标签页跳转平台首页 */
+$("gateGo").onclick = function () {
+  if (P.get("freeSpin")) { ev("freespin_block action=guide"); P.toast("免费次数使用中，请用完后再试"); return; }   /* N10：免费次数使用中，拦截提示保持显示，不结算、不离开 */
+  var pwa = S.gateType === "pwa"; gateClose();
+  leave(function () { S.open = false; S.screen = "home"; showScr(pwa ? "平台首页" : "身份认证页", ""); }, false, "guide");
+};
 if (P.get("depBack")) { P.set("depBack", false); }
 /* 从充值弹窗页点贴边的浮标回来（#sb）：弹窗已关闭，展开侧边栏（N5） */
 var fromDep = location.hash === "#sb";
 if (fromDep) { history.replaceState(null, "", location.pathname + location.search); setTimeout(function () { openSb("manual"); }, 300); }
 $("simBurst").onclick = function () { burst(); };
-/* 仅原型演示用（不是需求）：打开游戏页和每次刷新浏览器时，先显示 loading 页并播放小猫开车动画，loading 结束后再显示游戏和浮标；
+/* 仅原型演示用（不是需求）：打开游戏页和每次刷新浏览器时，先显示 loading 页并播放 loading 动画，loading 结束后再显示游戏和浮标；
    从充值弹窗页回来（原型分两页演示，实际是同一个游戏页、没有离开）不重新加载 */
-if (fromDep) { ev("sidebar_float_impression"); armIdle(); render(); setTimeout(render, 50); }
+if (fromDep) { if (sbOn()) { ev("sidebar_float_impression"); armIdle(); } render(); setTimeout(render, 50); }
 else { S.screen = "loading"; render(); setTimeout(function () { loadGame(P.get("game"), false, null, false, true); }, 60); }
 if (window.self !== window.top) window.parent.postMessage({ type: "proto-view", view: "default" }, "*");
 window.addEventListener("resize", render);
