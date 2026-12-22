@@ -124,12 +124,19 @@
     },
     {
       "id": 13,
-      "name": "首页弹窗管理",
+      "name": "首页配置管理",
       "owner": "David",
       "folder": "indexPopwindow",
       "version": "v1.0",
       "createdAt": "2026-11-25T10:56:27.552Z",
-      "lastUploadAt": "2026-11-26T15:21:29+08:00"
+      "lastUploadAt": "2026-11-26T15:21:29+08:00",
+      "nameHistory": [
+        {
+          "from": "首页弹窗管理",
+          "to": "首页配置管理",
+          "at": "2026-12-22T18:57:03+08:00"
+        }
+      ]
     },
     {
       "id": 14,
