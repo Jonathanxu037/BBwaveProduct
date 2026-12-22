@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>21岁限制弹窗优化-设计说明</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<!-- 设计说明：给 UI 设计（含菲律宾籍设计人员）看，中英双语（需求包框架规范第 6.5 节）。
+     每段写两份：中文 class="zh"，紧跟英文 class="en"；只写产品层面的设计要求，不出视觉稿。内容以 PRD 和原型为准，冲突时改 PRD 后同步这里。 -->
+<div class="with-nav">
+<div class="desk"><article class="paper">
+
+<h1 class="doc-title"><span class="zh">21岁限制弹窗优化 · 设计说明 · v1.0</span><span class="en">21+ Declaration Pop-up Update · Design Notes · v1.0</span></h1>
+<div class="doc-meta">
+  <span><span class="zh">版本：v1.0</span><span class="en">Version: v1.0</span></span>
+  <span><span class="zh">站点：789Bingo、789Games</span><span class="en">Sites: 789Bingo, 789Games</span></span>
+  <span><span class="zh">端：H5、iOS、安卓</span><span class="en">Platforms: H5, iOS, Android</span></span>
+  <span><span class="zh">依据：</span><span class="en">Source: </span><a href="21岁限制弹窗优化-需求开发PRD文档.html"><span class="zh">需求开发 PRD 文档</span><span class="en">PRD (Chinese)</span></a></span>
+</div>
+<hr class="doc-rule">
+<p class="workload" style="background:#FFF8E6;border-left:4px solid #E8A33D;padding:10px 14px;border-radius:6px"><b><span class="zh">设计工作量：前台页面 0 个，弹窗、蒙层等元素 1 个，状态合计 4 个（明细见第 3 节）。</span><span class="en">Design workload: 0 screens, 1 pop-up / overlay / other element, 4 states in total (see Section 3).</span></b></p>
+
+<h2 id="d1"><span class="zh">1. 设计范围</span><span class="en">1. Design scope</span></h2>
+<p class="zh">只改两站进入首页时弹出的 21 岁声明弹窗。点弹窗名称打开可交互原型。原型只表达布局、信息层级和交互，不代表最终视觉。</p>
+<p class="en">Only the 21+ declaration pop-up shown on entering the home page of both sites is changed. Click the pop-up name to open the interactive prototype. The prototype shows layout, information hierarchy and interaction only, not the final visual style.</p>
+<div class="tbl"><table data-fit>
+<thead><tr><th><span class="zh">弹窗</span><span class="en">Pop-up</span></th><th><span class="zh">端</span><span class="en">Platform</span></th><th><span class="zh">新增 / 修改</span><span class="en">New / Updated</span></th><th><span class="zh">设计要点</span><span class="en">Key points</span></th></tr></thead>
+<tbody>
+<tr><td><a href="../prototype/front/21岁限制弹窗优化-21岁限制弹窗.html#bingo"><span class="zh">21 岁限制弹窗（789Bingo）</span><span class="en">21+ declaration pop-up (789Bingo)</span></a></td><td><span class="zh">H5、iOS、安卓</span><span class="en">H5, iOS, Android</span></td><td><span class="zh">修改</span><span class="en">Updated</span></td><td><span class="zh">底部抽屉改为居中卡片；底部两个等宽按钮；去掉两个 ×</span><span class="en">Bottom sheet becomes a centered card; two equal-width buttons at the bottom; both × buttons removed</span></td></tr>
+<tr><td><a href="../prototype/front/21岁限制弹窗优化-21岁限制弹窗.html#games"><span class="zh">21 岁限制弹窗（789Games）</span><span class="en">21+ declaration pop-up (789Games)</span></a></td><td><span class="zh">H5、iOS、安卓</span><span class="en">H5, iOS, Android</span></td><td><span class="zh">修改</span><span class="en">Updated</span></td><td><span class="zh">版式与 789Bingo 相同，标志、按钮颜色和文案用本站的</span><span class="en">Same layout as 789Bingo, with this site's own logo, button color and copy</span></td></tr>
+</tbody></table></div>
+<p class="zh">不用设计：首页（原型里只是示意）、点「Exit」后的空白页、App 关闭后的手机桌面、链接打开的现有说明页。</p>
+<p class="en">No design needed: the home page (placeholder only in the prototype), the blank page after tapping "Exit", the phone home screen after the app closes, and the existing information pages opened by the links.</p>
+
+<h2 id="d2"><span class="zh">2. 设计依据</span><span class="en">2. Design references</span></h2>
+<ul>
+<li><span class="zh">版式参考 NUSTAR 的 21 岁声明弹窗：居中卡片、黄底提示框、两个等宽按钮。</span><span class="en">The layout follows NUSTAR's 21+ declaration pop-up: centered card, yellow notice box and two equal-width buttons.</span></li>
+<li><span class="zh">标志、颜色、字体和按钮样式沿用各站现有设计规范，不用 NUSTAR 的品牌元素。</span><span class="en">Logo, colors, fonts and button style follow each site's existing design system. Do not use NUSTAR brand elements.</span></li>
+<li><span class="zh">前台画面文案以 PRD 附录 C「前台文案中英对照」为准。</span><span class="en">On-screen copy follows PRD Appendix C (Chinese–English copy list).</span></li>
+</ul>
+
+<h2 id="d3"><span class="zh">3. 前台页面拆解</span><span class="en">3. Front-end screen breakdown</span></h2>
+<p class="zh">截图来自可交互原型（英文画面，只截手机区域），点图看大图；截图只表达布局和信息，不代表最终视觉。</p>
+<p class="en">Screenshots come from the interactive prototype (English screen, phone area only). Click to enlarge. They show layout and information only, not the final visual style.</p>
+
+<h3 id="d3-1"><span class="zh">3.1 总表</span><span class="en">3.1 Summary</span></h3>
+<div class="tbl"><table data-fit>
+<thead><tr><th><span class="zh">编号</span><span class="en">No.</span></th><th><span class="zh">页面 / 元素</span><span class="en">Screen / element</span></th><th><span class="zh">类型</span><span class="en">Type</span></th><th><span class="zh">新增 / 修改</span><span class="en">New / Updated</span></th><th><span class="zh">状态数</span><span class="en">States</span></th></tr></thead>
+<tbody>
+<tr><td>P01</td><td><a href="../prototype/front/21岁限制弹窗优化-21岁限制弹窗.html"><span class="zh">21 岁限制弹窗</span><span class="en">21+ declaration pop-up</span></a></td><td><span class="zh">弹窗</span><span class="en">Pop-up</span></td><td><span class="zh">修改</span><span class="en">Updated</span></td><td>4</td></tr>
+</tbody></table></div>
+
+<h3 id="d3-p01"><span class="zh">3.2 P01 21 岁限制弹窗（4 个状态）</span><span class="en">3.2 P01 21+ declaration pop-up (4 states)</span></h3>
+<div class="tbl"><table data-fit>
+<thead><tr><th><span class="zh">状态</span><span class="en">State</span></th><th><span class="zh">出现条件</span><span class="en">When it appears</span></th><th><span class="zh">要传递的信息</span><span class="en">Information to show</span></th><th><span class="zh">要表达的重点</span><span class="en">What to emphasize</span></th><th><span class="zh">原型截图</span><span class="en">Prototype screenshot</span></th></tr></thead>
+<tbody>
+<tr><td><span class="zh">S01 老站默认</span><span class="en">S01 789Bingo default</span></td><td><span class="zh">进入 789Bingo 首页，满足现有弹出条件</span><span class="en">Player enters the 789Bingo home page and meets the existing display conditions</span></td><td><span class="zh">从上到下：标志、标题、声明（浅灰底块，5 条圆点；禁止在公共场所游戏的说明居中单独成段）、资金没收提示（黄底、感叹号图标）、求助信息和监管标志、「Exit」和「I Agree」</span><span class="en">Top to bottom: logo, title, declaration (light grey block with 5 bullets; the line about playing in public places is a separate centered paragraph), forfeiture notice (yellow box with exclamation icon), help information and regulator logos, "Exit" and "I Agree"</span></td><td><span class="zh">第一眼看到标题和两个按钮；「I Agree」用主题色突出，「Exit」用浅灰底但清楚可读；黄底提示让玩家注意后果。语气正式、清楚</span><span class="en">Players first see the title and the two buttons. "I Agree" stands out in the theme color; "Exit" has a light grey background but stays easy to read. The yellow box draws attention to the consequence. Tone: formal and clear</span></td><td><a href="design-shots/P01-S01.png" target="_blank"><img src="design-shots/P01-S01.png" alt="P01-S01" loading="lazy" style="width:120px;max-width:none;border:1px solid #ddd;border-radius:6px"></a></td></tr>
+<tr><td><span class="zh">S02 新站默认</span><span class="en">S02 789Games default</span></td><td><span class="zh">进入 789Games 首页，满足现有弹出条件</span><span class="en">Player enters the 789Games home page and meets the existing display conditions</span></td><td><span class="zh">结构同 S01；声明为 6 条圆点，禁止在公共场所游戏的说明是其中一条</span><span class="en">Same structure as S01. The declaration has 6 bullets, and the line about playing in public places is one of them</span></td><td><span class="zh">同 S01，用 789Games 的标志和主题色</span><span class="en">Same as S01, with the 789Games logo and theme color</span></td><td><a href="design-shots/P01-S02.png" target="_blank"><img src="design-shots/P01-S02.png" alt="P01-S02" loading="lazy" style="width:120px;max-width:none;border:1px solid #ddd;border-radius:6px"></a></td></tr>
+<tr><td><span class="zh">S03 内容滚动</span><span class="en">S03 Content scrolled</span></td><td><span class="zh">屏幕放不下全部内容，玩家在卡片内向上滑动</span><span class="en">The screen cannot fit all the content and the player scrolls inside the card</span></td><td><span class="zh">标志、标题和按钮不动，中间显示后面的求助信息和监管标志</span><span class="en">Logo, title and buttons stay in place; the middle area shows the help information and regulator logos further down</span></td><td><span class="zh">让玩家看得出中间还有内容可以滑动；两个按钮始终可见</span><span class="en">Make it clear that there is more content to scroll; both buttons are always visible</span></td><td><a href="design-shots/P01-S03.png" target="_blank"><img src="design-shots/P01-S03.png" alt="P01-S03" loading="lazy" style="width:120px;max-width:none;border:1px solid #ddd;border-radius:6px"></a></td></tr>
+<tr><td><span class="zh">S04 标志加载失败</span><span class="en">S04 Logo fails to load</span></td><td><span class="zh">网络异常，标志图片没有加载出来</span><span class="en">The logo image does not load because of a network problem</span></td><td><span class="zh">文字和按钮照常显示，可以操作</span><span class="en">Text and buttons still show and work as usual</span></td><td><span class="zh">缺少标志时，标题、内容和按钮不重叠</span><span class="en">Without the logo, the title, content and buttons must not overlap</span></td><td><span class="zh">同 S01，只缺标志</span><span class="en">Same as S01, without the logo</span></td></tr>
+</tbody></table></div>
+
+<h2 id="d4"><span class="zh">4. 交互与动效</span><span class="en">4. Interaction and motion</span></h2>
+<ul>
+<li><span class="zh">点「I Agree」：弹窗关闭，后续弹窗照常弹出。</span><span class="en">Tap "I Agree": the pop-up closes and later pop-ups show as usual.</span></li>
+<li><span class="zh">点「Exit」：H5 变成空白页，App 直接关闭，没有退出提示页。</span><span class="en">Tap "Exit": H5 becomes a blank page and the app closes. There is no exit message page.</span></li>
+<li><span class="zh">点遮罩：没有反应。</span><span class="en">Tap the overlay: nothing happens.</span></li>
+<li><span class="zh">弹窗里原有的链接和跳转都不变，包括「Responsible Gaming」、条款链接和求助信息里的链接。链接要看得出可以点。</span><span class="en">All existing links in the pop-up and where they lead stay the same, including "Responsible Gaming", the terms link and the links in the help information. Links must look tappable.</span></li>
+<li><span class="zh">两个按钮始终可点，不需要置灰样式，也不要求先滚到底。</span><span class="en">Both buttons can always be tapped. No disabled style is needed, and players do not have to scroll to the bottom first.</span></li>
+<li><span class="zh">没有新增动效要求，弹窗出现和关闭沿用现有效果。</span><span class="en">No new motion is required. Keep the existing open and close effect.</span></li>
+</ul>
+
+<h2 id="d5"><span class="zh">5. 文案与多语言</span><span class="en">5. Copy and localization</span></h2>
+<ul>
+<li><span class="zh">玩家看到的文字都是英文。标题、声明和求助信息用各站线上英文原文，一字不改；两站不同的地方各自保留。</span><span class="en">All player-facing text is in English. The title, declaration and help information use each site's current live English copy, word for word. Keep the differences between the two sites.</span></li>
+<li><span class="zh">法务对声明文案的换行有要求。设计稿上线前先由法务确认换行和资金没收说明的位置，不一致时以法务要求为准。</span><span class="en">Legal has requirements for the line breaks in the declaration. Before release, Legal must confirm the line breaks and the position of the forfeiture notice in the design. If they differ, follow Legal.</span></li>
+<li><span class="zh">长文案允许换行，不能被截断或重叠。</span><span class="en">Long copy may wrap but must not be cut off or overlap.</span></li>
+<li><span class="zh">不要把文字做进图片；监管标志沿用现有图片。</span><span class="en">Do not put text inside images. Regulator logos use the existing images.</span></li>
+</ul>
+
+<h2 id="d6"><span class="zh">6. 适配</span><span class="en">6. Screen sizes and devices</span></h2>
+<ul>
+<li><span class="zh">最小宽度 320px，常用宽度 390px；卡片左右留边，不超出屏幕。</span><span class="en">Minimum width 320px, common width 390px. The card keeps side margins and never goes beyond the screen.</span></li>
+<li><span class="zh">卡片避开刘海和底部安全区。</span><span class="en">The card stays clear of the notch and the bottom safe area.</span></li>
+<li><span class="zh">H5、iOS、安卓用同一套版式。</span><span class="en">H5, iOS and Android share the same layout.</span></li>
+</ul>
+
+<h2 id="d7"><span class="zh">7. 交付物</span><span class="en">7. Deliverables</span></h2>
+<ul>
+<li><span class="zh">两站的设计稿（S01～S03，其中含宽 320px 的效果）、标注和感叹号图标切图。</span><span class="en">Design files for both sites (S01–S03, including the 320px width), specs and the exported exclamation icon.</span></li>
+<li><span class="zh">交付时间由项目排期决定。</span><span class="en">The due date follows the project schedule.</span></li>
+</ul>
+
+<h2 id="d8"><span class="zh">8. 待设计确认</span><span class="en">8. Open questions for design</span></h2>
+<ul>
+<li><span class="zh">无</span><span class="en">None</span></li>
+</ul>
+
+</article></div>
+</div>
+<script>window.NAV_ROOT = "../";</script>
+<script src="../assets/nav-data.js"></script>
+<script src="../assets/nav.js"></script>
+<script src="../assets/doc-lang.js"></script>
+</body>
+</html>

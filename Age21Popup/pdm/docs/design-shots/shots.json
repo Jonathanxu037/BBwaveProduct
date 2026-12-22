@@ -1,0 +1,5 @@
+[
+  { "file": "P01-S01.png", "state": "P01 21 岁限制弹窗 S01 老站默认", "same": ["P01-S04 标志加载失败：同 S01，只缺标志"], "page": "prototype/front/21岁限制弹窗优化-21岁限制弹窗.html", "steps": ["js:location.hash='bingo'", "等:400"] },
+  { "file": "P01-S02.png", "state": "P01 21 岁限制弹窗 S02 新站默认", "page": "prototype/front/21岁限制弹窗优化-21岁限制弹窗.html", "steps": ["js:location.hash='games'", "等:400"] },
+  { "file": "P01-S03.png", "state": "P01 21 岁限制弹窗 S03 内容滚动（老站）", "page": "prototype/front/21岁限制弹窗优化-21岁限制弹窗.html", "steps": ["js:location.hash='bingo'", "等:400", "js:var b=document.querySelector('#vBingo .ag-body');b.scrollTop=b.scrollHeight", "等:300"] }
+]

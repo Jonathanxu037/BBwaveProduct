@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>21岁限制弹窗优化-客服QA</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="qa-page" data-lang="both">
+<div class="with-nav">
+<div class="desk"><article class="paper qa">
+
+<h1 class="doc-title">21岁限制弹窗优化 · 客服 QA<span class="qa-sub">21+ Declaration Pop-up Update · Customer Service Q&amp;A</span></h1>
+<div class="doc-meta"><span>版本 / Version：v1.0</span><span>适用 / For：客服 Customer Service</span><span>依据 / Based on：PRD</span></div>
+<div class="qa-lang" role="group" aria-label="语言 Language">
+  <button type="button" data-l="both" aria-pressed="true">双语 Bilingual</button>
+  <button type="button" data-l="zh" aria-pressed="false">中文</button>
+  <button type="button" data-l="en" aria-pressed="false">English</button>
+</div>
+<hr class="doc-rule">
+
+<h2 id="q0">适用范围 <span class="en-t">Scope</span></h2>
+<div class="bi"><div class="zh">789Bingo 和 789Games 进入首页时弹出的 21 岁声明弹窗，H5、iOS、安卓都适用。H5 从上线起生效；App 更新到新版本后生效。</div><div class="en">The 21+ declaration pop-up shown on entering the home page of 789Bingo and 789Games, on H5, iOS and Android. It takes effect on H5 from release, and on the app after updating to the new version.</div></div>
+
+<h2 id="q1">这次改了什么 <span class="en-t">What changed</span></h2>
+<div class="bi"><div class="zh">弹窗改为屏幕居中的卡片，底部有「Exit」和「I Agree」两个按钮，不再有 ×。点「Exit」后，网页变成空白页，App 直接关闭；以前会自动回到首页。声明内容、弹出时机和次数没有变。</div><div class="en">The pop-up is now a card in the center of the screen with two buttons, "Exit" and "I Agree". There is no × any more. After tapping "Exit", the web page becomes blank and the app closes; before, it went back to the home page. The declaration text, and when and how often it shows, have not changed.</div></div>
+
+<h2 id="q2">客服核查步骤 <span class="en-t">How to check</span></h2>
+<ol class="qa-steps">
+  <li class="bi"><div class="zh"><b>站点和端</b>：问玩家用的是 789Bingo 还是 789Games，网页还是 App。</div><div class="en"><b>Site and platform</b>: ask whether the player uses 789Bingo or 789Games, and the website or the app.</div></li>
+  <li class="bi"><div class="zh"><b>点了哪个按钮</b>：问玩家在弹窗里点了「Exit」还是「I Agree」。</div><div class="en"><b>Which button</b>: ask whether the player tapped "Exit" or "I Agree" in the pop-up.</div></li>
+  <li class="bi"><div class="zh"><b>App 版本</b>：玩家看到的还是旧弹窗时，问 App 是否已更新。</div><div class="en"><b>App version</b>: if the player still sees the old pop-up, ask whether the app has been updated.</div></li>
+</ol>
+
+<h2 id="q3">问答 <span class="en-t">Q&amp;A</span></h2>
+<section class="qa-card" id="qa1">
+  <h3><span class="qa-no">1</span><span class="bi-inline"><span class="zh">网页突然变空白了，怎么回事？</span><span class="en">Why did the page suddenly go blank?</span></span></h3>
+  <div class="qa-row"><b>回复玩家<small>Reply</small></b>
+    <div class="bi"><div class="en qa-reply">The page goes blank after you tap "Exit" in the age declaration pop-up. To continue, please open the website again, read the declaration, and tap "I Agree" if all the statements apply to you.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">在年龄声明弹窗里点「Exit」后，页面会变成空白。想继续使用，请重新打开网站，阅读声明；如果全部符合，点「I Agree」。</div></div></div>
+  <div class="qa-row"><b>客服核查<small>Check</small></b>
+    <div class="bi"><div class="zh">确认玩家点的是「Exit」。</div><div class="en">Confirm that the player tapped "Exit".</div></div></div>
+  <div class="qa-row"><b>转交<small>Escalate</small></b>
+    <div class="bi"><div class="zh">没有点「Exit」也变空白，或点「I Agree」后变空白，转技术。</div><div class="en">If the page goes blank without tapping "Exit", or after tapping "I Agree", send to Tech.</div></div></div>
+</section>
+<section class="qa-card" id="qa2">
+  <h3><span class="qa-no">2</span><span class="bi-inline"><span class="zh">App 自己关掉了，是闪退吗？</span><span class="en">The app closed by itself. Did it crash?</span></span></h3>
+  <div class="qa-row"><b>回复玩家<small>Reply</small></b>
+    <div class="bi"><div class="en qa-reply">The app closes when you tap "Exit" in the age declaration pop-up. This is expected. To continue, please open the app again, read the declaration, and tap "I Agree" if all the statements apply to you.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">在年龄声明弹窗里点「Exit」后，App 会关闭，这是正常情况。想继续使用，请重新打开 App，阅读声明；如果全部符合，点「I Agree」。</div></div></div>
+  <div class="qa-row"><b>客服核查<small>Check</small></b>
+    <div class="bi"><div class="zh">确认玩家点的是「Exit」。</div><div class="en">Confirm that the player tapped "Exit".</div></div></div>
+  <div class="qa-row"><b>转交<small>Escalate</small></b>
+    <div class="bi"><div class="zh">没有点「Exit」就关闭，转技术。</div><div class="en">If the app closes without tapping "Exit", send to Tech.</div></div></div>
+</section>
+<section class="qa-card" id="qa3">
+  <h3><span class="qa-no">3</span><span class="bi-inline"><span class="zh">这个弹窗怎么关？没有 × 了。</span><span class="en">How do I close this pop-up? There is no × button.</span></span></h3>
+  <div class="qa-row"><b>回复玩家<small>Reply</small></b>
+    <div class="bi"><div class="en qa-reply">Please read the declaration first. Tap "I Agree" if all the statements apply to you, and the pop-up will close. If you do not agree, tap "Exit" to leave.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">请先阅读声明。如果全部符合，点「I Agree」，弹窗就会关闭；不同意请点「Exit」离开。</div></div></div>
+  <div class="qa-row"><b>客服核查<small>Check</small></b>
+    <div class="bi"><div class="zh">不要替玩家判断是否符合，也不要引导玩家直接点「I Agree」。</div><div class="en">Do not decide for the player whether the statements apply, and do not tell the player to simply tap "I Agree".</div></div></div>
+  <div class="qa-row"><b>转交<small>Escalate</small></b>
+    <div class="bi"><div class="zh">看不到按钮或按钮点了没反应，转技术。</div><div class="en">If the buttons do not show or do not respond, send to Tech.</div></div></div>
+</section>
+<section class="qa-card" id="qa4">
+  <h3><span class="qa-no">4</span><span class="bi-inline"><span class="zh">为什么这个弹窗又出现了？</span><span class="en">Why does this pop-up show again?</span></span></h3>
+  <div class="qa-row"><b>回复玩家<small>Reply</small></b>
+    <div class="bi"><div class="en qa-reply">The declaration may show again when you open the website or app again. It also shows again if you left without tapping "I Agree". Please read it and tap "I Agree" if all the statements apply to you.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">重新打开网站或 App 时，可能会再次看到这份声明；上次没有点「I Agree」就离开，也会再次出现。请阅读声明，如果全部符合，点「I Agree」。</div></div></div>
+  <div class="qa-row"><b>客服核查<small>Check</small></b>
+    <div class="bi"><div class="zh">问玩家是否点过「I Agree」，以及是重新打开还是一直停留在同一页面。</div><div class="en">Ask whether the player tapped "I Agree", and whether they reopened the site or app or stayed on the same page.</div></div></div>
+  <div class="qa-row"><b>转交<small>Escalate</small></b>
+    <div class="bi"><div class="zh">点了「I Agree」后马上又弹，反复出现，转技术。</div><div class="en">If it keeps showing right after tapping "I Agree", send to Tech.</div></div></div>
+</section>
+<section class="qa-card" id="qa5">
+  <h3><span class="qa-no">5</span><span class="bi-inline"><span class="zh">我还没满 21 岁，可以玩吗？</span><span class="en">I am not 21 yet. Can I play?</span></span></h3>
+  <div class="qa-row"><b>回复玩家<small>Reply</small></b>
+    <div class="bi"><div class="en qa-reply">Sorry, only players aged 21 and above can play. Please tap "Exit" to leave.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">抱歉，只有 21 岁以上的玩家可以参与。请点「Exit」离开。</div></div></div>
+  <div class="qa-row"><b>客服核查<small>Check</small></b>
+    <div class="bi"><div class="zh">记下玩家账号（如果有）。</div><div class="en">Note the player's account, if any.</div></div></div>
+  <div class="qa-row"><b>转交<small>Escalate</small></b>
+    <div class="bi"><div class="zh">玩家已有账号时，转运营处理。</div><div class="en">If the player already has an account, send to Operations.</div></div></div>
+</section>
+<section class="qa-card" id="qa6">
+  <h3><span class="qa-no">6</span><span class="bi-inline"><span class="zh">我的弹窗和别人的不一样？</span><span class="en">Why does my pop-up look different from others?</span></span></h3>
+  <div class="qa-row"><b>回复玩家<small>Reply</small></b>
+    <div class="bi"><div class="en qa-reply">We have updated the look of this pop-up. If you are using the app, please update it to the latest version to see the new one.<button type="button" class="qa-copy">复制 Copy</button></div>
+    <div class="zh">我们更新了这个弹窗的样式。如果您使用 App，请更新到最新版本，就能看到新弹窗。</div></div></div>
+  <div class="qa-row"><b>客服核查<small>Check</small></b>
+    <div class="bi"><div class="zh">确认玩家的站点和 App 版本；两站的标志、按钮颜色和部分文字本来就不同。</div><div class="en">Confirm the site and app version. The logo, button color and some wording are different between the two sites by design.</div></div></div>
+  <div class="qa-row"><b>转交<small>Escalate</small></b>
+    <div class="bi"><div class="zh">已是最新版本仍显示旧弹窗，转技术。</div><div class="en">If the latest version still shows the old pop-up, send to Tech.</div></div></div>
+</section>
+
+<h2 id="q4">转交与升级 <span class="en-t">Escalation</span></h2>
+<div class="tbl"><table class="qa-tbl">
+  <thead><tr><th>情况 <small>Situation</small></th><th>转给 <small>To</small></th></tr></thead>
+  <tbody>
+  <tr><td class="bi"><div class="zh">按钮点了没反应、点「I Agree」后无法进站、没点「Exit」却变空白或关闭。收集：站点、手机型号、网页或 App 及版本、发生时间、截图</div><div class="en">Buttons do not respond, the player cannot enter after tapping "I Agree", or the page goes blank or the app closes without tapping "Exit". Collect: site, phone model, website or app and its version, time, screenshot</div></td><td class="bi"><div class="zh">技术</div><div class="en">Tech</div></td></tr>
+  <tr><td class="bi"><div class="zh">未满 21 岁或不符合声明，但已有账号。收集：站点、玩家账号、玩家说明</div><div class="en">The player is under 21 or does not meet the declaration but already has an account. Collect: site, player account, what the player said</div></td><td class="bi"><div class="zh">运营</div><div class="en">Operations</div></td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="q5">资料未覆盖的问题 <span class="en-t">Not covered yet</span></h2>
+<ul class="qa-open">
+  <li class="bi"><div class="zh">不符合资格的玩家，账户资金具体怎么没收、怎么申诉：转运营确认，不要自行答复。</div><div class="en">How funds of an ineligible player are forfeited, and how to appeal: send to Operations to confirm. Do not answer on your own.</div></li>
+  <li class="bi"><div class="zh">玩家对某一条声明是否适用于自己有疑问（如亲属是政府雇员）：转运营确认，不要自行判断。</div><div class="en">Whether a statement applies to a player (for example, a family member is a government employee): send to Operations to confirm. Do not decide on your own.</div></li>
+</ul>
+
+</article></div>
+</div>
+<script>window.NAV_ROOT = "../";</script>
+<script src="../assets/nav-data.js"></script>
+<script src="../assets/nav.js"></script>
+<script>
+(function () {
+  /* 语言切换：双语 / 中文 / English，记在本机浏览器 */
+  var KEY = "21岁限制弹窗优化功能需求-客服QA-lang";
+  function set(l) {
+    document.body.dataset.lang = l;
+    document.querySelectorAll(".qa-lang button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.l === l); });
+    try { localStorage.setItem(KEY, l); } catch (e) {}
+  }
+  document.querySelectorAll(".qa-lang button").forEach(function (b) { b.onclick = function () { set(b.dataset.l); }; });
+  try { var s = localStorage.getItem(KEY); if (s) set(s); } catch (e) {}
+  /* 复制英文回复 */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest(".qa-copy"); if (!b) return;
+    var box = b.parentNode.cloneNode(true); box.querySelector(".qa-copy").remove();
+    var text = box.textContent.trim();
+    function done(ok) { b.textContent = ok ? "已复制 Copied" : "复制失败 Failed"; setTimeout(function () { b.textContent = "复制 Copy"; }, 1500); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallback(text)); });
+    else done(fallback(text));
+  });
+  function fallback(text) {
+    var t = document.createElement("textarea"); t.value = text; t.style.cssText = "position:fixed;left:-9999px"; document.body.appendChild(t); t.select();
+    var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    t.remove(); return ok;
+  }
+})();
+</script>
+</body>
+</html>

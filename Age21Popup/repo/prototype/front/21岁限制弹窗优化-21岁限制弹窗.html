@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>21岁限制弹窗优化-21岁限制弹窗</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+.ag-app{background:#fff;color:#333}
+.ag-home{position:absolute;inset:0;background:#F6EEE9;padding:44px 14px 14px;display:flex;flex-direction:column;gap:12px}
+.ag-games .ag-home{background:#DDF3EC}
+.ag-hd{display:flex;align-items:center;justify-content:space-between}
+.ag-hd img{height:36px;mix-blend-mode:multiply}
+.ag-hd span{background:#C9C9CF;border-radius:16px;width:180px;height:30px}
+.ag-bn{height:150px;border-radius:12px;background:#D5CDE6}
+.ag-gd{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ag-gd i{height:120px;border-radius:12px;background:#D9D9DF}
+.ag-mask{position:absolute;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:24px}
+.ag-card{width:100%;max-width:342px;max-height:100%;background:#fff;border-radius:12px;padding:16px 16px 18px;display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:1.5;color:#444}
+.ag-logo{height:40px;align-self:center;flex:none}
+.ag-title{margin:0;font-size:15px;line-height:1.4;font-weight:700;color:#1F1F1F;text-align:center;flex:none}
+.ag-card a{color:#0B8F6A;font-weight:700;text-decoration:underline}
+.ag-body::-webkit-scrollbar{display:none}
+.ag-body{overflow-y:auto;scrollbar-width:none;min-height:0;flex:0 1 auto;display:flex;flex-direction:column;gap:10px}
+.ag-list{background:#F7F7F8;border-radius:10px;padding:10px 12px}
+.ag-list ul{margin:0;padding-left:16px;list-style:disc}
+.ag-list li{margin:0 0 5px}
+.ag-list p{margin:6px 0 0;text-align:center}
+.ag-fund{background:#FFF0B8;color:#5F4700;border-radius:10px;padding:10px 12px;display:flex;gap:8px}
+.ag-fund b{flex:none;width:16px;height:16px;border-radius:50%;background:#E0702A;color:#fff;font-size:12px;line-height:16px;text-align:center;margin-top:2px}
+.ag-help{text-align:center;font-size:11px;color:#666}
+.ag-help strong{display:block;font-size:13px;color:#333}
+.ag-help img{display:block;width:100%;margin-top:6px}
+.ag-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:none}
+.ag-btns button{height:44px;border:0;border-radius:22px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+.ag-exit{background:#EFEFF1;color:#5A5A60}
+.ag-ok{color:#fff;background:linear-gradient(90deg,#6A3DF0,#0A9E6B)}
+.ag-games .ag-ok{background:#1E7B34}
+.ag-page{position:absolute;inset:0;background:#fff;padding:44px 20px;color:#333}
+.ag-page button{border:0;background:none;color:#0B8F6A;font-size:15px;padding:8px 0;cursor:pointer}
+.ag-desk{position:absolute;inset:0;background:#2B3A55;display:flex;align-items:center;justify-content:center}
+.ag-desk button{border:0;background:none;color:#fff;font-size:12px;cursor:pointer}
+.ag-desk img{display:block;width:64px;height:64px;object-fit:contain;background:#fff;border-radius:14px;margin:0 auto 6px}
+.ag-app [hidden]{display:none!important}
+.ag-app :focus-visible{outline:2px solid #1560A8}
+</style>
+</head>
+<body>
+<div class="with-nav">
+<div class="stage">
+  <div class="app ag-app" id="agApp" role="region" aria-label="手机画面">
+    <div class="ag-home">
+      <div class="ag-hd"><img src="../../assets/img/logo-bingo.png" alt="789Bingo" data-site="bingo"><img src="../../assets/img/logo-games.png" alt="789Games" data-site="games"><span></span></div>
+      <div class="ag-bn"></div>
+      <div class="ag-gd"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+
+    <!-- 老站 789Bingo -->
+    <div class="ag-mask" id="vBingo" hidden>
+      <div class="ag-card" role="dialog" aria-modal="true" aria-labelledby="tB" data-dev="D01">
+        <img class="ag-logo" src="../../assets/img/logo-bingo.png" alt="789Bingo">
+        <h2 class="ag-title" id="tB">请仔细阅读我们的 <a href="#link" data-dev="D04">负责任博彩</a> 指引。</h2>
+        <div class="ag-body" tabindex="0">
+          <div class="ag-list">
+            <ul>
+              <li>我已年满 21 岁。</li>
+              <li>我不是政府官员或与政府及其机构运作直接相关的雇员，也不是菲律宾武装部队（含陆军、海军、空军）或菲律宾国家警察的成员。</li>
+              <li>我不是博彩从业许可（GEL）持有人。</li>
+              <li>我不在 PAGCOR 国家限制人员数据库（NDRP）中。</li>
+              <li>我已阅读并同意 789 的 <a href="#link">使用条款与条件</a>。</li>
+            </ul>
+            <p>严禁在公共场所游戏。</p>
+          </div>
+          <div class="ag-fund"><b aria-hidden="true">!</b><span>经查不符合游戏资格的玩家，其账户内的资金或额度将被没收并归政府所有。</span></div>
+          <div class="ag-help">
+            <strong>问题赌博支持与帮助</strong>
+            Bridges of Hope Drugs and Alcohol Rehabilitation Foundation, Inc.<br>#364 Aguirre Ave., BF Homes, Parañaque City, Metro Manila<br>(02) 622 0193 / 0917 509 8826 / help@bridgesofhope.com.ph<br><a href="#link">www.bridgesofhope.com.ph</a>
+            <img src="../../assets/img/help-bingo.png" alt="PAGCOR, 21+, NPGH">
+          </div>
+        </div>
+        <div class="ag-btns"><button type="button" class="ag-exit" data-act="exit" data-dev="D02">退出</button><button type="button" class="ag-ok" data-go="home" data-dev="D03">我同意</button></div>
+      </div>
+    </div>
+
+    <!-- 新站 789Games -->
+    <div class="ag-mask" id="vGames" hidden>
+      <div class="ag-card" role="dialog" aria-modal="true" aria-labelledby="tG" data-dev="D01">
+        <img class="ag-logo" src="../../assets/img/logo-games.png" alt="789Games">
+        <h2 class="ag-title" id="tG">请仔细阅读我们的 <a href="#link" data-dev="D04">负责任博彩</a> 指引。</h2>
+        <div class="ag-body" tabindex="0">
+          <div class="ag-list">
+            <ul>
+              <li>我已年满 21 岁。</li>
+              <li>我不是政府官员，或与政府及其机构运作直接相关的雇员、菲律宾武装部队（含陆军、海军、空军）或菲律宾国家警察的成员。</li>
+              <li>我不是博彩从业许可（GEL）持有人。</li>
+              <li>我不在 PAGCOR 国家限制人员数据库（NDRP）中。</li>
+              <li>我已阅读并同意 789Games 的 <a href="#link">条款与条件</a></li>
+              <li>严禁在公共场所游戏</li>
+            </ul>
+          </div>
+          <div class="ag-fund"><b aria-hidden="true">!</b><span>经查不符合游戏资格的玩家，其账户内的资金或额度将被没收并归政府所有。</span></div>
+          <div class="ag-help">
+            <strong>问题赌博支持与帮助</strong>
+            Bridges of Hope Drugs and Alcohol Rehabilitation Foundation, Inc.<br>#364 Aguirre Ave., BF Homes, Parañaque City, Metro Manila<br>(02) 622 0193 / 0917 509 8826 / help@bridgesofhope.com.ph<br><a href="#link">www.bridgesofhope.com.ph</a>
+            <img src="../../assets/img/help-games.png" alt="PAGCOR, 21+, NPGH">
+          </div>
+        </div>
+        <div class="ag-btns"><button type="button" class="ag-exit" data-act="exit" data-dev="D02">退出</button><button type="button" class="ag-ok" data-go="home" data-dev="D03">我同意</button></div>
+      </div>
+    </div>
+
+    <!-- 点 Exit：H5 空白页 / App 关闭后的手机桌面 -->
+    <div class="ag-page" id="vBlank" hidden></div>
+    <div class="ag-desk" id="vClosed" hidden><button type="button" data-act="reopen"><img src="../../assets/img/logo-bingo.png" alt="" data-site="bingo"><img src="../../assets/img/logo-games.png" alt="" data-site="games">789</button></div>
+    <!-- 链接：沿用现有说明页 -->
+    <div class="ag-page" id="vLink" hidden><button type="button" data-act="reopen">‹ 返回</button></div>
+  </div>
+
+  <aside class="notes">
+    <h2>21 岁限制弹窗</h2>
+    <p class="sub">两站进入首页时弹出的 21 岁声明弹窗：改为居中卡片，底部放「Exit」「I Agree」两个按钮。首页为示意，不在改动范围内。</p>
+    <h3>模拟场景</h3>
+    <div class="sim">
+      <button type="button" data-go="bingo"><span class="simtag">站点</span>老站 789Bingo</button>
+      <button type="button" data-go="games"><span class="simtag">站点</span>新站 789Games</button>
+      <button type="button" data-go="home"><span class="simtag">状态</span>已同意</button>
+      <button type="button" data-go="blank"><span class="simtag">状态</span>H5 点 Exit 后（空白页）</button>
+      <button type="button" data-go="closed"><span class="simtag">状态</span>App 点 Exit 后（App 已关闭）</button>
+    </div>
+    <h3>模拟操作</h3>
+    <div class="sim" id="simPanel"></div>
+    <h3>规则批注</h3>
+    <ol>
+      <li><b>居中卡片</b>：标志、标题和按钮固定，中间内容放不下时在卡片内滚动。<span class="ref">PRD 规则 N1、N2 · F01-01 弹窗版式</span></li>
+      <li><b>文案</b>：标题、声明和求助信息用各站现有原文，只把资金没收说明移到黄底提示框。<span class="ref">PRD 规则 N3、N4 · F01-01 弹窗版式</span></li>
+      <li><b>两个按钮</b>：「Exit」在左，「I Agree」在右，宽度相等；弹窗内没有 ×。<span class="ref">PRD 规则 N5 · F01-02 按钮</span></li>
+      <li><b>点「I Agree」</b>：关闭弹窗，后续弹窗照常弹出。<span class="ref">PRD 规则 N6 · F01-03 同意</span></li>
+      <li><b>点「Exit」</b>：H5 离开网站，变成空白页；App 直接关闭。重新打开后再次弹出。用下面「切换端」演示。<span class="ref">PRD 规则 N7、N8、N9 · F01-04 退出</span></li>
+      <li><b>点遮罩和链接</b>：点遮罩无反应；弹窗里原有的链接和跳转都不变，返回后弹窗再次出现。<span class="ref">PRD 规则 N10 · F01-01 弹窗版式</span></li>
+    </ol>
+    <div class="pager"><span></span><span></span></div>
+  </aside>
+</div>
+</div>
+<script>window.NAV_ROOT = "../../";</script>
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script src="../../assets/proto-en.js"></script>
+<script src="../../assets/proto.js"></script>
+<script>
+P.init({ defaults: { platform: "H5", site: "bingo" } });
+P.panel(document.getElementById("simPanel"), [
+  { title: "切换端", items: [{ type: "select", key: "platform", label: "端", options: ["H5", "iOS", "安卓"] }] },
+  { title: "演示值说明", items: [{ type: "note", text: "App 关闭后点桌面图标，模拟重新打开；空白页用上方站点按钮重新打开。" }] },
+  { items: [{ type: "reset" }] }
+]);
+(function () {
+  var VIEWS = { bingo: "vBingo", games: "vGames", home: "", blank: "vBlank", closed: "vClosed", link: "vLink" };
+  var app = document.getElementById("agApp");
+  function show(view) {
+    if (!(view in VIEWS)) view = P.get("site");
+    if (view === "bingo" || view === "games") P.set("site", view);
+    var site = P.get("site");
+    app.classList.toggle("ag-games", site === "games");
+    app.querySelectorAll("[data-site]").forEach(function (e) { e.hidden = e.dataset.site !== site; });
+    Object.keys(VIEWS).forEach(function (k) { if (VIEWS[k]) document.getElementById(VIEWS[k]).hidden = k !== view; });
+    if (location.hash.slice(1) !== view) history.replaceState(null, "", "#" + view);
+    if (window.self !== window.top) window.parent.postMessage({ type: "proto-view", view: view }, "*");
+  }
+  window.addEventListener("hashchange", function () { show(location.hash.slice(1)); });
+  document.addEventListener("click", function (e) {
+    var g = e.target.closest("[data-go]"), a = e.target.closest("[data-act]");
+    if (g) { e.preventDefault(); show(g.dataset.go); }
+    else if (a) show(a.dataset.act === "exit" ? (P.get("platform") === "H5" ? "blank" : "closed") : P.get("site"));
+  });
+  show(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>

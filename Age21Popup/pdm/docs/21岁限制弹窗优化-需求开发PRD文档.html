@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>21岁限制弹窗优化-需求开发PRD文档</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="with-nav">
+<div id="fp-banner" class="fp-banner" hidden><span id="fp-text"></span><button type="button" id="fp-clear">清除标注</button></div>
+<div class="desk"><article class="paper" id="doc">
+
+<h1 class="doc-title">21岁限制弹窗优化 · 两站 21 岁声明弹窗改版 · 产品开发需求文档（PRD）· v1.0</h1>
+<div class="doc-meta"><span>版本：v1.0</span><span>平台：789Bingo、789Games（PH）</span><span>端：H5、iOS、安卓</span><span>状态：确认中</span><span>时区：GMT+8</span></div>
+<hr class="doc-rule">
+
+<h2 id="ver">需求版本管理表</h2>
+<div class="tbl"><table id="vtable" data-fit>
+<tr><th>版本号</th><th>时间</th><th>修改人</th><th>概述</th><th>涉及章节</th></tr>
+<tr data-v="v1.0" data-sum="创建21岁限制弹窗优化 v1.0"><td>v1.0</td><td>2026-12-22</td><td>产品</td><td class="w">创建21岁限制弹窗优化 v1.0</td><td>全文</td></tr>
+<!-- 新版本的「涉及章节」写法（每行左边「章节号 + 章节标题」，右边状态标签；不分新旧版本，改动 3 项以内由脚本直接列出，超过 3 项自动收起为「查看详细」）：
+<td><button type="button" class="linkbtn" data-chg="chg-v1-1"></button><ul class="chg" id="chg-v1-1">
+  <li><a href="#c5">5. 前台页面二：活动进行中页<span class="st add">新增</span></a></li>（章号随前台页数顺延，这里是有两个前台页面时的示例）
+  <li><a href="#c0-1">0.1 评审结论补充（2026-10-01）<span class="st mod">修改</span></a></li>
+  <li><span class="row">3.2 旧规则名称<span class="st del">删除</span></span></li>
+</ul></td> -->
+
+</table></div>
+<!-- 新版本：在表格最上面加一行；正文里新增或修改的内容用 <span class="vmark" data-v="v1.1">…<button class="vtag" data-v="v1.1">v1.1</button></span> 标注（规范第五章第 3 节） -->
+
+<h2 id="toc">全文目录</h2>
+<nav class="toc-full" aria-label="全文目录"><ol id="toc-list"></ol></nav>
+
+<h2 id="c0">0. 本迭代范围</h2>
+<p>只改两站的 21 岁声明弹窗。与其他章节冲突时以本章为准。</p>
+<div class="tbl"><table data-fit>
+<tr><th>类别</th><th>本迭代包含</th><th>顺延至</th></tr>
+<tr data-fp="F01"><td>H5、iOS、安卓</td><td class="w">两站弹窗的版式、按钮，以及点「Exit」后的去向</td><td>-</td></tr>
+<tr><td>不包含</td><td class="w">弹出时机和次数、声明和求助信息的文案、弹窗里原有的链接和跳转、后台设置、注册页的 21 岁勾选</td><td>不顺延</td></tr>
+</table></div>
+
+<h2 id="c1">1. 项目概述</h2>
+<div class="tbl"><table data-fit>
+<tr><th>项目</th><th>说明</th></tr>
+<tr><td>需求描述</td><td class="w">将 789Bingo 和 789Games 进入首页时弹出的 21 岁声明弹窗，从底部抽屉改为居中卡片，底部放「Exit」「I Agree」两个等宽按钮；点「Exit」时 H5 离开网站、App 关闭。声明文案、弹出时机和次数不变。</td></tr>
+<tr><td>背景与目标</td><td class="w">现有弹窗几乎占满屏幕，有两个 ×；点 × 后几秒内自动回首页并再次弹窗，玩家无法真正退出。参考 NUSTAR，让同意和退出两个选择一眼可见，点退出就能离开。</td></tr>
+<tr><td>站点</td><td class="w">老站 789Bingo、新站 789Games，规则相同；标志、按钮颜色和文案用各站自己的</td></tr>
+<tr><td>多端范围</td><td class="w">H5、iOS、安卓都做；后台不涉及</td></tr>
+<tr><td>时间与时区</td><td class="w">GMT+8</td></tr>
+</table></div>
+<h3 id="c1-1">1.1 现状与 NUSTAR 对比</h3>
+<p>2026-12-22 在三个正式站 H5 实测（手机宽 390，未登录）。App 现状没有实测。</p>
+<div class="tbl"><table data-fit>
+<tr><th>项目</th><th>两站现状</th><th>NUSTAR</th><th>本需求</th></tr>
+<tr><td>版式</td><td class="w">底部抽屉，几乎占满屏幕</td><td class="w">居中卡片，内容可在内部滚动</td><td class="w">居中卡片</td></tr>
+<tr><td>文案</td><td class="w">完整声明句，含同意条款和求助机构信息</td><td class="w">6 条短句，没有同意条款和求助机构信息</td><td class="w">保留各站原文</td></tr>
+<tr><td>资金没收说明</td><td class="w">老站单独成段；新站为圆点条目</td><td class="w">黄底提示框</td><td class="w">黄底提示框</td></tr>
+<tr><td>按钮</td><td class="w">圆形 × 和「I agree with all of the above」，右上角另有一个 ×</td><td class="w">「Exit」「I Agree」等宽并排，没有 ×</td><td class="w">与 NUSTAR 相同</td></tr>
+<tr><td>拒绝后</td><td class="w">进入退出提示页，几秒内自动回首页并再次弹窗</td><td class="w">离开网站，变成空白页</td><td class="w">H5 变成空白页；App 关闭</td></tr>
+</table></div>
+
+<h2 id="c2">2. 整体业务流程</h2>
+<h3 id="c2-1">2.1 主流程</h3>
+<div class="flow">
+  <div class="fs key"><div class="no">1</div><div><b>进入首页</b>：满足现有弹出条件 → 弹出 21 岁声明弹窗</div></div>
+  <div class="fa">↓</div>
+  <div class="fs"><div class="no">2</div><div><b>阅读声明</b>：内容放不下时，在卡片内滚动</div></div>
+  <div class="fa">↓</div>
+  <div class="fs"><div class="no">3</div><div><b>选择</b>：点「I Agree」或「Exit」（见 <a href="#c2-2">2.2 按钮分支</a>）</div></div>
+</div>
+<h3 id="c2-2">2.2 按钮分支</h3>
+<div class="brs">
+  <div class="bc"><h5>A - 点「I Agree」</h5><p class="s"><b>关闭弹窗</b><small>记录已同意，后续弹窗照常弹出</small></p></div>
+  <div class="bc br"><h5>B - H5 点「Exit」</h5><p class="s"><b>离开网站</b><small>当前页变成空白页；重新打开网站时再次弹出</small></p></div>
+  <div class="bc br"><h5>C - App 点「Exit」</h5><p class="s"><b>关闭 App</b><small>重新打开 App 时再次弹出</small></p></div>
+</div>
+
+<h2 id="c3">3. 业务规则</h2>
+<h3 id="c3-1">3.1 现状（不改动）</h3>
+<div class="tbl"><table data-fit>
+<tr><th>规则</th><th>说明</th><th>依据</th></tr>
+<tr><td>弹出时机</td><td class="w">进入首页时弹出，排在新用户转盘之前；登录后是否展示、登录超过 10 分钟刷新是否重弹，由后台开关控制</td><td class="w">789Bingo 平台知识库「21 岁弹窗」；789Games 是否有这两个开关，资料未覆盖</td></tr>
+<tr><td>与其他弹窗的先后</td><td class="w">排在强制更新之后、其他弹窗之前；NDRP 访问受限弹窗出现时，本弹窗不弹</td><td class="w">合规硬规则清单 HR03（21+ 确认前不出现营销内容）、HR04（合规弹窗固定顺序）</td></tr>
+<tr><td>同意后的次数</td><td class="w">同一次打开内只弹一次</td><td class="w">「弹窗管理功能」两站实测 2026-11-25</td></tr>
+</table></div>
+<h3 id="c3-2">3.2 本需求规则</h3>
+<div class="tbl"><table data-fit>
+<tr><th>编号</th><th>规则</th><th>起因</th><th>功能点</th></tr>
+<tr id="n1" data-fp="F01-01" data-brief="弹窗为屏幕居中的白色圆角卡片，左右留边，背景加深色遮罩"><td>N1</td><td class="w">弹窗为屏幕居中的白色圆角卡片，左右留边，背景加深色遮罩。从上到下依次为：本站标志、标题、声明、资金没收提示、求助信息、按钮。</td><td class="w">现有抽屉几乎占满屏幕</td><td><span class="fp">F01-01</span> 弹窗版式</td></tr>
+<tr id="n2" data-fp="F01-01" data-brief="卡片不超出屏幕；标志、标题和按钮始终可见，中间内容放不下时在卡片内上下滚动"><td>N2</td><td class="w">卡片不超出屏幕。标志、标题和按钮始终可见；中间内容放不下时，在卡片内上下滚动。不要求滚到底才能点按钮。</td><td class="w">文案保留原文，小屏放不下</td><td><span class="fp">F01-01</span> 弹窗版式</td></tr>
+<tr id="n3" data-fp="F01-01" data-brief="标题、声明和求助信息使用各站正式环境现有英文原文，一字不改"><td>N3</td><td class="w">标题、声明和求助信息使用各站正式环境现有英文原文，一字不改；原有链接和监管标志保留。两站原文不同的地方各自保留，不统一。</td><td class="w">声明涉及合规，本次只改版式</td><td><span class="fp">F01-01</span> 弹窗版式</td></tr>
+<tr id="n4" data-fp="F01-01" data-brief="资金没收说明移到声明下方，用黄底提示框单独显示，文案不变"><td>N4</td><td class="w">资金没收说明移到声明下方，用黄底提示框单独显示，前面加感叹号图标，文案不变。新站的这一条不再放在圆点列表里。</td><td class="w">参考 NUSTAR，突出后果</td><td><span class="fp">F01-01</span> 弹窗版式</td></tr>
+<tr id="n5" data-fp="F01-02" data-brief="底部并排两个等宽按钮，左 Exit、右 I Agree；弹窗内没有 ×"><td>N5</td><td class="w">底部并排两个等宽按钮：左「Exit」，浅灰底；右「I Agree」，用本站主题色。右上角的 × 和按钮左侧的圆形 × 都去掉。</td><td class="w">两个 × 作用重复，退出选择不明显</td><td><span class="fp">F01-02</span> 按钮</td></tr>
+<tr id="n6" data-fp="F01-03" data-brief="点 I Agree 后关闭弹窗并记录已同意，后续弹窗照常弹出，与现有同意按钮一致"><td>N6</td><td class="w">点「I Agree」：关闭弹窗并记录已同意，后续弹窗照常弹出，与现有同意按钮的结果一致。</td><td class="w">沿用现有</td><td><span class="fp">F01-03</span> 同意</td></tr>
+<tr id="n7" data-fp="F01-04" data-brief="H5 点 Exit 后离开网站，当前页变成空白页，不进入退出提示页，不自动返回"><td>N7</td><td class="w">H5 点「Exit」：离开网站，当前页变成空白页。不进入退出提示页，不自动返回，不记录同意。</td><td class="w">现状会自动回首页并再次弹窗，无法退出</td><td><span class="fp">F01-04</span> 退出</td></tr>
+<tr id="n8" data-fp="F01-04" data-brief="iOS、安卓 App 点 Exit 后直接关闭 App，不记录同意"><td>N8</td><td class="w">iOS、安卓 App 点「Exit」：直接关闭 App，不进入退出提示页，不记录同意。</td><td class="w">App 没有网页可离开</td><td><span class="fp">F01-04</span> 退出</td></tr>
+<tr id="n9" data-fp="F01-04" data-brief="未同意的玩家重新打开网站或 App 时，弹窗再次出现"><td>N9</td><td class="w">未同意的玩家重新打开网站或 App，包括从浏览器返回上一页回到网站时，弹窗再次出现。</td><td class="w">未同意不能进站</td><td><span class="fp">F01-04</span> 退出</td></tr>
+<tr id="n10" data-fp="F01-01" data-brief="点遮罩无反应；弹窗里原有的链接和跳转都不变，点链接不算同意"><td>N10</td><td class="w">点遮罩无反应，弹窗不关闭。弹窗里原有的链接和跳转都不变，包括「Responsible Gaming」、条款链接和求助信息里的链接；点链接不算同意，回到首页时弹窗再次出现。</td><td class="w">沿用现有</td><td><span class="fp">F01-01</span> 弹窗版式</td></tr>
+</table></div>
+<h3 id="c3-3">3.3 与知识库的冲突与取舍</h3>
+<div class="tbl"><table data-fit>
+<tr><th>冲突点</th><th>说法 A（出处）</th><th>说法 B（出处）</th><th>以哪个为准</th></tr>
+<tr><td class="w">弹窗右上角的 ×</td><td class="w">所有弹窗右上角都有 ×（需求包框架规范第 4 节）</td><td class="w">弹窗内没有 ×（本需求 N5）</td><td class="w">本需求。「Exit」已承担关闭作用</td></tr>
+<tr><td class="w">拒绝后的去向</td><td class="w">进入退出提示页，1 秒后回首页（「新站21岁弹窗与老站对齐」修改方案）</td><td class="w">H5 离开网站、App 关闭（本需求 N7、N8）</td><td class="w">本需求</td></tr>
+</table></div>
+<p>已比对：789Bingo 平台知识库、789Bingo 管理后台知识库、合规硬规则清单、「新站21岁弹窗与老站对齐」和「弹窗管理功能」资料。</p>
+<h3 id="c3-4">3.4 依赖的现有后台配置</h3>
+<p>沿用现有的两个 21 岁弹窗开关（789Bingo 后台「系统参数 › 合规」），本需求不改，上线时保持现有取值。</p>
+
+<h2 id="c4">4. 前台页面一：21 岁限制弹窗</h2>
+<p>原型：<a href="../prototype/front/21岁限制弹窗优化-21岁限制弹窗.html#bingo">老站 789Bingo</a>、<a href="../prototype/front/21岁限制弹窗优化-21岁限制弹窗.html#games">新站 789Games</a>。地址加 <code>?lang=en</code> 看英文效果。</p>
+<div class="tbl"><table data-fit>
+<tr><th>模块</th><th>功能与交互要求</th></tr>
+<tr data-fp="F01-01"><td>标志和标题</td><td class="w">居中，固定在卡片顶部（N1、N2）</td></tr>
+<tr data-fp="F01-01"><td>声明</td><td class="w">浅灰底块内的圆点列表。老站「Playing in public places is strictly prohibited.」保持居中单独成段，新站保持圆点条目（N3）</td></tr>
+<tr data-fp="F01-01"><td>资金没收提示</td><td class="w">黄底提示框（N4）</td></tr>
+<tr data-fp="F01-01"><td>求助信息</td><td class="w">机构名称、地址、电话、邮箱、网址和监管标志全部保留（N3）</td></tr>
+<tr data-fp="F01-02 F01-03 F01-04"><td>按钮</td><td class="w">「Exit」和「I Agree」固定在卡片底部（N5），点击结果见 N6、N7、N8</td></tr>
+</table></div>
+
+<h2 id="c5">5. 接口与异常</h2>
+<div class="tbl"><table data-fit>
+<tr><th>场景</th><th>处理方式</th><th>用户提示</th></tr>
+<tr data-fp="F01-01"><td class="w">标志图片加载失败</td><td class="w">文字和按钮照常显示，不影响操作</td><td>-</td></tr>
+<tr data-fp="F01-03 F01-04"><td class="w">连续点击按钮</td><td class="w">只执行一次；先点的按钮生效</td><td>-</td></tr>
+<tr data-fp="F01-04"><td class="w">断网时点「Exit」</td><td class="w">照常离开网站或关闭 App</td><td>-</td></tr>
+<tr data-fp="F01-01"><td class="w">旧版本 App</td><td class="w">继续显示旧弹窗，更新后显示新弹窗</td><td>-</td></tr>
+</table></div>
+
+<h2 id="c6">6. 验收标准</h2>
+<h3 id="c6-1">6.1 验收条目</h3>
+<ol>
+<li data-fp="F01-01"><span class="fp">F01-01</span> 两站分别打开首页 → 弹窗居中显示，各部分顺序与原型一致，标志为本站标志。</li>
+<li data-fp="F01-01"><span class="fp">F01-01</span> 逐字核对标题、声明和求助信息 → 与改版前该站正式环境的英文原文一致。</li>
+<li data-fp="F01-01"><span class="fp">F01-01</span> 在宽 320px 和 390px 的手机上打开 → 卡片不超出屏幕，标题和两个按钮始终可见，中间内容能滚动到底，文字不被截断。</li>
+<li data-fp="F01-01"><span class="fp">F01-01</span> 点遮罩 → 弹窗不关闭；逐个点弹窗里原有的链接 → 跳转与改版前一致，回到首页后弹窗再次出现。</li>
+<li data-fp="F01-02"><span class="fp">F01-02</span> 查看按钮 →「Exit」在左、「I Agree」在右，宽度相等；弹窗内没有任何 ×。</li>
+<li data-fp="F01-03"><span class="fp">F01-03</span> 点「I Agree」→ 弹窗关闭，后续弹窗照常弹出；同一标签页刷新不再弹出（登录超过 10 分钟重弹的开关打开时除外）。</li>
+<li data-fp="F01-04"><span class="fp">F01-04</span> H5 点「Exit」→ 当前页变成空白页，等 10 秒仍不返回首页；重新打开网站 → 弹窗再次出现。</li>
+<li data-fp="F01-04"><span class="fp">F01-04</span> iOS、安卓 App 点「Exit」→ App 关闭；重新打开 → 弹窗再次出现。</li>
+</ol>
+<h3 id="c6-2">6.2 跨端验收矩阵</h3>
+<p>✓ 需要验证，- 不涉及。两站各验一遍。</p>
+<div class="tbl"><table data-fit>
+<tr><th>验收点</th><th>功能点编号</th><th>H5</th><th>iOS</th><th>安卓</th></tr>
+<tr data-fp="F01-01"><td class="w">版式、文案和小屏显示</td><td><span class="fp">F01-01</span></td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr data-fp="F01-02"><td class="w">两个等宽按钮，没有 ×</td><td><span class="fp">F01-02</span></td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr data-fp="F01-03"><td class="w">同意后进站</td><td><span class="fp">F01-03</span></td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr data-fp="F01-04"><td class="w">退出后变成空白页</td><td><span class="fp">F01-04</span></td><td>✓</td><td>-</td><td>-</td></tr>
+<tr data-fp="F01-04"><td class="w">退出后 App 关闭</td><td><span class="fp">F01-04</span></td><td>-</td><td>✓</td><td>✓</td></tr>
+</table></div>
+
+<h2 id="c7">7. 上线方式</h2>
+<ul>
+<li>H5 直接发布，两站可以分别上线；App 随版本更新。</li>
+<li>上线后在两站正式环境各走一遍同意和退出，并核对文案。</li>
+<li>出现无法进站的问题时，恢复旧弹窗。</li>
+</ul>
+
+<h2 id="c8">8. 风险与依赖</h2>
+<div class="tbl"><table data-fit>
+<tr><th>风险</th><th>等级</th><th>应对</th></tr>
+<tr data-fp="F01-04"><td class="w">苹果不建议 App 自行关闭，iOS 版本可能因此审核不通过</td><td>中</td><td class="w">提审前由 iOS 开发评估；审核不通过时，由产品另定 iOS 的退出方式</td></tr>
+<tr data-fp="F01-01"><td class="w">法务对声明文案的换行有要求；改为居中卡片后，换行和资金没收说明的位置都有变化</td><td>中</td><td class="w">文案一字不少；设计稿在上线前先由法务确认换行和位置，与设计稿不一致时以法务要求为准</td></tr>
+<tr data-fp="F01-04"><td class="w">玩家误点「Exit」后离开，进站人数可能下降</td><td>低</td><td class="w">「I Agree」用主题色突出，「Exit」用浅灰色</td></tr>
+</table></div>
+
+<h2 id="c9">9. 各角色协作 Tips</h2>
+<div class="roles-cards">
+  <div class="rc" style="--c:#C89A3C"><h4>设计</h4><ul><li>两站共用一套版式，只换标志和主题色；先按宽 320px 检查文字和按钮。</li><li>设计稿上线前先由法务确认声明的换行和资金没收说明的位置。</li></ul></div>
+  <div class="rc" style="--c:#6A2BB8"><h4>前端</h4><ul><li>文案直接沿用线上原文，不要按中文重新翻译。</li></ul></div>
+  <div class="rc" style="--c:#1560A8"><h4>后端</h4><ul><li>不涉及改动。</li></ul></div>
+  <div class="rc" style="--c:#1B7A4C"><h4>测试</h4><ul><li>改版前先对两站弹窗截图留底，用来逐字核对文案。</li></ul></div>
+  <div class="rc" style="--c:#B5601A"><h4>运营</h4><ul><li>不用改后台设置。</li></ul></div>
+  <div class="rc" style="--c:#8A1020"><h4>客服</h4><ul><li>玩家反馈页面变空白或 App 关闭时，先确认是否点了「Exit」；重新打开并点「I Agree」即可进入。</li></ul></div>
+</div>
+
+<h2 id="appA">附录 A 评审清单核对</h2>
+<h3 id="appA-1">A.1 通用评审清单（知识库「四、通用需求评审清单」12 项）</h3>
+<div class="tbl"><table data-fit>
+<tr><th>项</th><th>结论</th><th>位置</th></tr>
+<tr><td>1. 合规</td><td class="w">涉及。声明原文、求助信息和监管标志全部保留；未同意不能进站</td><td class="w">3.2 本需求规则 N3、N9</td></tr>
+<tr><td>2. 资金</td><td class="w">不涉及，没有资金变动</td><td>-</td></tr>
+<tr><td>3. 口径</td><td class="w">不涉及，没有数值</td><td>-</td></tr>
+<tr><td>4. 防刷与风控</td><td class="w">不涉及，没有奖励</td><td>-</td></tr>
+<tr><td>5. 多端范围</td><td class="w">H5、iOS、安卓都做</td><td class="w">6.2 跨端验收矩阵</td></tr>
+<tr><td>6. 后台配套</td><td class="w">不新增，沿用现有开关</td><td class="w">3.4 依赖的现有后台配置</td></tr>
+<tr><td>7. 系统约束</td><td class="w">iOS 自行关闭有审核风险</td><td class="w">8. 风险与依赖</td></tr>
+<tr><td>8. 性能</td><td class="w">不涉及，只改现有弹窗</td><td>-</td></tr>
+<tr><td>9. 安全</td><td class="w">不涉及，不新增数据</td><td>-</td></tr>
+<tr><td>10. 上线方式</td><td class="w">H5 直接发布，App 随版本更新</td><td class="w">7. 上线方式</td></tr>
+<tr><td>11. 验收</td><td class="w">已写验收条目和跨端矩阵</td><td class="w">6. 验收标准</td></tr>
+<tr><td>12. 工单规范</td><td class="w">打包时按建单规范处理</td><td>-</td></tr>
+</table></div>
+<h3 id="appA-2">A.2 异常边界覆盖</h3>
+<div class="tbl"><table data-fit>
+<tr><th>类别</th><th>本需求处理位置</th></tr>
+<tr><td>边界值</td><td class="w">6.1 验收条目：宽 320px 小屏</td></tr>
+<tr><td>时间</td><td class="w">3.1 现状：登录超过 10 分钟重弹，沿用现有</td></tr>
+<tr><td>异常</td><td class="w">5. 接口与异常</td></tr>
+<tr><td>并发与重复</td><td class="w">5. 接口与异常：连续点击按钮</td></tr>
+<tr><td>状态</td><td class="w">3.2 本需求规则 N9：未同意时重新打开</td></tr>
+<tr><td>用户与权限</td><td class="w">3.1 现状：登录前后和 NDRP 会员，沿用现有</td></tr>
+<tr><td>端与版本</td><td class="w">3.2 本需求规则 N7、N8；5. 接口与异常：旧版本 App</td></tr>
+<tr><td>数据</td><td class="w">不涉及，没有历史数据处理</td></tr>
+</table></div>
+
+<h2 id="appB">附录 B 原型对照表</h2>
+<div class="tbl"><table data-fit>
+<tr><th>原型页面</th><th>功能点</th><th>可演示的交互</th><th>是否模拟</th></tr>
+<tr data-fp="F01-01"><td class="w">21岁限制弹窗</td><td><span class="fp">F01-01</span> 弹窗版式</td><td class="w">切换两站；卡片内滚动；点遮罩无反应；点链接后返回</td><td class="w">链接说明页为示意</td></tr>
+<tr data-fp="F01-02"><td class="w">21岁限制弹窗</td><td><span class="fp">F01-02</span> 按钮</td><td class="w">两个等宽按钮</td><td class="w">真实交互</td></tr>
+<tr data-fp="F01-03"><td class="w">21岁限制弹窗</td><td><span class="fp">F01-03</span> 同意</td><td class="w">点「I Agree」关闭弹窗</td><td class="w">真实交互，后续弹窗不演示</td></tr>
+<tr data-fp="F01-04"><td class="w">21岁限制弹窗</td><td><span class="fp">F01-04</span> 退出</td><td class="w">H5 变成空白页；App 关闭后点图标重新打开</td><td class="w">切换端后模拟</td></tr>
+</table></div>
+
+<h2 id="appC">附录 C 前台文案中英对照</h2>
+<p>制作需求时前台原型画面用中文；打包前把画面里的每一条中文和英文写进 <code>assets/proto-en.js</code>，发布站点的前台原型按此表显示英文（需求包框架规范第 4 节「原型语言」）。本表由页面自动读取对照表生成，不手写；开发按英文列实现界面文案。</p>
+<div class="tbl"><table id="enTable"><tr><th>序号</th><th>中文（原型制作用）</th><th>英文（界面实际文案）</th></tr></table></div>
+
+<h2 id="appD">附录 D 页面控件说明</h2>
+<p>原型上每个控件的作用、场景与状态、交互结果、限制和计算公式。本表由页面自动读取 <code>assets/dev-notes.js</code> 生成，不手写；开发和产品角色查看原型时，控件右上角的「研发说明」标签显示同一份内容（需求包框架规范第 4 节「研发说明标签」）。</p>
+<div class="tbl"><table id="devTable" class="dev-tbl" data-fit data-iter=""><tr><th>编号</th><th>控件</th><th>说明</th><th>计算公式与规则</th></tr></table></div>
+
+</article></div>
+</div>
+<script>window.NAV_ROOT = "../";</script>
+<script src="../assets/nav-data.js"></script>
+<script src="../assets/nav.js"></script>
+<script src="../assets/proto-en.js"></script>
+<script src="../assets/dev-notes.js"></script>
+<script>
+(function () {
+  /* 功能点名称（与开发自查清单保持一致） */
+  var FP = {
+    F01: "21 岁限制弹窗", "F01-01": "弹窗版式", "F01-02": "按钮", "F01-03": "同意", "F01-04": "退出"
+  };
+  var doc = document.getElementById("doc");
+
+  /* 子功能点锚点：第一处相关内容 */
+  Object.keys(FP).forEach(function (code) {
+    if (code.length === 3 || document.getElementById(code)) return;
+    var el = [].filter.call(doc.querySelectorAll('[data-fp~="' + code + '"]'), function (e) { var f = e.querySelector(".fp"); return f && f.textContent === code; })[0] ||
+      doc.querySelector('[data-fp~="' + code + '"]');
+    if (!el) return;
+    if (!el.id) { el.id = code; return; }
+    var a = document.createElement("span"); a.id = code;
+    (el.tagName === "TR" ? el.cells[0] : el).prepend(a);
+  });
+  /* 大功能点（如 F01）没有单独位置时，锚到它第一处相关内容 */
+  Object.keys(FP).forEach(function (code) {
+    if (code.length !== 3 || document.getElementById(code)) return;
+    var el = doc.querySelector('[data-fp~="' + code + '"]') || doc.querySelector('[data-fp^="' + code + '-"]');
+    if (!el) return;
+    var s = document.createElement("span"); s.id = code; (el.tagName === "TR" ? el.cells[0] : el).prepend(s);
+  });
+
+  /* 全文目录：按正文 h2 / h3 自动生成 */
+  var list = document.getElementById("toc-list"), sub = null;
+  doc.querySelectorAll("h2, h3").forEach(function (h) {
+    if (h.id === "toc" || !h.id) return;
+    var li = document.createElement("li"), a = document.createElement("a");
+    a.href = "#" + h.id; a.textContent = h.textContent; li.appendChild(a);
+    if (h.tagName === "H2") { list.appendChild(li); sub = document.createElement("ol"); li.appendChild(sub); }
+    else if (sub) sub.appendChild(li);
+  });
+  list.querySelectorAll("ol").forEach(function (o) { if (!o.children.length) o.remove(); });
+
+  /* 版本标注（v1.0 首版没有标注；以后的版本沿用这段逻辑） */
+  var rows = [].slice.call(document.querySelectorAll("#vtable tr[data-v]"));
+  /* 最新版本按版本号判断（不依赖表格的排列顺序） */
+  function vnum(v) { var m = /(\d+)\.(\d+)/.exec(v || ""); return m ? (+m[1]) * 1000 + (+m[2]) : -1; }
+  var latest = rows.reduce(function (a, r) { return vnum(r.dataset.v) > vnum(a) ? r.dataset.v : a; }, rows[0].dataset.v), sum = {};
+  rows.forEach(function (r) { sum[r.dataset.v] = r.dataset.sum; });
+  doc.querySelectorAll(".vmark").forEach(function (m) { if (m.dataset.v !== latest) m.classList.add("old"); });
+  var tip = null;
+  function hideTip() { if (tip) { tip.remove(); tip = null; } }
+  doc.querySelectorAll(".vtag").forEach(function (t) {
+    if (t.dataset.v !== latest) t.classList.add("old");
+    t.tabIndex = 0;
+    function show(e) {
+      if (e) e.stopPropagation();
+      hideTip();
+      tip = document.createElement("div"); tip.className = "vtip"; tip.textContent = t.dataset.v + "：" + (sum[t.dataset.v] || "");
+      document.body.appendChild(tip);
+      var r = t.getBoundingClientRect();
+      tip.style.left = Math.max(8, Math.min(r.left + scrollX, innerWidth - 370)) + "px"; tip.style.top = (r.bottom + scrollY + 6) + "px";
+    }
+    t.addEventListener("mouseenter", show); t.addEventListener("click", show); t.addEventListener("focus", show);
+    t.addEventListener("mouseleave", hideTip);
+  });
+  document.addEventListener("click", hideTip);
+  /* 涉及章节（生成内容规范第五章第 3 节）：按项数折叠，不分新旧版本——3 项以内直接列出；超过 3 项只显示「查看详细（共 N 项）」，点开后清单末尾有「收起」 */
+  document.querySelectorAll("[data-chg]").forEach(function (b) {
+    var ul = document.getElementById(b.dataset.chg); if (!ul) return;
+    var n = ul.querySelectorAll("li:not(.chg-fold)").length;
+    if (n <= 3) { ul.hidden = false; b.hidden = true; return; }
+    b.textContent = "查看详细（共 " + n + " 项）"; ul.hidden = true;
+    var fold = document.createElement("li"); fold.className = "chg-fold";
+    var fb = document.createElement("button"); fb.type = "button"; fb.className = "linkbtn"; fb.textContent = "收起";
+    fb.onclick = function () { ul.hidden = true; b.hidden = false; b.focus(); };
+    fold.appendChild(fb); ul.appendChild(fold);
+    b.onclick = function () { ul.hidden = false; b.hidden = true; };
+  });
+
+  /* 附录 C 前台文案中英对照：读取 assets/proto-en.js（window.PROTO_EN）自动生成 */
+  (function () {
+    var t = document.getElementById("enTable"), D = window.PROTO_EN || {}, keys = Object.keys(D); if (!t) return;
+    if (!keys.length) { var r0 = t.insertRow(); var c0 = r0.insertCell(); c0.colSpan = 3; c0.className = "w"; c0.textContent = "还没有填写英文对照（打包前在 assets/proto-en.js 填写）。"; return; }
+    keys.forEach(function (k, i) { var r = t.insertRow(); r.insertCell().textContent = i + 1; var a = r.insertCell(); a.className = "w"; a.textContent = k; var raw = String(D[k] == null ? "" : D[k]), tbd = /[（(]\s*(示意|placeholder)\s*[)）]/i.test(raw); if (tbd) { var g = document.createElement("span"); g.textContent = "英文未定稿"; g.title = "对照表里这条英文标了「示意」，还没定稿，见文案确认页"; g.style.cssText = "display:inline-block;margin-left:6px;padding:0 6px;border-radius:8px;background:#FFF3E0;color:#B45309;font-size:12px;white-space:nowrap"; a.appendChild(g); } var b = r.insertCell(); b.className = "w"; b.textContent = raw.replace(/\s*[（(]\s*(示意|placeholder)\s*[)）]\s*/gi, " ").replace(/\s{2,}/g, " ").trim(); });   /* 英文列只放界面实际显示的英文：去掉「（示意）」「(placeholder)」标记，和原型画面一致；未定稿的在中文列标「英文未定稿」（2026-12-16） */
+  })();
+
+  /* 附录 D 页面控件说明：读取 assets/dev-notes.js（window.DEV_NOTES）自动生成，按所在页面分组；多迭代 PRD 在表格上写 data-iter="v1.1"，只列这个迭代的控件 */
+  (function () {
+    var t = document.getElementById("devTable"), D = window.DEV_NOTES || {}, it = t ? t.getAttribute("data-iter") || "" : "";
+    if (!t) return;
+    var ids = Object.keys(D).filter(function (k) { var x = D[k].iter; return !it || !x || [].concat(x).indexOf(it) >= 0; });
+    if (!ids.length) { var r0 = t.insertRow(); var c0 = r0.insertCell(); c0.colSpan = 4; c0.className = "w"; c0.textContent = "还没有填写控件说明（在 assets/dev-notes.js 填写，原型控件加 data-dev 编号）。"; return; }
+    function line(box, k, v, cls) { if (!v) return; var p = document.createElement("div"); var b = document.createElement("span"); b.className = "dev-k"; b.textContent = k + "："; p.appendChild(b); var s = document.createElement("span"); if (cls) s.className = cls; s.textContent = v; p.appendChild(s); box.appendChild(p); }
+    var page = null;
+    ids.forEach(function (k) {
+      var d = D[k];
+      if (d.page !== page) { page = d.page; var g = t.insertRow(); var gc = g.insertCell(); gc.colSpan = 4; gc.className = "w"; gc.innerHTML = "<b></b>"; gc.firstChild.textContent = page || "（未写所在页面）"; }
+      var r = t.insertRow(); r.id = "dev-" + k; r.setAttribute("data-brief", (d.name || k) + "：" + (d.what || ""));
+      var c1 = r.insertCell(); c1.className = "dev-id"; c1.textContent = k;
+      r.insertCell().textContent = d.name || "";
+      var c3 = r.insertCell(); c3.className = "w"; line(c3, "作用", d.what); line(c3, "场景与状态", d.scene); line(c3, "交互结果", d.result); line(c3, "限制", d.limit);
+      var c4 = r.insertCell(); c4.className = "w"; line(c4, "公式", d.formula, "dev-f"); line(c4, "规则", d.rules);
+    });
+    /* 从原型「在 PRD 中查看」跳来（#dev-D01）时，行是刚生成的，浏览器打开页面时还找不到它：生成后定位一次，
+       表格自动列宽和字体加载会改变行的位置，load 后和稍后各再定位一次；用户自己滚动过就不再拉回 */
+    function goDev() {
+      var h = decodeURIComponent(location.hash.slice(1)); if (!/^dev-/.test(h)) return;
+      var row = document.getElementById(h); if (!row) return;
+      doc.querySelectorAll("tr.dev-hit").forEach(function (x) { x.classList.remove("dev-hit"); });
+      row.classList.add("dev-hit"); row.scrollIntoView({ block: "center", behavior: "instant" });   /* 不用平滑滚动：多次定位时平滑滚动会互相打断，后台标签页里也不执行 */
+    }
+    var moved = false;
+    ["wheel", "touchmove", "keydown"].forEach(function (ev) { window.addEventListener(ev, function () { moved = true; }, { once: true, passive: true }); });
+    function again() { if (!moved) goDev(); }
+    goDev();
+    window.addEventListener("load", function () { again(); setTimeout(again, 400); setTimeout(again, 1200); });
+    window.addEventListener("hashchange", function () { moved = false; goDev(); });
+  })();
+
+  /* 引用编号（规则 N、待确认 Q、功能点 F、控件说明 D）换成可点击的编号按钮（点击打开 PRD 并标出相关位置）由公共 assets/nav.js 统一处理（生成内容规范第五章第 2 节「引用编号」），本页不再自带脚本 */
+  /* 表格自动列宽（生成内容规范第五章第 2 节「表格排版」，参考「用户提款风控规则升级」需求包）：带 data-fit 的表，
+     表格宽度等于正文宽度、不出现水平滚动；从有富余的列把宽度挪给撑高行的列，直到整张表的高度不能再降低。单元格允许换行，不会溢出或重叠。
+     没写 <colgroup> 时自动补上。打开页面、窗口大小变化、目录栏展开收起、字体加载完成后各算一次 */
+  (function () {
+    function cols(tbl) {
+      var cs = tbl.querySelectorAll("col"); if (cs.length) return cs;
+      var first = tbl.rows[0]; if (!first) return cs;
+      var n = 0; [].forEach.call(first.cells, function (c) { n += c.colSpan || 1; });
+      var g = document.createElement("colgroup"); for (var i = 0; i < n; i++) g.appendChild(document.createElement("col"));
+      tbl.insertBefore(g, tbl.firstChild); return tbl.querySelectorAll("col");
+    }
+    function fit(tbl, force) {
+      var cl = cols(tbl); if (!cl.length) return;
+      var n = cl.length, W = tbl.parentNode.clientWidth; if (!W) return;
+      /* 宽度和上次计算时一样就不重算（列宽已经设好），避免窗口事件、切换标签时卡顿（2026-10-26，来源「客服系统待回复列表优化」实测） */
+      if (!force && tbl._fitW === W) return;
+      tbl._fitW = W;
+      var MIN = 44, STEP = Math.max(4, Math.round(W / 120));
+      var rows = [].slice.call(tbl.rows), len = [];
+      for (var c = 0; c < n; c++) { var m = 1; rows.forEach(function (r) { var cell = r.cells[c]; if (cell && cell.colSpan === 1) m = Math.max(m, cell.textContent.trim().length); }); len.push(Math.sqrt(m)); }
+      /* 每列下限：不会折行的元素（功能点标签 .fp、.nw、code、nobr）不能被挤出单元格（2026-10-26，来源「实体奖品管理」） */
+      var mn = []; for (var k = 0; k < n; k++) mn.push(MIN);
+      rows.forEach(function (r) { for (var k = 0; k < r.cells.length && k < n; k++) { var cell = r.cells[k]; if (cell.colSpan !== 1) continue; [].forEach.call(cell.querySelectorAll(".fp,.nw,.ui-nw,code,nobr"), function (e) { mn[k] = Math.max(mn[k], Math.ceil(e.getBoundingClientRect().width) + 20); }); } });
+      var sum = len.reduce(function (a, b) { return a + b; }, 0), w = len.map(function (l, i) { return Math.max(mn[i], Math.floor(W * l / sum)); });
+      /* 下限加起来超过可用宽度时，只从高于下限的列里按富余量扣，保证标签所在列不被按比例压到下限以下（2026-12-15，修复窄屏 3–5px 横向滚动） */
+      (function () { var tot = w.reduce(function (a, b) { return a + b; }, 0), over = tot - W; if (over <= 0) return; var sl = w.map(function (x, i) { return Math.max(0, x - mn[i]); }), ss = sl.reduce(function (a, b) { return a + b; }, 0); if (ss > 0) w = w.map(function (x, i) { return Math.floor(x - Math.min(sl[i], over * sl[i] / ss)); }); })();
+      var cells = [].slice.call(tbl.querySelectorAll("th,td")), rg = document.createRange();
+      /* 评分 = 表格总高度为主，各单元格文字高度之和为辅：先压最高的行，同高时也让其他格子少折行 */
+      function apply() { var s = w.reduce(function (a, b) { return a + b; }, 0); for (var i = 0; i < n; i++) cl[i].style.width = (w[i] / s * 100).toFixed(3) + "%"; var t = 0; cells.forEach(function (x) { rg.selectNodeContents(x); t += rg.getBoundingClientRect().height; }); return tbl.offsetHeight * 1000 + t; }
+      var best = apply(), guard = 0, improved = true;
+      while (improved && guard++ < 150) {
+        improved = false; var move = null;
+        /* 每轮同时试 1、2、4、8 倍步长，取评分下降最多的一次：一格要少折一行常要挪 20px 以上，只试单步会停在原处（2026-10-26，来源「用户提款风控规则升级」） */
+        [1, 2, 4, 8].forEach(function (k) {
+          var d = STEP * k;
+          for (var to = 0; to < n; to++) for (var from = 0; from < n; from++) {
+            if (to === from || w[from] - d < mn[from]) continue;
+            w[from] -= d; w[to] += d; var h = apply();
+            if (h < best - 0.5) { best = h; move = [from, to, d]; }
+            w[from] += d; w[to] -= d;
+          }
+        });
+        if (move) { w[move[0]] -= move[2]; w[move[1]] += move[2]; improved = true; }
+        apply();
+      }
+    }
+    function fitAll(force) { doc.querySelectorAll("table[data-fit]").forEach(function (t) { fit(t, force === true); }); }
+    var tm = 0; function later() { clearTimeout(tm); tm = setTimeout(fitAll, 150); }
+    window.addEventListener("resize", later); window.addEventListener("navtoggle", later);
+    /* 打开页面只算一次：等页面和字体都加载完（字体会改变文字宽度），不在脚本执行、字体就绪、load 时各算一遍 */
+    var loaded = document.readyState === "complete" ? Promise.resolve() : new Promise(function (r) { window.addEventListener("load", r); });
+    Promise.all([loaded, document.fonts && document.fonts.ready ? document.fonts.ready : null]).then(function () { fitAll(true); });
+  })();
+  /* 荧光蓝标注：网址以 #编号 结尾时出现（来自原型、开发自查清单等页面的编号标签和「在 PRD 中查看」） */
+  var banner = document.getElementById("fp-banner"), hits = [], pos = -1;
+  function report() { try { if (parent !== window) parent.postMessage({ type: "prd-hits", total: hits.length, pos: pos }, "*"); } catch (e) {} }
+  function clearHit() { doc.querySelectorAll(".fp-hit,.fp-cur").forEach(function (e) { e.classList.remove("fp-hit", "fp-cur"); }); hits = []; pos = -1; banner.hidden = true; }
+  function go(i) {
+    if (!hits.length) return;
+    pos = (i + hits.length) % hits.length;
+    hits.forEach(function (h) { h.classList.remove("fp-cur"); });
+    hits[pos].classList.add("fp-cur");
+    hits[pos].scrollIntoView({ block: "center", behavior: "instant" });   /* 不用平滑滚动：多次定位时会互相打断，后台标签页里也不执行 */
+    report();
+  }
+  /* 编号定位（所有需求通用，用户 2026-11-02）：原型和文档里点编号标签（规则 N、待确认 Q、功能点 F、研发说明 D）或研发说明弹窗「在 PRD 中查看」，
+     打开 PRD 并带 #编号；本页标出所有相关位置（荧光蓝底色，优先级最高），跳到文档中最前面的一处。
+     - F：data-fp 含该功能点的块；N / Q：定义行 + 正文里引用它的段落、表格行、列表项；
+     - D：研发说明关联的规则行（dev-notes 的 rules）+ 附录 D 行 + 正文里引用它的位置。 */
+  window.PRD_CODE_HL = true;
+  function mentions(code, add) {
+    var re = new RegExp("\\b" + code + "\\b"), w = document.createTreeWalker(doc, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) {
+      if (!re.test(n.nodeValue) || !n.parentNode.closest || n.parentNode.closest("h1,h2,h3,.toc-full,#fp-banner,script,style")) continue;
+      var p = n.parentNode.closest("button") ? n.parentNode.closest("button").parentNode : n.parentNode;   /* 编号按钮里的文字：标它所在的整段，不只标按钮 */
+      add(p.closest("tr,li,p,dd,blockquote,h4") || p.closest(".vmark") || p);
+    }
+  }
+  function applyHit() {
+    var code = decodeURIComponent(location.hash.slice(1)), set = [];
+    clearHit();
+    function add(e) { if (e && set.indexOf(e) < 0 && !set.some(function (s) { return s.contains(e); })) { set = set.filter(function (s) { return !e.contains(s); }); set.push(e); } }
+    var title = "";
+    if (/^F\d{2}(-\d{2})?$/.test(code) && FP[code]) {
+      doc.querySelectorAll("[data-fp]").forEach(function (e) {
+        if (e.dataset.fp.split(/\s+/).some(function (c) { return c === code || c.indexOf(code + "-") === 0; })) add(e);
+      });
+      var big = code.slice(0, 3);
+      title = code.length > 3 ? big + " " + FP[big] + " › " + code + " " + FP[code] : code + " " + FP[code];
+    } else if (/^[NQ]\d{1,3}$/.test(code)) {
+      var row = document.getElementById(code.toLowerCase()); if (!row) { report(); return; }
+      add(row); mentions(code, add);
+      title = code + " " + (row.getAttribute("data-brief") || (row.cells[1] ? row.cells[1].textContent.trim().slice(0, 40) : ""));
+    } else if (/^D\d{2,3}$/.test(code)) {
+      var d = (window.DEV_NOTES || {})[code]; if (!d) { report(); return; }
+      String(d.rules || "").split(/[、,，\s]+/).forEach(function (r) { var m = /^[NQ]\d{1,3}/.exec(r); var e = m && document.getElementById(m[0].toLowerCase()); if (e) add(e); });
+      add(document.getElementById("dev-" + code)); mentions(code, add);
+      title = code + " " + (d.name || "");
+    } else { report(); return; }
+    hits = set.filter(Boolean).sort(function (a, b) { return a.compareDocumentPosition(b) & 4 ? -1 : 1; });
+    hits.forEach(function (e) { e.classList.add("fp-hit"); });
+    if (!hits.length) { report(); return; }
+    if (title.length > 60) title = title.slice(0, 60) + "…";
+    document.getElementById("fp-text").textContent = "正在查看：" + title + "（共标出 " + hits.length + " 处，已跳到最前面一处）";
+    banner.hidden = false;
+    go(0);
+    /* 表格自动列宽、字体加载、编号按钮替换会改变上方高度：用户没动之前再定位几次 */
+    var moved = false, stop = function () { moved = true; };
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (ev) { window.addEventListener(ev, stop, { once: true, passive: true, capture: true }); });
+    [300, 900, 2000].forEach(function (ms) { setTimeout(function () { if (!moved && hits.length) go(pos); }, ms); });
+  }
+  document.getElementById("fp-clear").onclick = function () { clearHit(); history.replaceState(null, "", location.pathname); report(); };
+  window.addEventListener("message", function (e) {
+    var d = e.data || {};
+    if (d.type === "prd-step") go(pos + d.dir);
+    if (d.type === "prd-show") { if (location.hash === "#" + d.code) applyHit(); else location.hash = d.code; }
+  });
+  window.addEventListener("hashchange", applyHit);
+  applyHit();
+})();
+</script>
+</body>
+</html>

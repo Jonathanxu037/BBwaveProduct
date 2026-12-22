@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>21岁限制弹窗优化-测试说明</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<!-- 测试说明：给测试人员（含菲律宾籍测试人员）看，中英双语（需求包框架规范第 6.5 节）。
+     每段写两份：中文 class="zh"，紧跟英文 class="en"。只写产品层面的测试要点：从 PRD「验收标准」一章展开场景、预期结果、异常和边界，
+     不写测试工具、脚本和技术方案；不写账号、密码、网址。内容以 PRD 为准，冲突时改 PRD 后同步这里。 -->
+<div class="with-nav">
+<div class="desk"><article class="paper">
+
+<h1 class="doc-title"><span class="zh">21岁限制弹窗优化 · 测试说明 · v1.0</span><span class="en">21+ Declaration Pop-up Update · Test Notes · v1.0</span></h1>
+<div class="doc-meta">
+  <span><span class="zh">版本：v1.0</span><span class="en">Version: v1.0</span></span>
+  <span><span class="zh">站点：789Bingo、789Games</span><span class="en">Sites: 789Bingo, 789Games</span></span>
+  <span><span class="zh">端：H5、iOS、安卓</span><span class="en">Platforms: H5, iOS, Android</span></span>
+  <span><span class="zh">依据：</span><span class="en">Source: </span><a href="21岁限制弹窗优化-需求开发PRD文档.html#c6"><span class="zh">PRD「验收标准」一章</span><span class="en">PRD chapter "Acceptance criteria" (Chinese)</span></a></span>
+</div>
+<hr class="doc-rule">
+
+<h2 id="t1"><span class="zh">1. 测试范围</span><span class="en">1. Scope</span></h2>
+<ul>
+<li><span class="zh">要测：两站 21 岁声明弹窗的版式、文案、按钮，以及点「I Agree」「Exit」后的结果；H5、iOS、安卓都测。</span><span class="en">In scope: layout, copy and buttons of the 21+ declaration pop-up on both sites, and the result of tapping "I Agree" and "Exit", on H5, iOS and Android.</span></li>
+<li><span class="zh">不测：后台设置、注册页的 21 岁勾选，本次不改。弹出时机和次数也不改，只做回归（见第 7 节）。</span><span class="en">Out of scope: back-office settings and the 21+ checkbox on the registration page, which are not changed. When and how often the pop-up shows is also unchanged and only needs regression (see Section 7).</span></li>
+</ul>
+
+<h2 id="t2"><span class="zh">2. 测试前准备</span><span class="en">2. Before testing</span></h2>
+<ul>
+<li><span class="zh">环境：老站和新站的测试环境（地址和账号向项目负责人获取，本页不写）。</span><span class="en">Environment: the test environments of the old site and the new site (get the addresses and accounts from the project lead; they are not listed here).</span></li>
+<li><span class="zh">账号类型：未登录玩家、已登录玩家、在 NDRP 名单中的测试玩家。</span><span class="en">Account types: a player who is not logged in, a logged-in player, and a test player on the NDRP list.</span></li>
+<li><span class="zh">文案底稿：改版前先对两站正式环境的弹窗逐屏截图，用来逐字核对。</span><span class="en">Copy reference: before the update, take screenshots of the full pop-up on both live sites, to compare the copy word for word.</span></li>
+<li><span class="zh">设计稿：以法务确认过的版本为准，核对声明的换行和资金没收说明的位置。</span><span class="en">Design file: use the version confirmed by Legal to check the line breaks in the declaration and the position of the forfeiture notice.</span></li>
+<li><span class="zh">后台开关：两个 21 岁弹窗开关保持现有取值，测试前记下来。789Games 是否有这两个开关，资料未覆盖，向项目负责人确认。</span><span class="en">Back-office switches: keep the current values of the two 21+ pop-up switches and write them down before testing. Our documents do not say whether 789Games has these switches; check with the project lead.</span></li>
+</ul>
+
+<h2 id="t3"><span class="zh">3. 测试场景</span><span class="en">3. Test scenarios</span></h2>
+<p class="zh">两站各测一遍。「验收标准」列写 PRD 6.1「验收条目」的序号。</p>
+<p class="en">Run every scenario on both sites. The "Acceptance criterion" column gives the item number in PRD section 6.1.</p>
+<div class="tbl"><table data-fit>
+<thead><tr><th><span class="zh">编号</span><span class="en">ID</span></th><th><span class="zh">场景</span><span class="en">Scenario</span></th><th><span class="zh">操作步骤</span><span class="en">Steps</span></th><th><span class="zh">预期结果</span><span class="en">Expected result</span></th><th><span class="zh">验收标准</span><span class="en">Acceptance criterion</span></th></tr></thead>
+<tbody>
+<tr><td>T01</td><td><span class="zh">弹窗版式</span><span class="en">Pop-up layout</span></td><td><span class="zh">打开首页，等弹窗出现</span><span class="en">Open the home page and wait for the pop-up</span></td><td><span class="zh">弹窗居中；从上到下为标志、标题、声明、黄底资金没收提示、求助信息、按钮；标志是本站标志</span><span class="en">The pop-up is centered. From top to bottom: logo, title, declaration, yellow forfeiture notice, help information, buttons. The logo belongs to this site</span></td><td>1</td></tr>
+<tr><td>T02</td><td><span class="zh">文案</span><span class="en">Copy</span></td><td><span class="zh">对照改版前的截图，逐字核对标题、声明、资金没收提示和求助信息</span><span class="en">Compare the title, declaration, forfeiture notice and help information with the old screenshots, word for word</span></td><td><span class="zh">与该站原文一致；链接和监管标志都在</span><span class="en">Same as this site's original copy. Links and regulator logos are all there</span></td><td>2</td></tr>
+<tr><td>T03</td><td><span class="zh">小屏显示</span><span class="en">Small screens</span></td><td><span class="zh">在宽 320px 和 390px 的手机上打开，把中间内容滑到底</span><span class="en">Open on phones 320px and 390px wide and scroll the middle content to the bottom</span></td><td><span class="zh">卡片不超出屏幕；标题和两个按钮始终可见；内容能滑到底，文字不被截断</span><span class="en">The card stays within the screen. The title and both buttons are always visible. The content scrolls to the end and no text is cut off</span></td><td>3</td></tr>
+<tr><td>T04</td><td><span class="zh">点遮罩</span><span class="en">Tap the overlay</span></td><td><span class="zh">点卡片外的深色区域</span><span class="en">Tap the dark area outside the card</span></td><td><span class="zh">弹窗不关闭</span><span class="en">The pop-up stays open</span></td><td>4</td></tr>
+<tr><td>T05</td><td><span class="zh">点链接</span><span class="en">Tap the links</span></td><td><span class="zh">逐个点弹窗里原有的链接（「Responsible Gaming」、条款链接、求助信息里的链接），再回到首页</span><span class="en">Tap each existing link in the pop-up ("Responsible Gaming", the terms link and the links in the help information), then go back to the home page</span></td><td><span class="zh">跳转与改版前一致；回到首页后弹窗再次出现</span><span class="en">Each link leads to the same place as before the update. The pop-up shows again after going back to the home page</span></td><td>4</td></tr>
+<tr><td>T06</td><td><span class="zh">按钮样式</span><span class="en">Button style</span></td><td><span class="zh">查看弹窗底部和右上角</span><span class="en">Check the bottom and the top right corner of the pop-up</span></td><td><span class="zh">「Exit」在左、「I Agree」在右，宽度相等；没有任何 ×</span><span class="en">"Exit" is on the left and "I Agree" on the right, with equal width. There is no × anywhere</span></td><td>5</td></tr>
+<tr><td>T07</td><td><span class="zh">同意</span><span class="en">Agree</span></td><td><span class="zh">不滑动内容，直接点「I Agree」，再在同一标签页刷新</span><span class="en">Tap "I Agree" without scrolling, then refresh in the same tab</span></td><td><span class="zh">弹窗关闭，后续弹窗照常弹出；刷新后不再弹出（登录超过 10 分钟重弹的开关打开时除外）</span><span class="en">The pop-up closes and later pop-ups show as usual. It does not show again after the refresh (unless the switch that shows it again after 10 minutes of login is on)</span></td><td>6</td></tr>
+<tr><td>T08</td><td><span class="zh">H5 退出</span><span class="en">Exit on H5</span></td><td><span class="zh">在 H5 点「Exit」，等 10 秒，再重新打开网站</span><span class="en">On H5, tap "Exit", wait 10 seconds, then open the site again</span></td><td><span class="zh">当前页变成空白页，不自动返回首页；重新打开后弹窗再次出现</span><span class="en">The page becomes blank and does not go back to the home page. The pop-up shows again after reopening the site</span></td><td>7</td></tr>
+<tr><td>T09</td><td><span class="zh">App 退出</span><span class="en">Exit on the app</span></td><td><span class="zh">在 iOS 和安卓 App 分别点「Exit」，再重新打开</span><span class="en">On the iOS app and the Android app, tap "Exit", then open the app again</span></td><td><span class="zh">App 直接关闭，没有退出提示页；重新打开后弹窗再次出现</span><span class="en">The app closes with no exit message page. The pop-up shows again after reopening the app</span></td><td>8</td></tr>
+</tbody></table></div>
+
+<h2 id="t4"><span class="zh">4. 异常与边界</span><span class="en">4. Exceptions and boundaries</span></h2>
+<div class="tbl"><table data-fit>
+<thead><tr><th><span class="zh">编号</span><span class="en">ID</span></th><th><span class="zh">情况</span><span class="en">Case</span></th><th><span class="zh">预期结果</span><span class="en">Expected result</span></th></tr></thead>
+<tbody>
+<tr><td>E01</td><td><span class="zh">标志图片加载失败</span><span class="en">The logo image fails to load</span></td><td><span class="zh">文字和按钮照常显示，可以操作</span><span class="en">Text and buttons still show and work as usual</span></td></tr>
+<tr><td>E02</td><td><span class="zh">连续快速点同一个按钮</span><span class="en">Tap the same button several times quickly</span></td><td><span class="zh">只执行一次</span><span class="en">The action runs only once</span></td></tr>
+<tr><td>E03</td><td><span class="zh">快速先后点「I Agree」和「Exit」</span><span class="en">Tap "I Agree" and "Exit" quickly one after the other</span></td><td><span class="zh">先点的按钮生效</span><span class="en">The button tapped first takes effect</span></td></tr>
+<tr><td>E04</td><td><span class="zh">断网时点「Exit」</span><span class="en">Tap "Exit" with no network</span></td><td><span class="zh">H5 照常变成空白页，App 照常关闭</span><span class="en">H5 still becomes a blank page and the app still closes</span></td></tr>
+<tr><td>E05</td><td><span class="zh">H5 点「Exit」后，用浏览器返回上一页</span><span class="en">After tapping "Exit" on H5, use the browser's back button</span></td><td><span class="zh">回到网站时弹窗再次出现，不能绕过</span><span class="en">The pop-up shows again when the site comes back. It cannot be skipped</span></td></tr>
+<tr><td>E06</td><td><span class="zh">使用没有更新的旧版本 App</span><span class="en">Use an old app version that has not been updated</span></td><td><span class="zh">继续显示旧弹窗；更新后显示新弹窗</span><span class="en">The old pop-up still shows. The new one shows after the update</span></td></tr>
+</tbody></table></div>
+
+<h2 id="t5"><span class="zh">5. 兼容性</span><span class="en">5. Compatibility</span></h2>
+<ul>
+<li><span class="zh">H5、iOS App、安卓 App 都要覆盖；系统版本和浏览器按各站现有支持范围。</span><span class="en">Cover H5, the iOS app and the Android app. OS versions and browsers follow each site's current support range.</span></li>
+<li><span class="zh">H5 点「Exit」在不同浏览器里都要变成空白页，至少测 Safari 和 Chrome。</span><span class="en">On H5, "Exit" must lead to a blank page in every browser. Test at least Safari and Chrome.</span></li>
+<li><span class="zh">有刘海和底部安全区的手机上，卡片和按钮不被遮挡。</span><span class="en">On phones with a notch and a bottom safe area, the card and buttons are not covered.</span></li>
+</ul>
+
+<h2 id="t6"><span class="zh">6. 数据与报表核对</span><span class="en">6. Data and report checks</span></h2>
+<ul>
+<li><span class="zh">不涉及。本次不新增后台记录和报表。</span><span class="en">Not applicable. This update adds no back-office records or reports.</span></li>
+</ul>
+
+<h2 id="t7"><span class="zh">7. 回归范围</span><span class="en">7. Regression</span></h2>
+<ul>
+<li><span class="zh">弹窗顺序：强制更新在前，本弹窗在后，新用户转盘等其他弹窗在本弹窗之后。</span><span class="en">Pop-up order: forced update first, then this pop-up, then the new-user spin wheel and all other pop-ups.</span></li>
+<li><span class="zh">NDRP 名单中的玩家：显示访问受限弹窗，本弹窗不弹。</span><span class="en">Players on the NDRP list: the access restricted pop-up shows and this pop-up does not.</span></li>
+<li><span class="zh">两个后台开关：登录后是否展示、登录超过 10 分钟刷新是否重弹，结果与改版前一致。</span><span class="en">The two back-office switches (show after login; show again on refresh after 10 minutes of login) work the same as before the update.</span></li>
+<li><span class="zh">注册页的 21 岁勾选不受影响。</span><span class="en">The 21+ checkbox on the registration page is not affected.</span></li>
+</ul>
+
+<h2 id="t8"><span class="zh">8. 通过标准</span><span class="en">8. Exit criteria</span></h2>
+<ul>
+<li><span class="zh">第 3、4 节全部场景在两站通过，PRD「验收标准」一章逐条满足；遗留问题经产品确认后才可上线。</span><span class="en">All scenarios in sections 3 and 4 pass on both sites and every acceptance criterion in the PRD is met. Any open issue needs product approval before release.</span></li>
+</ul>
+
+</article></div>
+</div>
+<script>window.NAV_ROOT = "../";</script>
+<script src="../assets/nav-data.js"></script>
+<script src="../assets/nav.js"></script>
+<script src="../assets/doc-lang.js"></script>
+</body>
+</html>
