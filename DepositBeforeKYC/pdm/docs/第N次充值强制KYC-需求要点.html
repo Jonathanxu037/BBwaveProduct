@@ -10,16 +10,16 @@
 <div class="with-nav">
 <div class="desk"><article class="paper">
 
-<h1 class="doc-title">第N次充值强制KYC · 需求要点 · v1.0</h1>
-<div class="doc-meta"><span>版本：v1.0</span><span>站点：789Bingo、789Games</span><span>端：H5、PC、PWA、iOS、Android、管理后台、代理代充入口</span><span>依据：<a href="第N次充值强制KYC-需求开发PRD文档.html">需求开发 PRD 文档</a></span></div>
+<h1 class="doc-title">第N次充值强制KYC · 需求要点 · v1.1</h1>
+<div class="doc-meta"><span>版本：v1.1</span><span>站点：789Bingo、789Games</span><span>端：H5、PC、PWA、iOS、Android、管理后台</span><span>依据：<a href="第N次充值强制KYC-需求开发PRD文档.html">需求开发 PRD 文档</a></span></div>
 <hr class="doc-rule">
 
 <h2 id="k1">一句话需求</h2>
-<div class="oneline">在两站管理后台【系统管理 › 系统参数 › 充值提款】新增「第N次充值强制KYC」开关、次数 N 和「代理代充计入 N」勾选项；开关开启后，KYC 状态不是「完全认证」的会员已成功充值满 N−1 笔后，在充值页点「确定充值」即被拦截，不创建订单，弹出现有 KYC 弹窗，完成 KYC 前不能充值（点击充值入口照常进入充值页，不判定）；勾选时代理代充计入次数，满 N−1 笔后代理也不能再为该会员代充。现有 KYC 配置（包括实名验证、新用户强制 KYC）和 KYC 认证流程不变。</div>
+<div class="oneline">在两站管理后台【系统管理 › 系统参数 › 充值提款】新增「第N次充值强制KYC」开关和次数 N，并隐藏「是否准许代理为未通过 KYC 的用户充值」配置项。开关开启后，KYC 状态不是「完全认证」的会员成功充值满 N−1 笔后：① 充值：在充值页点「确定充值」时被拦截，不创建订单，弹出现有 KYC 弹窗；点充值入口照常进入充值页，不判定。② 聊天室红包：点击领取时被拦截，弹出 KYC 弹窗。KYC 审核中的会员，两处都改为弹「KYC 审核中」提示。完成 KYC 前，不能充值，也不能领取聊天室红包。其他现有 KYC 配置（包括实名验证、新用户强制 KYC）和 KYC 认证流程不变。</div>
 
 <h2 id="k2">业务流程</h2>
 <div class="flow">
-  <div class="fs key"><div class="no">1</div><div><b>运营配置</b>：开关、N、代充计入 → 保存即生效</div></div>
+  <div class="fs key"><div class="no">1</div><div><b>运营配置</b>：开关、N → 保存即生效</div></div>
   <div class="fa">↓</div>
   <div class="fs"><div class="no">2</div><div><b>会员点击充值入口</b>：照常进入充值页，不判定</div></div>
   <div class="fa">↓</div>
@@ -30,7 +30,7 @@
 <div class="brs">
   <div class="bc"><h5>A - 本开关开启，未完成 KYC，C ≥ N−1</h5><p class="s"><b>拦截</b><small>未认证、补充信息、部分认证、拒绝：KYC 弹窗；待初审、待复审：「KYC 审核中」</small></p></div>
   <div class="bc"><h5>B - 其他情况</h5><p class="s"><b>本规则放行</b><small>现有规则（实名验证 › 充值、冻结、老站存款笔数上限）照常判定</small></p></div>
-  <div class="bc br"><h5>C - 代理代充</h5><p class="s"><b>勾选：计入 C，满 N−1 笔后拦第 N 笔</b><small>不勾选：不计入、不受本开关拦截，只受「是否准许代理为未通过 KYC 的用户充值」控制</small></p></div>
+  <div class="bc br"><h5>C - 聊天室领取红包</h5><p class="s"><b>条件同 A，命中不能领取</b><small>未认证、补充信息、部分认证、拒绝：KYC 弹窗；待初审、待复审：「KYC 审核中」；不要求先被充值拦截过</small></p></div>
 </div>
 
 <h2 id="k3">开发功能点</h2>
@@ -38,9 +38,9 @@
   <h3><span class="code">F01</span>后台配置<a href="第N次充值强制KYC-需求开发PRD文档.html#F01">查看 PRD ›</a></h3>
   <div class="fpgrid">
     <b>要做什么</b>
-    <ul><li>【系统管理 › 系统参数 › 充值提款】新增开关（默认关闭）、N 输入框（后接灰字「建议尽量取小」）、「代理代充计入 N」勾选（默认勾选）。</li><li>开关关闭时 N 和勾选项置灰、保留原值。</li><li>保存校验；保存后立即生效；沿用系统参数操作日志。</li></ul>
+    <ul><li>【系统管理 › 系统参数 › 充值提款】新增开关（默认关闭）、N 输入框（后接灰字「建议尽量取小」）。</li><li>不显示「是否准许代理为未通过 KYC 的用户充值」；平台目前没有代理代充。</li><li>开关关闭时 N 置灰、保留原值。</li><li>保存校验；保存后立即生效；沿用系统参数操作日志。</li></ul>
     <b>公式</b>
-    <div class="formula">N ∈ 整数，1 ≤ N ≤ 999；开关开启时必填</div>
+    <div class="formula">N 为整数，1 ≤ N ≤ 999；开关开启时必填</div>
     <b>涉及端</b>
     <div class="ends"><span>后台前端</span><span>后端</span></div>
   </div>
@@ -51,20 +51,20 @@
     <b>要做什么</b>
     <ul><li>只在充值页点「确定充值」时判定，以提交时系统判定为准；判定中防重复点击；命中不创建订单，已填内容保留。</li><li>各充值入口（包括钱包 Deposit、游戏内 Deposit）不改，点击照常进入充值页，不判定、不弹窗。</li><li>命中按 KYC 状态弹现有 KYC 弹窗或「KYC 审核中」；× 关闭停留充值页。</li><li>已创建订单之后到账照常入账。</li></ul>
     <b>公式</b>
-    <div class="formula">拦截 ＝ 本开关开启 且 KYC 状态 ≠ 完全认证 且 C ≥ N−1<br>C ＝ 本站从注册起成功到账的本人充值笔数（含线下转账） ＋（勾选时）成功代充笔数；后台补单改为成功到账的计入；失败、取消、驳回、处理中、待支付、成功后被冲正撤回的订单，人工加款、活动彩金、返水，不勾选时的代充，均不计；不清零<br>并存：实名验证 › 充值开启时，按现有规则每笔都要求 KYC</div>
+    <div class="formula">拦截 ＝ 本开关开启 且 KYC 状态 ≠ 完全认证 且 C ≥ N−1<br>C ＝ 本站从注册起成功到账的充值笔数（含线下转账）；后台补单改为成功到账的计入；失败、取消、驳回、处理中、待支付、成功后被冲正撤回的订单，人工加款、活动彩金、返水、聊天室红包，均不计；不清零<br>并存：实名验证 › 充值开启时，按现有规则每笔都要求 KYC</div>
     <b>涉及端</b>
     <div class="ends"><span>C 端（H5、PC、PWA、iOS、Android）</span><span>后端</span></div>
   </div>
 </div>
-<div class="fpcard" id="F03">
-  <h3><span class="code">F03</span>代理代充拦截<a href="第N次充值强制KYC-需求开发PRD文档.html#F03">查看 PRD ›</a></h3>
+<div class="fpcard" id="F04">
+  <h3><span class="code">F04</span>聊天室红包拦截<a href="第N次充值强制KYC-需求开发PRD文档.html#F04">查看 PRD ›</a></h3>
   <div class="fpgrid">
     <b>要做什么</b>
-    <ul><li>勾选时：代理提交代充时判定，命中不扣代理额度、不给会员加款，提示「该会员未完成 KYC，完成后才能代充」。</li><li>不勾选时：代充不计入、不受本开关拦截，仍由「是否准许代理为未通过 KYC 的用户充值」管。</li></ul>
+    <ul><li>会员点聊天室红包领取时判定，以系统判定为准；命中不发放红包金额、不占用红包份数，停留聊天室。</li><li>按 KYC 状态弹 KYC 弹窗（Verify Now / Resubmit）或「KYC 审核中」；样式沿用现有，文字改为领取红包。</li><li>完成 KYC 后不自动领取，再次点红包重新判定；不保留红包份数。</li><li>红包已领完、已过期或已领过时按现有提示处理；发红包和其他领取条件不变。</li></ul>
     <b>公式</b>
-    <div class="formula">代充拦截 ＝ 本开关开启 且 勾选「代理代充计入 N」 且 会员 KYC 状态 ≠ 完全认证 且 C ≥ N−1</div>
+    <div class="formula">领取拦截 ＝ 本开关开启 且 KYC 状态 ≠ 完全认证 且 C ≥ N−1（与充值相同）</div>
     <b>涉及端</b>
-    <div class="ends"><span>代理代充入口</span><span>后端</span></div>
+    <div class="ends"><span>C 端（H5、PC、PWA、iOS、Android）</span><span>后端</span></div>
   </div>
 </div>
 

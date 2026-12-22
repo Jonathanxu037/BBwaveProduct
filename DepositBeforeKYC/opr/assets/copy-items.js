@@ -5,17 +5,18 @@
    写法：一行一条；id 用 T01、T02…（不改号，删了也不复用）；page 页面名称，place 页面里的位置，zh 中文，en 英文（没有写 ""），
          note 为什么待确认。可选：lang、use。文案定稿后，把定稿内容写回 PRD 和 proto-en.js，再从这里删掉这条。 */
 window.COPY_ITEMS = [
-  { id: "T01", lang: "前台英文", use: "弹窗", page: "充值提交拦截", place: "KYC 弹窗（点击充值节点）标题和正文", zh: "请先完成 KYC / KYC 审核通过后即可继续充值。", en: "Complete KYC to Deposit / You can deposit again once your KYC is approved.（示意）", note: "以现网为准：沿用现网点击充值节点的 KYC 弹窗，现网原文资料未覆盖；按钮 Verify Now、Resubmit 已与现网一致" },
+  { id: "T01", lang: "前台英文", use: "弹窗", page: "充值提交拦截", place: "KYC 弹窗（点击充值节点）标题和正文", zh: "请先完成 KYC / KYC 审核通过后即可充值。", en: "Complete KYC to Deposit / You can deposit once your KYC is approved.（示意）", note: "以现网为准：沿用现网点击充值节点的 KYC 弹窗，现网原文资料未覆盖；按钮 Verify Now、Resubmit 已与现网一致" },
   { id: "T02", lang: "前台英文", use: "弹窗", page: "充值提交拦截", place: "「KYC 审核中」提示标题和正文", zh: "KYC 审核中 / 审核通过后才能充值。", en: "KYC Under Review / You can deposit once your KYC is approved.（示意）", note: "待运营确认：沿用现有提示样式；现网只在点游戏或提现时弹「KYC 审核中」，充值环节没有这段文字，请按示意文案确认（前台 KYC 状态现网叫 Under Review）" },
-  { id: "T03", lang: "代理侧英文", use: "页面提示", page: "代理代充拦截提示", place: "代充被本规则拦截时，提交按钮上方的提示", zh: "该会员未完成 KYC，完成后才能代充", en: "This member must complete KYC before you can deposit for them.（示意）", note: "本需求新增；待运营确认。代充页面的标题和会员账号字段名资料未覆盖，待开发核实代充入口（D5）后按现网用词定" },
+  { id: "T04", lang: "前台英文", use: "弹窗", page: "聊天室红包领取拦截", place: "领取红包的 KYC 弹窗标题和正文", zh: "完成 KYC 后才能领取红包 / KYC 审核通过后即可领取红包。", en: "Complete KYC to Claim / You can claim the Angpao once your KYC is approved.（示意）", note: "本需求新增文案，待运营确认；弹窗样式和按钮（Verify Now、Resubmit）沿用现网" },
+  { id: "T05", lang: "前台英文", use: "弹窗", page: "聊天室红包领取拦截", place: "领取红包时「KYC 审核中」提示正文", zh: "审核通过后才能领取红包。", en: "You can claim the Angpao once your KYC is approved.（示意）", note: "本需求新增文案，待运营确认；标题与充值环节的「KYC 审核中」相同" },
 ];
 /* 可选：E 类条目所在页面/模块，键 = proto-en.js 的中文原文，值 = 页面或模块名 */
 window.COPY_EN_PAGES = {
   "请先完成 KYC": "充值提交拦截 · KYC 弹窗",
-  "KYC 审核通过后即可继续充值。": "充值提交拦截 · KYC 弹窗",
+  "KYC 审核通过后即可充值。": "充值提交拦截 · KYC 弹窗",
   "KYC 审核中": "充值提交拦截 · KYC 审核中",
   "审核通过后才能充值。": "充值提交拦截 · KYC 审核中",
-  "代充": "代理代充拦截提示",
-  "会员账号": "代理代充拦截提示",
-  "该会员未完成 KYC，完成后才能代充": "代理代充拦截提示",
+  "完成 KYC 后才能领取红包": "聊天室红包领取拦截 · KYC 弹窗",
+  "KYC 审核通过后即可领取红包。": "聊天室红包领取拦截 · KYC 弹窗",
+  "审核通过后才能领取红包。": "聊天室红包领取拦截 · KYC 审核中",
 };

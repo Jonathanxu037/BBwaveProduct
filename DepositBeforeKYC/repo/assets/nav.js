@@ -696,8 +696,8 @@ function isPubAdmin() {
      页面上没有 data-dev 时不加载（文档页、还没写研发说明的需求不会请求一个不存在的文件）；之后脚本加出 data-dev 时再加载。 */
   var loading = false;
   function loadNotes(done) {
-    if (window.DEV_NOTES || !SRC || loading) return done && done();
-    loading = true;
+    if (window.DEV_NOTES || !SRC || loading || window.NAV_DEV_NOTES_TRIED) return done && done();   /* 整页只试一次，失败不重试（和编号链接共用标记） */
+    loading = window.NAV_DEV_NOTES_TRIED = true;
     var s = document.createElement("script"); s.src = SRC.replace(/nav\.js(\?.*)?$/, "dev-notes.js"); s.onload = s.onerror = function () { if (done) done(); else later(); }; document.head.appendChild(s);
   }
   function ready() {
@@ -749,14 +749,17 @@ function isPubAdmin() {
       return done(build(document, src));
     }
     if (!window.fetch || location.protocol === "file:") return done(null);   /* 本地双击打开读不到 PRD，编号保持文字 */
-    /* 正文引用了控件说明 D 而页面没有加载 dev-notes.js 时，先加载它 */
-    if (!window.DEV_NOTES && SRC && /\bD\d{2,3}\b/.test(document.body.textContent)) {
-      var s = document.createElement("script"); s.src = SRC.replace(/nav\.js(\?.*)?$/, "dev-notes.js");
-      s.onload = s.onerror = function () { load(done); }; document.head.appendChild(s); return;
-    }
     fetch(PRD_URL.split("#")[0], { cache: "no-cache" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (html) {
       if (!html) return done(null);
-      done(build(new DOMParser().parseFromString(html, "text/html"), html));
+      function fin() { done(build(new DOMParser().parseFromString(html, "text/html"), html)); }
+      /* 正文引用了控件说明 D、页面没有加载 dev-notes.js，且 PRD 引用了 dev-notes.js（这个需求有研发说明）时，先加载它。
+         整页只试一次（和研发说明标签共用 NAV_DEV_NOTES_TRIED），加载失败不重试：没有这个文件的需求每页最多一条 404，不会反复请求（2026-12-21，来源「游戏快捷侧边栏」对话） */
+      if (!window.DEV_NOTES && SRC && !window.NAV_DEV_NOTES_TRIED && /<script[^>]+dev-notes\.js/.test(html) && /\bD\d{2,3}\b/.test(document.body.textContent)) {
+        window.NAV_DEV_NOTES_TRIED = true;
+        var s = document.createElement("script"); s.src = SRC.replace(/nav\.js(\?.*)?$/, "dev-notes.js");
+        s.onload = s.onerror = fin; document.head.appendChild(s); return;
+      }
+      fin();
     }).catch(function () { done(null); });
   }
   function convert(root) {

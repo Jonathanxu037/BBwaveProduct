@@ -12,4 +12,9 @@
      items: ["选项名称由「旧名称」改为「新名称」"]    // 这个版本改了什么，一行一条，写清改前和改后
    }
    同一个元素在多个版本都改过时，每个版本各写一条；原型上只显示最新版本的角标，点开可看到更早的修改。 */
-window.PROTO_CHANGES = [];
+window.PROTO_CHANGES = [
+  { ver: "v1.1", date: "2026-12-22", page: "prototype/admin/第N次充值强制KYC-后台充值提款参数.html", target: "[data-ch='kyc-grp']", title: "第N次充值强制KYC 配置组",
+    items: ["删除「代理代充计入 N」勾选项", "上方「是否准许代理为未通过 KYC 的用户充值」改为不显示", "开关的「?」说明加上领取聊天室红包", "关闭开关时 N 为空或不合法，恢复为上次保存的值"] },
+  { ver: "v1.1", date: "2026-12-22", page: "prototype/front/第N次充值强制KYC-聊天室红包领取拦截.html", target: "[data-ch='chat-angpao']", title: "聊天室红包",
+    items: ["新增页面：会员满足拦截条件（与充值相同）时，领取红包弹 KYC 弹窗，不能领取"] }
+];

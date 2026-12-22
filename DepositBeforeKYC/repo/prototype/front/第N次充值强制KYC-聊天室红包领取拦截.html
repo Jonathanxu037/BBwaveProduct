@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第N次充值强制KYC-聊天室红包领取拦截</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+.nk-msgs{flex:1;display:flex;flex-direction:column;gap:14px}
+.nk-msg{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px}
+.nk-av{width:32px;height:32px;border-radius:50%;background:var(--app-line);display:grid;place-items:center;font-size:12px;font-weight:700}
+.nk-msg small{color:var(--app-muted);font-size:11px}
+.nk-bub{display:inline-block;margin-top:3px;background:var(--app-card);border-radius:4px 10px 10px 10px;padding:8px 11px;font-size:13px}
+.nk-rp{all:unset;cursor:pointer;box-sizing:border-box;margin-top:3px;width:220px;max-width:100%;border-radius:10px;overflow:hidden;background:#C8372D;color:#FFF3D6;display:block}
+.nk-rp:focus-visible{outline:2px solid var(--app-gold)}
+.nk-rp-t{display:flex;align-items:center;gap:10px;padding:12px}
+.nk-rp-i{width:30px;height:36px;border-radius:4px;background:#A5231B;position:relative;flex:none}
+.nk-rp-i::after{content:"₱";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:18px;height:18px;border-radius:50%;background:var(--app-gold);color:var(--app-gold-ink);font-size:11px;font-weight:700;display:grid;place-items:center}
+.nk-rp-b{background:rgba(0,0,0,.16);padding:6px 12px;font-size:12px}
+.nk-rp.off{opacity:.6}
+.nk-busy{opacity:.6;pointer-events:none}
+.nk-say{background:var(--app-card);border:1px solid var(--app-line);border-radius:20px;padding:10px 14px;font-size:13px;color:var(--app-muted)}
+.nk-dlg p{margin:0;font-size:13px;color:var(--app-muted)}
+.nk-calc{font-size:12px;line-height:1.6;background:#FBF6EC;border:1px dashed #C89A3C;color:#6A4A10;border-radius:6px;padding:6px 9px}
+</style>
+</head>
+<body>
+<div class="with-nav">
+<div class="stage">
+  <div class="app" role="region" aria-label="手机画面">
+    <div class="sb"><span>9:41</span><span>●●● 5G</span></div>
+
+    <!-- ============ 聊天室（沿用现有，只示意红包） ============ -->
+    <div class="view" id="vChat">
+      <div class="topline">聊天室</div>
+      <div class="nk-msgs">
+        <div class="nk-msg"><span class="nk-av">M</span><div><small>Mika**21</small><br><span class="nk-bub">今晚手气不错！</span></div></div>
+        <div class="nk-msg"><span class="nk-av">J</span><div><small>Jay**08</small><br>
+          <button class="nk-rp" type="button" id="bRp" data-dev="D12" data-ch="chat-angpao"><span class="nk-rp-t"><span class="nk-rp-i" aria-hidden="true"></span><b>幸运红包</b></span><span class="nk-rp-b" id="rpS" style="display:block">点击领取</span></button></div></div>
+        <div class="nk-msg"><span class="nk-av">A</span><div><small>Ann**77</small><br><span class="nk-bub">谢谢红包！</span></div></div>
+      </div>
+      <div class="nk-say">说点什么…</div>
+    </div>
+
+    <!-- ============ KYC 弹窗（样式沿用现有 KYC 弹窗） ============ -->
+    <div class="ov" id="ovKyc" hidden>
+      <div class="dlg nk-dlg" role="dialog" aria-modal="true" aria-labelledby="kycT">
+        <h3 id="kycT">完成 KYC 后才能领取红包</h3>
+        <p>KYC 审核通过后即可领取红包。</p>
+        <button class="btn" type="button" id="bVerify" data-dev="D13">立即认证</button>
+      </div>
+    </div>
+    <!-- ============ KYC 审核中（样式沿用现有） ============ -->
+    <div class="ov" id="ovRev" hidden>
+      <div class="dlg nk-dlg" role="dialog" aria-modal="true" aria-labelledby="revT">
+        <h3 id="revT">KYC 审核中</h3>
+        <p>审核通过后才能领取红包。</p>
+        <button class="btn" type="button" id="bRevOk" data-cancel data-dev="D14">知道了</button>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status" hidden></div>
+  </div>
+
+  <aside class="notes">
+    <h2>聊天室红包领取拦截</h2>
+    <p class="sub">本页不新增页面：只在会员点聊天室红包领取时增加判定，命中时不能领取，弹 KYC 弹窗或「KYC 审核中」提示。聊天室和红包的画面为示意，以现网为准。</p>
+    <h3>模拟操作</h3>
+    <div class="sim" id="simPanel"></div>
+    <div class="nk-calc" id="calc" role="status"></div>
+    <h3>规则批注</h3>
+    <ol>
+      <li><b>拦截条件</b>：与充值相同（各端聊天室的领取入口都适用）：本开关开启 且 KYC 状态不是完全认证 且 已成功充值笔数 C ≥ N−1；不要求会员先被充值拦截过。N = 1 时，所有未完成 KYC 的会员都不能领取。<span class="ref">PRD 规则 N24 · F04-01 领取红包时判定</span></li>
+      <li><b>命中后</b>：弹窗直接显示在聊天室内；不发放红包金额，不占用红包份数，红包仍为未领取。未认证、补充信息、部分认证弹 KYC 弹窗（Verify Now）；拒绝弹同一弹窗（Resubmit）；待初审、待复审弹「KYC 审核中」。<span class="ref">PRD 规则 N25 · F04-02 领取红包的 KYC 弹窗</span></li>
+      <li><b>关闭弹窗</b>：右上角 × 关闭等同取消，停留聊天室；再次点红包仍弹窗。<span class="ref">PRD 规则 N25</span></li>
+      <li><b>完成 KYC 后</b>：不自动领取，会员再次点红包时重新判定；不保留红包份数，已领完或已过期按现有提示处理。<span class="ref">PRD 规则 N26</span></li>
+      <li><b>现有领取条件</b>：不变。红包已领完、已过期或已领过时，先按现有提示处理，不弹 KYC 弹窗；发红包、发言和查看不受影响。<span class="ref">PRD 规则 N27</span></li>
+    </ol>
+    <h3>待开发核实</h3>
+    <ol>
+      <li><b>部分认证</b>：核实前按不放行（同未认证）。<span class="ref">PRD 10.1 待开发核实 D2</span></li>
+    </ol>
+    <div class="pager"><a href="第N次充值强制KYC-充值提交拦截.html">← 上一页：充值提交拦截</a><a href="../admin/第N次充值强制KYC-后台充值提款参数.html">下一页：后台充值提款参数 →</a></div>
+  </aside>
+</div>
+</div>
+<script>window.NAV_ROOT = "../../";</script>
+<script src="../../assets/nav-data.js"></script>
+<script src="../../assets/nav.js"></script>
+<script src="../../assets/proto-en.js"></script>
+<script src="../../assets/proto.js"></script>
+<script>
+P.init({ defaults: { sw: true, n: 3, k1: false, self: 2, kyc: "none", acct: "normal", rp: "open" } });
+var KYC = [["none", "未认证"], ["supp", "补充信息"], ["partial", "部分认证"], ["rej", "拒绝"], ["p1", "待初审"], ["p2", "待复审"], ["full", "完全认证"]];
+var RP = { open: "点击领取", got: "已领取", empty: "已领完", exp: "已过期" };
+function num(o) { return o.map(function (v) { return [v, String(v)]; }); }
+function buildPanel() {
+  P.panel(P.$("simPanel"), [
+    { title: "后台配置", items: [
+      { type: "check", key: "sw", label: "第N次充值强制KYC（本开关）" },
+      { type: "select", key: "n", label: "N =", options: num([1, 2, 3, 5, 10]) }
+    ] },
+    { title: "会员数据（本站，成功到账）", items: [{ type: "select", key: "self", label: "已成功充值笔数 C", options: num([0, 1, 2, 3, 4, 5, 6]) }] },
+    { title: "KYC 状态", items: [{ type: "radio", key: "kyc", tag: "KYC", options: KYC }] },
+    { title: "红包状态", items: [{ type: "radio", key: "rp", tag: "红包", options: [["open", "可领取"], ["got", "已领过"], ["empty", "已领完"], ["exp", "已过期"]] }] },
+    { title: "演示值说明", items: [{ type: "note", text: "用户名、笔数均为虚构；弹窗文字为示意，待运营确认。" }] },
+    { items: [{ type: "reset" }] }
+  ]);
+}
+buildPanel();
+function kycName(k) { for (var i = 0; i < KYC.length; i++) if (KYC[i][0] === k) return KYC[i][1]; return k; }
+function judge() {   /* 返回 state（红包现有状态）/ pass / kyc / review */
+  var n = +P.get("n"), C = +P.get("self"), k = P.get("kyc");
+  if (P.get("rp") !== "open") return { res: "state", why: "红包" + (P.get("rp") === "got" ? "已领过" : RP[P.get("rp")]) };
+  if (!P.get("sw")) return { res: "pass", why: "本开关关闭" };
+  if (k === "full") return { res: "pass", why: "已完成 KYC" };
+  if (C < n - 1) return { res: "pass", why: "C < N−1" };
+  return { res: k === "p1" || k === "p2" ? "review" : "kyc" };
+}
+function draw() {
+  var r = judge(), s = P.get("rp"), n = +P.get("n");
+  P.$("rpS").textContent = RP[s]; P.$("bRp").classList.toggle("off", s !== "open");
+  P.$("calc").textContent = "原型演示 · 当前：C = " + P.get("self") + "，N = " + n + "，N−1 = " + (n - 1) + "，KYC：" + kycName(P.get("kyc")) + "。点红包领取时：" +
+    (r.res === "state" ? "按现有提示处理（" + r.why + "），不弹 KYC 弹窗" : r.res === "pass" ? "本规则放行（" + r.why + "），按现有流程领取" : r.res === "review" ? "不能领取，弹「KYC 审核中」" : "不能领取，弹 KYC 弹窗");
+}
+window.addEventListener("proto-change", draw);
+draw();
+function anchor() { return document.querySelector("#simPanel button"); }
+P.$("bRp").onclick = function () {
+  var b = this; b.classList.add("nk-busy");
+  setTimeout(function () {
+    b.classList.remove("nk-busy");
+    var r = judge();
+    if (r.res === "state") { P.note(r.why + "：显示现有提示，不弹 KYC 弹窗", anchor()); return; }
+    if (r.res === "review") { P.$("ovRev").hidden = false; return; }
+    if (r.res === "kyc") { P.$("bVerify").textContent = P.get("kyc") === "rej" ? "重新提交" : "立即认证"; P.$("ovKyc").hidden = false; return; }
+    P.set("rp", "got"); buildPanel(); P.note("放行：按现有流程领取，红包变为已领取", anchor());
+  }, 350);
+};
+P.$("bVerify").onclick = function () { P.$("ovKyc").hidden = true; P.note(P.get("kyc") === "rej" ? "进入重新提交页（沿用现有 Resubmit）" : "进入 KYC 页（沿用现有）", anchor()); };
+P.$("bRevOk").onclick = function () { P.$("ovRev").hidden = true; };
+</script>
+</body>
+</html>

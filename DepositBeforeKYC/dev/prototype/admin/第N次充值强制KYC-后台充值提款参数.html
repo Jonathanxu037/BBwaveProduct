@@ -15,6 +15,7 @@
 .nk-hint{color:#909399;font-size:12px}
 .nk-err{color:#F56C6C;font-size:12px;width:100%}
 .nk-grp{border:1px solid #EBEEF5;border-radius:4px;padding:4px 14px 10px;margin-top:6px}
+.nk-row{grid-template-columns:170px minmax(0,1fr)}
 .nk-row .bo-inp:disabled{background:#F5F7FA;color:#C0C4CC;cursor:not-allowed}
 .nk-chk{display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:#333}
 .nk-chk input:disabled+span{color:#C0C4CC}
@@ -49,15 +50,13 @@
           <div class="fsec">实名验证（现有）</div>
           <div class="frow"><span class="fl">充值</span><div class="fctl"><button type="button" class="nk-sw" role="switch" aria-checked="false" aria-label="实名验证 充值" disabled></button><span class="nk-dim">开启时每一笔充值都要求先完成 KYC</span></div></div>
           <div class="frow"><span class="fl">提现</span><div class="fctl"><button type="button" class="nk-sw" role="switch" aria-checked="true" aria-label="实名验证 提现" disabled></button></div></div>
-          <div class="frow" style="margin-top:12px;padding-top:12px;border-top:1px dashed #E3E3E8"><span class="fl">是否准许代理为未通过 KYC 的用户充值</span><div class="fctl"><button type="button" class="nk-sw" role="switch" aria-checked="true" aria-label="是否准许代理为未通过 KYC 的用户充值" disabled></button><span class="nk-dim">（现有）</span></div></div>
 
-          <div class="nk-grp glow">
-            <div class="fsec"><span class="ui-nw">第N次充值强制KYC<i class="qm" tabindex="0" data-tip="开启后，KYC 状态不是「完全认证」的会员成功充值满 N−1 笔后，再充值须先完成 KYC。默认关闭。">?</i></span></div>
+          <div class="nk-grp glow" data-ch="kyc-grp">
+            <div class="fsec"><span class="ui-nw">第N次充值强制KYC<i class="qm" tabindex="0" data-tip="开启后，KYC 状态不是「完全认证」的会员成功充值满 N−1 笔后，再充值或领取聊天室红包须先完成 KYC。默认关闭。">?</i></span></div>
             <div class="frow nk-row"><span class="fl">开关</span><div class="fctl"><button type="button" class="nk-sw" role="switch" id="sw" aria-checked="false" aria-label="第N次充值强制KYC" data-dev="D08"></button><span id="swTxt" style="margin-left:14px">关闭</span></div></div>
             <div class="frow nk-row"><label for="nIn"><span class="req" id="nReq" hidden>*</span><span class="ui-nw">强制 KYC 的充值次数 N<i class="qm" tabindex="0" data-tip="填 1–999 的整数：第 N 笔充值起须先完成 KYC，前 N−1 笔不要求；填 1 即首笔就要求。笔数只算本站从注册起成功到账的充值，不清零。建议尽量取小。">?</i></span></label><div class="fctl"><input class="bo-inp" id="nIn" style="width:120px" placeholder="1–999 的整数" inputmode="numeric" disabled data-dev="D09"><span class="nk-hint">建议尽量取小</span><div class="nk-err" id="nErr" role="alert"></div></div></div>
-            <div class="frow nk-row"><span class="fl"><span class="ui-nw">代理代充计入 N<i class="qm" tabindex="0" data-tip="勾选：代理代充计入次数，满 N−1 笔后代理不能再为未完成 KYC 的会员代充；不勾选：代充不计入，只受「是否准许代理为未通过 KYC 的用户充值」控制。">?</i></span></span><div class="fctl"><label class="nk-chk"><input type="checkbox" id="inc" checked disabled data-dev="D10"><span>计入</span></label></div></div>
           </div>
-          <p class="ui-reqnote">新增配置组放在「是否准许代理为未通过 KYC 的用户充值」之后；开关关闭时 N 和勾选项置灰、保留原值；保存后立即生效，修改记入现有系统参数操作日志。新站菜单位置以新站后台现状为准（待开发核实 D4）。</p>
+          <p class="ui-reqnote">新增配置组放在「实名验证」之后；本页不显示「是否准许代理为未通过 KYC 的用户充值」。开关关闭时 N 置灰、保留原值；保存后立即生效，修改记入现有系统参数操作日志。新站菜单位置以新站后台现状为准（待开发核实 D4）。</p>
           <div class="nk-act" style="display:flex;gap:10px;margin-top:16px;padding-left:160px">
             <button class="bo-btn q" type="button" id="save" data-dev="D11">保存</button>
           </div>
@@ -68,18 +67,18 @@
 
   <aside class="notes adm-notes">
     <h2>后台充值提款参数</h2>
-    <p class="sub">系统管理 › 系统参数 › 充值提款。本需求新增「第N次充值强制KYC」配置组（带淡色光晕）；上方三项为现有配置，只作参照，本需求不改。</p>
+    <p class="sub">系统管理 › 系统参数 › 充值提款。本需求新增「第N次充值强制KYC」配置组（带淡色光晕）；上方「实名验证」两项为现有配置，只作参照，本需求不改。</p>
     <h3>模拟场景</h3>
     <div class="sim">
       <button type="button" data-go="off"><span class="simtag">状态</span>默认（关闭）</button>
-      <button type="button" data-go="on"><span class="simtag">状态</span>已开启（N = 3，计入）</button>
+      <button type="button" data-go="on"><span class="simtag">状态</span>已开启（N = 3）</button>
       <button type="button" data-go="err"><span class="simtag">状态</span>开启但 N 为空（保存校验）</button>
     </div>
     <h3>规则批注</h3>
     <ol>
-      <li><b>开关</b>：默认关闭；关闭时不做本项拦截，N 和勾选项置灰并保留原值。<span class="ref">PRD 规则 N1 · F01-01 开关与次数 N</span></li>
-      <li><b>N</b>：1–999 的整数，开关开启时必填；输入框后固定显示「建议尽量取小」。为空提示「请输入 N」；0、负数、小数、非数字、大于 999 提示「N 须为 1–999 的整数」。<span class="ref">PRD 规则 N2 · 6.2 保存与校验</span></li>
-      <li><b>代理代充计入 N</b>：默认勾选；勾选时代充计入次数、满 N−1 笔后代理不能再为未完成 KYC 的会员代充；不勾选只受「是否准许代理为未通过 KYC 的用户充值」控制。<span class="ref">PRD 规则 N16、N17 · F01-02 代理代充计入 N</span></li>
+      <li><b>开关</b>：默认关闭；开启后同时管会员充值和聊天室领取红包；关闭时都不拦截，N 置灰并保留原值。<span class="ref">PRD 规则 N1 · F01-01 开关与次数 N</span></li>
+      <li><b>N</b>：1–999 的整数，开关开启时必填；输入框后固定显示「建议尽量取小」。为空提示「请输入 N」；0、负数、小数、非数字、大于 999 提示「N 须为 1–999 的整数」。关闭开关时 N 为空或不合法，恢复为上次保存的值（从未保存过则为空）。<span class="ref">PRD 规则 N2 · 6.2 保存与校验</span></li>
+      <li><b>不显示的配置</b>：本页不显示「是否准许代理为未通过 KYC 的用户充值」，平台目前没有代理代充；保存本页时不改变它的值。<span class="ref">PRD 规则 N23 · F01-04 隐藏代理充值配置项</span></li>
       <li><b>保存</b>：保存中按钮置灰，只保存一次；成功提示「保存成功」，立即生效；每次保存在现有系统参数操作日志记一条（操作人、时间、本次所有改动项修改前后的值）。<span class="ref">PRD 规则 N10、N21 · F01-03 保存、生效与操作日志</span></li>
       <li><b>与现有配置</b>：与「实名验证 › 充值」、老站「新用户强制 KYC 设置（存款笔数上限）」是不同开关，互不影响，任一命中就拦。<span class="ref">PRD 规则 N11、N12</span></li>
     </ol>
@@ -87,7 +86,7 @@
     <ol>
       <li><b>新站后台位置</b>：以新站后台现状为准。<span class="ref">PRD 10.1 待开发核实 D4</span></li>
     </ol>
-    <div class="pager"><a href="../front/第N次充值强制KYC-代理代充拦截提示.html">← 上一页：代理代充拦截提示</a><span></span></div>
+    <div class="pager"><a href="../front/第N次充值强制KYC-聊天室红包领取拦截.html">← 上一页：聊天室红包领取拦截</a><span></span></div>
   </aside>
 </div>
 </div>
@@ -96,10 +95,13 @@
 <script src="../../assets/nav.js"></script>
 <script>
 (function () {
-  var sw = document.getElementById("sw"), nIn = document.getElementById("nIn"), inc = document.getElementById("inc"), err = document.getElementById("nErr");
+  var sw = document.getElementById("sw"), nIn = document.getElementById("nIn"), err = document.getElementById("nErr");
+  var saved = "";   /* 上次保存的 N；关闭开关时 N 为空或不合法则恢复成它（PRD 6.2） */
+  function valid(v) { return /^\d+$/.test(v) && +v >= 1 && +v <= 999; }
   function setSw(on) {
+    if (!on && !valid(nIn.value.trim())) nIn.value = saved;
     sw.setAttribute("aria-checked", on); document.getElementById("swTxt").textContent = on ? "开启" : "关闭";
-    nIn.disabled = !on; inc.disabled = !on; document.getElementById("nReq").hidden = !on; if (!on) err.textContent = "";
+    nIn.disabled = !on; document.getElementById("nReq").hidden = !on; if (!on) err.textContent = "";
   }
   sw.onclick = function () { setSw(sw.getAttribute("aria-checked") !== "true"); };
   nIn.oninput = function () { err.textContent = ""; };
@@ -110,17 +112,17 @@
     var on = sw.getAttribute("aria-checked") === "true", v = nIn.value.trim();
     if (on) {
       if (v === "") { err.textContent = "请输入 N"; msg("请输入 N", false); return; }
-      if (!/^\d+$/.test(v) || +v < 1 || +v > 999) { err.textContent = "N 须为 1–999 的整数"; msg("N 须为 1–999 的整数", false); return; }
+      if (!valid(v)) { err.textContent = "N 须为 1–999 的整数"; msg("N 须为 1–999 的整数", false); return; }
     }
     var b = this; saving = true; b.disabled = true;
-    setTimeout(function () { saving = false; b.disabled = false; msg("保存成功", true); }, 500);
+    setTimeout(function () { saving = false; b.disabled = false; saved = v; msg("保存成功", true); }, 500);
   };
   function show(view) {
     if (["off", "on", "err"].indexOf(view) < 0) view = "off";
-    err.textContent = "";
-    if (view === "off") { nIn.value = ""; inc.checked = true; setSw(false); }
-    if (view === "on") { nIn.value = "3"; inc.checked = true; setSw(true); }
-    if (view === "err") { nIn.value = ""; inc.checked = true; setSw(true); err.textContent = "请输入 N"; }
+    err.textContent = ""; saved = view === "on" ? "3" : "";
+    if (view === "off") { nIn.value = ""; setSw(false); }
+    if (view === "on") { nIn.value = "3"; setSw(true); }
+    if (view === "err") { nIn.value = ""; setSw(true); err.textContent = "请输入 N"; }
     if (location.hash.slice(1) !== view) history.replaceState(null, "", "#" + view);
     if (window.self !== window.top) window.parent.postMessage({ type: "proto-view", view: view }, "*");
   }

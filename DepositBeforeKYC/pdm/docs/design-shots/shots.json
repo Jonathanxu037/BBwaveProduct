@@ -3,5 +3,9 @@
   { "file": "P02-S01.png", "page": "prototype/front/第N次充值强制KYC-充值提交拦截.html", "steps": ["js:P.reset(); location.hash='deposit'", "等:300", "js:document.getElementById('bSubmit').click()", "等:900"] },
   { "file": "P02-S04.png", "page": "prototype/front/第N次充值强制KYC-充值提交拦截.html", "steps": ["js:P.reset(); P.set('kyc','rej'); location.hash='deposit'", "等:300", "js:document.getElementById('bSubmit').click()", "等:900"] },
   { "file": "P03-S01.png", "page": "prototype/front/第N次充值强制KYC-充值提交拦截.html", "steps": ["js:P.reset(); P.set('kyc','p1'); location.hash='deposit'", "等:300", "js:document.getElementById('bSubmit').click()", "等:900"] },
-  { "file": "P05-S01.png", "page": "prototype/front/第N次充值强制KYC-充值提交拦截.html", "steps": ["js:P.reset(); location.hash='deposit'", "等:300", "js:document.getElementById('bSubmit').classList.add('nk-busy')", "等:200"] }
+  { "file": "P05-S01.png", "page": "prototype/front/第N次充值强制KYC-充值提交拦截.html", "steps": ["js:P.reset(); location.hash='deposit'", "等:300", "js:document.getElementById('bSubmit').classList.add('nk-busy')", "等:200"] },
+  { "file": "P07-S01.png", "page": "prototype/front/第N次充值强制KYC-聊天室红包领取拦截.html", "steps": ["js:P.reset()", "等:400"] },
+  { "file": "P08-S01.png", "page": "prototype/front/第N次充值强制KYC-聊天室红包领取拦截.html", "steps": ["js:P.reset()", "等:300", "js:document.getElementById('bRp').click()", "等:900"] },
+  { "file": "P08-S02.png", "page": "prototype/front/第N次充值强制KYC-聊天室红包领取拦截.html", "steps": ["js:P.reset(); P.set('kyc','rej')", "等:300", "js:document.getElementById('bRp').click()", "等:900"] },
+  { "file": "P09-S01.png", "page": "prototype/front/第N次充值强制KYC-聊天室红包领取拦截.html", "steps": ["js:P.reset(); P.set('kyc','p1')", "等:300", "js:document.getElementById('bRp').click()", "等:900"] }
 ]

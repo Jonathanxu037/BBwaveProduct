@@ -52,7 +52,7 @@
     <div class="ov" id="ovKyc" hidden>
       <div class="dlg nk-dlg" role="dialog" aria-modal="true" aria-labelledby="kycT">
         <h3 id="kycT">请先完成 KYC</h3>
-        <p>KYC 审核通过后即可继续充值。</p>
+        <p>KYC 审核通过后即可充值。</p>
         <button class="btn" type="button" id="bVerify" data-dev="D04">立即认证</button>
       </div>
     </div>
@@ -81,7 +81,7 @@
     <h3>规则批注</h3>
     <ol>
       <li><b>拦截条件</b>：本开关开启 且 KYC 状态不是完全认证 且 已成功充值笔数 C ≥ N−1。<span class="ref">PRD 规则 N5 · F02-02 确定充值时判定</span></li>
-      <li><b>C 的口径</b>：本站从注册起成功到账的本人充值（含线下转账）；勾选「代理代充计入 N」时加上成功代充；后台补单改为成功到账的计入。失败、取消、驳回、待支付、处理中、成功后被冲正撤回的订单，以及人工加款、活动彩金、返水不计；开关、N、勾选项改动不清零。<span class="ref">PRD 规则 N3、N4 · F02-01 充值次数计数</span></li>
+      <li><b>C 的口径</b>：本站从注册起成功到账的充值（含线下转账）；后台补单改为成功到账的计入。失败、取消、驳回、待支付、处理中、成功后被冲正撤回的订单，以及人工加款、活动彩金、返水、聊天室红包不计；开关、N 改动不清零。<span class="ref">PRD 规则 N3、N4 · F02-01 充值次数计数</span></li>
       <li><b>判定时点</b>：只在充值页点「确定充值」时判定，以提交时系统判定为准；命中不创建订单，已填金额和支付方式保留。点击充值入口照常进入充值页，不判定、不弹窗。绕过前端直接提交同样拦截；已创建的订单之后到账照常入账。<span class="ref">PRD 规则 N6、N15 · F02-02 确定充值时判定、F02-03 防绕过与已创建订单</span></li>
       <li><b>KYC 状态</b>：未认证、补充信息、部分认证弹 KYC 弹窗（Verify Now）；拒绝弹 KYC 弹窗（Resubmit）；待初审、待复审弹「KYC 审核中」（只能关闭，不能充值；关闭方式以现网为准）；完全认证放行。<span class="ref">PRD 规则 N7、N9 · F02-04 按 KYC 状态处理</span></li>
       <li><b>弹窗</b>：沿用现有「点击充值」节点的 KYC 弹窗；右上角 × 关闭等同取消，停留充值页，不创建订单；认证完成后再次点「确定充值」重新判定。<span class="ref">PRD 规则 N8</span></li>
@@ -93,7 +93,7 @@
       <li><b>部分认证能否充值</b>：核实前按不放行（同未认证）。<span class="ref">PRD 10.1 待开发核实 D2</span></li>
       <li><b>小程序下单流程和弹窗显示</b>：Glife、Maya 小程序是否走同一下单流程、能否弹 KYC 弹窗；另核实线下转账是先提交订单还是先付款。<span class="ref">PRD 10.1 待开发核实 D3</span></li>
     </ol>
-    <div class="pager"><span></span><a href="第N次充值强制KYC-代理代充拦截提示.html">下一页：代理代充拦截提示 →</a></div>
+    <div class="pager"><span></span><a href="第N次充值强制KYC-聊天室红包领取拦截.html">下一页：聊天室红包领取拦截 →</a></div>
   </aside>
 </div>
 </div>
@@ -103,7 +103,7 @@
 <script src="../../assets/proto-en.js"></script>
 <script src="../../assets/proto.js"></script>
 <script>
-P.init({ defaults: { sw: true, n: 3, inc: true, k1: false, self: 2, agent: 0, kyc: "none", acct: "normal" } });
+P.init({ defaults: { sw: true, n: 3, k1: false, self: 2, kyc: "none", acct: "normal", rp: "open" } });
 var KYC = [["none", "未认证"], ["supp", "补充信息"], ["partial", "部分认证"], ["rej", "拒绝"], ["p1", "待初审"], ["p2", "待复审"], ["full", "完全认证"]];
 function num(o) { return o.map(function (v) { return [v, String(v)]; }); }
 function buildPanel() {
@@ -111,13 +111,11 @@ function buildPanel() {
     { title: "后台配置", items: [
       { type: "check", key: "sw", label: "第N次充值强制KYC（本开关）" },
       { type: "select", key: "n", label: "N =", options: num([1, 2, 3, 5, 10]) },
-      { type: "check", key: "inc", label: "代理代充计入 N" },
       { type: "check", key: "k1", label: "实名验证 › 充值（现有）" }
     ] },
     { title: "会员数据（本站，成功到账）", items: [
-      { type: "select", key: "self", label: "本人充值笔数", options: num([0, 1, 2, 3, 4, 5, 6]) },
-      { type: "select", key: "agent", label: "代理代充笔数", options: num([0, 1, 2, 3]) },
-      { type: "button", label: "停留充值页期间另一笔订单到账（本人 +1）", run: function () { P.set("self", Math.min(6, +P.get("self") + 1)); buildPanel(); } }
+      { type: "select", key: "self", label: "已成功充值笔数 C", options: num([0, 1, 2, 3, 4, 5, 6]) },
+      { type: "button", label: "停留充值页期间另一笔订单到账（C + 1）", run: function () { P.set("self", Math.min(6, +P.get("self") + 1)); buildPanel(); } }
     ] },
     { title: "KYC 状态", items: [{ type: "radio", key: "kyc", tag: "KYC", options: KYC }] },
     { title: "账号状态", items: [{ type: "radio", key: "acct", tag: "账号", options: [["normal", "正常"], ["frozen", "临时冻结"]] }] },
@@ -129,7 +127,7 @@ buildPanel();
 function kycName(k) { for (var i = 0; i < KYC.length; i++) if (KYC[i][0] === k) return KYC[i][1]; return k; }
 /* 判定：返回 pass / kyc / review / frozen，以及原因 */
 function judge() {
-  var n = +P.get("n"), C = +P.get("self") + (P.get("inc") ? +P.get("agent") : 0), k = P.get("kyc");
+  var n = +P.get("n"), C = +P.get("self"), k = P.get("kyc");
   var r = { C: C, n: n };
   if (P.get("acct") === "frozen") { r.res = "frozen"; return r; }
   if (k === "full") { r.res = "pass"; r.why = "已完成 KYC"; return r; }
@@ -141,7 +139,7 @@ function judge() {
 }
 function calc() {
   var r = judge();
-  var t = "当前：C = " + r.C + "（本人 " + P.get("self") + (P.get("inc") ? " + 代充 " + P.get("agent") : "，代充不计入") + "），N = " + r.n + "，N−1 = " + (r.n - 1) + "，KYC：" + kycName(P.get("kyc")) + "。点「确定充值」时判定：";
+  var t = "当前：C = " + r.C + "，N = " + r.n + "，N−1 = " + (r.n - 1) + "，KYC：" + kycName(P.get("kyc")) + "。点「确定充值」时判定：";
   t += r.res === "pass" ? "放行（" + r.why + "）" : r.res === "frozen" ? "按现有冻结处理" : (r.res === "review" ? "弹「KYC 审核中」" : "弹 KYC 弹窗") + "（" + r.by + "）";
   P.$("calc").textContent = "原型演示 · " + t;
 }

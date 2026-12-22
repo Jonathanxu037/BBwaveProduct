@@ -4,7 +4,7 @@
    需求不涉及前台或后台时，删掉对应的三级目录和原型文件；不涉及后台时删掉「后台操作手册」。 */
 window.NAV_DATA = {
   role: "dev",   /* 发布站点的角色：开发 */
-  title: "第N次充值强制KYC（v1.0）", href: "index.html",
+  title: "第N次充值强制KYC（v1.1）", href: "index.html",
   siteTag: "789Bingo&789Games",   /* 目录栏和产品密码页最上方的站点标识，按需求覆盖的站点选：三站都覆盖 "789Bingo & 789Games & 789Play"（& 两边必须有空格，目录栏才能折行，不会压住「隐藏」按钮）；两站都覆盖 "789Bingo&789Games"；只针对老站 "789Bingo"；只针对新站 "789Games"。新建需求时由 new_requirement.ps1 -Site 写入；不写时退回显示「789BINGO」（只为兼容旧包）（需求包框架规范第 3.2 节） */
   // brand: "【左侧目录栏标题，不写时自动取上面 title 去掉版本号】",   /* 目录栏顶部显示需求标题（需求包框架规范第 3.2 节） */
   showChanges: false,   /* 运营需求确认页是否显示原型修改标注（版本痕迹）：默认 false 不显示，需要时改成 true（需求包框架规范第 6.1 节） */
@@ -14,7 +14,7 @@ window.NAV_DATA = {
     { title: "原型页面", href: "prototype/front/第N次充值强制KYC-充值提交拦截.html", bar: "#D8242F", children: [
       { title: "前台页面", href: "prototype/front/第N次充值强制KYC-充值提交拦截.html", bar: "#3B82F6", children: [
         { title: "充值提交拦截", href: "prototype/front/第N次充值强制KYC-充值提交拦截.html", type: "page" },
-        { title: "代理代充拦截提示", href: "prototype/front/第N次充值强制KYC-代理代充拦截提示.html", type: "page" }
+        { title: "聊天室红包领取拦截", href: "prototype/front/第N次充值强制KYC-聊天室红包领取拦截.html", type: "page" }
       ]},
       { title: "后台页面", href: "prototype/admin/第N次充值强制KYC-后台充值提款参数.html", bar: "#8C6EDC", children: [
         { title: "后台充值提款参数", href: "prototype/admin/第N次充值强制KYC-后台充值提款参数.html", type: "admin" }
@@ -29,7 +29,7 @@ window.NAV_DATA = {
         { title: "2. 整体业务流程", href: "docs/第N次充值强制KYC-需求开发PRD文档.html#c2" },
         { title: "3. 业务规则", href: "docs/第N次充值强制KYC-需求开发PRD文档.html#c3" },
         { title: "4. 前台页面一：充值提交拦截", href: "docs/第N次充值强制KYC-需求开发PRD文档.html#c4" },
-        { title: "5. 前台页面二：代理代充拦截提示", href: "docs/第N次充值强制KYC-需求开发PRD文档.html#c5" },
+        { title: "5. 前台页面二：聊天室红包领取拦截", href: "docs/第N次充值强制KYC-需求开发PRD文档.html#c5" },
         { title: "6. 运营后台需求", href: "docs/第N次充值强制KYC-需求开发PRD文档.html#c6" },
         { title: "7. 接口与异常", href: "docs/第N次充值强制KYC-需求开发PRD文档.html#c7" },
         { title: "8. 验收标准", href: "docs/第N次充值强制KYC-需求开发PRD文档.html#c8" },

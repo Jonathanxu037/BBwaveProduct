@@ -18,22 +18,23 @@
   </div>
 
   <section class="reqcard">
-    <div class="reqcard-h"><b>第N次充值强制KYC · 未完成 KYC 的会员从第 N 笔充值起强制 KYC · v1.0</b><small>第N次充值强制KYC功能需求</small></div>
+    <div class="reqcard-h"><b>第N次充值强制KYC · 未完成 KYC 的会员从第 N 笔充值起强制 KYC · v1.1</b><small>第N次充值强制KYC功能需求</small></div>
     <div class="reqcard-b">
       <div>
-        <p style="margin:0 0 6px">在两站管理后台【系统管理 › 系统参数 › 充值提款】新增「第N次充值强制KYC」开关、次数 N 和「代理代充计入 N」勾选项；开关开启后，KYC 状态不是「完全认证」的会员已成功充值满 N−1 笔后，在充值页点「确定充值」即被拦截，不创建订单，弹出现有 KYC 弹窗，完成 KYC 前不能充值（点击充值入口照常进入充值页，不判定）；勾选时代理代充计入次数，满 N−1 笔后代理也不能再为该会员代充。现有 KYC 配置（包括实名验证、新用户强制 KYC）和 KYC 认证流程不变。</p>
+        <p style="margin:0 0 6px">在两站管理后台【系统管理 › 系统参数 › 充值提款】新增「第N次充值强制KYC」开关和次数 N，并隐藏「是否准许代理为未通过 KYC 的用户充值」配置项。开关开启后，KYC 状态不是「完全认证」的会员成功充值满 N−1 笔后：① 充值：在充值页点「确定充值」时被拦截，不创建订单，弹出现有 KYC 弹窗；点充值入口照常进入充值页，不判定。② 聊天室红包：点击领取时被拦截，弹出 KYC 弹窗。KYC 审核中的会员，两处都改为弹「KYC 审核中」提示。完成 KYC 前，不能充值，也不能领取聊天室红包。其他现有 KYC 配置（包括实名验证、新用户强制 KYC）和 KYC 认证流程不变。</p>
         <div class="facts">
           <div><b>2</b><span>前台原型页面</span></div>
           <div><b>1</b><span>后台原型页面</span></div>
           <div><b>3</b><span>大功能点</span></div>
           <div><b>10</b><span>子功能点</span></div>
-          <div><b>22</b><span>本需求规则</span></div>
+          <div><b>24</b><span>本需求规则</span></div>
           <div><b>0</b><span>待确认事项</span></div>
         </div>
-        <p class="stats-note" style="margin:0 0 8px;font-size:12px;color:#888">统计口径：本需求规则不含整条已删除的编号；待确认事项 = PRD「待确认事项」一章里所有编号表（含技术待确认、改版待确认等，不含衍生方向和未定文案）中还没定下来的条目数。</p>
+        <p class="stats-note" style="margin:0 0 8px;font-size:12px;color:#888">统计口径：本需求规则不含整条已删除的编号；待确认事项 = PRD「待确认事项」一章里所有编号表（含技术待确认、改版待确认等，不含衍生方向和未定文案）中还没定下来的条目数；全部确认后这一章删掉，记为 0。</p>
         <p style="margin:0"><span class="warn-2">※ 不改服务条款第 5.1 条；新开关与老站「存款笔数上限」独立，任一命中就拦；N 建议尽量取小（PRD「3.2 本需求规则」）</span></p>
         <div class="tbl" style="margin-top:12px"><table class="mini">
           <tr><th>版本号</th><th>时间</th><th>修改人</th><th>概述</th></tr>
+          <tr><td>v1.1</td><td>2026-12-22</td><td>产品</td><td>后台隐藏「是否准许代理为未通过 KYC 的用户充值」，取消「代理代充计入 N」，新增聊天室领取红包时的强制 KYC 拦截</td></tr>
           <tr><td>v1.0</td><td>2026-12-14</td><td>产品</td><td>创建第N次充值强制KYC v1.0</td></tr>
         </table></div>
       </div>
