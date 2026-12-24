@@ -10,6 +10,9 @@
 .pm-curbo{font-weight:700;color:#1D6CAE;background:#fff;border-radius:3px;padding:0 8px}
 .pm-pyn{margin:0 0 10px;padding:6px 10px;border-radius:3px;background:#FFF7E6;color:#D46B08;font-size:12px}
 .pm-sub{color:#909399;font-size:12px;line-height:1.6}
+/* 研发说明圆点不压字 */
+.bo .ui-devtag + .pm-sub{margin-left:12px}
+#matDefEdit{margin-left:8px}
 .pm-tag{display:inline-block;border-radius:3px;padding:0 6px;font-size:11px;margin:1px 3px 1px 0;line-height:18px;white-space:nowrap}
 .pm-tag.ok{background:#E3F5EC;color:#17804F}.pm-tag.gr{background:#EEE;color:#777}.pm-tag.wait{background:#FFF7E6;color:#D46B08}
 .bo td.pm-w{white-space:normal;min-width:160px}
@@ -63,13 +66,13 @@
         <section id="vMaterial" hidden>
           <div class="bo-content">
             <div class="pm-subtabs" id="matTabs"></div>
-            <div class="glow" style="display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap"><span class="ui-nw">默认跳转<i class="qm" tabindex="0" data-tip="素材选「使用默认跳转」时去哪里；上线时与现网一致。">?</i></span><b id="matDefTxt" data-dev="D186"></b><button class="bo-btn link" type="button" id="matDefEdit" data-dev="D186">修改</button></div>
+            <div class="glow" style="display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap"><span class="ui-nw">默认跳转<i class="qm" tabindex="0" data-tip="素材选「使用默认跳转」时打开的页面；上线时与现网一致。">?</i></span><b id="matDefTxt" data-dev="D186"></b><button class="bo-btn link" type="button" id="matDefEdit" data-dev="D186">修改</button></div>
             <table>
-              <thead><tr><th>素材名称</th><th>图片</th><th>展示时间（GMT+8）</th><th><span class="ui-nw">跳转目标<i class="qm" tabindex="0" data-tip="点击这条素材后去哪里；「使用默认跳转」按本菜单的默认跳转。">?</i></span></th><th>状态</th><th>操作</th></tr></thead>
+              <thead><tr><th>素材名称</th><th>图片</th><th>展示时间（GMT+8）</th><th><span class="ui-nw">跳转目标<i class="qm" tabindex="0" data-tip="玩家点这条素材后打开的页面；选「使用默认跳转」的，按本菜单的默认跳转。">?</i></span></th><th>状态</th><th>操作</th></tr></thead>
               <tbody id="matBody"></tbody>
             </table>
             <div class="bo-page" id="matPg"></div>
-            <p class="ui-reqnote">配置位置不变，只改素材的「跳转链接」：手填链接改为「跳转方式 + 目标」。<br>· 站内页面：从系统页面清单选<br>· 外部链接：由运营在素材上直接填写，须在外部链接白名单内<br>· 默认「使用默认跳转」，默认跳转在本菜单上方设置<br>素材的图片、时间、排序等其他字段和其他子 Tab 都不改。</p>
+            <p class="ui-reqnote">配置位置不变，只改素材的「跳转链接」：手填链接改为「跳转方式 + 目标」。<br>· 站内页面：从系统页面清单选<br>· 外部链接：运营在素材上直接填写，须在外部链接白名单内<br>· 默认「使用默认跳转」，默认跳转在本菜单上方设置<br>素材的图片、时间、排序等其他字段和其他子 Tab 都不改。</p>
           </div>
         </section>
 
@@ -81,7 +84,7 @@
               <tbody id="ntBody"></tbody>
             </table>
             <div class="bo-page" id="ntPg"></div>
-            <p class="ui-reqnote">配置位置不变，只在登录公告、游客公告上新增「跳转按钮」（按钮文案、跳转方式：不配置 / 站内页面 / 外部链接）。<br>· 站内页面：从系统页面清单选<br>· 外部链接：由运营在公告上直接填写，须在外部链接白名单内<br>公告的标题、内容、时间等其他字段不改。</p>
+            <p class="ui-reqnote">配置位置不变，只在登录公告、游客公告上新增「跳转按钮」（按钮文案、跳转方式：不配置 / 站内页面 / 外部链接）。<br>· 站内页面：从系统页面清单选<br>· 外部链接：运营在公告上直接填写，须在外部链接白名单内<br>公告的标题、内容、时间等其他字段不改。</p>
           </div>
         </section>
 
@@ -98,7 +101,7 @@
               <div class="pm-wladd" id="wlAdd"><select class="bo-inp" id="wlType" aria-label="类型"><option value="domain">域名</option><option value="prefix">网址前缀</option></select><input class="bo-inp" id="wlVal" placeholder="域名如 pagcor.ph；前缀如 facebook.com/789bingo.official" style="width:300px"><input class="bo-inp" id="wlNote" placeholder="说明，如 官方社交主页" style="width:140px"><button class="bo-btn q" type="button" id="wlGo">新增</button><span class="pm-err" id="wlErr" role="alert"></span></div>
             </div>
             <div style="margin-top:12px;display:flex;gap:8px;align-items:center"><button class="bo-btn q" type="button" id="pSave" data-dev="D165">保存</button><span class="pm-sub">弹窗管理的「查看配置」只读显示这两个开关的当前取值，修改只能在本页。</span></div>
-            <h4 style="margin:18px 0 8px">最近修改记录 <span class="pm-sub" style="font-weight:400">每次保存都记入【日志管理 › 操作日志】，完整记录在那里查看，保留按平台日志模块规则</span></h4>
+            <h4 style="margin:18px 0 8px">最近修改记录 <span class="pm-sub" style="font-weight:400">每次保存都记入【日志管理 › 操作日志】，完整记录在那里查看，保留时间按平台日志模块规则</span></h4>
             <table>
               <thead><tr><th>修改时间（GMT+8）</th><th>修改人</th><th>参数</th><th>旧值</th><th>新值</th></tr></thead>
               <tbody id="pLog" data-dev="D167"></tbody>
@@ -112,7 +115,7 @@
 
   <aside class="notes adm-notes">
     <h2>后台其他菜单改动</h2>
-    <p class="sub">本需求改三处现有菜单，带淡色光晕的是新增或改动的控件。<br>· 789Bingo、789Games 两个站的管理后台改动相同，各自配置，只对本站生效；右侧「查看哪个站的后台」只用于演示<br>· 活动弹窗的按钮跳转见「后台活动按钮跳转」页</p><div class="tbl ct"><table><thead><tr><th>菜单</th><th>改动</th></tr></thead><tbody><tr><td>首页弹窗素材</td><td data-l="改动">跳转改为选跳转方式和目标（配置位置不变）</td></tr><tr><td>登录公告、游客公告</td><td data-l="改动">加可选跳转按钮（配置位置不变）</td></tr><tr><td>【系统管理 › 系统参数管理 › 注册登陆 › 合规】</td><td data-l="改动">21+ 两个开关收紧修改权限，并新增外部链接白名单</td></tr></tbody></table></div>
+    <p class="sub">本需求改三处现有菜单，带淡色光晕的是新增或改动的控件。<br>· 789Bingo、789Games 两个站的管理后台改动相同，各自配置，只对本站生效；右侧「查看哪个站的后台」只用于演示<br>· 特殊弹窗的文字、图片和按钮跳转见「后台弹窗管理」页的「修改配置」</p><div class="tbl ct"><table><thead><tr><th>菜单</th><th>改动</th></tr></thead><tbody><tr><td>首页弹窗素材</td><td data-l="改动">跳转改为选跳转方式和目标（配置位置不变）</td></tr><tr><td>登录公告、游客公告</td><td data-l="改动">加可选跳转按钮（配置位置不变）</td></tr><tr><td>【系统管理 › 系统参数管理 › 注册登陆 › 合规】</td><td data-l="改动">21+ 两个开关收紧修改权限，并新增外部链接白名单</td></tr></tbody></table></div>
     <h3>模拟场景</h3>
     <div class="sim">
       <button type="button" data-go="material"><span class="simtag">菜单</span>Home 弹窗素材跳转</button>
@@ -124,10 +127,10 @@
     <h3>规则批注</h3>
     <ol>
       <li><b>素材跳转（配置位置不变）</b>：体育、棋牌、BBGames、BBLive 子 Tab 不改。<div class="tbl ct"><table><thead><tr><th>项</th><th>说明</th></tr></thead><tbody><tr><td>789Bingo</td><td data-l="说明">【活动配置 › 活动图素材管理 › 弹窗活动 › 首页弹窗】（H5）</td></tr><tr><td>789Games</td><td data-l="说明">【活动配置 › Home 页轮播弹窗】</td></tr><tr><td>跳转方式和目标</td><td data-l="说明">每条素材各选：站内页面从系统页面清单选，外部链接由运营在素材上直接填写（须在外部链接白名单内）</td></tr><tr><td>使用默认跳转</td><td data-l="说明">按本菜单上方的默认跳转；修改默认跳转要 Google 验证码（N123）</td></tr></tbody></table></div><span class="ref">PRD 规则 N86 · F20-01 首页弹窗素材跳转</span></li>
-      <li><b>存量素材</b>：上线前运营把手填的跳转链接逐条改选。<br>· 对不上站内页面的：按外部链接填入，须在外部链接白名单内<br>· 上线时仍未改选的：不论原链接是站内还是站外，都用默认跳转，配置页标「待改选」<span class="ref">PRD 规则 N126 · F21-04 上线初始化与有意变更</span></li>
+      <li><b>存量素材</b>：上线前运营把手填的跳转链接逐条改选。<br>· 对不上站内页面的：按外部链接填入，须在外部链接白名单内<br>· 上线时仍未改选的：无论原链接是站内还是站外，都用默认跳转，配置页标「待改选」<span class="ref">PRD 规则 N126 · F21-04 上线初始化与有意变更</span></li>
       <li><b>公告按钮（配置位置不变）</b>：<br>· 按钮文案：选填，英文（可用 ₱），最多 20 个字符，留空用默认文案「View Details」（示意）<br>· 跳转方式：选填，站内页面（游客公告只列不需登录的页面）或外部链接<br>· 不配置时不显示按钮，公告只能关闭<span class="ref">PRD 规则 N87 · F20-02 公告跳转按钮</span></li>
-      <li><b>外部链接白名单</b>：活动事件、素材、公告上的外部链接由运营直接填写，须在外部链接白名单内，否则提示「链接不在外部链接白名单内」，不能保存。<div class="tbl ct"><table><thead><tr><th>项</th><th>规则</th></tr></thead><tbody><tr><td>谁能改</td><td data-l="规则">白名单是一张表（类型、登记值、说明、操作），只由合规负责人或超级管理员新增、删除，其他角色只读；新增、删除都记入修改记录</td></tr><tr><td>域名</td><td data-l="规则">含子域名，只登记 PAGCOR 官网；本站链接填站内路径，引导下载 App 填站内「下载 App 页」</td></tr><tr><td>网址前缀</td><td data-l="规则">社交平台、应用商店只能登记本站官方账号或本站 App 页面，如 https://www.facebook.com/789bingo.official、tiktok.com/@789bingo，不能整域登记</td></tr><tr><td>重复</td><td data-l="规则">忽略 http(s)://、www.、m. 和末尾「/」后相同的视为重复</td></tr><tr><td>是否命中</td><td data-l="规则">按 N119 判断；本站域名的链接要填站内路径（提示「本站链接请填站内路径」）</td></tr><tr><td>禁止登记（帮助提示写明）</td><td data-l="规则">其他博彩平台、私人或代理主页、聊天群和群组邀请链接、短链、带会员信息的链接</td></tr><tr><td>登记时拦截</td><td data-l="规则">登记值为空、域名格式不对、域名不在允许范围、整域登记、网址前缀填本站地址、带邀请码或会员信息，都提示原因、不能新增</td></tr><tr><td>条目被删除后</td><td data-l="规则">已保存的链接前台只关闭弹窗，再保存时标红，改了才能保存</td></tr></tbody></table></div><span class="ref">PRD 规则 N119、N120 · F18-02 目的链接地址与校验</span></li>
-      <li><b>21+ 开关权限</b>：<br>· 「21 岁弹窗登录后是否展示」「已登录超过 10 分钟的玩家刷新页面需重新弹出 21 岁弹窗」只有合规负责人或超级管理员能改，其他角色只能查看<br>· 每次修改记录修改人、时间、旧值、新值，记入【日志管理 › 操作日志】，保留按平台日志模块规则<br>· 「会员登入是否提示 KYC」权限不变<span class="ref">PRD 规则 N95· F12-03 21+ 系统参数权限与日志</span></li>
+      <li><b>外部链接白名单</b>：弹窗、素材、公告上的外部链接由运营直接填写，须在外部链接白名单内，否则提示「链接不在外部链接白名单内」，不能保存。<div class="tbl ct"><table><thead><tr><th>项</th><th>规则</th></tr></thead><tbody><tr><td>谁能改</td><td data-l="规则">白名单是一张表（类型、登记值、说明、操作），只由合规负责人或超级管理员新增、删除，其他角色只读；新增、删除都记入修改记录</td></tr><tr><td>域名</td><td data-l="规则">含子域名，只登记 PAGCOR 官网；本站链接填站内路径，引导下载 App 填站内「下载 App 页」</td></tr><tr><td>网址前缀</td><td data-l="规则">社交平台、应用商店只能登记本站官方账号或本站 App 页面，如 https://www.facebook.com/789bingo.official、tiktok.com/@789bingo，不能整域登记</td></tr><tr><td>重复</td><td data-l="规则">忽略 http(s)://、www.、m. 和末尾「/」后相同的视为重复</td></tr><tr><td>是否命中</td><td data-l="规则">按 N119 判断；本站域名的链接要填站内路径（提示「本站链接请填站内路径」）</td></tr><tr><td>禁止登记（帮助提示写明）</td><td data-l="规则">其他博彩平台、私人或代理主页、聊天群和群组邀请链接、短链、带会员信息的链接</td></tr><tr><td>登记时拦截</td><td data-l="规则">登记值为空、域名格式不对、域名不在允许范围、整域登记、网址前缀填本站地址、带邀请码或会员信息，都提示原因、不能新增</td></tr><tr><td>条目被删除后</td><td data-l="规则">已保存的链接前台只关闭弹窗，再保存时标红，改了才能保存</td></tr></tbody></table></div><span class="ref">PRD 规则 N119、N120 · F18-02 跳转链接与校验</span></li>
+      <li><b>21+ 开关权限</b>：<br>· 「21 岁弹窗登录后是否展示」「已登录超过 10 分钟的玩家刷新页面需重新弹出 21 岁弹窗」只有合规负责人或超级管理员能改，其他角色只能查看<br>· 每次修改记录修改人、时间、旧值、新值，记入【日志管理 › 操作日志】，保留时间按平台日志模块规则<br>· 「会员登入是否提示 KYC」权限不变<span class="ref">PRD 规则 N95· F12-03 21+ 系统参数权限与日志</span></li>
       <li><b>停用页面</b>：素材、公告选的系统页面被技术停用后，前台只关闭弹窗；下拉里不列停用的页面。<span class="ref">PRD 规则 N120、N121 · F18-02 可选跳转目标</span></li>
     </ol>
     <h3>评审待确认</h3>
@@ -136,7 +139,7 @@
       <li><b>789Games 公告按钮现状</b>：789Games 登录公告、游客公告现网有没有 View Details 按钮、点了去哪。<span class="ref">PRD 待确认 Q31</span></li>
       <li><b>789Games 21+ 开关</b>：789Games 是否有这两个开关。<span class="ref">PRD 待确认 Q27</span></li>
     </ol>
-    <div class="pager"><a href="平台首页配置-后台活动按钮跳转.html">← 上一页：后台活动按钮跳转</a><a href="../front/平台首页配置-Home弹窗队列.html">下一页：Home 弹窗队列 →</a></div>
+    <div class="pager"><a href="平台首页配置-后台弹窗管理.html">← 上一页：后台弹窗管理</a><a href="../front/平台首页配置-Home弹窗队列.html">下一页：Home 弹窗队列 →</a></div>
   </aside>
 </div>
 </div>
@@ -186,7 +189,7 @@
     $("mkCancel").onclick = function () { $("mk").hidden = true; };
   }
   function pager(box, total) { box.innerHTML = '<span>共 <b>' + total + '</b> 条</span><label>每页 <select aria-label="每页条数"><option>10</option><option selected>20</option><option>50</option><option>100</option></select> 条</label><button type="button" disabled aria-label="上一页">‹</button><button type="button" aria-current="page">1</button><button type="button" disabled aria-label="下一页">›</button><label>前往 <input inputmode="numeric" aria-label="前往页码" value="1"> 页</label>'; }
-  /* 站内页面只从系统页面清单（type=page）选；外部链接由运营在素材 / 公告上直接填，按本站外部链接白名单校验（白名单存 pm-data 共用数据，活动按钮跳转页同一份） */
+  /* 站内页面只从系统页面清单（type=page）选；外部链接由运营在素材 / 公告上直接填，按本站外部链接白名单校验（白名单存 pm-data 共用数据，弹窗管理页同一份） */
   function isComp() { var r = P.get("role"); return r === "comp" || r === "admin"; }
   function domainOk(u) { return PM.wlHit(C().wl, u); }
   function extErr(u) { if (!/^https?:\/\//i.test(u)) return "链接须以 http:// 或 https:// 开头"; try { decodeURIComponent(u); } catch (e) { return "链接格式不正确"; } if (PM.ownHost(site, u)) return "本站链接请填站内路径（跳转方式选「站内页面」）"; if (/[?&](invite|invitecode|inv|ref|referral|refcode|code|promo|promocode|agent|agentid|aff|affiliate|uid|userid|user|member|memberid|mid)=/i.test(u) || /\/(register|r|invite|ref|agent|aff|code)\/[^\/?#]+/i.test(u.replace(/^https?:\/\/[^\/?#]*/i, ""))) return "链接不能带邀请码或会员信息"; if (!domainOk(u)) return "链接不在外部链接白名单内"; return ""; }
@@ -235,7 +238,7 @@
   function matForm(m, isDef) {
     var j = PM.clone(m.j), code = "";
     function body() {
-      var h = '<div class="pm-form"><span>' + (isDef ? "菜单" : "素材名称") + '</span><span style="justify-content:flex-start">' + esc(m.n) + '</span><span class="ui-nw">跳转目标' + tip(isDef ? "素材选「使用默认跳转」时去哪里；上线时与现网一致。" : "点击这条素材后去哪里；「使用默认跳转」按本菜单的默认跳转。") + '</span><select class="bo-inp glow" id="mfT" data-dev="D160">' + JT.filter(function (o) { return !isDef || o[0] !== "mdef"; }).map(function (o) { return '<option value="' + o[0] + '"' + (j.t === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select>";
+      var h = '<div class="pm-form"><span>' + (isDef ? "菜单" : "素材名称") + '</span><span style="justify-content:flex-start">' + esc(m.n) + '</span><span class="ui-nw">跳转目标' + tip(isDef ? "素材选「使用默认跳转」时打开的页面；上线时与现网一致。" : "玩家点这条素材后打开的页面；选「使用默认跳转」的，按本菜单的默认跳转。") + '</span><select class="bo-inp glow" id="mfT" data-dev="D160">' + JT.filter(function (o) { return !isDef || o[0] !== "mdef"; }).map(function (o) { return '<option value="' + o[0] + '"' + (j.t === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select>";
       if (j.t === "page") h += '<span>站内页面</span><select class="bo-inp" id="mfId"><option value="">请选择（来自系统页面清单）</option>' + targetOpts(j.id) + "</select>";
       if (j.t === "url") h += '<span>外部链接</span><input class="bo-inp" type="text" id="mfU" value="' + esc(j.u || "") + '" placeholder="http:// 或 https:// 开头，须在外部链接白名单内">';
       if (j.t === "game") h += '<span>厂商 / 游戏</span><select class="bo-inp" id="mfG"><option value="">选游戏（只列已开启且支持移动端）</option>' + PM.GAMES.map(function (v) { return v.g.filter(function (g) { return g.m; }).map(function (g) { var gn = g.n; g = g.id; var val = v.v + "|" + g; return '<option value="' + esc(val) + '"' + (j.v + "|" + j.g === val ? " selected" : "") + ">" + esc(v.v + " · " + gn) + "</option>"; }).join(""); }).join("") + "</select>";
@@ -312,7 +315,7 @@
   function wlLog(o, n) { PLOG.unshift({ t: now(), who: ROLE[P.get("role")] + "账号", p: "外部链接白名单", o: o, n: n }); }
   function wlDel(i) { var w = C().wl[i]; if (!w) return; C().wl.splice(i, 1); PM.save(S); wlLog(WLT[w.type] + " " + w.v, "（已删除）"); renderPar(); }
   $("wlBody").addEventListener("click", function (e) { var b = e.target.closest("[data-wd]"); if (!b || !canP()) return; var w = C().wl[+b.dataset.wd];
-    ask("删除白名单条目", "<p>删除「" + esc(w.v) + "」后，活动事件、素材、公告里用到它的链接：前台点击只关闭弹窗，再次保存时标红。确定删除？</p>", function () { wlDel(+b.dataset.wd); return true; }); });
+    ask("删除白名单条目", "<p>删除「" + esc(w.v) + "」后，弹窗、素材、公告里用到它的链接：前台点击只关闭弹窗，再次保存时标红。确定删除？</p>", function () { wlDel(+b.dataset.wd); return true; }); });
   $("wlGo").onclick = function () {
     if (!canP()) return;
     var ty = $("wlType").value, v = $("wlVal").value.trim().replace(/^https?:\/\//i, "").replace(/\/+$/, ""), note = $("wlNote").value.trim(), lv = PM.wlBare(v).toLowerCase();
@@ -339,10 +342,10 @@
   };
 
   P.panel($("simPanel"), [
-    { title: "查看哪个站的后台（演示用，两站后台各自独立，页面内没有站点切换）", items: [{ type: "radio", key: "site", tag: "后台", options: [["789Bingo", "789Bingo 管理后台"], ["789Games", "789Games 管理后台"]], change: function (v) { site = v; render(); } }] },
+    { title: "查看哪个站的后台（仅演示，两站后台各自独立）", items: [{ type: "radio", key: "site", tag: "后台", options: [["789Bingo", "789Bingo 管理后台"], ["789Games", "789Games 管理后台"]], change: function (v) { site = v; render(); } }] },
     { title: "当前后台账号角色（系统参数页、外部链接权限）", items: [{ type: "radio", key: "role", tag: "角色", options: [["opr", "运营"], ["comp", "合规负责人"], ["admin", "超级管理员"]], change: function () { draftP = null; render(); } }] },
-    { title: "注入异常", items: [{ type: "button", label: "合规负责人删除本站白名单条目「Facebook 官方主页」（facebook.com/<本站>.official）", run: function () { var acc = "facebook.com/" + site.toLowerCase() + ".official", i = -1; C().wl.forEach(function (w, n) { if (w.v.toLowerCase() === acc) i = n; }); if (i < 0) { msg("当前站点白名单里没有这一条", true); return; } wlDel(i); show("param"); msg("已删除：活动按钮跳转页用到它的链接再保存时标红，前台点击只关闭弹窗"); } }] },
-    { title: "演示值说明", items: [{ type: "note", text: "修改默认跳转时，Google 验证码输入任意 6 位数字即可保存；输入 000000 演示「验证码错误」。站内页面下拉读取本站系统页面清单（停用的不列）；外部链接由运营直接填写，须在外部链接白名单内（白名单只由合规负责人或超级管理员维护，与活动按钮跳转页共用同一份）。所有数据均为虚构。" }] },
+    { title: "注入异常", items: [{ type: "button", label: "合规负责人删除本站白名单条目「Facebook 官方主页」（facebook.com/<本站>.official）", run: function () { var acc = "facebook.com/" + site.toLowerCase() + ".official", i = -1; C().wl.forEach(function (w, n) { if (w.v.toLowerCase() === acc) i = n; }); if (i < 0) { msg("当前站点白名单里没有这一条", true); return; } wlDel(i); show("param"); msg("已删除：弹窗管理里用到它的链接再编辑时标红，前台点击只关闭弹窗"); } }] },
+    { title: "演示值说明", items: [{ type: "note", text: "修改默认跳转时，Google 验证码输入任意 6 位数字即可保存；输入 000000 演示「验证码错误」。站内页面下拉读取本站系统页面清单（停用的不列）；外部链接由运营直接填写，须在外部链接白名单内（白名单只由合规负责人或超级管理员维护，与弹窗管理页共用同一份）。所有数据均为虚构。" }] },
     { items: [{ type: "reset", label: "清空原型状态（回到上线初始化）" }] }
   ]);
   show(location.hash.slice(1) || "material");

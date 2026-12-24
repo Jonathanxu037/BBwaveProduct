@@ -59,12 +59,37 @@
 .pm-chk + select{width:auto;max-width:200px}
 select + .pm-chk{margin-left:16px}
 .bo-dlg.pm-wide{width:min(640px,96vw)}
+/* 说明文字和前面的输入框、研发说明圆点留出间距，圆点不压字 */
+.bo-dlg .ui-devtag + .pm-sub{margin-left:14px}
+.bo-dlg select + .pm-sub{margin-left:8px}
+.bo-dlg .pm-num[data-rc="days"]{margin-right:12px}
+.bo-dlg .pm-num[data-rc="days"] + .ui-devtag + .pm-sub{margin-left:0}
+/* 隐藏的研发说明圆点不撑宽列表 */
+.pm-tscroll td .ui-devtag[style*="visibility: hidden"]{left:0!important}
+/* 弹窗类型标签；普通弹窗、轮播图片弹窗的表单 */
+.pm-tag.k-one{background:#E8F3FF;color:#1D5FA8}.pm-tag.k-rot{background:#F1E9FB;color:#6B3FA0}.pm-tag.k-log{background:#F0F2F5;color:#606266}
+.bo-dlg.pm-xwide{width:min(860px,96vw)}
+.pm-xwide .pm-dlgbody{max-height:none;overflow:visible}
+#mk{overflow:auto;padding:10px 0;box-sizing:border-box}
+.pm-rt{width:100%;margin-top:6px}.pm-rt td{white-space:normal;vertical-align:top}
+.pm-tscroll{position:relative}
+/* 特殊弹窗的内容：手机宽度输入框占满、按钮表逐行堆叠，不横向滚动 */
+@media (max-width:700px){.pm-xwide .pm-dlgbody{min-width:0}.pm-xwide .pm-row>span{min-width:0;max-width:100%}.pm-xwide .pm-row .bo-inp,.pm-xwide .pm-row select{max-width:100%;box-sizing:border-box}.pm-xwide .pm-sub{white-space:normal;overflow-wrap:anywhere}.pm-xwide details .pm-rt td{overflow-wrap:anywhere}.pm-sp thead{display:none}.pm-sp,.pm-sp tbody,.pm-sp tr,.pm-sp td{display:block}.pm-sp tr{border:1px solid #EBEEF5;border-radius:4px;padding:6px;margin-bottom:6px}.pm-sp td{border:0!important;padding:3px 0!important}.pm-sp .bo-inp{width:100%!important;box-sizing:border-box}}
+.pm-thumb{width:64px;height:44px;border-radius:4px;display:grid;place-items:center;color:#fff;font-size:11px}
+.pm-warn{color:#B25D00;font-size:12px;line-height:1.6}
+/* 轮播图片弹窗的表单紧凑排列：每张图片一行，短项两个一行（PRD N137） */
+.pm-cmp .pm-row{padding:3px 0!important}.pm-cmp .bo-inp{height:28px}.pm-cmp .pm-2c{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}.pm-cmp .pm-2c.pm-ord{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.pm-cmp .pm-2c .pm-row{flex-wrap:nowrap!important}.pm-cmp .pm-2c .pm-row>span:first-child{flex:none}
+.bo-dlg.pm-xwide:has(.pm-cmp){width:min(1000px,96vw);padding:12px 20px;gap:8px}.pm-cmp .pm-sec{margin-top:6px!important;padding:4px 10px!important}.pm-cmp .pm-sec .bo-btn{height:26px;margin-left:12px}
+.pm-cmp .pm-rt th{padding:2px 8px}.pm-cmp .pm-rt td{padding:1px 8px;vertical-align:middle}.pm-cmp .pm-thumb{width:60px;height:24px}.pm-cmp .pm-rt .bo-inp{height:26px}
+.pm-cmp .pm-rt td.pm-op{white-space:nowrap}.pm-cmp .pm-lk{display:flex;align-items:center;gap:8px}.pm-cmp .pm-lk .bo-inp{flex:none;width:230px;box-sizing:border-box}
+@media (max-width:700px){.pm-cmp .pm-2c,.pm-cmp .pm-2c.pm-ord{grid-template-columns:1fr}.pm-cmp .pm-2c .pm-row{flex-wrap:wrap!important}.pm-cmp .pm-lk{flex-wrap:wrap}.pm-cmp .pm-lk .bo-inp{width:100%}
+.pm-cmp .pm-rt thead{display:none}.pm-cmp .pm-rt,.pm-cmp .pm-rt tbody{display:block}.pm-cmp .pm-rt tr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;border:1px solid #EBEEF5;border-radius:4px;padding:6px;margin-bottom:6px}.pm-cmp .pm-rt td{border:0;padding:0}.pm-cmp .pm-rt td:nth-child(3){order:5;flex:1 0 100%}.pm-cmp .pm-rt td[data-rnx]{margin-left:auto}.pm-cmp .pm-rt td[data-rnx]::before{content:"下次显示 "}.pm-cmp .pm-rt td.pm-op{order:6}}
 </style>
 <style>/* 图表小表：手机宽度逐行堆叠，不横向滚动 */@media (max-width:700px){.ct,.ct table,.ct tbody,.ct tr,.ct td{display:block!important;width:auto!important;min-width:0!important}.ct thead{display:none!important}.ct tr{border:1px solid #DCDFE6;border-radius:6px;margin:0 0 6px;padding:4px 6px}.ct td{border:0!important;padding:2px 0!important;overflow-wrap:anywhere}.ct td:first-child{font-weight:700}.ct td[data-l]::before{content:attr(data-l) "：";color:#8A6A1F}}</style>
 </head>
 <body>
 <!-- 后台原型：仿平台后台。本需求新增的控件只加 class="glow" 淡色光晕；新增和不常见的字段后加「?」，文字取自 PRD 6.18「帮助提示内容」。示例数据均为虚构。
-     只有弹窗列表一个视图；改动统一记入平台【日志管理 › 操作日志】；按钮跳转在「后台活动按钮跳转」页（活动中心各活动配置）。 -->
+     只有弹窗列表一个视图；改动统一记入平台【日志管理 › 操作日志】；特殊弹窗的文字、图片、按钮跳转在「修改配置」里改（PRD N118）。 -->
 <div class="with-nav">
 <div class="adm-stage">
   <div class="bo">
@@ -88,7 +113,7 @@ select + .pm-chk{margin-left:16px}
           <div class="bo-filter">
             <label for="fKw">关键字</label><input class="bo-inp" id="fKw" placeholder="弹窗名称" style="width:160px" data-dev="D122">
             <button class="bo-btn q" type="button" id="fGo">查询</button><button class="bo-btn" type="button" id="fReset">重置</button>
-            <span class="pm-sub" style="margin-left:auto">只管理在首页弹出的弹窗，其他页面的弹窗按各自逻辑；弹窗由开发接入时注册，运营不能在此新增或删除</span>
+            <span class="pm-sub" style="margin-left:auto">只管首页弹窗，其他页面的弹窗按各自逻辑弹出。普通弹窗、轮播图片弹窗由运营新增和删除，特殊弹窗由技术开发后接入</span>
           </div>
           <div class="bo-content">
             <div class="pm-card glow" style="margin-bottom:10px">
@@ -101,13 +126,16 @@ select + .pm-chk{margin-left:16px}
                 <select id="after" data-dev="D139"><option value="resume">回首页继续弹剩余</option><option value="stop">本次剩余不再弹</option></select>
               </div>
             </div>
+            <div class="pm-bar" id="b1Add" style="margin:0 0 10px">
+              <button class="bo-btn q glow" type="button" id="rotNew" data-dev="D188">+ 新增弹窗</button><i class="qm" tabindex="0" data-tip="可新增两种：普通弹窗，配一张图片和跳转链接；轮播图片弹窗，配多张图片，按日期自动换图。特殊弹窗（如转盘、领奖）由技术开发后接入，不能在这里新增。">?</i>
+            </div>
             <div class="pm-tscroll"><table>
               <thead><tr><th class="glow"><span class="ui-nw">拖动<i class="qm" tabindex="0" data-tip="按住 ⋮⋮ 上下拖动调整弹出顺序，列表从上到下就是前台的弹出顺序。合规弹窗固定在最前，顶部提示条不参与排序。">?</i></span></th><th class="glow"><span class="ui-nw">显示顺序<i class="qm" tabindex="0" data-tip="前台的弹出顺序。直接改数字可把弹窗移到该位置，用于跨页调整；超出范围时放到最前或最后。">?</i></span></th><th>弹窗</th>
-                <th class="glow"><span class="ui-nw">来源活动<i class="qm" tabindex="0" data-tip="这个弹窗所属活动在后台的位置。点击进入该活动的配置页，配置活动内容和弹窗按钮跳转。">?</i></span></th>
+                <th class="glow"><span class="ui-nw">来源活动<i class="qm" tabindex="0" data-tip="这个弹窗所属活动在后台的位置。活动图、公告和部分合规弹窗可点击进入对应菜单；其他只显示位置。">?</i></span></th>
                 <th class="glow"><span class="ui-nw">状态<i class="qm" tabindex="0" data-tip="打开：前台按未登录、登录两列的设置弹出；关闭：前台在任何状态下都不弹。只有合规弹窗常开，其他弹窗都可关闭。在「修改配置」里修改。">?</i></span></th>
                 <th class="glow"><span class="ui-nw">未登录状态<i class="qm" tabindex="0" data-tip="游客（未登录）进入首页时的设置：「✓ 展示 · 显示方式」表示按该方式弹出，「不展示」表示未登录时不弹。是否展示由运营决定，在「修改配置」里修改。">?</i></span></th>
                 <th class="glow"><span class="ui-nw">登录状态<i class="qm" tabindex="0" data-tip="已登录玩家进入首页时的设置：「✓ 展示 · 显示方式」表示按该方式弹出，「不展示」表示登录时不弹。是否展示由运营决定，在「修改配置」里修改。">?</i></span></th>
-                <th class="glow"><span class="ui-nw">当日免打扰<i class="qm" tabindex="0" data-tip="只对登录用户：打开后弹窗上显示「当日免打扰」勾选，玩家勾选后当天不再弹。未登录状态不提供，游客按显示方式照常弹。只有活动、活动图（素材）、公告弹窗，且登录状态显示方式为「每次进入页面」或「首次打开」时可用。在「修改配置」里修改。">?</i></span></th>
+                <th class="glow"><span class="ui-nw">当日免打扰<i class="qm" tabindex="0" data-tip="只对登录用户：打开后弹窗上显示「当日免打扰」勾选，玩家勾选后当天不再弹。未登录状态不提供，游客按显示方式照常弹。只有活动、活动图（素材）、公告、普通弹窗、轮播图片弹窗，且登录状态显示方式为「每次进入页面」或「首次打开」时可用。在「修改配置」里修改。">?</i></span></th>
                 <th>更新时间</th><th>操作</th></tr></thead>
               <tbody id="b1Body"></tbody>
             </table></div>
@@ -117,10 +145,10 @@ select + .pm-chk{margin-left:16px}
               <button class="bo-btn" type="button" id="b1Reset" data-dev="D147">放弃修改</button>
               <span class="pm-dirty" id="b1Dirty"></span>
             </div>
-            <p class="pm-sub" style="margin-top:8px">列表从上到下就是前台的弹出顺序；合规弹窗固定在最前，顶部提示条不参与排序。调整顺序：按住 ⋮⋮ 上下拖动，跨页时改显示顺序；按关键字筛选时不能拖动。状态、是否展示、显示方式和当日免打扰在「修改配置」里改。以上改动和上方全局设置一起点「保存」提交，保存前只停在本页。显示方式：<span class="ui-nw">「每次进入页面」<i class="qm" tabindex="0" data-tip="每次进入首页都弹，包括从其他页面返回首页。">?</i></span>
+            <p class="pm-sub" style="margin-top:8px">列表顺序就是前台弹出顺序，合规弹窗固定在最前，顶部提示条不参与排序。调整顺序：按住 ⋮⋮ 上下拖动，跨页时直接改显示顺序；按关键字筛选时不能拖动。状态、是否展示、显示方式和当日免打扰在「修改配置」里改。改完点「保存」才生效，上方的全局设置也一起保存。显示方式：<span class="ui-nw">「每次进入页面」<i class="qm" tabindex="0" data-tip="每次进入首页都弹，包括从其他页面返回首页。">?</i></span>
               <span class="ui-nw">「首次打开」<i class="qm" tabindex="0" data-tip="登录状态：每次登录成功后，以及已登录状态下每次打开 App 或网站后，第一次进入首页弹一次；未登录状态：每次打开 App 或网站后第一次进入首页弹一次。之后从其他页面返回首页不再弹。">?</i></span>
               <span class="ui-nw">「每天首次打开」<i class="qm" tabindex="0" data-tip="每天第一次进入首页弹一次，按 GMT+8 切日。登录用户按账号、游客按设备计。">?</i></span>
-              <span class="ui-nw">「活动期间一次」<i class="qm" tabindex="0" data-tip="在活动起止时间内只弹一次；活动没有起止时间时不能选。">?</i></span>
+              <span class="ui-nw">「活动期间一次」<i class="qm" tabindex="0" data-tip="在活动起止时间内只弹一次；活动没有起止时间时不能选（普通弹窗、轮播图片弹窗没填结束时间时不能选）。">?</i></span>
               <span class="ui-nw">「永久一次」<i class="qm" tabindex="0" data-tip="同一账号（游客按设备）只弹一次。">?</i></span>。只有真正弹出才计一次。示例数据均为虚构，不是线上配置。</p>
           </div>
         </section>
@@ -133,29 +161,33 @@ select + .pm-chk{margin-left:16px}
 
   <aside class="notes adm-notes">
     <h2>后台弹窗管理</h2>
-    <p class="sub">【平台配置 › 弹窗管理】，本需求在 789Bingo、789Games 两个站的管理后台各新增这个菜单（带淡色光晕的是新增控件）。<br>· 位置：新增的一级菜单「平台配置」下，与首页配置共用<br>· 只有弹窗列表一页，不设页签；全局设置在列表上方<br>· 改动记入平台【日志管理 › 操作日志】</p><div class="tbl ct"><table><thead><tr><th>要配什么</th><th>在哪里配</th></tr></thead><tbody><tr><td>弹窗的状态（开 / 关）、未登录 / 登录状态下是否展示和显示方式、显示顺序、当日免打扰和全局设置</td><td data-l="在哪里配">弹窗管理（只管这些）</td></tr><tr><td>按钮跳转</td><td data-l="在哪里配">活动中心各活动配置页的「事件触发信息」</td></tr></tbody></table></div>
+    <p class="sub">【平台配置 › 弹窗管理】，本需求在 789Bingo、789Games 两个站的管理后台各新增这个菜单（带淡色光晕的是新增控件）。<br>· 位置：新增的一级菜单「平台配置」下，与首页配置共用<br>· 只有弹窗列表一页，不设页签；全局设置在列表上方<br>· 改动记入平台【日志管理 › 操作日志】</p><div class="tbl ct"><table><thead><tr><th>要配什么</th><th>在哪里配</th></tr></thead><tbody><tr><td>弹窗的状态（开 / 关）、未登录 / 登录状态下是否展示和显示方式、显示顺序、当日免打扰和全局设置</td><td data-l="在哪里配">弹窗管理</td></tr><tr><td>特殊弹窗里技术开放的文字、图片、按钮文字和跳转</td><td data-l="在哪里配">弹窗管理「修改配置」</td></tr><tr><td>活动图弹窗、公告的内容和跳转</td><td data-l="在哪里配">原素材菜单、公告管理</td></tr><tr><td>活动规则、资格、奖励</td><td data-l="在哪里配">活动中心各活动</td></tr><tr><td>普通弹窗、轮播图片弹窗的新增、删除、图片、跳转链接、起止时间，以及轮播的更换周期</td><td data-l="在哪里配">弹窗管理</td></tr></tbody></table></div>
     <h3>模拟场景</h3>
     <div class="sim">
-      <button type="button" onclick="location.href='平台首页配置-后台活动按钮跳转.html'"><span class="simtag">页面</span>活动中心 › 弹窗按钮跳转 →</button>
+      <button type="button" data-spk="newSpin"><span class="simtag">特殊弹窗</span>修改新用户转盘的文字、图片和按钮跳转</button>
+      <button type="button" data-spk="signIn"><span class="simtag">特殊弹窗</span>修改签到弹窗（不在首页队列，只改内容）</button>
     </div>
     <h3>模拟操作</h3>
     <div class="sim" id="simPanel"></div>
     <h3>规则批注</h3>
     <ol>
-      <li><b>两站各自建模块</b>：789Bingo、789Games 两个站的管理后台各有一个「弹窗管理」，各自配置、只对本站前台生效。<br>· 页面里没有站点下拉，不能跨站查看或切换；顶部和面包屑显示当前所在后台<br>· 右侧「查看哪个站的后台」只用于演示，相当于换一个后台登录，研发不实现<span class="ref">PRD 规则 N83 · F21-01 两站各自独立的弹窗管理</span></li>
-      <li><b>来源活动可直达配置</b>：弹窗列表「来源活动」显示该弹窗所属活动在后台的面包屑位置。<br>· 点击进入该活动的配置页，活动内容和弹窗按钮跳转在那里配置；弹窗管理没有按钮跳转配置<br>· 没有配置页的只显示位置、不能点<br>· 789Bingo、789Games 的开启通知引导在本页「修改配置」里配置内容、客户端、时间、重复展示间隔和单设备累计上限（PRD N135）<span class="ref">PRD 规则 N81、N118 · F16-01 弹窗列表</span></li>
-      <li><b>状态与显示方式</b>：列表只显示当前设置，不能直接操作，统一在「修改配置」里改；改动和顺序、全局设置一起保存。<div class="tbl ct"><table><thead><tr><th>设置</th><th>列表显示</th><th>规则</th></tr></thead><tbody><tr><td>状态</td><td data-l="列表显示">打开 / 关闭 / 常开</td><td data-l="规则">打开时前台按显示方式弹出，关闭时前台任何状态都不弹。只有合规弹窗常开、不能关闭，系统类「开启通知引导」等其他弹窗都可关闭；领取类关闭时二次确认</td></tr><tr><td>未登录 / 登录状态是否展示</td><td data-l="列表显示">「✓ 展示 · 显示方式」/「不展示」</td><td data-l="规则">状态打开后，两种状态分别由运营勾选「展示」，不勾选则该状态不弹；上线初始化按现网，现网在该状态下不弹的初始为不勾选</td></tr><tr><td>显示方式</td><td data-l="列表显示">随展示一起显示</td><td data-l="规则">勾选展示后选一种：每次进入页面、首次打开（登录：每次登录后；未登录：每次打开 App / 网站后）、每天首次打开、活动期间一次（活动有起止时间才可选）、永久一次</td></tr></tbody></table></div><span class="ref">PRD 规则 N97 · F17-01 修改配置</span></li>
-      <li><b>不可选的选项</b>：页面不显示弹窗分类。<br>· 不提供的显示方式：在下拉里置灰并写明原因（如无其他领取入口的领取类没有「永久一次」，没有起止时间的弹窗没有「活动期间一次」）<br>· 不提供当日免打扰的弹窗：不显示这个勾选框<span class="ref">PRD 规则 N101 · F13-02 显示方式</span></li>
-      <li><b>修改配置</b>：弹窗列表「操作」列点「修改配置」，打开该弹窗的配置表单。<br>· 可配置：状态、显示顺序、未登录 / 登录状态的显示方式和当日免打扰；可点来源活动进入活动配置页<br>· 点「确定」后改动停在列表上，与列表其他改动一起点「保存」提交；改了显示顺序的，和列表上改数字一样翻到该弹窗所在页并高亮<br>· 合规弹窗只能「查看配置」<span class="ref">PRD 规则 N97、N131 · F17-01 修改配置</span></li>
-      <li><b>修改配置的布局</b>：常规表单，从上到下为弹窗、来源活动、状态、显示顺序，未登录状态、登录状态各一行。<br>· 每行：「展示」勾选框 → 显示方式下拉 → 当日免打扰勾选框（只在登录状态这一行，活动、活动图、公告弹窗才有）<br>· 未勾选「展示」时，显示方式不可选<br>· 无其他领取入口的领取类关闭状态或取消「展示」时，在对应行下方显示确认条，点「确定」才改，点「取消」保持原值<span class="ref">PRD 规则 N101、N103 · F17-01 修改配置</span></li>
+      <li><b>两站各自建模块</b>：789Bingo、789Games 两个站的管理后台各有一个「弹窗管理」，各自配置、只对本站前台生效。<br>· 页面不设站点切换，不能跨站查看；顶部和面包屑显示当前所在后台<br>· 右侧「查看哪个站的后台」只用于演示，研发不实现<span class="ref">PRD 规则 N83 · F21-01 两站各自独立的弹窗管理</span></li>
+      <li><b>来源活动</b>：显示该弹窗所属活动在后台的面包屑位置。<br>· 活动图、公告、21+ 和 KYC 提示可点击进入对应菜单，内容或参数在那里改<br>· 其他特殊弹窗只显示位置、不能点，内容在本页「修改配置」里改（PRD N118）<br>· 普通弹窗、轮播图片弹窗没有所属活动，图片和跳转在本页「修改配置」里配置（PRD N137）<br>· 789Bingo、789Games 的开启通知引导在本页「修改配置」里配置内容、客户端、时间、重复展示间隔和单设备累计上限（PRD N135）<span class="ref">PRD 规则 N81、N118 · F16-01 弹窗列表</span></li>
+      <li><b>特殊弹窗的内容</b>：技术开发弹窗时定好开放哪些文字、图片和按钮，并配好默认内容；「修改配置」只列开放的部分，运营不能增减。<div class="tbl ct"><table><thead><tr><th>内容</th><th>规则</th></tr></thead><tbody><tr><td>文字</td><td data-l="规则">只能用英文，标题最多 40、说明最多 80 个字符；留空用默认内容</td></tr><tr><td>图片</td><td data-l="规则">可更换，也可恢复默认图</td></tr><tr><td>按钮文字</td><td data-l="规则">只能用英文，最多 20 个字符（默认文字更长的，以默认文字的长度为上限）；默认文字带金额的必须保留 {amount}，不带的不能写金额</td></tr><tr><td>按钮跳转</td><td data-l="规则">留空只关闭弹窗；站内页面、指定游戏、活动详情或白名单内的外部链接</td></tr><tr><td>抽奖、领取等按钮</td><td data-l="规则">点击后执行活动逻辑，不能配跳转，只能改文字</td></tr><tr><td>技术没有开放的按钮</td><td data-l="规则">标「技术未开放」，只读</td></tr></tbody></table></div>· 结果弹窗等后续弹窗的按钮分组列在同一张表里<br>· 合规弹窗的内容只读；活动图、公告的内容在原菜单改，这里给入口<br>· 「全部恢复默认」填回默认内容，保存后生效<span class="ref">PRD 规则 N112–N114、N118、N119 · F18-01 特殊弹窗内容配置</span></li>
+      <li><b>弹窗分三种类型</b>：列表里每个弹窗名称下都标类型；点「+ 新增弹窗」先选类型，点「确定」后类型不能改。<div class="tbl ct"><table><thead><tr><th>类型</th><th>是什么</th><th>谁来新增、删除</th></tr></thead><tbody><tr><td>普通弹窗</td><td data-l="是什么">一张图片加一个跳转链接，后台配好就能弹</td><td data-l="谁来新增、删除">运营，可建多个</td></tr><tr><td>轮播图片弹窗</td><td data-l="是什么">多张图片按日期自动换，每张各配跳转链接</td><td data-l="谁来新增、删除">运营，可建多个</td></tr><tr><td>特殊弹窗</td><td data-l="是什么">有自己的业务逻辑，如转盘、领奖、合规弹窗；现有弹窗都属于这一种</td><td data-l="谁来新增、删除">技术开发后接入，运营不能新增或删除，只管展示设置和技术开放的内容</td></tr></tbody></table></div><span class="ref">PRD 规则 N82、N136 · F22-01 新增、编辑、删除</span></li>
+      <li><b>普通弹窗和轮播图片弹窗的规则</b>：<div class="tbl ct"><table><thead><tr><th>项</th><th>规则</th></tr></thead><tbody><tr><td>图片</td><td data-l="规则">普通弹窗固定 1 张；轮播图片弹窗 1～10 张，可调顺序、更换、删除。每张配一个跳转链接，留空只关闭弹窗</td></tr><tr><td>换图（只有轮播）</td><td data-l="规则">开始日期算第 1 天，每满一个更换周期（1～30 天）在 GMT+8 00:00 换下一张，最后一张之后回到第 1 张；同一天所有玩家看到同一张，玩家某天没来也不顺延</td></tr><tr><td>目标用户</td><td data-l="规则">全部用户（默认）或已存款用户。已存款用户指累计成功充值达到填写金额的登录玩家，金额默认 1 披索（充值过就算）；选「已存款用户」时，未登录状态不展示</td></tr><tr><td>计次</td><td data-l="规则">按整个弹窗计，换图不重置；要让玩家每天看到新图，显示方式选「每天首次打开」或更频繁的</td></tr><tr><td>生效中修改</td><td data-l="规则">改图片张数、顺序、周期或开始时间后，按新配置重新计算今天显示第几张，保存确认里写明变化</td></tr><tr><td>新增、删除</td><td data-l="规则">新增的排在普通队列最后、状态默认关闭；新增、删除都和其他改动一起点「保存」才生效</td></tr></tbody></table></div><span class="ref">PRD 规则 N136–N140 · F22-01 新增、编辑、删除</span></li>
+      <li><b>状态与显示方式</b>：列表只显示当前设置，不能直接操作，统一在「修改配置」里改；改动和顺序、全局设置一起保存。<div class="tbl ct"><table><thead><tr><th>设置</th><th>列表显示</th><th>规则</th></tr></thead><tbody><tr><td>状态</td><td data-l="列表显示">打开 / 关闭 / 常开</td><td data-l="规则">打开时前台按显示方式弹出，关闭时前台任何状态都不弹。只有合规弹窗常开、不能关闭，其他弹窗（包括「开启通知引导」）都可关闭；关闭领取类弹窗需二次确认</td></tr><tr><td>未登录 / 登录状态是否展示</td><td data-l="列表显示">「✓ 展示 · 显示方式」/「不展示」</td><td data-l="规则">状态打开后，运营分别为未登录、登录勾选「展示」，不勾选的不弹；上线时按现网初始化，现网不弹的不勾选</td></tr><tr><td>显示方式</td><td data-l="列表显示">随展示一起显示</td><td data-l="规则">勾选展示后选一种：每次进入页面、首次打开（登录：每次登录后；未登录：每次打开 App / 网站后）、每天首次打开、活动期间一次（活动有起止时间才可选）、永久一次</td></tr></tbody></table></div><span class="ref">PRD 规则 N97 · F17-01 修改配置</span></li>
+      <li><b>不可选的选项</b>：<br>· 不提供的显示方式：在下拉里置灰并写明原因（如无其他领取入口的领取类没有「永久一次」，没有起止时间的弹窗没有「活动期间一次」）<br>· 不提供当日免打扰的弹窗：不显示这个勾选框<span class="ref">PRD 规则 N101 · F13-02 显示方式</span></li>
+      <li><b>修改配置</b>：弹窗列表「操作」列点「修改配置」，打开该弹窗的配置表单。<br>· 可配置：状态、显示顺序、未登录 / 登录状态的显示方式和当日免打扰；特殊弹窗另有技术开放的文字、图片和按钮<br>· 点「确定」后改动先留在列表，和其他改动一起点「保存」提交；改了显示顺序的，列表自动翻到该弹窗所在页并高亮<br>· 合规弹窗只能「查看配置」<span class="ref">PRD 规则 N97、N131 · F17-01 修改配置</span></li>
+      <li><b>修改配置的布局</b>：常规表单，从上到下为弹窗类型、弹窗、来源活动、弹窗内容（特殊弹窗），然后是展示设置：状态、显示顺序，未登录状态、登录状态各一行。<br>· 每行：「展示」勾选框 → 显示方式下拉 → 当日免打扰勾选框（只在登录状态这一行，活动、活动图、公告、普通弹窗、轮播图片弹窗才有）<br>· 未勾选「展示」时，显示方式不可选<br>· 无其他领取入口的领取类弹窗，关闭状态或取消「展示」时，对应行下方显示确认条：点「确定」才改，点「取消」保持原值<span class="ref">PRD 规则 N101、N103 · F17-01 修改配置</span></li>
       <li><b>拖动排序</b>：列表从上到下就是前台弹出顺序，登录、未登录两个状态按同一顺序弹（各自只弹勾选了「展示」的弹窗）。<br>· 拖动：按住 ⋮⋮ 上下拖动；拖到合规行、提示条行或表格外松开放回原位；按关键字筛选时不能拖动<br>· 直接改显示顺序：用于跨页调整，超出范围放到最前或最后<span class="ref">PRD 规则 N131 · F16-01 弹窗列表</span></li>
-      <li><b>管理范围</b>：只管理在首页弹出的弹窗。<br>· 管：合规置顶组、普通队列弹窗和首页顶部邀请好友提示条<br>· 不管：可能在任何页面出现的事件触发弹窗（充值 / 提款失败、实名认证结果、邀请奖励到账、专属奖励、VIP 升级 / 生日奖励、下载 App 引导），按各自逻辑弹出；它们在首页出现时仍遵守「等合规置顶组和当前弹窗关闭后再弹、不叠加」<span class="ref">PRD 规则 N81、N108 · F16-01 弹窗列表</span></li>
-      <li><b>系列弹窗</b>：活动按玩家操作依次弹出的一系列弹窗（如首页转盘 → 结果弹窗 → 首充后在充值页的第 3 次转盘）。<br>· 第一个弹窗：本菜单管它在首页的显示场景和顺序<br>· 后续弹窗：按活动自身逻辑弹出，不列出、不占顺序、不计单次上限，事件在活动配置页「事件触发信息」里配置<br>· 负责任博彩人群按 N129 过滤<span class="ref">PRD 规则 N129、N132</span></li>
+      <li><b>管理范围</b>：展示设置只对首页弹窗有效；不在首页队列的特殊弹窗，也在这里改内容。<div class="tbl ct"><table><thead><tr><th>弹窗</th><th>展示和顺序</th><th>内容</th></tr></thead><tbody><tr><td>普通队列弹窗、首页顶部邀请好友提示条</td><td data-l="展示和顺序">可配（提示条只有状态开关）</td><td data-l="内容">可改</td></tr><tr><td>合规弹窗</td><td data-l="展示和顺序">只读</td><td data-l="内容">只读</td></tr><tr><td>不在首页队列、技术开放了内容的（签到、KYC 认证送彩金、免费旋转、红包雨、邀请奖励到账、专属奖励、下载 App 引导）</td><td data-l="展示和顺序">按活动自身逻辑弹出，没有状态开关，列在列表最后</td><td data-l="内容">可改</td></tr><tr><td>充值 / 提款失败、实名认证结果、VIP 升级 / 生日奖励</td><td data-l="展示和顺序">按各自逻辑弹出，不列出</td><td data-l="内容">不能改</td></tr></tbody></table></div>事件触发弹窗在首页出现时，仍要等合规置顶组和当前弹窗关闭后再弹、不叠加<span class="ref">PRD 规则 N81、N108、N118 · F16-01 弹窗列表</span></li>
+      <li><b>系列弹窗</b>：活动按玩家操作依次弹出的一系列弹窗（如首页转盘 → 结果弹窗 → 首充后在充值页的第 3 次转盘）。<br>· 第一个弹窗：本菜单管它在首页的显示场景和顺序<br>· 后续弹窗：按活动自身逻辑弹出，不列出、不占顺序、不计单次上限；它们的按钮在第一个弹窗的「修改配置」里分组配置<br>· 负责任博彩人群按 N129 过滤<span class="ref">PRD 规则 N129、N132</span></li>
       <li><b>合规置顶组只读</b>：强制更新 → 21+ → 协议 → 负责任博彩 → 登录后 KYC 提示，固定在最前。<div class="tbl ct"><table><thead><tr><th>项</th><th>规则</th></tr></thead><tbody><tr><td>显示顺序</td><td data-l="规则">没有拖动手柄，按现网实际合规弹窗行数固定占 1～N（本页演示为 5 行），普通队列从 N+1 起编</td></tr><tr><td>不能改</td><td data-l="规则">不能关闭，不能选显示方式</td></tr><tr><td>789Bingo 游客进站的 21+</td><td data-l="规则">是合并的 Responsible Gaming 声明，样式和按钮以「21岁限制弹窗优化」需求为准；21+ 行「查看配置」写明它覆盖 21+、协议、负责任博彩三项</td></tr><tr><td>协议、负责任博彩两行的来源</td><td data-l="规则">写「现网写死，待前端确认」</td></tr></tbody></table></div><span class="ref">PRD 规则 N90、N91、N96 · F12-01 组成顺序与只读展示</span></li>
-      <li><b>当日免打扰</b>：按弹窗逐个打开，上线时全部关闭；列表只显示开关状态，在「修改配置」里修改。<div class="tbl ct"><table><thead><tr><th>情况</th><th>规则</th></tr></thead><tbody><tr><td>登录状态</td><td data-l="规则">只有活动、活动图（素材）、公告弹窗，且登录状态显示方式为「每次进入页面」或「首次打开」时可用；改成其他显示方式或取消勾选「展示」时自动关闭</td></tr><tr><td>未登录状态</td><td data-l="规则">不提供，游客按显示方式照常弹：游客没有账号，转化注册是首要目标，且按设备记录不可靠（清缓存、换浏览器即失效）</td></tr></tbody></table></div><span class="ref">PRD 规则 N104 · F13-05 当日免打扰</span></li>
+      <li><b>当日免打扰</b>：按弹窗逐个打开，上线时全部关闭；列表只显示开关状态，在「修改配置」里修改。<div class="tbl ct"><table><thead><tr><th>情况</th><th>规则</th></tr></thead><tbody><tr><td>登录状态</td><td data-l="规则">只有活动、活动图（素材）、公告、普通弹窗、轮播图片弹窗，且登录状态显示方式为「每次进入页面」或「首次打开」时可用；改成其他显示方式或取消勾选「展示」时自动关闭</td></tr><tr><td>未登录状态</td><td data-l="规则">不提供，游客按显示方式照常弹：游客没有账号，转化注册是首要目标，且按设备记录不可靠（清缓存、换浏览器即失效）</td></tr></tbody></table></div><span class="ref">PRD 规则 N104 · F13-05 当日免打扰</span></li>
       <li><b>领取类保护</b>（「无其他领取入口」的领取类弹窗）：<br>· 不受单次上限约束、不提供当日免打扰<br>· 关闭状态或取消某状态的「展示」时，在表单内显示确认条（确认文案为示意）；确认条未处理时对话框「确定」置灰<span class="ref">PRD 规则 N103 · F13-04 领取类保护</span></li>
       <li><b>全局设置</b>：<br>· 单次上限：登录状态、未登录状态各一个，默认「不限」，可选 1～10 个<br>· 点按钮跳走后：「回首页继续弹剩余 / 本次剩余不再弹」，初始值与现网一致<span class="ref">PRD 规则 N102、N105 · F17-02 全局设置</span></li>
-      <li><b>保存与生效</b>：保存前二次确认按 N123 列出全部改动。<div class="flow"><div class="fs"><div class="no">1</div><div><b>点保存</b>：没有改动提示「没有改动」；他人已先保存时提示「配置已被他人修改，请刷新后重新编辑」</div></div><div class="fa">↓</div><div class="fs"><div class="no">2</div><div><b>二次确认</b>：一个弹窗一行，多项改动用「；」分隔（如「亏损返利：显示顺序 13 → 6；登录状态 每次登录后首次打开 → 不展示」）；顺延的弹窗合并成一行「其他 N 个弹窗顺序顺延（被动调整）」，可展开明细</div></div><div class="fa">↓</div><div class="fs"><div class="no">3</div><div>输入 Google 验证码</div></div><div class="fa">↓</div><div class="fs"><div class="no">4</div><div>保存后 5 分钟内全量生效</div></div></div><span class="ref">PRD 规则 N123、N124 · F17-03 保存与生效</span></li>
+      <li><b>保存与生效</b>：保存前二次确认按 N123 列出全部改动。<div class="flow"><div class="fs"><div class="no">1</div><div><b>点保存</b>：没有改动提示「没有改动」；他人已先保存时提示「配置已被他人修改，请刷新后重新编辑」</div></div><div class="fa">↓</div><div class="fs"><div class="no">2</div><div><b>二次确认</b>：一个弹窗一行，多项改动用「；」分隔（如「亏损返利：显示顺序 13 → 6；登录状态 每次登录后首次打开 → 不展示」）；顺延的弹窗合并成一行「其他 N 个弹窗顺序顺延（被动调整）」，可展开明细</div></div><div class="fa">↓</div><div class="fs"><div class="no">3</div><div>输入 Google 验证码</div></div><div class="fa">↓</div><div class="fs"><div class="no">4</div><div>保存后 5 分钟内对本站所有玩家生效</div></div></div><span class="ref">PRD 规则 N123、N124 · F17-03 保存与生效</span></li>
       <li><b>操作日志</b>：本菜单不设操作日志页签，每次保存的改动（旧值 → 新值）统一记入平台现有的【日志管理 › 操作日志】，按平台日志模块的规则查看和保留。<span class="ref">PRD 规则 N125 · F19-01 记入平台操作日志</span></li>
       <li><b>权限与状态</b>：只有查看权限时列表只读、不显示保存和拖动手柄；没有菜单权限看不到菜单。列表有加载中、暂无数据、加载失败（可重试）状态。<span class="ref">PRD 6.11 菜单、角色与权限 · F21-03 菜单权限与保存校验</span></li>
     </ol>
@@ -167,7 +199,7 @@ select + .pm-chk{margin-left:16px}
       <li><b>合并声明</b>：现网合并的 Responsible Gaming 声明是否视为 21+、协议、负责任博彩三项同时完成；产品已同意，待合规负责人复核。<span class="ref">PRD 待确认 Q42</span></li>
       <li><b>合规负责人角色</b>：后台没有现成的「合规负责人」角色，由谁担任、每站几人由合规部门定。<span class="ref">PRD 待确认 Q45</span></li>
     </ol>
-    <div class="pager"><span></span><a href="平台首页配置-后台活动按钮跳转.html">下一页：后台活动按钮跳转 →</a></div>
+    <div class="pager"><span></span><a href="平台首页配置-后台其他菜单改动.html">下一页：后台其他菜单改动 →</a></div>
   </aside>
 </div>
 </div>
@@ -211,7 +243,7 @@ select + .pm-chk{margin-left:16px}
   /* ---------- 通用确认框 ---------- */
   function ask(o) {
     $("mkT").textContent = o.title; $("mkB").innerHTML = o.html || ""; $("mkCodeRow").hidden = !o.code; $("mkCode").value = ""; $("mkErr").textContent = "";
-    $("mkOk").textContent = o.ok || "确认"; $("mkOk").disabled = false; $("mkOk").title = ""; $("mkDlg").classList.toggle("pm-wide", !!o.wide); $("mk").hidden = false;
+    $("mkOk").textContent = o.ok || "确认"; $("mkOk").disabled = false; $("mkOk").title = ""; $("mkDlg").classList.toggle("pm-wide", !!o.wide); $("mkDlg").classList.toggle("pm-xwide", !!o.xwide); $("mk").hidden = false;
     var api = { err: function (m) { $("mkErr").textContent = m; } };
     $("mkOk").onclick = function () { var r = o.onOk ? o.onOk($("mkCode").value.trim(), api) : true; if (r !== false) $("mk").hidden = true; };
     $("mkCancel").onclick = function () { $("mk").hidden = true; };
@@ -287,6 +319,11 @@ select + .pm-chk{margin-left:16px}
 
   /* ---------- B1 弹窗列表 ---------- */
   var F1 = { kw: "" };
+  /* 按 key 取弹窗：普通弹窗、轮播图片弹窗（rots）先取草稿（含未保存的新增、修改），特殊弹窗取已保存配置 */
+  function pp(k) { var r = null; if (qd) qd.rots.forEach(function (x) { if (x.k === k) r = x; }); return r || PM.pop(C(), k); }
+  var TODAY = PM.dayStr(1);   /* 演示「今天」，与页头当前时间一致 */
+  function kindTag(p) { return '<span class="pm-tag ' + (!p.rot ? "k-log" : p.one ? "k-one" : "k-rot") + '">' + PM.kindOf(p) + "</span>"; }
+  function rotLine(p) { var au = PM.audOf(p) === "dep" ? " · 目标用户 " + PM.audTxt(p) : ""; if (p.one) return "1 张图片 · " + (p.rotc.imgs[0].link ? "点图跳转 " + p.rotc.imgs[0].link : "点图只关闭弹窗") + au; var rc = p.rotc, st = PM.rotState(rc, 1), i = PM.rotIdx(rc, TODAY); return rc.imgs.length + " 张图片 · 每 " + rc.days + " 天换一张" + (st === "进行中" && i >= 0 ? " · 今天显示第 " + (i + 1) + " 张" : "") + au; }
   /* 弹窗列表的未保存草稿 qd：状态总开关 master、两个状态的显示方式、顺序、当日免打扰、全局设置 */
   function D() { if (!qd) qd = qBase(); return qd; }
   /* 统一弹出顺序：弹窗列表从上到下就是弹出顺序，登录、未登录两个队列按同一顺序排（各自只含适用该状态的弹窗）。
@@ -312,9 +349,10 @@ select + .pm-chk{margin-left:16px}
   function rowsB1() {
     var c = C(), out = [];
     c.popups.forEach(function (p) { if (p.cat === "fix") out.push(p); });
-    gOrder(D()).forEach(function (k) { out.push(PM.pop(c, k)); });
-    /* 只管理首页弹窗：事件触发弹窗（充值 / 提款失败、认证结果、奖励到账、VIP、下载 App 引导等）可能在任何页面出现，按各自逻辑，不在本菜单列出 */
+    gOrder(D()).forEach(function (k) { out.push(pp(k)); });
     c.popups.forEach(function (p) { if (p.cat === "bar") out.push(p); });
+    /* 不在首页队列的特殊弹窗（签到、免费旋转、奖励到账等）：何时弹按活动自身逻辑，这里只改技术开放的内容；技术没有开放内容的（充值失败、认证结果等）不列出 */
+    c.popups.forEach(function (p) { if (evOnly(p) && PM.configurable(p)) out.push(p); });
     return out.filter(function (p) { return (!F1.kw || p.name.indexOf(F1.kw) >= 0); });
   }
   /* 显示方式下拉：本类型不提供的选项置灰并写明原因；是否展示由前面的勾选决定，下拉里没有「不显示」 */
@@ -324,9 +362,11 @@ select + .pm-chk{margin-left:16px}
     }).join("");
   }
   /* 状态总开关：合规弹窗只读常开（ro 标记的弹窗都是事件触发弹窗，不在列表里） */
+  function evOnly(p) { return p.cat === "inst" || p.cat === "act"; }
   function lockOn(p) { return p.cat === "fix" || !!p.ro; }
   /* 列表只显示当前状态，不提供操作；状态、展示、显示方式、当日免打扰统一在「修改配置」里改 */
   function masterCell(p) {
+    if (evOnly(p)) return "-";
     if (lockOn(p)) return '<span class="pm-tag fix" title="' + (p.cat === "fix" ? "合规弹窗不能关闭" : "该弹窗不能关闭") + '">常开</span>';
     return D().master[p.k] !== false ? '<span class="pm-tag ok">打开</span>' : '<span class="pm-tag end">关闭</span>';
   }
@@ -334,13 +374,13 @@ select + .pm-chk{margin-left:16px}
   function modeCell(p, q) {
     var s = PM.stateOf(D(), p, q);
     if (s.fix) return p.scene.indexOf(q === "login" ? "登录" : "游客") >= 0 ? '<span class="pm-tag fix">合规固定 · 沿用现网</span>' : '<span class="pm-tag fix">合规固定 · 不弹</span>';
-    if (s.inst) return '<span class="pm-tag gr">条件满足时即时弹出</span>';
+    if (s.inst) return '<span class="pm-tag gr">' + (evOnly(p) ? "按活动自身逻辑弹出" : "条件满足时即时弹出") + "</span>";
     if (s.na) return '<span class="pm-tag end">不展示</span>';
     if (D().master[p.k] === false) return '<span class="pm-sub">状态已关闭，不弹</span>';
     return s.it.on ? '<span data-dev="D124">✓ 展示 · ' + esc(p.ntf ? PM.ntText(D().nt) : PM.freqName(s.it.freq, q)) + "</span>" : '<span class="pm-tag end">不展示</span>';
   }
   function todayCell(p) {
-    if (!PM.todayType(p)) return "-";
+    if (evOnly(p) || !PM.todayType(p)) return "-";
     var t = [];
     /* 当日免打扰只对登录状态：未登录状态一直按显示方式弹，不提供免打扰 */
     var s = PM.stateOf(D(), p, "login");
@@ -352,7 +392,6 @@ select + .pm-chk{margin-left:16px}
     if (p.material) return "平台首页配置-后台其他菜单改动.html#material";
     if (p.notice) return "平台首页配置-后台其他菜单改动.html#notice";
     if (p.k === "age21" || p.k === "kyc") return "平台首页配置-后台其他菜单改动.html#param";
-    if (p.src.indexOf("活动中心") === 0 && PM.configurable(p)) return "平台首页配置-后台活动按钮跳转.html#act-" + p.k;
     return "";
   }
   function srcCell(p) {
@@ -361,15 +400,16 @@ select + .pm-chk{margin-left:16px}
   }
   function renderB1() {
     var st = stateRow(10), body = $("b1Body"), ed = canEdit();
-    $("b1Ops").hidden = !ed; $("b1Dirty").textContent = qDirty() ? "● 有未保存的修改" : ""; renderGs();
+    $("b1Ops").hidden = $("b1Add").hidden = !ed; $("b1Dirty").textContent = qDirty() ? "● 有未保存的修改" : ""; renderGs();
     if (st) { body.innerHTML = st; $("b1Pg").innerHTML = ""; return; }
     var rows = rowsB1(), pg = PG.b1;
     pager($("b1Pg"), rows.length, pg, renderB1);
     if (!rows.length) { body.innerHTML = '<tr><td class="pm-state" colspan="10">暂无数据</td></tr>'; return; }
     var order = gOrder(D()), canDrag = ed && !F1.kw, fixes = fixList(), nFix = fixes.length;
     body.innerHTML = rows.slice((pg.page - 1) * pg.size, pg.page * pg.size).map(function (p) {
-      var tags = (p.cat === "fix" ? tip(HT_FIX) : "") + (p.protect ? '<span class="pm-tag pro">无其他领取入口</span>' + tip(HT_PRO) : "") +
+      var tags = kindTag(p) + (p.cat === "fix" ? tip(HT_FIX) : "") + (p.protect ? '<span class="pm-tag pro">无其他领取入口</span>' + tip(HT_PRO) : "") +
         (p.status === "已结束" ? '<span class="pm-tag end">活动已结束</span>' : "");
+      if (p.rot) { var rs = PM.rotState(p.rotc, 1); tags = kindTag(p) + '<span class="pm-tag ' + (rs === "进行中" ? "ok" : rs === "未开始" ? "wait" : "end") + '">' + rs + "</span>" + (PM.pop(C(), p.k) ? "" : '<span class="pm-tag wait">未保存</span>') + '<br><span class="pm-sub"' + (p.one ? "" : ' data-dev="D189"') + ">" + esc(rotLine(p)) + "</span>"; }
       var lead, tr;
       if (p.cat === "q") {
         var pos = nFix + order.indexOf(p.k) + 1;
@@ -378,11 +418,11 @@ select + .pm-chk{margin-left:16px}
           '<td><input class="pm-num" data-num="' + p.k + '" value="' + pos + '" aria-label="显示顺序"' + (ed ? "" : " disabled") + ' data-dev="D141"></td>';
       } else {
         tr = '<tr class="pm-fixed">';
-        lead = p.cat === "fix" ? '<td title="合规弹窗固定在最前，顺序不能调整">🔒</td><td title="合规弹窗固定在最前，顺序不能调整">' + (fixes.indexOf(p) + 1) + "</td>" : '<td></td><td title="条件满足时立即弹出，不参与排序">即时</td>';
+        lead = p.cat === "fix" ? '<td title="合规弹窗固定在最前，顺序不能调整">🔒</td><td title="合规弹窗固定在最前，顺序不能调整">' + (fixes.indexOf(p) + 1) + "</td>" : '<td></td><td title="' + (evOnly(p) ? "按活动自身逻辑弹出" : "条件满足时立即弹出") + '，不参与排序">即时</td>';
       }
       return tr + lead + '<td class="pm-w" data-dev="D123"><b>' + esc(p.name) + "</b><br>" + tags + '</td><td class="pm-w">' + srcCell(p) + '</td><td data-dev="D124">' + masterCell(p) +
         '</td><td class="pm-st">' + modeCell(p, "guest") + '</td><td class="pm-st">' + modeCell(p, "login") + '</td><td class="pm-sub" data-dev="D159">' + todayCell(p) +
-        '</td><td class="pm-sub">' + esc(p.upd).replace(" ", "<br>") + '</td><td><button class="bo-btn link glow" type="button" data-cfg="' + p.k + '" data-dev="D169">' + (ed && p.cat !== "fix" ? "修改配置" : "查看配置") + "</button></td></tr>";
+        '</td><td class="pm-sub">' + esc(p.upd).replace(" ", "<br>") + '</td><td><button class="bo-btn link glow" type="button" data-cfg="' + p.k + '" data-dev="D169">' + (ed && p.cat !== "fix" ? "修改配置" : "查看配置") + "</button>" + (p.rot && ed ? '<br><button class="bo-btn link glow" type="button" data-rdel="' + p.k + '" data-dev="D195">删除</button>' : "") + "</td></tr>";
     }).join("");
     if (hitK) { var h = body.querySelector('tr[data-k="' + hitK + '"]'); if (h) h.scrollIntoView({ block: "center" }); hitK = ""; }
   }
@@ -397,44 +437,78 @@ select + .pm-chk{margin-left:16px}
       d.master[p.k] = d.master[p.k] === false; renderB1(); return;
     }
   });
-  /* 修改配置：常规表单。未登录、登录两种状态各一行：勾选「展示」后选显示方式，登录状态下活动、活动图、公告弹窗可勾当日免打扰；
+  /* 修改配置：常规表单。未登录、登录两种状态各一行：勾选「展示」后选显示方式，登录状态下活动、活动图、公告、普通弹窗、轮播图片弹窗可勾当日免打扰；
      「确定」后改动停在列表上，与列表其他改动一起点「保存」提交 */
   $("b1Body").addEventListener("click", function (e) {
-    var b = e.target.closest("[data-cfg]"); if (!b) return;
-    var d = D(), p = PM.pop(C(), b.dataset.cfg), ed = canEdit() && p.cat !== "fix", order = gOrder(d), qd2 = PM.clone(d.queues), m2 = d.master[p.k] !== false, pend = null, nt2 = p.ntf ? PM.clone(d.nt) : null, ntErr = {};
+    var b = e.target.closest("[data-cfg]"); if (b) openCfg(pp(b.dataset.cfg), false);
+    var x = e.target.closest("[data-rdel]"); if (x) rotDel(pp(x.dataset.rdel));
+  });
+  /* 新增弹窗（PRD N136～N140）：先选普通弹窗或轮播图片弹窗；新增、删除先停在草稿，点「保存」才生效 */
+  $("rotNew").onclick = function () {
+    openCfg(PM.rotPop("rot" + Date.now(), "", { start: TODAY + " 00:00:00", end: "", days: 1, imgs: [] }, true), true);
+  };
+  function rotDel(p) {
+    ask({ title: "删除" + PM.kindOf(p), wide: true, ok: "确定删除", html: "确定删除「" + esc(p.name) + "」？点「保存」后，前台不再弹出，图片和跳转链接一起删除，不能恢复。只想暂停，请在「修改配置」里关闭状态。", onOk: function () {
+      var d = D(); d.rots = d.rots.filter(function (x) { return x.k !== p.k; }); delete d.master[p.k]; delete movedK[p.k];
+      ["login", "guest"].forEach(function (q) { d.queues[q] = d.queues[q].filter(function (x) { return x.k !== p.k; }); });
+      renderB1(); msg("已从列表移除，点「保存」后生效"); return true;
+    } });
+  }
+  var LINK_TIP = "玩家点图片后打开的页面，留空则只关闭弹窗。站内页面：填系统页面清单里的路径，如 /user/walletbox；指定游戏：/game/厂商编码/游戏 ID；活动详情：/promo/活动名；外部链接：填 http:// 或 https:// 开头的完整地址，须在外部链接白名单内。不能带邀请码或会员信息。";
+  function openCfg(p, isNew) {
+    var d = D(), ed = canEdit() && p.cat !== "fix", order = gOrder(d), qd2 = PM.clone(d.queues), rc2 = p.rot ? PM.clone(p.rotc) : null, nm2 = p.name, rErr = {}, ordV = null, m2 = d.master[p.k] !== false, pend = null, sp2 = PM.special(p) ? PM.clone(d.cont[p.k]) : null, spErr = {}, nt2 = p.ntf ? PM.clone(d.nt) : null, ntErr = {}, lk0 = "";   /* lk0：还没上传图片时先填的跳转链接，上传后带到第 1 张图片 */
+    if (isNew) { m2 = false; ["login", "guest"].forEach(function (q) { qd2[q].push({ k: p.k, on: false, freq: "daily", today: false }); }); }
     function it2(q) { var r = null; qd2[q].forEach(function (x) { if (x.k === p.k) r = x; }); return r; }
     /* 领取类（无其他领取入口）关闭状态或取消展示：在表单对应行下方显示页面内确认条，点「确定」才改值（示意文案） */
     function cbar(t) { return '<div class="pm-cbar" role="alert">' + esc(t) + ' <button type="button" class="bo-btn q" data-pc="1">确定</button><button type="button" class="bo-btn" data-pc="0">取消</button></div>'; }
-    function row(l, v) { return '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:7px 0;border-bottom:1px dashed #EBEEF5"><span style="min-width:90px;color:#606266">' + l + "</span><span>" + v + "</span></div>"; }
+    function used() { return p.one ? rc2.imgs.slice(0, 1) : rc2.imgs; }   /* 普通弹窗只用第 1 张；新增时来回切换类型，已加的图片不丢 */
+    function cmp() { return p.rot && !p.one; }
+    function two(a, b) { return cmp() ? '<div class="pm-2c">' + a + b + "</div>" : a + b; }   /* 轮播图片弹窗：两个短项放一行 */
+    function row(l, v) { return '<div class="pm-row" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:7px 0;border-bottom:1px dashed #EBEEF5"><span style="min-width:90px;color:#606266">' + l + "</span><span>" + v + "</span></div>"; }
     function draw() {
       var off = !m2, dis = ed ? "" : " disabled";
-      var h = row("弹窗", "<b>" + esc(p.name) + "</b>") + row("来源活动", srcHref(p) ? '<a class="pm-lnk" href="' + srcHref(p) + '">' + esc(p.src) + " ›</a>" : esc(p.src));
-      h += row("状态", lockOn(p) ? "常开（" + (p.cat === "fix" ? "合规弹窗" : "该弹窗") + "不能关闭）" : '<button type="button" class="pm-sw" role="switch" id="cfM" aria-checked="' + m2 + '" aria-label="状态"' + dis + "></button> " + (m2 ? "打开：前台按下面的设置弹出" : "关闭：前台任何状态都不弹"));
+      if ($("cfN")) ordV = $("cfN").value;   /* 重画表单时保留已填的显示顺序 */
+      var top = $("mkB").scrollTop;
+      var h = row("弹窗类型", isNew ? [[1, "普通弹窗", "一张图片，点图跳转"], [0, "轮播图片弹窗", "多张图片，按日期自动换图"]].map(function (t) { return '<label class="pm-chk" style="margin-right:18px"><input type="radio" name="rcKind" value="' + t[0] + '"' + (!!t[0] === p.one ? " checked" : "") + ' data-dev="D197"> <b>' + t[1] + '</b> <span class="pm-sub">' + t[2] + "</span></label>"; }).join("") + '<br><span class="pm-sub">点「确定」后类型不能改。特殊弹窗由技术开发后接入，不在这里新增。</span>' : kindTag(p));
+      var hn = p.rot ? row("弹窗名称", '<input class="bo-inp" id="rcName" value="' + esc(nm2) + '" maxlength="30" placeholder="只在后台显示，最多 30 个字符" style="width:260px"' + dis + ' data-dev="D190"> ' + rE("name")) : row("弹窗", "<b>" + esc(p.name) + "</b>");
+      var hsrc = row("来源活动", srcHref(p) ? '<a class="pm-lnk" href="' + srcHref(p) + '">' + esc(p.src) + " ›</a>" : esc(p.src));
+      h += cmp() ? two(hn, hsrc) : hn;
+      if (p.rot) h += rotForm(dis);   /* 图片和跳转链接紧跟弹窗名称（PRD N137） */
+      if (!cmp()) h += hsrc;
+      if (!p.rot) h += spForm(dis);   /* 特殊弹窗：技术开放的文字、图片、按钮 */
+      var ho = "", hs = row("状态", evOnly(p) ? '按活动自身逻辑弹出 <span class="pm-sub">不在首页队列，这里只改内容</span>' : lockOn(p) ? "常开（" + (p.cat === "fix" ? "合规弹窗" : "该弹窗") + "不能关闭）" : '<button type="button" class="pm-sw" role="switch" id="cfM" aria-checked="' + m2 + '" aria-label="状态"' + dis + "></button> " + (m2 ? "打开：前台按下面的设置弹出" : "关闭：前台任何状态都不弹"));
+      if (!cmp()) h += hs;
       if (pend && pend.kind === "m") h += cbar("关闭后玩家无法领取这项奖励（没有其他领取入口）。确定关闭？（示意）");
       if (p.k === "age21") h += row("现网形式", "游客进站为合并的 Responsible Gaming 声明，覆盖 21+、协议、负责任博彩三项；样式和按钮以「21岁限制弹窗优化」需求为准；合并声明视为三项同时完成，待合规负责人复核（Q42）");
       if (p.cat === "fix") h += row("控制来源", esc(p.ctrl)) + row("当前取值", esc(p.val) + ' <span class="pm-sub">只读，在来源菜单修改</span>');   /* 只在「查看配置」里只读显示 */
       if (p.cat === "fix") h += row("显示顺序", (fixList().indexOf(p) + 1) + ' <span class="pm-sub">合规弹窗固定在最前，顺序不能调整</span>');
-      if (p.cat === "q") h += row("显示顺序", '<input class="pm-num" id="cfN" value="' + (fixList().length + order.indexOf(p.k) + 1) + '"' + dis + '> <span class="pm-sub">可填 ' + (fixList().length + 1) + "～" + (fixList().length + order.length) + "（1～" + fixList().length + " 为合规弹窗，固定在最前）</span>");
+      if (isNew) ho = row("显示顺序", (fixList().length + order.length + 1) + ' <span class="pm-sub">新增后排在可排序弹窗最后，点「确定」后可在列表里拖动或改显示顺序</span>');
+      else if (p.cat === "q") ho = row("显示顺序", '<input class="pm-num" id="cfN" value="' + (ordV !== null ? esc(ordV) : fixList().length + order.indexOf(p.k) + 1) + '"' + dis + '> <span class="pm-sub">可填 ' + (fixList().length + 1) + "～" + (fixList().length + order.length) + "（1～" + fixList().length + " 为合规弹窗，固定在最前）</span>");
+      h += cmp() ? two(hs, ho).replace("pm-2c", "pm-2c pm-ord") : ho;
+      if (p.rot) h += row("目标用户", ["all", "dep"].map(function (a) { return '<label class="pm-chk" style="margin-right:18px"><input type="radio" name="rcAud" value="' + a + '"' + ((rc2.aud || "all") === a ? " checked" : "") + dis + (a === "all" ? ' data-dev="D198"' : "") + "> " + PM.AUD[a] + "</label>"; }).join("") + '累计充值满 ₱ <input class="pm-num" id="rcAmt" inputmode="numeric" style="width:90px" aria-label="累计充值满多少披索" value="' + esc(rc2.amt == null ? 1 : rc2.amt) + '"' + (ed && rc2.aud === "dep" ? "" : " disabled") + '> ' + rE("amt") + '<br><span class="pm-sub">累计成功充值达到此金额的登录玩家；默认 1，即充值过就算</span>');
       ["guest", "login"].forEach(function (q) {
         var s = PM.stateOf({ queues: qd2 }, p, q), lab = QN[q];
         if (s.fix) { h += row(lab, p.scene.indexOf(q === "login" ? "登录" : "游客") >= 0 ? "合规固定 · 沿用现网" : "合规固定 · 不弹"); return; }
-        if (s.inst) { h += row(lab, "条件满足时即时弹出"); return; }
+        if (s.inst) { if (!evOnly(p)) h += row(lab, "条件满足时即时弹出"); return; }
         if (s.na) { h += row(lab, "不展示"); return; }
-        var it = s.it, d2 = off || !ed;
+        var it = s.it, noG = p.rot && rc2.aud === "dep" && q === "guest", d2 = off || !ed || noG;
         if (p.ntf) { h += row(lab, '<label class="pm-chk"><input type="checkbox" data-cs="' + q + '"' + (it.on ? " checked" : "") + (d2 ? " disabled" : "") + '> 展示</label><span class="pm-sub">频率按下方间隔和累计上限，两种状态共用</span>'); return; }
         var v = '<label class="pm-chk"><input type="checkbox" data-cs="' + q + '"' + (it.on ? " checked" : "") + (d2 ? " disabled" : "") + "> 展示</label>" +
-          '<select class="bo-inp" data-cq="' + q + '" aria-label="' + QN[q] + '显示方式"' + (d2 || !it.on ? " disabled" : "") + ">" + freqOpts(p, q, it.freq) + "</select>";
-        if (PM.todayType(p) && q === "guest") v += '<span class="pm-sub">未登录不提供当日免打扰，按显示方式弹出</span>';
+          '<select class="bo-inp" data-cq="' + q + '" aria-label="' + QN[q] + '显示方式"' + (d2 || !it.on ? " disabled" : "") + ">" + freqOpts(pv(), q, it.freq) + "</select>";
+        if (noG) v += '<span class="pm-sub">目标用户为已存款用户时，未登录状态不展示</span>';
+        else if (PM.todayType(p) && q === "guest") v += '<span class="pm-sub">未登录不提供当日免打扰，按显示方式弹出</span>';
         if (PM.todayType(p) && q === "login") {
           var tdOk = !off && it.on && PM.todayOk(it.freq);
           v += '<label class="pm-chk" title="' + (tdOk ? "弹窗上显示「当日免打扰」，玩家勾选后当天不再弹" : "只有显示方式为「每次进入页面」或「首次打开」时可用") + '"><input type="checkbox" data-ct="' + q + '"' + (it.today && tdOk ? " checked" : "") + (tdOk && ed ? "" : " disabled") + "> 当日免打扰</label>";
         }
+        if (p.rot && !p.one && it.on && (it.freq === "once" || it.freq === "period")) v += '<br><span class="pm-warn">玩家只会看到一次，之后换图也不再弹。想让玩家每天看到新图，请选「每天首次打开」或更频繁的方式。</span>';
+        if (rErr["f-" + q]) v += "<br>" + rE("f-" + q);
         h += row(lab, v);
         if (pend && pend.kind === "s" && pend.q === q) h += cbar("取消后" + lab + "下不再弹出，玩家无法领取这项奖励（没有其他领取入口）。确定不再展示？（示意）");
       });
       if (p.ntf) h += ntForm(dis);
-      if (p.cat === "inst" || p.cat === "bar") h += row("显示顺序", "即时 <span class=\"pm-sub\">条件满足时立即弹出，不参与排序</span>") + row("单次上限", "不计入");
-      $("mkB").innerHTML = h;
+      if (p.cat === "bar") h += row("显示顺序", "即时 <span class=\"pm-sub\">条件满足时立即弹出，不参与排序</span>") + row("单次上限", "不计入");
+      $("mkB").innerHTML = cmp() ? '<div class="pm-cmp">' + h + "</div>" : h; $("mkB").scrollTop = top; if (p.rot) rotBind(); if (sp2) spBind();
       /* 确认条未处理时，对话框「确定」置灰，避免运营以为已改 */
       $("mkOk").disabled = !!pend; $("mkOk").title = pend ? "请先确认或取消上面的提示" : ""; $("mkErr").textContent = pend ? "请先确认或取消上面的提示" : "";
       var ms = $("cfM"); if (ms) ms.onclick = function () {
@@ -453,6 +527,157 @@ select + .pm-chk{margin-left:16px}
       [].forEach.call($("mkB").querySelectorAll("[data-cq]"), function (sel) { sel.onchange = function () { var it = it2(sel.dataset.cq); it.freq = sel.value; if (!PM.todayOk(it.freq)) it.today = false; draw(); }; });
       [].forEach.call($("mkB").querySelectorAll("[data-ct]"), function (cb) { cb.onchange = function () { it2(cb.dataset.ct).today = cb.checked; }; });
       [].forEach.call($("mkB").querySelectorAll("[data-nt]"), function (el) { el.onchange = el.oninput = function () { ntRead(); }; });
+    }
+    /* 特殊弹窗的内容：只列技术开放的文字、图片和按钮，留空用技术初始化的默认内容 */
+    function sec(t, s) { return '<div class="pm-sec" style="margin-top:10px;padding:8px 10px;background:#F5F7FA;border-radius:4px"><b>' + t + '</b> <span class="pm-sub">' + s + "</span></div>"; }
+    function spForm(dis) {
+      var show = sec("展示设置", "");
+      if (p.cat === "fix") return row("弹窗内容", '<span class="pm-sub">合规弹窗的文字、图片和按钮不能在后台修改</span>') + show;
+      if (p.ntf) return show;
+      if (p.material || p.notice) return row("弹窗内容", '图片、文字和跳转在来源菜单配置 <a class="pm-lnk" href="' + srcHref(p) + '">去配置 ›</a>') + show;
+      if (!sp2) return show;
+      var h = sec("弹窗内容", "只能改技术开放的内容；留空用默认内容" + (ed ? ' <button type="button" class="bo-btn" id="spDef" data-dev="D180">全部恢复默认</button>' : ""));
+      p.open.t.forEach(function (x, i) {
+        h += row(esc(x.n), '<input class="bo-inp" data-st="' + i + '" value="' + esc(sp2.t[i]) + '" maxlength="' + x.max + '" placeholder="' + esc(x.def) + '" aria-label="' + esc(x.n) + '" style="width:380px"' + dis + ' data-dev="D199"> <span class="pm-sub">英文，最多 ' + x.max + " 个字符</span> " + sE("t" + i));
+      });
+      p.open.i.forEach(function (x, i) {
+        var v = sp2.i[i], n = +(/(\d+)$/.exec(v) || [0, 0])[1];
+        h += row(esc(x.n), '<span class="pm-thumb" style="display:inline-grid;vertical-align:middle;background:' + PM.ART[n % PM.ART.length] + '">' + esc(v || "默认图") + "</span> " + (ed ? '<button type="button" class="bo-btn" data-si="' + i + '" data-dev="D200">更换</button>' + (v ? ' <button type="button" class="bo-btn link" data-sx="' + i + '">恢复默认</button>' : "") + ' <span class="pm-sub">演示：点一下换一张示意图，不真的上传</span>' : ""));
+      });
+      var gs = spGroups();
+      h += '<table class="pm-rt pm-sp"><thead><tr><th>按钮 / 事件</th><th>按钮文字</th><th>跳转链接<i class="qm" tabindex="0" data-tip="' + LINK_TIP.replace("点这张图片后", "点这个按钮后") + '">?</i></th><th>跳转位置</th></tr></thead><tbody>';
+      gs.forEach(function (g) {
+        if (gs.length > 1) h += '<tr><td colspan="4" style="background:#F5F7FA"><b>' + esc(g.n) + "</b></td></tr>";
+        g.a.forEach(function (o) {
+          var b = o.b, i = o.i, c = sp2.b[i], ro = b.kind === "sys" || b.lock;
+          h += "<tr><td>" + esc(b.evn || "点击「" + b.label + "」") + (b.where ? '<br><span class="pm-sub">' + esc(b.where) + "</span>" : "") + "</td><td>" +
+            (ro ? '<span class="pm-sub">' + (b.lock ? esc(b.label) + "（技术未开放）" : "-") + "</span>" : '<input class="bo-inp" data-sb="' + i + '" value="' + esc(c.text) + '" maxlength="' + capOf(b) + '" placeholder="' + esc(b.label) + '" aria-label="按钮文字" style="width:170px"' + dis + ' data-dev="D171">') + "</td>" +
+            (b.kind !== "jump" ? '<td colspan="2"><span class="pm-sub">不跳转：' + esc(b.logic || LOGIC[b.id] || "按系统逻辑处理") + "</span>" + (ro ? "" : " " + sE("b" + i)) + "</td>" :
+              "<td>" + (b.lock ? '<span class="pm-sub">' + esc(c.link || "只关闭弹窗") + "</span>" : '<input class="bo-inp" list="rcLinks" data-sl="' + i + '" value="' + esc(c.link) + '" placeholder="留空 = 只关闭弹窗" aria-label="跳转链接" style="width:230px"' + dis + ' data-dev="D173"> ' + sE("b" + i)) + '</td><td data-slt="' + i + '" data-dev="D178">' + lkTxt(c.link) + "</td>") + "</tr>";
+        });
+      });
+      h += '</tbody></table><datalist id="rcLinks">' + linkOpts() + "</datalist>" +
+        '<details style="margin:6px 0" data-dev="D181"><summary class="pm-lnk">查看可填的站内页面</summary><table class="pm-rt"><thead><tr><th>页面</th><th>路径</th><th>需登录</th><th>状态</th></tr></thead><tbody>' + C().targets.filter(function (t) { return t.type === "page"; }).map(function (t) { return "<tr><td>" + esc(t.name) + "</td><td>" + esc(t.h5) + "</td><td>" + (t.login ? "是" : "否") + "</td><td>" + { on: "启用", app: "待 App 确认", stop: "停用" }[t.st] + "</td></tr>"; }).join("") + "</tbody></table></details>";
+      return h + show;
+    }
+    function sE(k) { return '<span class="pm-err" data-se="' + k + '">' + esc(spErr[k] || "") + "</span>"; }
+    /* 首页弹出的弹窗和它的后续弹窗（结果弹窗、第 3 次转盘等）分组列出 */
+    function spGroups() {
+      var out = [], m = {};
+      evAll(p).forEach(function (b, i) { var n = b.sty || (b.where === "结果弹窗" ? "结果弹窗" : p.name); if (!m[n]) out.push(m[n] = { n: n, a: [] }); m[n].a.push({ b: b, i: i }); });
+      return out;
+    }
+    function spBind() {
+      function each(k, fn) { [].forEach.call($("mkB").querySelectorAll("[data-" + k + "]"), fn); }
+      if ($("spDef")) $("spDef").onclick = function () { sp2 = { t: p.open.t.map(function () { return ""; }), i: p.open.i.map(function () { return ""; }), b: evAll(p).map(function (b) { return { text: "", link: PM.linkOf(C(), b.def) }; }) }; spErr = {}; draw(); };
+      each("st", function (el) { el.oninput = function () { sp2.t[+el.dataset.st] = el.value; }; });
+      each("sb", function (el) { el.oninput = function () { sp2.b[+el.dataset.sb].text = el.value; }; });
+      each("sl", function (el) { el.oninput = function () { var i = +el.dataset.sl; sp2.b[i].link = el.value.trim(); $("mkB").querySelector('[data-slt="' + i + '"]').innerHTML = lkTxt(el.value); }; });
+      each("si", function (el) { el.onclick = function () { var i = +el.dataset.si, n = +(/(\d+)$/.exec(sp2.i[i]) || [0, 0])[1]; sp2.i[i] = "新图 " + (n + 1); draw(); }; });
+      each("sx", function (el) { el.onclick = function () { sp2.i[+el.dataset.sx] = ""; draw(); }; });
+    }
+    /* 金额只能用系统的 {amount}（PRD N114） */
+    function txErr(v, def) {
+      var a = [], z = v.replace(/\{amount\}/g, "");
+      if (/[^\x20-\x7E₱]/.test(v)) a.push("文字只能用英文");
+      if (def.indexOf("{amount}") >= 0 && v && v.indexOf("{amount}") < 0) a.push("必须保留金额 {amount}");
+      if (/(₱|\bPHP|\bP|\bpesos?)\s*\d|\d\s*(₱|PHP\b|pesos?\b)/i.test(z) || (def.indexOf("{amount}") < 0 && v.indexOf("{amount}") >= 0)) a.push("不能写金额");
+      return a.join("；");
+    }
+    function spCheck() {
+      spErr = {}; var bad = false;
+      sp2.t = sp2.t.map(function (v) { return v.trim(); });
+      p.open.t.forEach(function (x, i) { var e = txErr(sp2.t[i], x.def); if (e) spErr["t" + i] = e; });
+      evAll(p).forEach(function (b, i) {
+        if (b.kind === "sys" || b.lock) return; var c = sp2.b[i]; c.text = c.text.trim(); var e = txErr(c.text, b.label); if (e) spErr["b" + i] = e;
+        if (b.kind === "jump" && PM.parseLink(C(), site, c.link).err) bad = true;
+      });
+      return !bad && !Object.keys(spErr).length;
+    }
+    /* 普通弹窗、轮播图片弹窗的设置（PRD N137～N139） */
+    function rE(k) { return rErr[k] ? '<span class="pm-err">' + esc(rErr[k]) + "</span>" : ""; }
+    function pv() { return p.rot ? { cat: "q", rot: true, period: !!rc2.end } : p; }   /* 「活动期间一次」是否可选，按表单里当前的结束时间算 */
+    function lkTxt(l) {
+      var r = PM.parseLink(C(), site, l), j = r.j; if (r.err) return '<span class="pm-err">' + esc(r.err) + "</span>";
+      return '<span class="pm-sub">' + esc(j.t === "close" ? "不跳转，只关闭弹窗" : j.t === "url" ? "站外网页（" + j.u.replace(/^https?:\/\//i, "").split("/")[0] + "）" : j.t === "game" ? "游戏 " + PM.gname(j.v, j.g) + "（" + j.v + "）" : j.t === "act" ? "活动详情页 · " + j.a : PM.target(C(), j.id).name) + "</span>";
+    }
+    function rotNow() {
+      var i = PM.rotIdx(rc2, TODAY), st = PM.rotState(rc2, 1);
+      if (!rc2.imgs.length) return "还没有图片"; if (!dtOk(rc2.start)) return "请先填对开始时间和更换周期";
+      if (st === "未开始") return "未开始，" + rc2.start.slice(0, 10) + " 起显示第 1 张";
+      if (st === "已结束") return "已结束，不再弹出";
+      return i < 0 ? "请先填对开始时间和更换周期" : "今天（" + TODAY + "）显示第 " + (i + 1) + " 张：" + rc2.imgs[i].n;
+    }
+    /* 普通弹窗：一张图片 + 一个跳转链接 */
+    function oneImg(dis) {
+      var im = rc2.imgs[0], h = row("图片", (im ? '<span class="pm-thumb" style="display:inline-grid;vertical-align:middle;background:' + PM.ART[im.c % PM.ART.length] + '">' + esc(im.n) + "</span> " : "") +
+        (ed ? '<button type="button" class="bo-btn" data-ra="' + (im ? "chg" : "add") + '" data-i="0" data-dev="D193">' + (im ? "更换" : "+ 上传图片") + '</button> <span class="pm-sub">必填，1 张（演示：点一下放入一张示意图，不真的上传）</span> ' + rE("imgs") : ""));
+      return h + row("跳转链接" + '<i class="qm" tabindex="0" data-tip="' + LINK_TIP + '">?</i>', '<input class="bo-inp" list="rcLinks" data-rl="0" value="' + esc(im ? im.link : lk0) + '" placeholder="留空 = 只关闭弹窗" style="width:300px"' + dis + ' data-dev="D194"> <span data-rlt="0">' + lkTxt(im ? im.link : lk0) + '</span><datalist id="rcLinks">' + linkOpts() + "</datalist>") +
+        '<div class="pm-warn" style="margin-top:6px">更换图片不会重置玩家的展示次数。</div>';
+    }
+    function rotForm(dis) {
+      var n = rc2.imgs.length, h = '<div class="pm-sec" style="margin-top:10px;padding:8px 10px;background:#F5F7FA;border-radius:4px"><b>' + (p.one ? "图片设置" : "轮播图片设置") + '</b> <span class="pm-sub">' + (p.one ? "玩家看到这张图片，点图按跳转链接打开" : "所有玩家同一天看到同一张图片，GMT+8 00:00 换图") + "</span>" + (ed && !p.one ? '<button type="button" class="bo-btn" data-ra="add"' + (n >= PM.ROT_MAX ? " disabled" : "") + ' data-dev="D193">+ 上传图片</button> <span class="pm-sub">' + n + " / " + PM.ROT_MAX + " 张（演示：点一下加入一张示意图，不真的上传）</span> " + rE("imgs") : "") + "</div>";
+      if (p.one) h += oneImg(dis);
+      else {
+      h += '<table class="pm-rt"><thead><tr><th>顺序</th><th>图片</th><th>跳转链接<i class="qm" tabindex="0" data-tip="' + LINK_TIP + '">?</i></th><th>下次显示</th>' + (ed ? "<th>操作</th>" : "") + "</tr></thead><tbody>";
+      if (!n) h += '<tr><td class="pm-state" colspan="5">还没有图片，请至少上传 1 张</td></tr>';
+      rc2.imgs.forEach(function (im, i) {
+        h += "<tr><td>" + (i + 1) + '</td><td><div class="pm-thumb" style="background:' + PM.ART[im.c % PM.ART.length] + '">' + esc(im.n) + '</div></td><td><div class="pm-lk"><input class="bo-inp" list="rcLinks" data-rl="' + i + '" value="' + esc(im.link) + '" placeholder="留空 = 只关闭弹窗"' + dis + ' data-dev="D194"><span data-rlt="' + i + '">' + lkTxt(im.link) + '</span></div></td><td class="pm-sub" data-rnx="' + i + '">' + nx(i) + "</td>" +
+          (ed ? '<td class="pm-op"><button type="button" class="bo-btn link" data-ra="up" data-i="' + i + '"' + (i ? "" : " disabled") + ' data-dev="D193">上移</button><button type="button" class="bo-btn link" data-ra="down" data-i="' + i + '"' + (i < n - 1 ? "" : " disabled") + '>下移</button><button type="button" class="bo-btn link" data-ra="chg" data-i="' + i + '">更换</button><button type="button" class="bo-btn link" data-ra="del" data-i="' + i + '">删除</button></td>' : "") + "</tr>";
+      });
+      h += '</tbody></table><datalist id="rcLinks">' + linkOpts() + "</datalist>";
+      h += '<div class="pm-warn" style="margin-top:6px">换图不会重置玩家的展示次数。生效中改开始时间、更换周期、图片张数或顺序，会按新配置重新计算今天显示第几张。</div>';
+      }
+      h += two(row("开始时间", '<input class="bo-inp" data-rc="start" value="' + esc(rc2.start) + '" placeholder="YYYY-MM-DD HH:mm:ss" style="width:180px"' + dis + ' data-dev="D191"> <span class="pm-sub">必填' + (p.one ? "" : "，这一天算第 1 天") + "</span> " + rE("start")),
+        row("结束时间", '<input class="bo-inp" data-rc="end" value="' + esc(rc2.end) + '" placeholder="留空表示不限" style="width:180px"' + dis + ' data-dev="D191"> ' + rE("end")));
+      if (!p.one) {
+      h += two(row("更换周期", '每 <input class="pm-num" data-rc="days" value="' + esc(rc2.days) + '"' + dis + ' aria-label="更换周期天数" data-dev="D192"> 天换一张 <span class="pm-sub">1～30 的整数；最后一张之后回到第 1 张</span> ' + rE("days")),
+        row("今天显示", '<b id="rcNow" data-dev="D189">' + esc(rotNow()) + '</b>'));
+      }
+      return h + '<div class="pm-sec" style="margin-top:10px;padding:8px 10px;background:#F5F7FA;border-radius:4px"><b>展示设置</b></div>';
+    }
+    function nx(i) { if (!dtOk(rc2.start)) return "-"; var d = PM.rotNext(rc2, i, TODAY); return !d || PM.rotState(rc2, 1) === "已结束" || (rc2.end && d + " 00:00:00" >= rc2.end) ? "-" : d === TODAY ? "今天" : d; }
+    function linkOpts() {
+      var o = []; C().targets.forEach(function (t) { if (t.type === "page" && t.st !== "stop") o.push([t.h5, t.name]); });
+      PM.GAMES.forEach(function (v) { v.g.forEach(function (g) { if (g.m) o.push(["/game/" + v.v + "/" + g.id, "游戏 · " + g.n]); }); });
+      PM.ACTS.forEach(function (a) { o.push(["/promo/" + a, "活动详情 · " + a]); });
+      return o.map(function (x) { return '<option value="' + esc(x[0]) + '">' + esc(x[1]) + "</option>"; }).join("");
+    }
+    function rotFresh() { if (p.one) return; $("rcNow").textContent = rotNow(); [].forEach.call($("mkB").querySelectorAll("[data-rnx]"), function (x) { x.textContent = nx(+x.dataset.rnx); }); }
+    function rotBind() {
+      $("rcName").oninput = function () { nm2 = this.value; };
+      [].forEach.call($("mkB").querySelectorAll('[name="rcKind"]'), function (el) { el.onchange = function () { p.one = el.value === "1"; rErr = {}; draw(); }; });
+      $("rcAmt").oninput = function () { rc2.amt = this.value.trim(); };
+      [].forEach.call($("mkB").querySelectorAll('[name="rcAud"]'), function (el) { el.onchange = function () { rc2.aud = el.value; if (el.value === "dep") { var g = it2("guest"); g.on = false; g.today = false; delete rErr["f-guest"]; } draw(); }; });
+      [].forEach.call($("mkB").querySelectorAll("[data-rc]"), function (el) { el.oninput = function () { rc2[el.dataset.rc] = el.value.trim(); rotFresh(); }; if (el.dataset.rc === "end") el.onchange = draw; });
+      [].forEach.call($("mkB").querySelectorAll("[data-rl]"), function (el) { el.oninput = function () { var i = +el.dataset.rl; if (rc2.imgs[i]) rc2.imgs[i].link = el.value.trim(); else lk0 = el.value.trim(); $("mkB").querySelector('[data-rlt="' + i + '"]').innerHTML = lkTxt(el.value); }; });
+      [].forEach.call($("mkB").querySelectorAll("[data-ra]"), function (bt) { bt.onclick = function () {
+        var i = +bt.dataset.i, a = rc2.imgs, x, act = bt.dataset.ra;
+        function next() { var m = 0; a.forEach(function (z) { var t = /(\d+)$/.exec(z.n); if (t) m = Math.max(m, +t[1]); }); return m + 1; }
+        var nm0 = p.one ? "弹窗图 " : "轮换图 ";
+        if (act === "add") { x = next(); a.push({ n: nm0 + x, c: x - 1, link: a.length ? "" : lk0 }); lk0 = ""; delete rErr.imgs; }
+        if (act === "chg") { x = next(); a[i].n = nm0 + x; a[i].c = x - 1; }
+        if (act === "del") a.splice(i, 1);
+        if (act === "up") { x = a[i]; a[i] = a[i - 1]; a[i - 1] = x; }
+        if (act === "down") { x = a[i]; a[i] = a[i + 1]; a[i + 1] = x; }
+        draw();
+      }; });
+    }
+    function dtOk(s) { if (!/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(s)) return false; var t = new Date(s.replace(" ", "T") + "Z"); return !isNaN(t) && t.toISOString().slice(0, 19).replace("T", " ") === s; }
+    function rotCheck() {
+      var e = {}, nm = nm2.trim(), F = "请按 YYYY-MM-DD HH:mm:ss 填写时间";
+      if (!nm) e.name = "请填写弹窗名称";
+      else if (C().popups.filter(function (x) { return x.cat !== "act" && !x.rot; }).concat(d.rots).some(function (x) { return x.k !== p.k && x.name === nm; })) e.name = "本站已有同名弹窗";
+      if (!rc2.start) e.start = "请填写开始时间"; else if (!dtOk(rc2.start)) e.start = F;
+      if (rc2.end && !dtOk(rc2.end)) e.end = F;
+      if (!e.start && !e.end && rc2.end && rc2.end <= rc2.start) e.end = "结束时间必须晚于开始时间";
+      if (p.one) { /* 普通弹窗没有更换周期 */ } else if (!/^\d+$/.test(String(rc2.days)) || +rc2.days < 1 || +rc2.days > 30) e.days = "请输入 1–30 的整数";
+      if (!rc2.imgs.length) e.imgs = p.one ? "请上传图片" : "请至少上传 1 张图片";
+      if (rc2.aud !== "dep" || rc2.amt == null || rc2.amt === "") rc2.amt = 1;   /* 留空按默认 1 披索 */
+      else if (!/^\d{1,8}$/.test(String(rc2.amt)) || +rc2.amt < 1) e.amt = "请输入 1–99999999 的整数";
+      var bad = used().some(function (im) { return !!PM.parseLink(C(), site, im.link).err; });
+      ["guest", "login"].forEach(function (q) { var it = it2(q); if (it.on && it.freq === "period" && !rc2.end) e["f-" + q] = "没有填结束时间，不能选「活动期间一次」"; });
+      rErr = e; return !bad && !Object.keys(e).length;
     }
     /* 开启通知引导设置（只有 789Bingo、789Games，PRD N135）：承接「APP推送通知权限开启引导」需求，校验同该需求 N106 */
     function ntIn(id, v, ph, err) { return '<input class="bo-inp" data-nt="' + id + '" value="' + esc(v) + '" placeholder="' + ph + '" style="min-width:220px' + (err ? ';border-color:#F56C6C' : "") + '">' + (err ? ' <span style="color:#F56C6C;font-size:12px">' + esc(err) + "</span>" : ""); }
@@ -489,23 +714,29 @@ select + .pm-chk{margin-left:16px}
       if (!e.start && !e.end && n.start && n.end && n.end <= n.start) e.end = "结束时间必须晚于开始时间";
       ntErr = e; return !Object.keys(e).length;
     }
-    ask({ title: (ed ? "修改配置 · " : "查看配置 · ") + p.name, wide: true, ok: ed ? "确定" : "关闭", onOk: function () {
+    ask({ title: isNew ? "新增弹窗" : (ed ? "修改配置 · " : "查看配置 · ") + p.name, wide: true, xwide: p.rot || !!sp2, ok: ed ? "确定" : "关闭", onOk: function () {
       if (!ed) return true;
       if (p.ntf && !ntCheck()) { draw(); $("mkErr").textContent = "请按标红提示修改后再点「确定」"; return false; }
       if (p.ntf) d.nt = nt2;
+      if (sp2) { if (!spCheck()) { draw(); $("mkErr").textContent = "请按标红提示修改后再点「确定」"; return false; } d.cont[p.k] = sp2; }
+      if (p.rot) {
+        if (!rotCheck()) { draw(); $("mkErr").textContent = "请按标红提示修改后再点「确定」"; return false; }
+        rc2.imgs = used(); rc2.days = p.one ? 1 : +rc2.days; rc2.amt = +rc2.amt; p.name = p.zh = nm2.trim(); p.rotc = rc2; p.period = !!rc2.end;
+        if (isNew) d.rots.push(p);
+      }
       var n = $("cfN") ? Math.floor(Number($("cfN").value)) : 0;
       d.queues = qd2; if (!lockOn(p)) d.master[p.k] = m2;
       if (p.cat === "q" && n && !isNaN(n)) {
         var pos0 = gOrder(d).indexOf(p.k) + 1;
-        gMove(p.k, n - fixList().length);   /* 填到合规弹窗的位置时放到普通弹窗最前 */
+        gMove(p.k, n - fixList().length);   /* 填到合规弹窗的位置时放到可排序弹窗最前 */
         if (gOrder(d).indexOf(p.k) + 1 !== pos0) movedK[p.k] = 1;
       }
       /* 与列表上改数字一致：翻到该弹窗所在页并高亮 */
       if (p.cat === "q" && !F1.kw) PG.b1.page = Math.floor((fixList().length + gOrder(d).indexOf(p.k)) / PG.b1.size) + 1;
-      hitK = p.k; renderB1(); msg("已修改，点「保存」后生效"); return true;
+      hitK = p.k; renderB1(); msg(isNew ? "已加入列表，点「保存」后生效" : "已修改，点「保存」后生效"); return true;
     } });
     draw();
-  });
+  }
   /* 上下拖动排序：只有普通队列行可拖；拖到合规行、提示条行或表格外松开放回原位；跨页用显示顺序 */
   var drag1 = null;
   function clear1() { [].forEach.call($("b1Body").querySelectorAll(".pm-over"), function (x) { x.classList.remove("pm-over"); }); }
@@ -521,7 +752,7 @@ select + .pm-chk{margin-left:16px}
     if (el.dataset.num) {
       var v = el.value.trim(), n = Math.floor(Number(v));
       if (v === "" || isNaN(n)) { renderB1(); return; }
-      var nFix = fixList().length, total = gOrder(D()).length; n = Math.max(1, Math.min(total, n - nFix));   /* 填到合规弹窗的位置时放到普通弹窗最前 */
+      var nFix = fixList().length, total = gOrder(D()).length; n = Math.max(1, Math.min(total, n - nFix));   /* 填到合规弹窗的位置时放到可排序弹窗最前 */
       gMove(el.dataset.num, n); movedK[el.dataset.num] = 1; hitK = el.dataset.num; PG.b1.page = Math.floor((nFix + n - 1) / PG.b1.size) + 1; renderB1(); return;
     }
     var key = el.dataset.md || el.dataset.sh; if (!key) return;
@@ -537,7 +768,12 @@ select + .pm-chk{margin-left:16px}
 
   /* ---------- 草稿与全局设置（顺序在弹窗列表调整，全局设置在列表上方） ---------- */
   var qd = null, movedK = {};   /* movedK：运营直接移动过的弹窗（拖动、改显示顺序），保存确认里区分「被动调整」 */
-  function qBase() { var c = C(), m = {}; c.popups.forEach(function (p) { if (!lockOn(p)) m[p.k] = p.on !== false; }); return { master: m, queues: PM.clone(c.queues), cap: PM.clone(c.cap), after: c.after, nt: PM.clone(c.nt || null) }; }
+  var LOGIC = { go: "转动转盘抽奖，显示结果弹窗", smash: "砸蛋并领取奖励", claim: "领取奖励", ok: "确认领取返利" };
+  function evAll(p) { return p.btns.concat(p.evs || []); }
+  function capOf(b) { return Math.max(20, (b.label || "").length); }   /* 按钮文字上限 = 默认文字长度和 20 中较大的一个 */
+  function contOf(p) { return { t: p.open.t.map(function (x) { return x.v; }), i: p.open.i.map(function (x) { return x.v; }), b: evAll(p).map(function (b) { return { text: b.cfg.text, link: PM.linkOf(C(), b.cfg.h5) }; }) }; }
+  function contBase() { var r = {}; C().popups.forEach(function (p) { if (PM.special(p)) r[p.k] = contOf(p); }); return r; }
+  function qBase() { var c = C(), m = {}; c.popups.forEach(function (p) { if (!lockOn(p)) m[p.k] = p.on !== false; }); return { cont: contBase(), master: m, queues: PM.clone(c.queues), cap: PM.clone(c.cap), after: c.after, nt: PM.clone(c.nt || null), rots: PM.clone(c.popups.filter(function (p) { return p.rot; })) }; }
   function qDirty() { return !!qd && JSON.stringify(qd) !== JSON.stringify(qBase()); }
   function capOpts(v) { return '<option value="0">不限</option>' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return '<option value="' + n + '"' + (+v === n ? " selected" : "") + ">" + n + " 个</option>"; }).join(""); }
   function renderGs() {
@@ -552,21 +788,55 @@ select + .pm-chk{margin-left:16px}
   function changes(touched) {
     var c = C(), out = [], per = {}, keys = [], passive = []; touched = touched || {};
     function add(k, s, pas) { if (!per[k]) { per[k] = { parts: [], pas: null }; keys.push(k); } if (pas) per[k].pas = s; else per[k].parts.push(s); touched[k] = 1; }
-    function mode(it, q) { return it.on ? (PM.pop(c, it.k).ntf ? "展示" : PM.freqName(it.freq, q)) : "不展示"; }
+    function mode(it, q) { return it.on ? (pp(it.k).ntf ? "展示" : PM.freqName(it.freq, q)) : "不展示"; }
     var nFix = fixList().length, o0 = gOrder({ queues: c.queues }), o1 = gOrder(qd);
+    /* 普通弹窗、轮播图片弹窗的新增、删除各占一行；新增的不再拆成逐项改动 */
+    function rotBrief(p) { return rotLine(p) + "；" + p.rotc.start + " ～ " + (p.rotc.end || "不限"); }
+    qd.rots.forEach(function (p) {
+      if (PM.pop(c, p.k)) return; touched[p.k] = 1;
+      var m = {}; ["guest", "login"].forEach(function (q) { qd.queues[q].forEach(function (it) { if (it.k === p.k) m[q] = mode(it, q); }); });
+      out.push("新增" + PM.kindOf(p) + "「" + p.name + "」：" + rotBrief(p) + "；状态 " + (qd.master[p.k] ? "打开" : "关闭") + "；未登录状态 " + m.guest + "；登录状态 " + m.login + "；显示顺序 " + (nFix + o1.indexOf(p.k) + 1));
+    });
+    c.popups.forEach(function (p) {
+      if (!p.rot) return; var z = null; qd.rots.forEach(function (x) { if (x.k === p.k) z = x; });
+      if (!z) { out.push("删除" + PM.kindOf(p) + "「" + p.name + "」（不能恢复）"); return; }
+      var a = p.rotc, b = z.rotc; if (p.name !== z.name) add(p.k, "弹窗名称 " + p.name + " → " + z.name);
+      if (a.start !== b.start) add(p.k, "开始时间 " + a.start + " → " + b.start);
+      if (a.end !== b.end) add(p.k, "结束时间 " + (a.end || "不限") + " → " + (b.end || "不限"));
+      if (PM.audTxt(p) !== PM.audTxt(z)) add(p.k, "目标用户 " + PM.audTxt(p) + " → " + PM.audTxt(z));
+      if (a.days !== b.days) add(p.k, "更换周期 " + a.days + " 天 → " + b.days + " 天");
+      var an = a.imgs.map(function (x) { return x.n; }).join("、"), bn = b.imgs.map(function (x) { return x.n; }).join("、");
+      if (an !== bn) add(p.k, "图片 " + an + " → " + bn);
+      if (p.one) { if (a.imgs[0].link !== b.imgs[0].link) add(p.k, "跳转链接 " + (a.imgs[0].link || "留空") + " → " + (b.imgs[0].link || "留空")); return; }
+      b.imgs.forEach(function (x) { a.imgs.forEach(function (y) { if (x.n === y.n && x.link !== y.link) add(p.k, x.n + " 跳转链接 " + (y.link || "留空") + " → " + (x.link || "留空")); }); });
+      var ai = PM.rotState(a, 1) === "进行中" ? PM.rotIdx(a, TODAY) : -1, bi = PM.rotState(b, 1) === "进行中" ? PM.rotIdx(b, TODAY) : -1;
+      function im(rc, i) { return i < 0 ? "不显示" : rc.imgs[i].n; }
+      if (im(a, ai) !== im(b, bi)) add(p.k, "今天显示 " + im(a, ai) + " → " + im(b, bi));
+    });
+    /* 特殊弹窗的内容改动 */
+    Object.keys(qd.cont).forEach(function (k) {
+      var p = PM.pop(c, k), a = contOf(p), b = qd.cont[k];
+      p.open.t.forEach(function (x, i) { if (a.t[i] !== b.t[i]) add(k, x.n + " " + (a.t[i] || x.def) + " → " + (b.t[i] || x.def)); });
+      p.open.i.forEach(function (x, i) { if (a.i[i] !== b.i[i]) add(k, x.n + " " + (a.i[i] || "默认图") + " → " + (b.i[i] || "默认图")); });
+      evAll(p).forEach(function (e, i) {
+        var n = (e.sty ? e.sty.split(" · ")[0] + " · " : e.where === "结果弹窗" ? "结果弹窗 · " : "") + "按钮「" + e.label + "」";
+        if (a.b[i].text !== b.b[i].text) add(k, n + "文字 " + (a.b[i].text || e.label) + " → " + (b.b[i].text || e.label));
+        if (a.b[i].link !== b.b[i].link) add(k, n + "跳转 " + (a.b[i].link || "留空") + " → " + (b.b[i].link || "留空"));
+      });
+    });
     o1.forEach(function (k, i) {
-      var oi = o0.indexOf(k); if (oi === i) return;
+      var oi = o0.indexOf(k); if (oi === i || oi < 0) return;
       var s = "显示顺序 " + (nFix + oi + 1) + " → " + (nFix + i + 1);
       if (movedK[k]) add(k, s); else add(k, s + "（被动调整）", true);
     });
     Object.keys(qd.master).forEach(function (k) {
-      var p = PM.pop(c, k), o = p.on !== false;
+      var p = PM.pop(c, k); if (!p) return; var o = p.on !== false;
       if (o !== qd.master[k]) add(k, "状态 " + (o ? "打开" : "关闭") + " → " + (qd.master[k] ? "打开" : "关闭"));
     });
     ["guest", "login"].forEach(function (q) {
       var qn = QN[q], before = c.queues[q];
       qd.queues[q].forEach(function (it) {
-        var o = null; before.forEach(function (x) { if (x.k === it.k) o = x; });
+        var o = null; before.forEach(function (x) { if (x.k === it.k) o = x; }); if (!o) return;
         if (mode(o, q) !== mode(it, q)) add(it.k, qn + " " + mode(o, q) + " → " + mode(it, q));
         if (o.today !== it.today) add(it.k, "当日免打扰 " + (o.today ? "开" : "关") + " → " + (it.today ? "开" : "关"));
       });
@@ -575,11 +845,14 @@ select + .pm-chk{margin-left:16px}
       var a = c.nt, z = qd.nt, part = [];
       if (a.gap !== z.gap) part.push("重复展示间隔 " + PM.GAP[a.gap] + " → " + PM.GAP[z.gap]);
       if (a.cap !== z.cap) part.push("单设备累计上限 " + a.cap + " → " + z.cap);
-      if (a.cli.join() !== z.cli.join() || a.start !== z.start || a.end !== z.end || JSON.stringify([a.en, a.tl]) !== JSON.stringify([z.en, z.tl])) part.push("客户端、时间或文案已修改");
+      var ac = a.cli.slice().sort().join("、"), zc = z.cli.slice().sort().join("、"); if (ac !== zc) part.push("适用客户端 " + ac + " → " + zc);
+      if (a.start !== z.start) part.push("开始时间 " + (a.start || "不限") + " → " + (z.start || "不限"));
+      if (a.end !== z.end) part.push("结束时间 " + (a.end || "不限") + " → " + (z.end || "不限"));
+      [["en", "英文"], ["tl", "他加禄语"]].forEach(function (L) { [["title", "标题"], ["desc", "描述"], ["l", "左按钮"], ["r", "右按钮"]].forEach(function (f) { var x = a[L[0]][f[0]], y = z[L[0]][f[0]]; if (x !== y) part.push(L[1] + f[1] + " " + (x || "留空") + " → " + (y || "留空")); }); });
       part.forEach(function (s) { add("notify", s); });
     }
     keys.forEach(function (k) {
-      var x = per[k], nm = PM.pop(c, k).name;
+      var x = per[k], nm = pp(k).name;
       if (!x.parts.length) { passive.push(nm + "：" + x.pas); return; }
       out.push(nm + "：" + x.parts.concat(x.pas ? [x.pas] : []).join("；"));
     });
@@ -594,28 +867,40 @@ select + .pm-chk{margin-left:16px}
     D(); var touched = {}, ch = changes(touched);
     if (!ch.length) { msg("没有改动"); return; }
     ask({ title: "确认保存", wide: true, code: true, ok: "确认保存",
-      html: "以下改动保存后 5 分钟内对本站前台全量生效：<ul>" + ch.map(function (x) { return "<li>" + esc(x) + (ch.passive.length && /被动调整）$/.test(x) && /^其他 /.test(x) ? "<details><summary>展开明细</summary><ul>" + ch.passive.map(function (y) { return "<li>" + esc(y) + "</li>"; }).join("") + "</ul></details>" : "") + "</li>"; }).join("") + "</ul>",
+      html: "保存后 5 分钟内，以下改动对本站所有玩家生效：<ul>" + ch.map(function (x) { return "<li>" + esc(x) + (ch.passive.length && /被动调整）$/.test(x) && /^其他 /.test(x) ? "<details><summary>展开明细</summary><ul>" + ch.passive.map(function (y) { return "<li>" + esc(y) + "</li>"; }).join("") + "</ul></details>" : "") + "</li>"; }).join("") + "</ul>",
       onOk: function (code, api) {
         if (!codeOk(code, api)) return false;
         if (takeConflict()) { api.err("配置已被他人修改，请刷新后重新编辑"); return false; }
         var c = C(), t = now().slice(0, 16); c.queues = PM.clone(qd.queues); c.cap = PM.clone(qd.cap); c.after = qd.after; c.nt = PM.clone(qd.nt);
+        c.popups = c.popups.filter(function (p) { return !p.rot; }).concat(PM.clone(qd.rots));
         Object.keys(qd.master).forEach(function (k) { PM.pop(c, k).on = qd.master[k]; });
-        Object.keys(touched).forEach(function (k) { PM.pop(c, k).upd = t; });
+        Object.keys(qd.cont).forEach(function (k) {
+          var p = PM.pop(c, k), z = qd.cont[k], o = contOf(p); p.open.t.forEach(function (x, i) { x.v = z.t[i]; }); p.open.i.forEach(function (x, i) { x.v = z.i[i]; });
+          evAll(p).forEach(function (b, i) { b.cfg.text = z.b[i].text; if (z.b[i].link !== o.b[i].link) { b.cfg.h5 = PM.parseLink(c, site, z.b[i].link).j; b.cfg.app = PM.clone(b.cfg.h5); b.cfg.split = false; } });
+        });
+        Object.keys(touched).forEach(function (k) { var x = PM.pop(c, k); if (x) x.upd = t; });
         log("保存配置", "弹窗管理", ch.join("；")); save(); qd = null; movedK = {}; msg("保存成功"); renderAll(); return true;
       } });
   }
 
   /* ---------- 模拟操作面板（演示用，研发不实现） ---------- */
+  function demo(one) { function go() { qd = null; movedK = {}; PM.rotDemo(C(), site, one); save(); hitK = one ? "oneDemo" : "rotDemo"; PG.b1.page = 1; renderAll(); } if (qDirty()) leaveAsk(go); else go(); }
   P.panel($("simPanel"), [
-    { title: "查看哪个站的后台（演示用，两站后台各自独立，页面内没有站点切换）", items: [{ type: "radio", key: "site", tag: "后台", options: [["789Bingo", "789Bingo 管理后台"], ["789Games", "789Games 管理后台"]], change: switchSite }] },
+    { title: "查看哪个站的后台（仅演示，两站后台各自独立）", items: [{ type: "radio", key: "site", tag: "后台", options: [["789Bingo", "789Bingo 管理后台"], ["789Games", "789Games 管理后台"]], change: switchSite }] },
     { title: "后台账号权限", items: [{ type: "radio", key: "perm", tag: "权限", options: [["edit", "查看 + 编辑"], ["view", "只有查看"], ["none", "没有菜单权限"]], change: renderAll }] },
     { title: "列表状态", items: [{ type: "radio", key: "list", tag: "列表", options: [["ok", "正常"], ["loading", "加载中"], ["empty", "暂无数据"], ["fail", "加载失败"]], change: renderAll }] },
+    { title: "普通弹窗、轮播图片弹窗", items: [
+      { type: "button", label: "填入一个已保存的普通弹窗示例（1 张图片，点图去充值页）", run: function () { demo(true); } },
+      { type: "button", label: "填入一个已保存的轮播图片弹窗示例（5 张图片，每 1 天换一张）", run: function () { demo(false); } },
+      { type: "button", label: "去前台看弹出效果 →", run: function () { location.href = "../front/平台首页配置-Home弹窗队列.html"; } }
+    ] },
     { title: "注入异常", items: [
       { type: "button", label: "他人已先保存同一配置（下一次保存失败）", run: function () { conflict = true; } }
     ] },
     { title: "演示值说明", items: [{ type: "note", text: "Google 验证码输入任意 6 位数字即可保存；输入 000000 演示「验证码错误」。所有数据均为虚构，不是线上配置。" }] },
     { items: [{ type: "reset", label: "清空原型状态（回到上线初始化）" }] }
   ]);
+  document.addEventListener("click", function (e) { var a = e.target.closest("[data-spk]"), p = a && PM.pop(C(), a.dataset.spk); if (p) openCfg(p, false); });
   window.addEventListener("beforeunload", function (e) { if (qDirty()) { e.preventDefault(); e.returnValue = ""; } });
   show(location.hash.slice(1) || "b1", true);
 })();

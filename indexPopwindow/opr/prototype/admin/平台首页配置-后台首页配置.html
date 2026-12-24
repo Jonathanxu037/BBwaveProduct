@@ -37,6 +37,21 @@
 .hf-dtbl table{border-collapse:collapse;width:100%;font-size:12.5px}
 .hf-dtbl th,.hf-dtbl td{border:1px solid #EBEEF5;padding:6px 8px;text-align:left;white-space:nowrap;color:#666}
 .hf-dtbl th{background:#FAFAFA;color:#555}
+.hf-grip{display:inline-block;margin-right:8px;color:#999;font-weight:700;cursor:grab;user-select:none}
+tr.hf-up td{box-shadow:inset 0 2px 0 #409EFF}
+tr.hf-dn td{box-shadow:inset 0 -2px 0 #409EFF}
+tr.hf-hit td{background:#FFFBE6}
+.hf-tall{margin-left:auto;display:flex;gap:4px}
+.hf-tree{position:relative;height:46vh;overflow:auto;border:1px solid #EBEEF5;font-size:13px;color:#606266}
+.hf-tv{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#FAFAFA;border-bottom:1px solid #EBEEF5}
+.hf-tv label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.hf-tar{width:24px;height:24px;border:0;background:none;color:#909399;font-size:14px;cursor:pointer;padding:0}
+.hf-tc{margin-left:21px;border-left:1px solid #DCDFE6}
+.hf-tg{display:flex;align-items:center;gap:8px;padding:5px 10px 5px 22px;border-bottom:1px solid #F2F3F5;cursor:pointer}
+.hf-tg:hover{background:#F5F9FF}
+.hf-tg.in{cursor:not-allowed;color:#C0C4CC}
+.hf-tg .hf-cv{flex:none}
+.hf-tn{flex:1;min-width:0}
 .hf-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .hf-err{color:#F56C6C;font-size:12px;min-height:18px}
 .hf-ph{padding:28px 14px;color:#606266}
@@ -48,6 +63,14 @@
 .hf-card-b{padding:14px}
 .hf-meta{font-size:12px;color:#909399}
 .bo td.hf-w2{white-space:normal;min-width:190px}
+/* 研发说明圆点不压字；楼层列表的更新时间、操作人可换行，避免横向滚动 */
+.ui-devtag + .hf-meta{margin-left:8px}
+.hf-ops .ui-devtag.mini{overflow:visible}
+.hf-ops .ui-devtag.mini::before{top:-7px}
+#vList table td:nth-child(7),#vList table td:nth-child(8){white-space:normal}
+#vList table th,#vList table td{padding-left:6px;padding-right:6px}
+#vList table td:nth-child(7){min-width:88px}
+.bo td .ui-devtag[style*="visibility: hidden"]{left:0!important}
 .hf-sub{font-size:12px;color:#909399;margin-top:2px}
 tr.hf-dim td{background:#FAFAFA}
 tr.hf-fix td{background:#FAFAFA;color:#909399}
@@ -136,7 +159,7 @@ tr.hf-fix td{background:#FAFAFA;color:#909399}
           <div class="bo-content">
             <table>
               <thead><tr>
-                <th data-dev="D04" data-dev-inline><span class="ui-nw">顺序<i class="qm" tabindex="0" data-tip="从上到下即前台首页游戏楼层的显示顺序，用上移、下移调整，立即生效；停用的楼层照常占位。楼层区整体在首页的位置在「首页样式 › 首页布局」里调。">?</i></span></th>
+                <th data-dev="D04" data-dev-inline><span class="ui-nw">顺序<i class="qm" tabindex="0" data-tip="列表从上到下就是前台首页游戏楼层的显示顺序；按住 ⋮⋮ 上下拖动，或用上移、下移调整，立即生效。停用的楼层在列表里仍保留位置。楼层区在首页的整体位置，在「首页样式 › 首页布局」里调整。">?</i></span></th>
                 <th>楼层名称</th>
                 <th data-dev="D05" data-dev-inline><span class="ui-nw">游戏数<i class="qm" tabindex="0" data-tip="可见游戏数 / 楼层内全部游戏数。可见 = 首页推荐为是且已开启。">?</i></span></th>
                 <th data-dev="D06" data-dev-inline><span class="ui-nw">顺序方式<i class="qm" tabindex="0" data-tip="跟随游戏排序：按游戏配置的游戏排序自动排列；手动顺序：按本楼层调整的顺序，新加入的游戏排在末尾。">?</i></span></th>
@@ -165,7 +188,7 @@ tr.hf-fix td{background:#FAFAFA;color:#909399}
           <div class="bo-content">
             <table>
               <thead><tr>
-                <th>顺序</th><th>游戏封面</th><th>游戏名称</th><th>游戏厂商</th><th>游戏类别</th>
+                <th><span class="ui-nw">顺序<i class="qm" tabindex="0" data-tip="按住 ⋮⋮ 上下拖动，或用上移、下移调整，立即生效；跟随游戏排序的楼层调整后改为手动顺序。">?</i></span></th><th>游戏封面</th><th>游戏名称</th><th>游戏厂商</th><th>游戏类别</th>
                 <th data-dev="D29" data-dev-inline><span class="ui-nw">游戏排序<i class="qm" tabindex="0" data-tip="游戏配置里的游戏排序，数字大的在前；楼层为跟随游戏排序时按它排列。">?</i></span></th>
                 <th>游戏终端</th>
                 <th data-dev="D20" data-dev-inline><span class="ui-nw">前台显示<i class="qm" tabindex="0" data-tip="不显示时列出全部原因：首页推荐为否、游戏已关闭。厂商维护或禁用时另标「厂商维护」「厂商禁用」，前台按现有首页规则处理。">?</i></span></th>
@@ -188,7 +211,7 @@ tr.hf-fix td{background:#FAFAFA;color:#909399}
     <div class="sim" id="simPanel"></div>
     <h3>规则批注 · 基础信息配置</h3>
     <ol>
-      <li><b>整体</b>：首页样式页最上方第一部分；一站一份。<br>· 分 7 组 15 节，各节可折叠：站点 Logo 与网页标题 → 合规与页脚 → SEO 与分享 → 客服与下载 → 站点开关 → 跑马灯播报 → 开屏动画<br>· 整块一个「保存」，有修改时显示「有未保存的修改」，离开时提醒<br>· 只提交改过的节；改过的节已被他人先保存时不保存，提示刷新后重新编辑<br>· 保存前统一校验，有错的节自动展开并标红<span class="ref">PRD N62、N66</span></li>
+      <li><b>整体</b>：首页样式页最上方第一部分；一站一份。<br>· 分 7 组 15 节，各节可折叠：站点 Logo 与网页标题 → 合规与页脚 → SEO 与分享 → 客服与下载 → 站点开关 → 跑马灯播报 → 开屏动画<br>· 共用一个「保存」按钮；有修改时显示「有未保存的修改」，离开时提醒<br>· 只提交改过的节；其中有节已被他人先保存的，本次不保存，提示刷新后重新编辑<br>· 保存前统一校验，有错的节自动展开并标红<span class="ref">PRD N62、N66</span></li>
       <li><b>H5 页面 Title</b>：即网页标题，同时是 SEO 标题，必填，最多 60 个字符。<span class="ref">PRD N59–N61</span></li>
       <li><b>Logo 与 favicon</b>：H5、App 各一份（没有 PC 版），另配 favicon（浏览器标签页小图标）；每项都能恢复内置。皮肤生效期间顶栏显示皮肤自带的 Logo。App 桌面图标、添加到桌面的名称不在这里改。<span class="ref">PRD N56–N58</span></li>
       <li><b>合规内容</b>：可以改，不能删空、不能关闭（合规锁定）。<br>· 包括：21+ 标识和提示语、PAGCOR 标识和监管说明、监管链接、负责任博彩提示语和求助邮箱 / 电话（至少一项）<br>· 标识只能换图或恢复内置<br>· 没有「修改合规内容」权限时本节只读<br>· 合规弹窗归「弹窗管理」<span class="ref">PRD N34、N67</span></li>
@@ -197,34 +220,34 @@ tr.hf-fix td{background:#FAFAFA;color:#909399}
       <li><b>页脚链接</b>：Terms of Use、Privacy Policy 必填，FAQ 选填（为空不显示）。<span class="ref">PRD N70</span></li>
       <li><b>支付方式与厂商标识条</b>：支付标识列表（名称、图片、是否显示、排序）；厂商标识只做整条开关。<span class="ref">PRD N71、Q54</span></li>
       <li><b>SEO 关键词与描述</b>：选填；SEO 标题就是 H5 页面 Title。<span class="ref">PRD N72</span></li>
-      <li><b>平台描述（首页底部 SEO 长文）</b>：首页长文只有这一份，必填；「SEO游戏介绍」里与首页有关的内容并入这里，原处该部分下线，各游戏页 Meta 标题不变。SEO 描述是短摘要，不合并。<span class="ref">PRD N73、Q56</span></li>
+      <li><b>平台描述（首页底部 SEO 长文）</b>：必填，首页长文只在这里维护；「SEO游戏介绍」里与首页有关的内容并入这里，原处下线，各游戏页 Meta 标题不变。SEO 描述是短摘要，不合并。<span class="ref">PRD N73、Q56</span></li>
       <li><b>分享卡片</b>：标题、描述、配图，选填；为空时依次用 Title、SEO 描述、默认分享图。<span class="ref">PRD N74</span></li>
       <li><b>客服</b>：在线客服、Telegram、Viber、Messenger 链接，客服邮箱，服务时间；为空的前台不显示该入口。<span class="ref">PRD N75、N80</span></li>
       <li><b>App 下载</b>：App Store、Google Play、APK、下载页地址，二维码，下载按钮文字，下载奖励文案；为空的前台不显示该入口，四个地址都为空时不显示下载入口。<span class="ref">PRD N76、N80</span></li>
       <li><b>站点开关</b>：站点维护开关和维护提示文字；开启时保存前二次确认，提示文字必填；关闭不用确认。没有「修改站点维护」权限时本节只读。上线时从系统参数迁入，原处下线。<span class="ref">PRD N34、N77、N80</span></li>
-      <li><b>跑马灯</b>：内容沿用「公告管理 › 公告配置」，这里只放跳转；「大额中奖播报」开启后，公告播完接着播首页最新大奖榜的中奖记录，门槛和用户名脱敏与大奖榜一致。<span class="ref">PRD N78</span></li>
+      <li><b>跑马灯</b>：内容沿用「公告管理 › 公告配置」，这里只放跳转；「大额中奖播报」开启后，播完公告接着播首页最新大奖榜的中奖记录，门槛和用户名脱敏方式与大奖榜一致。<span class="ref">PRD N78</span></li>
       <li><b>开屏与加载动画</b>：App 启动页、H5 加载动画；可选「固定使用本页素材」或「跟随皮肤排期」（皮肤生效且带素材时用皮肤的，否则用本页的）。<span class="ref">PRD N79、Q55</span></li>
     </ol>
     <h3>规则批注 · 首页样式</h3>
     <ol>
-      <li><b>首页布局</b>：列表从上到下即前台首页区块顺序；可开关、可上移下移，立即生效。<br>· 区块开着但没有内容时，前台不显示该区块，能判断的在「前台显示」列写「不显示：没有内容」<br>· 上线按各站现状顺序预置、全部开启<br>· 各端共用一份，某端没有的区块不显示<span class="ref">PRD N37、N38、N43–N46</span></li>
-      <li><b>楼层区</b>：全部游戏楼层作为一个整体区块，不能关闭、只能调位置；楼层内部的顺序和游戏在「楼层管理」里管。<span class="ref">PRD N39</span></li>
-      <li><b>Recent Games</b>：独立区块，可开关、可调位置，只在登录后显示；上线默认在楼层区紧上方。<span class="ref">PRD N40</span></li>
+      <li><b>首页布局</b>：列表从上到下即前台首页区块顺序；可开关、可上移下移，立即生效。<br>· 区块已开启但没有内容时，前台不显示；系统能判断的，「前台显示」列写「不显示：没有内容」<br>· 上线按各站现状顺序预置、全部开启<br>· 各端共用一份，某端没有的区块不显示<span class="ref">PRD N37、N38、N43–N46</span></li>
+      <li><b>楼层区</b>：全部游戏楼层是一个整体区块，只能调位置、不能关闭；楼层的顺序和游戏在「楼层管理」里配置。<span class="ref">PRD N39</span></li>
+      <li><b>Recent Games</b>：独立区块，可开关、可调位置，只在登录后显示；上线时默认紧挨在楼层区上方。<span class="ref">PRD N40</span></li>
       <li><b>Recent Big Wins、Providers</b>：都是独立区块，可开关、可调位置。<span class="ref">PRD N41</span></li>
       <li><b>固定内容</b>：<br>· SEO 介绍、页脚（含 PAGCOR 牌照和负责任博彩信息）：固定在页面底部，不能关闭、不能移动<br>· 顶栏、底部导航：固定，不进列表<br>· 789Games H5 顶部下载提示条：固定在顶栏上方，不进列表<br>· 弹窗：首页布局不影响任何弹窗；21+ 年龄确认、负责任博彩等合规弹窗由「弹窗管理」的合规置顶组固定最先弹出（运营不能调整）<span class="ref">PRD N42</span></li>
       <li><b>页面皮肤</b>：只能选技术预置的皮肤，生效范围沿用圣诞换肤（全站）。<br>· 可排多条，同站时间段不能重叠<br>· 状态按时间（GMT+8）自动算，到结束时间自动切回默认皮肤，玩家正在浏览时不强制刷新<br>· 默认皮肤即日常样式，不能删除，与「系统参数 › 系统默认皮肤 red / blue」是两个设置<span class="ref">PRD N47–N54</span></li>
-      <li><b>排期操作</b>：<br>· 未开始：可编辑、删除<br>· 生效中：只能改结束时间或停用（立即回默认）；换皮肤或改开始时间要停用后新建<br>· 已结束、已停用：只保留记录<br>· 上线时仍在期内的圣诞皮肤初始化为一条排期，操作人「系统初始化」<span class="ref">PRD N50–N52、N55</span></li>
+      <li><b>排期操作</b>：<br>· 未开始：可编辑、删除<br>· 生效中：只能改结束时间或停用（立即回默认）；换皮肤或改开始时间要停用后新建<br>· 已结束、已停用：只保留记录<br>· 上线时仍在有效期内的圣诞皮肤初始化为一条排期，操作人「系统初始化」<span class="ref">PRD N50–N52、N55</span></li>
       <li><b>操作留痕</b>：基础信息、布局、皮肤排期、楼层的所有保存都记入「日志管理 › 操作日志」。<span class="ref">PRD N36</span></li>
     </ol>
     <h3>规则批注 · 楼层管理</h3>
     <ol>
       <li><b>位置</b>：平台配置 › 首页配置第二个标签页；两站各自配置；楼层与游戏类别互不相干。<span class="ref">PRD N1、N2</span></li>
       <li><b>新增楼层</b>：名称必填、只填英文、同站不重名（不区分大小写）；不得含承诺收益、诱导性或针对未成年人的词语，运营自查，系统不校验措辞和英文字符；默认停用、排最后、跟随游戏排序。<span class="ref">PRD N3、N4</span></li>
-      <li><b>楼层顺序</b>：列表顺序即楼层区内从上到下顺序；首层不能上移、末层不能下移；停用楼层照常占位。<span class="ref">PRD N5</span></li>
-      <li><b>启停与删除</b>：停用保留配置、启用回原位；删除二次确认、不能恢复，正在显示的楼层额外提示。<span class="ref">PRD N6、N7</span></li>
-      <li><b>添加游戏</b>：只列首页推荐为是且已开启的游戏；同楼层不重复，可进多个楼层；跨页勾选保留。<span class="ref">PRD N9</span></li>
-      <li><b>顺序方式</b>：跟随游戏排序（数字大的在前）；手动上移 / 下移后改为手动顺序，新游戏排末尾；可一键恢复跟随。<span class="ref">PRD N10–N12</span></li>
-      <li><b>联动</b>：首页推荐改否、关闭游戏 → 所有楼层隐藏、配置保留，改回后原位恢复；删除游戏 → 移出所有楼层；三方维护标「厂商维护」，平台禁用、系统禁用标「厂商禁用」。<span class="ref">PRD N14–N18</span></li>
+      <li><b>楼层顺序</b>：列表顺序即楼层区内从上到下顺序；按住 ⋮⋮ 上下拖动，或用上移 / 下移，立即生效；首层不能上移、末层不能下移；停用楼层照常占位。<span class="ref">PRD N5</span></li>
+      <li><b>启停与删除</b>：停用后保留配置，再启用回到原位；删除需二次确认，不能恢复；删除正在显示的楼层时，另有提示。<span class="ref">PRD N6、N7</span></li>
+      <li><b>添加游戏</b>：只列首页推荐为是且已开启的游戏；同楼层不重复，可进多个楼层；按厂商树状图展示，厂商可整组勾选；改筛选、展开收起不清空勾选。<span class="ref">PRD N9</span></li>
+      <li><b>顺序方式</b>：跟随游戏排序（数字大的在前）；拖动或上移 / 下移后改为手动顺序，新游戏排末尾；可一键恢复跟随。<span class="ref">PRD N10–N12</span></li>
+      <li><b>联动</b>：首页推荐改为否或关闭游戏：该游戏在所有楼层隐藏，配置保留，改回后回到原位；删除游戏：移出所有楼层；三方维护的标「厂商维护」，平台禁用、系统禁用的标「厂商禁用」。<span class="ref">PRD N14–N18</span></li>
       <li><b>不进楼层列表的内容</b>：分类图标条、Recent Games、Recent Big Wins、Providers 不是楼层，在「首页样式 › 首页布局」里开关和排序。<span class="ref">PRD N22、N40、N41</span></li>
     </ol>
     <h3>评审待确认</h3>
@@ -356,7 +379,7 @@ tr.hf-fix td{background:#FAFAFA;color:#909399}
   function failOnce() { if (!db.flags.fail) return false; db.flags.fail = false; save(); msg("操作失败，请重试", true); return true; }
 
   /* ---------- 分页条 ---------- */
-  var PG1 = { size: 20, page: 1 }, PG2 = { size: 20, page: 1 }, PG3 = { size: 20, page: 1 }, PG4 = { size: 10, page: 1 };
+  var PG1 = { size: 20, page: 1 }, PG2 = { size: 20, page: 1 }, PG4 = { size: 10, page: 1 };
   function clamp(total, st) { var n = Math.max(1, Math.ceil(total / st.size)); st.page = Math.min(Math.max(1, st.page), n); return n; }
   function slice(arr, st) { clamp(arr.length, st); return arr.slice((st.page - 1) * st.size, st.page * st.size); }
   function pager(box, total, st, cb, dev) {
@@ -416,7 +439,7 @@ tr.hf-fix td{background:#FAFAFA;color:#909399}
   function dirty() { return !!draft && JSON.stringify(draft) !== JSON.stringify(db.basic); }
   function leave(next) {
     if (view !== "style" || !dirty()) { draft = null; errs = {}; next(); return; }
-    var m = dialog('<h4>有未保存的修改</h4><p style="margin:0">基础信息配置已修改但还没保存，离开后修改不保留。</p><div class="row2"><button class="bo-btn" type="button" data-cancel>留在本页</button><button class="bo-btn q" type="button" data-dev="D51">不保存，离开</button></div>');
+    var m = dialog('<h4>有未保存的修改</h4><p style="margin:0">基础信息配置的修改还没保存，离开后不保留。</p><div class="row2"><button class="bo-btn" type="button" data-cancel>留在本页</button><button class="bo-btn q" type="button" data-dev="D51">不保存，离开</button></div>');
     m.querySelector(".bo-btn.q").onclick = function () { m.close(); draft = null; errs = {}; next(); };
   }
 
@@ -427,12 +450,12 @@ tr.hf-fix td{background:#FAFAFA;color:#909399}
     if (st === "fail") { box.innerHTML = '<p class="hf-empty" style="text-align:center">加载失败 <button class="bo-btn link" type="button" data-act="retry" data-dev="D52">重试</button></p>'; return; }
     box.innerHTML =
       '<div class="hf-card glow" id="style-basic"><div class="hf-card-h"><h3>基础信息配置<i class="qm" tabindex="0" data-tip="站点 Logo、网页标题、合规页脚、SEO 与分享、客服与下载、站点开关、跑马灯播报、开屏动画。整块一个「保存」，改完统一保存才生效。一站一份。">?</i></h3><span class="hf-sp"><span class="hf-meta" id="bMeta"></span><button class="bo-btn link" type="button" data-act="secAll" data-v="1">全部展开</button><button class="bo-btn link" type="button" data-act="secAll" data-v="0">全部收起</button></span></div><div class="hf-card-b" id="bBody"></div></div>' +
-      '<div class="hf-card" id="style-layout"><div class="hf-card-h"><h3>首页布局<i class="qm" tabindex="0" data-tip="列表从上到下即前台首页区块顺序，开关和上移下移立即生效。区块开着但没有内容时，前台不显示该区块，「前台显示」列写「不显示：没有内容」。一站一份，各端共用。">?</i></h3><span class="hf-sp hf-meta" id="lMeta"></span></div><div class="hf-card-b"><table><thead><tr>' +
-      '<th>顺序</th><th>区块</th><th data-dev="D36" data-dev-inline><span class="ui-nw">内容在哪里配置<i class="qm" tabindex="0" data-tip="本页只管区块显不显示、排在哪里；区块里的图片、文字、游戏到对应栏目配置。">?</i></span></th><th>前台显示</th><th>显示开关</th><th>操作</th>' +
+      '<div class="hf-card" id="style-layout"><div class="hf-card-h"><h3>首页布局<i class="qm" tabindex="0" data-tip="列表从上到下即前台首页区块顺序，开关和上移下移立即生效。区块开启但没有内容时，前台不显示该区块，「前台显示」列写「不显示：没有内容」。一站一份，各端共用。">?</i></h3><span class="hf-sp hf-meta" id="lMeta"></span></div><div class="hf-card-b"><table><thead><tr>' +
+      '<th>顺序</th><th>区块</th><th data-dev="D36" data-dev-inline><span class="ui-nw">内容在哪里配置<i class="qm" tabindex="0" data-tip="本页只设置区块是否显示、排在哪里；区块里的图片、文字、游戏在对应栏目配置。">?</i></span></th><th>前台显示</th><th>显示开关</th><th>操作</th>' +
       '</tr></thead><tbody id="lBody"></tbody></table><p class="hf-meta" style="margin:10px 0 0">顶栏、底部导航和 789Games H5 顶部下载提示条固定显示，不在列表中；21+ 年龄确认、负责任博彩等合规弹窗由<button class="bo-btn link" type="button" data-act="menu" data-v="popup">弹窗管理</button>的合规置顶组固定最先弹出，不受首页布局影响。</p></div></div>' +
       '<div class="hf-card" id="style-skin"><div class="hf-card-h"><h3>页面皮肤<i class="qm" tabindex="0" data-tip="只能选择技术预置的皮肤；新皮肤由设计出图、技术打包后才会出现在可选列表里。App 图标、启动页等内置素材要提前随 App 版本发布。">?</i></h3><span class="hf-sp"><button class="bo-btn n glow" type="button" data-act="newSkin" data-dev="D42" id="btnSkin">+ 新增皮肤排期</button></span></div><div class="hf-card-b">' +
       '<div class="hf-cur" id="skCur" data-dev="D41"></div><table><thead><tr><th>皮肤</th><th>生效开始（GMT+8）</th><th>生效结束（GMT+8）</th>' +
-      '<th data-dev="D43" data-dev-inline><span class="ui-nw">状态<i class="qm" tabindex="0" data-tip="按当前时间自动计算：未开始、生效中、已结束；生效中被停用的显示已停用。">?</i></span></th><th>更新时间</th><th>操作人</th><th>操作</th></tr></thead><tbody id="skBody"></tbody></table><div id="skPager"></div></div></div>' +
+      '<th data-dev="D43" data-dev-inline><span class="ui-nw">状态<i class="qm" tabindex="0" data-tip="按当前时间自动计算：未开始、生效中、已结束；生效中被停用的，显示已停用。">?</i></span></th><th>更新时间</th><th>操作人</th><th>操作</th></tr></thead><tbody id="skBody"></tbody></table><div id="skPager"></div></div></div>' +
       '<p class="hf-meta" style="margin:0">示例数据均为虚构。</p>';
     drawBasic(); drawLayout(); drawSkins();
   }
@@ -451,7 +474,7 @@ tr.hf-fix td{background:#FAFAFA;color:#909399}
 
     });
     [["SEO 介绍", "页面底部的站点介绍长文", "本页「基础信息配置 › 平台描述（首页底部 SEO 长文）」", "搜索引擎收录需要，固定在页脚上方，不能关闭、不能移动。"],
-     ["页脚", "含 PAGCOR 牌照和负责任博彩信息", "本页「基础信息配置 › 合规与页脚」（合规内容、版权与牌照号、官媒、页脚链接、支付与厂商标识条）", "含牌照和负责任博彩信息，属于合规必须展示的内容，固定在页面最底部，不能关闭、不能移动。"]].forEach(function (r) {
+     ["页脚", "含 PAGCOR 牌照和负责任博彩信息", "本页「基础信息配置 › 合规与页脚」（合规内容、版权与牌照号、官媒、页脚链接、支付与厂商标识条）", "含牌照和负责任博彩信息，合规要求必须展示，固定在页面最底部，不能关闭、不能移动。"]].forEach(function (r) {
       rows.push('<tr class="hf-fix"><td>固定</td><td class="hf-w2"><b>' + r[0] + '</b><div class="hf-sub">' + r[1] + '</div></td><td class="hf-w2">' + r[2] + '</td><td><span class="hf-on">显示中</span></td><td>' + sw(true, "", 0, true, r[0]) +
         ' <span class="ui-nw"><span class="hf-tag l" data-dev="D39">合规锁定</span><i class="qm" tabindex="0" data-tip="' + r[3] + '">?</i></span></td><td class="hf-meta">-</td></tr>');
     });
@@ -542,7 +565,7 @@ tr.hf-fix td{background:#FAFAFA;color:#909399}
           slot("logo.h5", "H5 Logo", "内置 H5 Logo", { dev: "D48" }) + slot("logo.app", "App Logo", "内置 App Logo", { dev: "D48" }) + slot("logo.fav", "favicon", "内置", { sq: 1, dev: "D54" }) +
           "</div>" + note("App Logo 指 App 内顶栏的 Logo，不是桌面图标。图片格式、尺寸、大小上限由设计确定（PRD Q16），原型只校验是不是图片。") + "</div></div>";
       case "comp":
-        return hint("前台始终显示：可以改，不能删空或关闭；标识只能换图或恢复内置。") +
+        return hint("前台始终显示，可以改，不能删空或关闭；标识只能换图或恢复内置。") +
           '<div class="frow"><span class="fl">合规标识</span><div class="fctl" data-dev="D55"><div class="hf-slots">' + slot("comp.i21", "21+ 标识", "内置 21+ 标识") + slot("comp.pagI", "PAGCOR 标识", "内置 PAGCOR 标识") + "</div></div></div>" +
           fIn("comp.t21", "21+ 提示语", { req: 1, ta: 1, dev: "D55" }) +
           fIn("comp.pag", "PAGCOR 监管说明", { req: 1, ta: 1, dev: "D55" }) +
@@ -555,12 +578,12 @@ tr.hf-fix td{background:#FAFAFA;color:#909399}
         return fIn("copy", "版权信息", { req: 1, ph: "例：Copyright © 2026 Brand. All rights reserved.", dev: "D56", tip: "显示在页脚最底部。" }) +
           fIn("lic", "牌照号 / 备案号", { req: 1, ph: "示例：XXXX-0000", dev: "D56", tip: "PAGCOR 牌照号，显示在页脚合规区。" });
       case "social":
-        return '<div class="fctl" style="margin:4px 0 8px"><button class="bo-btn n" type="button" data-act="lAdd" data-l="social" data-dev="D57">+ 新增官媒</button><span class="hf-meta">从上到下即前台显示顺序；列表改动点最下方「保存」后生效。</span></div><div data-dev="D57">' + listTbl("social") + "</div>" +
+        return '<div class="fctl" style="margin:4px 0 8px"><button class="bo-btn n" type="button" data-act="lAdd" data-l="social" data-dev="D57">+ 新增官媒</button><span class="hf-meta">列表顺序就是前台显示顺序；改动点最下方「保存」后生效。</span></div><div data-dev="D57">' + listTbl("social") + "</div>" +
           note("来源：系统管理 › 系统参数管理 › 推广相关 › 更多联系方式。上线时迁入现有值，以后只在这里改（PRD N80）。Telegram、Viber 同时带入客服配置；WhatsApp、各平台的账号和二维码留在原处。");
       case "links":
         return fIn("links.terms", "Terms of Use", { req: 1, ph: "https://", dev: "D58" }) + fIn("links.privacy", "Privacy Policy", { req: 1, ph: "https://", dev: "D58" }) + fIn("links.faq", "FAQ", { ph: "https://（不填时前台不显示）", dev: "D58" });
       case "pay":
-        return '<div class="fctl" style="margin:4px 0 8px"><button class="bo-btn n" type="button" data-act="lAdd" data-l="pay" data-dev="D59">+ 新增支付标识</button><span class="hf-meta">页脚支付方式标识条，列表从上到下即前台从左到右的顺序。</span></div><div data-dev="D59">' + listTbl("pay") + "</div>" +
+        return '<div class="fctl" style="margin:4px 0 8px"><button class="bo-btn n" type="button" data-act="lAdd" data-l="pay" data-dev="D59">+ 新增支付标识</button><span class="hf-meta">显示在页脚；列表从上到下，对应前台从左到右。</span></div><div data-dev="D59">' + listTbl("pay") + "</div>" +
           '<div class="frow"><span class="fl">厂商标识条<i class="qm" tabindex="0" data-tip="页脚展示游戏厂商 logo，内容取自游戏厂商，这里只控制整条是否显示。">?</i></span><div class="fctl">' + bsw("prov", "显示厂商标识条", "D59") + ' <span class="hf-meta">' + (d.prov ? "显示" : "不显示") + "</span></div></div>" +
           note("厂商 logo 的来源（是否取「游戏管理 › 厂商设置」里启用的厂商）待技术确认（PRD Q54）。");
       case "seo":
@@ -572,18 +595,18 @@ tr.hf-fix td{background:#FAFAFA;color:#909399}
       case "share":
         return fIn("share.title", "分享标题", { cnt: 1, max: 60, ph: "不填时用 H5 页面 Title", dev: "D62" }) + fIn("share.desc", "分享描述", { cnt: 1, max: 160, ta: 1, ph: "不填时用 SEO 描述", dev: "D62" }) +
           '<div class="frow"><span class="fl">分享配图</span><div class="fctl" data-dev="D62">' + slot("share.img", "配图", "默认分享图", { clr: "恢复默认" }) + "</div></div>" +
-          hint("玩家把站点链接发到 Facebook、Messenger、Telegram 等时显示的卡片。");
+          hint("玩家把站点链接分享到社交平台时显示的卡片，如 Facebook、Messenger、Telegram。");
       case "cs":
         return fIn("cs.online", "在线客服链接", { ph: "https://", dev: "D63" }) + fIn("cs.tg", "Telegram 客服链接", { ph: "https://t.me/…", dev: "D63" }) + fIn("cs.viber", "Viber 客服链接", { ph: "https:// 或 viber://", dev: "D63" }) + fIn("cs.msgr", "Messenger 链接", { ph: "https://m.me/…", dev: "D63" }) +
           fIn("cs.mail", "客服邮箱", { ph: "例：support@example.com", dev: "D63" }) + fIn("cs.hours", "服务时间", { ph: "例：24/7 或 09:00–21:00 (GMT+8)", dev: "D63" }) +
-          hint("不填的项前台不显示该入口。") +
+          hint("没填的入口，前台不显示。") +
           note("来源：系统管理 › 系统参数管理 › 系统相关配置、推广相关 › 更多联系方式。上线时迁入现有值，以后只在这里改（PRD N80）。VIP 在线客服、在线客服悬浮按钮开关留在原处。");
       case "app":
         return fIn("app.ios", "App Store 下载地址", { ph: "https://", dev: "D64" }) + fIn("app.gp", "Google Play 下载地址", { ph: "https://", dev: "D64" }) + fIn("app.apk", "APK 下载地址", { ph: "https://", dev: "D64" }) + fIn("app.page", "下载页地址", { ph: "https://", dev: "D64", tip: "下载按钮和二维码打开的落地页。" }) +
           '<div class="frow"><span class="fl">下载二维码</span><div class="fctl" data-dev="D64">' + slot("app.qr", "二维码", "未上传", { sq: 1, clr: "删除" }) + '<div class="fhelp">不上传时前台不显示二维码。</div></div></div>' +
           fIn("app.btn", "下载按钮文字", { ph: "例：Download App", dev: "D64", help: "填了任一下载地址时必填。" }) +
-          fIn("app.bonus", "下载奖励文案", { ph: "不填不显示", dev: "D64", tip: "下载按钮旁的引导文案。只写实际有的奖励，不写承诺收益；系统不检查，保存前请自查。" }) +
-          hint("没填下载地址的入口前台不显示；四个都没填时不显示 App 下载入口。") +
+          fIn("app.bonus", "下载奖励文案", { ph: "不填不显示", dev: "D64", tip: "下载按钮旁的引导文案。只写实际有的奖励，不承诺收益；系统不检查，保存前请自查。" }) +
+          hint("没填地址的入口，前台不显示；四个都没填时，不显示 App 下载入口。") +
           note("来源：系统管理 › 系统参数管理 › 系统相关配置 › APP 参数。上线时迁入现有值，以后只在这里改（PRD N80）。华为商店下载链接留在原处。");
       case "maint":
         var on0 = db.basic.maint.on;
@@ -593,7 +616,7 @@ tr.hf-fix td{background:#FAFAFA;color:#909399}
           fIn("maint.text", "维护提示文字", { req: d.maint.on, ta: 1, cnt: 1, dev: "D65", help: "开启维护时必填。" }) +
           note("来源：系统管理 › 系统参数管理 › 系统相关配置 › 系统维护开关、维护页面描述。上线时迁入现有值，以后只在这里改（PRD N80）。体育系统维护开关留在原处。");
       case "marq":
-        return '<div class="frow"><span class="fl">跑马灯内容</span><div class="fctl hf-meta">沿用「公告管理 › 公告配置」，这里不重做。<button class="bo-btn link hf-jump" type="button" data-act="jump" data-v="公告管理 › 公告配置">去公告配置 ›</button></div></div>' +
+        return '<div class="frow"><span class="fl">跑马灯内容</span><div class="fctl hf-meta">在「公告管理 › 公告配置」里配置。<button class="bo-btn link hf-jump" type="button" data-act="jump" data-v="公告管理 › 公告配置">去公告配置 ›</button></div></div>' +
           '<div class="frow"><span class="fl">大额中奖播报<i class="qm" tabindex="0" data-tip="开启后，每轮先播公告，再播首页最新大奖榜的中奖记录；门槛和用户名脱敏与大奖榜一致。">?</i></span><div class="fctl">' + bsw("bw", "大额中奖播报", "D66") + ' <span class="hf-meta">' + (d.bw ? "开启" : "关闭") + "</span></div></div>" +
           note("取首页最新大奖榜的中奖记录，门槛和用户名脱敏与大奖榜一致；每轮先播公告，再播中奖记录（PRD N78）。");
       case "splash":
@@ -788,7 +811,7 @@ tr.hf-fix td{background:#FAFAFA;color:#909399}
     var all = db.floors, rows = slice(all, PG1), base = (PG1.page - 1) * PG1.size;
     body.innerHTML = rows.length ? rows.map(function (f, i) {
       var k = base + i, g = fGames(f), s = fShow(f);
-      return "<tr><td>" + (k + 1) + "</td><td>" + esc(f.name) + "</td><td>" + g.filter(vis).length + " / " + g.length + "</td>" +
+      return '<tr draggable="true" data-fk="' + k + '"' + (hitF === f.id ? ' class="hf-hit"' : "") + '><td style="white-space:nowrap"><span class="hf-grip" title="按住上下拖动调整顺序">⋮⋮</span>' + (k + 1) + "</td><td>" + esc(f.name) + "</td><td>" + g.filter(vis).length + " / " + g.length + "</td>" +
         '<td><span class="hf-tag' + (f.mode === "manual" ? " m" : "") + '">' + (f.mode === "manual" ? "手动顺序" : "跟随游戏排序") + "</span></td>" +
         '<td class="' + s[1] + '">' + s[0] + "</td>" +
         '<td><button class="hf-sw' + (f.on ? " on" : "") + '" type="button" role="switch" aria-checked="' + f.on + '" aria-label="状态 ' + esc(f.name) + '" data-act="toggle" data-id="' + f.id + '" data-dev="D08"></button></td>' +
@@ -799,8 +822,31 @@ tr.hf-fix td{background:#FAFAFA;color:#909399}
         '<button class="bo-btn link" type="button" data-act="fUp" data-k="' + k + '" data-dev="D03"' + (k === 0 ? " disabled" : "") + ">上移</button>" +
         '<button class="bo-btn link" type="button" data-act="fDown" data-k="' + k + '" data-dev="D03"' + (k === all.length - 1 ? " disabled" : "") + ">下移</button></td></tr>";
     }).join("") : '<tr><td class="hf-empty" colspan="9">暂无楼层，点击「+ 新增楼层」创建</td></tr>';
-    pager($("fPager"), all.length, PG1, drawList, "D26");
+    pager($("fPager"), all.length, PG1, drawList, "D26"); hitF = 0;
   }
+  /* 拖动排序（楼层列表、楼层游戏列表共用）：放在目标行上半部分插到它前面，下半部分插到它后面；表格外松开放回原位；跨页用上移、下移 */
+  var hitF = 0, hitG = 0;
+  function bindDrag(body, move) {
+    var from = null;
+    function clear() { body.querySelectorAll(".hf-up,.hf-dn").forEach(function (x) { x.classList.remove("hf-up", "hf-dn"); }); }
+    function lower(tr, e) { var b = tr.getBoundingClientRect(); return e.clientY > b.top + b.height / 2; }
+    body.addEventListener("dragstart", function (e) { var tr = e.target.closest && e.target.closest("tr[data-fk]"); if (!tr) return; from = +tr.dataset.fk; e.dataTransfer.effectAllowed = "move"; try { e.dataTransfer.setData("text/plain", String(from)); } catch (x) {} });
+    body.addEventListener("dragenter", function (e) { if (from !== null) e.preventDefault(); });
+    body.addEventListener("dragover", function (e) { var tr = e.target.closest("tr[data-fk]"); clear(); if (!tr || from === null) return; e.preventDefault(); if (+tr.dataset.fk !== from) tr.classList.add(lower(tr, e) ? "hf-dn" : "hf-up"); });
+    body.addEventListener("drop", function (e) {
+      var tr = e.target.closest("tr[data-fk]"); if (!tr || from === null) return; e.preventDefault();
+      var a = from, to = +tr.dataset.fk + (lower(tr, e) ? 1 : 0); from = null; clear();
+      if (to > a) to--;
+      if (to === a || failOnce()) return;
+      move(a, to);
+    });
+    body.addEventListener("dragend", function () { if (from !== null) msg("未放到可排序的位置，已放回原位"); from = null; clear(); });
+  }
+  bindDrag($("fBody"), function (a, to) { var f = db.floors.splice(a, 1)[0]; db.floors.splice(to, 0, f); touch(f); save(); msg("顺序已更新"); hitF = f.id; drawList(); });
+  bindDrag($("gBody"), function (a, to) {
+    var f = floor(cur), was = f.mode === "follow", ids = fGames(f).map(function (g) { return g.id; }), id = ids.splice(a, 1)[0];
+    ids.splice(to, 0, id); f.games = ids; f.mode = "manual"; touch(f); save(); msg(was ? "本楼层已改为手动顺序" : "顺序已更新"); hitG = id; drawGames();
+  });
 
   function drawGames() {
     var f = floor(cur); if (!f) { show("list"); return; }
@@ -810,10 +856,10 @@ tr.hf-fix td{background:#FAFAFA;color:#909399}
     var all = fGames(f), rows = slice(all, PG2), base = (PG2.page - 1) * PG2.size;
     $("gBody").innerHTML = rows.length ? rows.map(function (g, i) {
       var k = base + i;
-      return "<tr><td>" + (k + 1) + '</td><td><span class="hf-cv" style="background:' + COLORS[g.id % COLORS.length] + '">' + esc(g.name.split(" ")[0].slice(0, 6)) + "</span></td><td>" + esc(g.name) + "</td><td>" + g.vendor + "</td><td>" + g.cat + "</td><td>" + g.sort + "</td><td>" + g.term + "</td><td>" + gShow(g)[0] + "</td>" +
+      return '<tr draggable="true" data-fk="' + k + '"' + (hitG === g.id ? ' class="hf-hit"' : "") + '><td style="white-space:nowrap"><span class="hf-grip" title="按住上下拖动调整顺序">⋮⋮</span>' + (k + 1) + '</td><td><span class="hf-cv" style="background:' + COLORS[g.id % COLORS.length] + '">' + esc(g.name.split(" ")[0].slice(0, 6)) + "</span></td><td>" + esc(g.name) + "</td><td>" + g.vendor + "</td><td>" + g.cat + "</td><td>" + g.sort + "</td><td>" + g.term + "</td><td>" + gShow(g)[0] + "</td>" +
         '<td class="hf-ops"><button class="bo-btn link" type="button" data-act="gUp" data-k="' + k + '" data-dev="D19"' + (k === 0 ? " disabled" : "") + '>上移</button><button class="bo-btn link" type="button" data-act="gDown" data-k="' + k + '" data-dev="D19"' + (k === all.length - 1 ? " disabled" : "") + '>下移</button><button class="bo-btn link" type="button" data-act="rmGame" data-gid="' + g.id + '" data-dev="D21">移除</button></td></tr>';
     }).join("") : '<tr><td class="hf-empty" colspan="9">本楼层暂无游戏，点击「+ 添加游戏」添加</td></tr>';
-    pager($("gPager"), all.length, PG2, drawGames, "D27");
+    pager($("gPager"), all.length, PG2, drawGames, "D27"); hitG = 0;
   }
 
   /* ---------- 弹窗 ---------- */
@@ -876,33 +922,52 @@ tr.hf-fix td{background:#FAFAFA;color:#909399}
   }
   /* 添加游戏 */
   function addDlg(f) {
-    var sel = [], fil = { v: "", c: "", k: "" }; PG3.page = 1;
-    var vendors = [], cats = [];
-    db.games.forEach(function (g) { if (vendors.indexOf(g.vendor) < 0) vendors.push(g.vendor); if (cats.indexOf(g.cat) < 0) cats.push(g.cat); });
+    var sel = [], fil = { c: "", k: "" }, open = {}, cats = [];
+    db.games.forEach(function (g) { if (cats.indexOf(g.cat) < 0) cats.push(g.cat); });
     var m = dialog('<h4>添加游戏 · ' + esc(f.name) + '<i class="qm" tabindex="0" data-tip="只能选首页推荐为是且已开启的游戏；已在本楼层的不能重复添加。">?</i></h4>' +
       '<p style="margin:0;color:#909399;font-size:12px">只列出首页推荐为是且已开启的游戏</p>' +
-      '<div class="hf-dfil"><select class="bo-inp" id="dV" aria-label="游戏厂商" data-dev="D22"><option value="">全部厂商</option>' + vendors.map(function (v) { return "<option>" + v + "</option>"; }).join("") + '</select>' +
-      '<select class="bo-inp" id="dC" aria-label="游戏类别" data-dev="D22"><option value="">全部类别</option>' + cats.map(function (v) { return "<option>" + v + "</option>"; }).join("") + '</select>' +
+      '<div class="hf-dfil"><select class="bo-inp" id="dC" aria-label="游戏类别" data-dev="D22"><option value="">全部类别</option>' + cats.map(function (v) { return "<option>" + v + "</option>"; }).join("") + '</select>' +
       '<input class="bo-inp" id="dK" placeholder="游戏名称" aria-label="关键词" data-dev="D22" style="width:150px">' +
-      '<button class="bo-btn q" type="button" id="dS" data-dev="D23">搜索</button><button class="bo-btn" type="button" id="dR" data-dev="D23">重置</button></div>' +
-      '<div class="hf-dtbl"><table><thead><tr><th>选择</th><th>游戏封面</th><th>游戏名称</th><th>游戏厂商</th><th>游戏类别</th><th>游戏排序</th><th>游戏终端</th></tr></thead><tbody id="dBody"></tbody></table></div>' +
-      '<div id="dPager"></div>' +
+      '<button class="bo-btn q" type="button" id="dS" data-dev="D23">搜索</button><button class="bo-btn" type="button" id="dR" data-dev="D23">重置</button>' +
+      '<span class="hf-tall"><button class="bo-btn link" type="button" data-all="1" data-dev="D28">全部展开</button><button class="bo-btn link" type="button" data-all="" data-dev="D28">全部收起</button></span></div>' +
+      '<div class="hf-tree" id="dTree"></div>' +
       '<div class="hf-foot"><span id="dCnt">已选 0 款</span><span class="row2"><button class="bo-btn" type="button" data-cancel>取消</button><button class="bo-btn q" type="button" id="dOk" data-dev="D25" disabled>确定</button></span></div>', true);
-    function list() {
-      return db.games.filter(function (g) { return vis(g) && (!fil.v || g.vendor === fil.v) && (!fil.c || g.cat === fil.c) && (!fil.k || g.name.toLowerCase().indexOf(fil.k.toLowerCase()) >= 0); }).sort(bySort);
+    var tree = m.querySelector("#dTree");
+    /* 按厂商分组：厂商按名称 A–Z，厂商内按游戏排序 */
+    function groups() {
+      var by = {};
+      db.games.filter(function (g) { return vis(g) && (!fil.c || g.cat === fil.c) && (!fil.k || g.name.toLowerCase().indexOf(fil.k.toLowerCase()) >= 0); }).sort(bySort).forEach(function (g) { (by[g.vendor] = by[g.vendor] || []).push(g); });
+      return Object.keys(by).sort().map(function (v) { return { v: v, games: by[v] }; });
     }
+    function inFloor(g) { return f.games.indexOf(g.id) >= 0; }
+    function picked(g) { return sel.indexOf(g.id) >= 0; }
     function draw() {
-      var all = list(), rows = slice(all, PG3);
-      m.querySelector("#dBody").innerHTML = rows.length ? rows.map(function (g) {
-        var inF = f.games.indexOf(g.id) >= 0;
-        return "<tr><td>" + (inF ? '<span style="color:#C0C4CC">已在本楼层</span>' : '<input type="checkbox" data-g="' + g.id + '" data-dev="D24" aria-label="选择 ' + esc(g.name) + '"' + (sel.indexOf(g.id) >= 0 ? " checked" : "") + ">") + '</td><td><span class="hf-cv" style="width:32px;height:32px;background:' + COLORS[g.id % COLORS.length] + '"></span></td><td>' + esc(g.name) + "</td><td>" + g.vendor + "</td><td>" + g.cat + "</td><td>" + g.sort + "</td><td>" + g.term + "</td></tr>";
-      }).join("") : '<tr><td class="hf-empty" colspan="7">没有符合条件的游戏</td></tr>';
-      pager(m.querySelector("#dPager"), all.length, PG3, draw, "D28");
+      var gs = groups();
+      tree.innerHTML = gs.length ? gs.map(function (x) {
+        var can = x.games.filter(function (g) { return !inFloor(g); }), n = can.filter(picked).length, op = !!open[x.v];
+        return '<div class="hf-tv"><button class="hf-tar" type="button" data-tog="' + esc(x.v) + '" data-dev="D28" aria-expanded="' + op + '" aria-label="' + (op ? "收起 " : "展开 ") + esc(x.v) + '">' + (op ? "▾" : "▸") + '</button>' +
+          '<label><input type="checkbox" data-v="' + esc(x.v) + '" data-dev="D24"' + (can.length ? "" : " disabled") + (can.length && n === can.length ? " checked" : "") + (n && n < can.length ? ' data-half="1"' : "") + '> <b>' + esc(x.v) + '</b></label>' +
+          '<span class="hf-meta">共 ' + x.games.length + ' 款' + (n ? " · 已选 " + n + " 款" : "") + (can.length ? "" : " · 全部已在本楼层") + '</span></div>' +
+          (op ? '<div class="hf-tc">' + x.games.map(function (g) {
+            var inF = inFloor(g);
+            return '<label class="hf-tg' + (inF ? " in" : "") + '"><input type="checkbox" data-g="' + g.id + '" data-dev="D24"' + (inF ? " disabled" : picked(g) ? " checked" : "") + '><span class="hf-cv" style="width:28px;height:28px;background:' + COLORS[g.id % COLORS.length] + '"></span><span class="hf-tn">' + esc(g.name) + '</span><span class="hf-meta">' + (inF ? "已在本楼层 · " : "") + g.cat + " · 排序 " + g.sort + " · " + g.term + '</span></label>';
+          }).join("") + '</div>' : "");
+      }).join("") : '<div class="hf-empty">没有符合条件的游戏</div>';
+      tree.querySelectorAll("[data-half]").forEach(function (c) { c.indeterminate = true; });
       m.querySelector("#dCnt").textContent = "已选 " + sel.length + " 款"; m.querySelector("#dOk").disabled = !sel.length;
     }
-    m.addEventListener("change", function (e) { var id = +e.target.dataset.g; if (!id) return; if (e.target.checked) { if (sel.indexOf(id) < 0) sel.push(id); } else sel = sel.filter(function (x) { return x !== id; }); m.querySelector("#dCnt").textContent = "已选 " + sel.length + " 款"; m.querySelector("#dOk").disabled = !sel.length; });
-    m.querySelector("#dS").onclick = function () { fil = { v: m.querySelector("#dV").value, c: m.querySelector("#dC").value, k: m.querySelector("#dK").value.trim() }; PG3.page = 1; draw(); };
-    m.querySelector("#dR").onclick = function () { m.querySelector("#dV").value = ""; m.querySelector("#dC").value = ""; m.querySelector("#dK").value = ""; fil = { v: "", c: "", k: "" }; PG3.page = 1; draw(); };
+    function pick(id, on) { var i = sel.indexOf(id); if (on && i < 0) sel.push(id); if (!on && i >= 0) sel.splice(i, 1); }
+    function refocus(q) { var el = tree.querySelector(q); if (el) el.focus({ preventScroll: true }); }
+    tree.addEventListener("change", function (e) {
+      var d = e.target.dataset, on = e.target.checked;
+      if (d.g) { pick(+d.g, on); draw(); refocus('[data-g="' + d.g + '"]'); }
+      else if (d.v) { groups().forEach(function (x) { if (x.v === d.v) x.games.forEach(function (g) { if (!inFloor(g)) pick(g.id, on); }); }); draw(); refocus('[data-v="' + d.v + '"]'); }
+    });
+    tree.addEventListener("click", function (e) { var b = e.target.closest("[data-tog]"); if (!b) return; var v = b.dataset.tog; open[v] = !open[v]; draw(); refocus('[data-tog="' + v + '"]'); });
+    function openAll(on) { open = {}; if (on) groups().forEach(function (x) { open[x.v] = true; }); draw(); }
+    m.querySelectorAll("[data-all]").forEach(function (b) { b.onclick = function () { openAll(!!b.dataset.all); }; });
+    m.querySelector("#dS").onclick = function () { fil = { c: m.querySelector("#dC").value, k: m.querySelector("#dK").value.trim() }; tree.scrollTop = 0; openAll(!!(fil.c || fil.k)); };
+    m.querySelector("#dR").onclick = function () { m.querySelector("#dC").value = ""; m.querySelector("#dK").value = ""; fil = { c: "", k: "" }; tree.scrollTop = 0; openAll(false); };
     var ok = m.querySelector("#dOk");
     ok.onclick = function () {
       submit(m, function () {
@@ -956,11 +1021,13 @@ tr.hf-fix td{background:#FAFAFA;color:#909399}
     if (a === "delFloor") delDlg(floor(id));
     if (a === "toggle") { f = floor(id); if (gone(id) || failOnce()) return; f.on = !f.on; touch(f); save(); msg(f.on ? "已启用" : "已停用"); drawList(); }
     if (a === "fUp" || a === "fDown") {
+      if (failOnce()) return;
       var j = a === "fUp" ? k - 1 : k + 1, t = db.floors[k]; db.floors[k] = db.floors[j]; db.floors[j] = t; touch(t); save(); msg("顺序已更新"); drawList();
     }
     if (a === "games") { cur = id; listPageBefore = PG1.page; PG2.page = 1; show("games"); }
     if (a === "back") { PG1.page = listPageBefore; show("list"); }
     if (a === "gUp" || a === "gDown") {
+      if (failOnce()) return;
       f = floor(cur); var wasFollow = f.mode === "follow";
       if (wasFollow) { f.games = fGames(f).map(function (g) { return g.id; }); f.mode = "manual"; }
       var lst = f.games.filter(function (gid) { return game(gid); }), j2 = a === "gUp" ? k - 1 : k + 1, t2 = lst[k]; lst[k] = lst[j2]; lst[j2] = t2; f.games = lst;
@@ -989,7 +1056,7 @@ tr.hf-fix td{background:#FAFAFA;color:#909399}
   function redraw() { save(); show(view); }
   function findG(name) { return db.games.filter(function (g) { return g.name === name; })[0]; }
   P.panel($("simPanel"), [
-    { title: "查看哪个站的后台（演示用，两站后台各自独立，页面内没有站点切换）", items: [{ type: "radio", key: "site", tag: "后台", options: [["789Bingo", "789Bingo 管理后台"], ["789Games", "789Games 管理后台"]], change: function () { location.reload(); } }] },
+    { title: "查看哪个站的后台（仅演示，两站后台各自独立）", items: [{ type: "radio", key: "site", tag: "后台", options: [["789Bingo", "789Bingo 管理后台"], ["789Games", "789Games 管理后台"]], change: function () { location.reload(); } }] },
     { title: "场景 · 首页样式", items: [
       { type: "button", tag: "首页样式", label: "正常", run: function () { P.set("load", "ok"); show("style"); } },
       { type: "button", tag: "首页样式", label: "加载中", run: function () { P.set("load", "loading"); show("style"); } },

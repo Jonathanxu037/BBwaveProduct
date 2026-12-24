@@ -24,7 +24,6 @@ window.NAV_DATA = {
           { title: "楼层管理", href: "prototype/admin/平台首页配置-后台首页配置.html#list" }
         ]},
         { title: "后台弹窗管理", href: "prototype/admin/平台首页配置-后台弹窗管理.html", type: "admin" },
-        { title: "后台活动按钮跳转", href: "prototype/admin/平台首页配置-后台活动按钮跳转.html", type: "admin" },
         { title: "后台其他菜单改动", href: "prototype/admin/平台首页配置-后台其他菜单改动.html", type: "admin" }
       ]},
       { title: "前台页面", href: "prototype/front/平台首页配置-Home弹窗队列.html", bar: "#3B82F6", children: [

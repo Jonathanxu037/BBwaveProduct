@@ -1,11 +1,11 @@
 /* 平台配置 · 原型共用数据（只用于原型演示，示例数据均为虚构，不是线上配置）。
-   后台「弹窗管理」原型改的配置（两种状态下是否弹出、顺序、频率、当日免打扰、单次上限、「点按钮跳走后」设置）和「活动按钮跳转」原型改的配置（按钮跳转、活动外部链接）
+   后台「弹窗管理」原型改的配置（两种状态下是否弹出、顺序、频率、当日免打扰、单次上限、「点按钮跳走后」设置）和特殊弹窗的内容（技术开放的文字、图片、按钮文字和跳转）
    存在本标签页的 sessionStorage，前台「Home 弹窗队列」原型读取同一份配置演示；「清空原型状态」回到上线初始化。不调用任何接口。
-   弹窗管理不再配置按钮跳转、不再有集中目标库。targets 里 type=page 的是每站一份的「系统页面清单」（技术维护，运营只读）；
+   没有集中目标库，每个按钮在弹窗管理「修改配置」里直接填跳转链接。targets 里 type=page 的是每站一份的「系统页面清单」（技术维护，运营只读）；
    type=ext 的是各活动自己登记的外部链接，owner = 所属活动（弹窗的 src）。
    label：按钮的英文默认文案（后台显示、运营覆盖时只写英文）；zh：前台原型手机画面用的中文（打包时按 assets/proto-en.js 换英文）。 */
 (function () {
-  var KEY = "pm-popup-center-v12";
+  var KEY = "pm-popup-center-v14";
   /* 每个弹窗有总开关 p.on（关闭后前台任何状态都不弹）；队列项 it.on / it.freq 为该状态下的显示方式（it.on=false 即「不显示」） */
   function T(id, g, name, type, app, h5, param, login, ver, st) { return { id: id, g: g, name: name, type: type, app: app, h5: h5, param: param, login: login, ver: ver, st: st, at: id }; }
   function targets() {
@@ -95,7 +95,7 @@
     "789Bingo": { login: [["oldEgg"], ["crown", "daily"], ["newSpin"], ["oldSpin"], ["taskEgg", "daily"], ["wlBonus"], ["loginBonus"], ["loss"], ["actImg"], ["notify", "gap"], ["loginNotice"]], guest: [["crown", "daily"], ["guestSpin"], ["notify", "gap"], ["guestNotice"]] },
     "789Games": { login: [["newSpin"], ["oldSpin"], ["egg", "daily"], ["wlBonus"], ["promoLogin"], ["loss"], ["gold"], ["actImg"], ["notify", "gap"], ["notice"]], guest: [["okGame"], ["notify", "gap"], ["notice"]] }
   };
-  /* 活动弹窗里玩家能触发的其他事件（evs），只在活动配置页「事件触发信息」里列出和配置。
+  /* 活动弹窗里玩家能触发的其他事件（evs），在弹窗管理该弹窗「修改配置」的按钮表里列出和配置。
      logic：点击后执行活动逻辑的事件写触发逻辑，不配链接；sty：同一活动调用的另一种弹窗样式（如首充后在充值页弹出的第 3 次转盘）。
      清单为原型示例，以前端现网清单为准（PRD 待确认 Q17） */
   var S3 = "首充转盘（第 3 次）· 首充成功后在充值页弹出";
@@ -109,7 +109,7 @@
     okGame: function () { return [E("spin", "SPIN", "转一下", "jump", J("page", { id: 15 }), "转盘中心"), RULES()]; },
     crown: function () { var S = "进行中 · 升级奖励弹窗（每升一级弹出）"; return [RULES(), E("lvClaim", "Claim", "领取", "action", null, "", "领取本级奖励", S), E("rank", "View Rank", "看排名", "jump", J("act", { a: "Crown Rush 圣诞活动" }), "", null, S)]; }, oldEgg: function () { return [RULES()]; }, egg: function () { return [RULES()]; }, taskEgg: function () { return [RULES()]; }
   };
-  /* 活动配置页「事件触发信息」的示例活动（cat=act：第一个弹窗不在首页队列，不进弹窗管理），
+  /* 不在首页队列的特殊弹窗示例（cat=act：何时弹按活动自身逻辑，在弹窗管理里只能改内容），
      每个说明一种特殊情况；feat 为页面上显示的「本活动特点」。依据 789Bingo 平台知识库活动清单，按钮以前端现网为准（Q17） */
   function DEMO() {
     var A = function (k, name, src, elig, feat, btns) { return { k: k, cat: "act", name: name, zh: name, src: src, scene: "活动自身逻辑", elig: elig, feat: feat, btns: btns }; };
@@ -134,7 +134,7 @@
          E("play", "Play Now", "去游戏", "jump", J("game", { v: "JDB", g: "14001" }), "领取成功后"),
          E("exp", "OK", "知道了", "sys", null, "次数快过期提醒", "关闭弹窗", "过期提醒弹窗 · 次数到期前 1 小时弹出")]),
       A("redRain", "红包雨开场", "红包雨管理", "活动时段开始时在线玩家弹出",
-        "限时、多次点击：开场弹窗之后进入红包雨，玩家在倒计时内反复点红包，结束后出结算弹窗；整个系列都按活动时段和点击逻辑走。",
+        "限时、多次点击：开场弹窗之后进入红包雨，玩家在倒计时内反复点红包，结束后出结算弹窗；整个系列都按活动时段和点击逻辑弹出。",
         [E("start", "Start", "开始", "action", null, "开场弹窗", "进入红包雨，倒计时内点击红包"),
          (function (e) { e.evn = "点击红包"; return e; })(E("tap", "（无按钮文字）", "点红包", "sys", null, "红包雨进行中", "每点中一个红包累计一次奖励", "红包雨进行中")),
          E("claim", "Claim", "领取", "action", null, "结算弹窗", "领取本场累计奖励", "结算弹窗 · 倒计时结束后弹出"),
@@ -142,19 +142,35 @@
          RULES()])
     ];
   }
+  /* 特殊弹窗的内容配置（产品 2026-12-24）：技术开发时登记开放哪些文字、图片和按钮，后台只能改开放的部分，留空用默认内容。
+     t 文字 [编号, 名称, 英文默认, 字符上限]；i 图片 [编号, 名称]；lock 技术没有开放的按钮编号（只读）。清单为原型示例，正式清单由技术登记 */
+  var OPEN = {
+    newSpin: { t: [["title", "标题", "New Player Lucky Spin", 40], ["desc", "说明文字", "Spin now and win big rewards!", 80]], i: [["bg", "转盘背景图"], ["btnbg", "弹窗顶部图"]] },
+    oldSpin: { t: [["title", "标题", "Deposit & Spin", 40], ["desc", "说明文字", "Deposit to get more spins.", 80]], i: [["bg", "转盘背景图"]] },
+    guestSpin: { t: [["title", "标题", "New Player Welcome Bonus", 40]], i: [["bg", "转盘背景图"]] },
+    okGame: { t: [["title", "标题", "New Player Welcome Bonus", 40]], i: [["bg", "转盘背景图"]] },
+    crown: { t: [["title", "标题", "Crown Rush", 40]], i: [["bg", "活动主图"]] },
+    taskEgg: { t: [["title", "标题", "Complete Tasks, Smash Eggs", 40]], i: [], lock: ["app"] },
+    loginBonus: { t: [["title", "标题", "Login Bonus", 40]], i: [] }, promoLogin: { t: [["title", "标题", "Login Bonus", 40]], i: [["bg", "活动主图"]] },
+    signIn: { t: [["title", "标题", "7-Day Check-in", 40]], i: [["bg", "签到背景图"]] },
+    invRw: { t: [["title", "标题", "Invite Rewards", 40]], i: [] }
+  };
   function site(name) {
-    var pops = (name === "789Bingo" ? bingo() : games()).concat(DEMO());
+    var pops = name === "789Bingo" ? bingo().concat(DEMO()) : games();
     var FEAT = {
-      newSpin: "一个活动调用多种转盘样式：登录新用户的转盘、游客转盘、首充后在充值页弹出的第 3 次转盘；弹窗管理只管首页弹出的第一个转盘，结果弹窗和第 3 次转盘跟活动逻辑走。",
+      newSpin: "一个活动调用多种转盘样式：登录新用户的转盘、游客转盘、首充后在充值页弹出的第 3 次转盘；弹窗管理只管首页弹出的第一个转盘，结果弹窗和第 3 次转盘按活动自身逻辑弹出。",
       oldSpin: "按钮随次数变化：有次数时抽奖，没次数时变成「Deposit Now」去充值；抽奖后出结果弹窗。",
       taskEgg: "一个弹窗里多个任务按钮，各自跳到不同页面（认证、充值、下载 App）。",
-      crown: "按活动阶段换样式：预热 / 进行中在首页弹出入口弹窗；进行中每升一级再弹升级奖励弹窗（后续弹窗，跟活动逻辑走）。",
-      invBar: "同一活动有两种弹出形式：首页顶部提示条（归弹窗管理）和邀请奖励到账弹窗（事件触发，跟活动逻辑走）。"
+      crown: "按活动阶段换样式：预热 / 进行中在首页弹出入口弹窗；进行中每升一级再弹升级奖励弹窗（后续弹窗，按活动自身逻辑弹出）。",
+      invBar: "同一活动有两种弹出形式：首页顶部提示条（归弹窗管理）和邀请奖励到账弹窗（事件触发，按活动自身逻辑弹出）。"
     };
     pops.forEach(function (p) {
       if (!p.feat && FEAT[p.k]) p.feat = FEAT[p.k];
       p.evs =EVX[p.k] ? EVX[p.k]().filter(function (e) { return !p.btns.some(function (b) { return b.id === e.id; }); }) : [];
       p.btns.concat(p.evs).forEach(function (b) { b.cfg = { text: "", split: false, h5: clone(b.def), app: clone(b.def) }; }); p.upd = "2026-11-20 10:02"; p.on = true;
+      var op = OPEN[p.k] || { t: [], i: [] };
+      p.open = { t: op.t.map(function (x) { return { id: x[0], n: x[1], def: x[2], max: x[3], v: "" }; }), i: op.i.map(function (x) { return { id: x[0], n: x[1], v: "" }; }) };
+      p.btns.concat(p.evs).forEach(function (b) { if ((op.lock || []).indexOf(b.id) >= 0) b.lock = true; });
     });
     var q = {};
     /* 现网「每次打开 / 登录后进 Home 弹一次」对应显示方式 first */
@@ -181,7 +197,7 @@
       wl: wlInit(name),   /* 外部链接白名单（【系统管理 › 系统参数管理 › 注册登陆 › 合规】，每站一份，合规负责人或超级管理员维护） */
       matDef: J("page", { id: 7 }),   /* 素材「默认跳转」放在原素材菜单（PRD N86），上线初始化为现网实际表现（去活动列表） */
       logs: [{ t: "2026-11-20 10:02:11", who: "系统", type: "初始化", obj: "全部", chg: "按现网顺序和两种状态下是否弹出初始化；单次上限 不限；跳走后 回首页继续弹剩余；当日免打扰全部关闭" }],
-      oplogs: [{ t: "2026-11-20 10:02:11", who: "系统", type: "初始化", obj: "各活动弹窗按钮跳转", chg: "按现网按钮跳转初始化" }]   /* 后台【日志管理 › 操作日志】里活动按钮跳转的记录（PRD N125），不进 B5 */
+      oplogs: [{ t: "2026-11-20 10:02:11", who: "系统", type: "初始化", obj: "特殊弹窗内容", chg: "按现网按钮跳转初始化" }]   /* 后台【日志管理 › 操作日志】里特殊弹窗内容的初始化记录（PRD N125） */
     };
   }
   /* 外部链接白名单条目（演示值）：type domain = 域名（含子域名），只用于 PAGCOR 官网（本站链接填站内路径，不登记）；prefix = 网址前缀，社交平台、应用商店只登记本站官方账号 / App 页面 */
@@ -221,6 +237,51 @@
   /* 是否本站域名（本站链接一律按站内路径走系统页面清单校验） */
   function ownHost(name, u) { var n = wlNorm(u), own = name === "789Games" ? "789games.com" : "789bingo.com"; if (!n) { var m = /^https?:\/\/([^\/?#\\@]+)/i.exec(String(u || "").trim()); if (!m) return false; n = { host: m[1].toLowerCase() }; } return n.host === own || n.host.slice(-(own.length + 1)) === "." + own; }
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  /* 跳转链接解析（普通弹窗、轮播图片弹窗的图片和特殊弹窗的按钮共用，PRD N113、N119）：返回 { j } 或 { err } */
+  var BADQ = /^(invite|invitecode|inv|ref|referral|refcode|code|promo|promocode|agent|agentid|aff|affiliate|uid|userid|user|member|memberid|mid)$/i, BADP = /\/(register|r|invite|ref|agent|aff|code)\/[^\/?#]+/i;
+  function parseLink(S, name, s) {
+    s = (s || "").trim();
+    if (!s) return { j: J("close") };
+    if (!/^https?:\/\//i.test(s) && s.charAt(0) !== "/") return { err: "链接须以 /、http:// 或 https:// 开头" };
+    var ks, i = s.indexOf("?");
+    try { ks = i < 0 ? [] : s.slice(i + 1).split("#")[0].split("&").filter(Boolean).map(function (x) { return decodeURIComponent(x.split("=")[0]); }); decodeURIComponent(s); } catch (e) { return { err: "链接格式不正确" }; }
+    if (ks.some(function (k) { return BADQ.test(k); }) || BADP.test(s.replace(/^https?:\/\/[^\/?#]*/i, "").split(/[?#]/)[0])) return { err: "链接不能带邀请码或会员信息" };
+    if (/^https?:\/\//i.test(s)) {
+      if (ownHost(name, s)) return { err: "本站链接请填站内路径" };
+      return wlHit(S.wl, s) ? { j: J("url", { u: s }) } : { err: "链接不在外部链接白名单内" };
+    }
+    var path = s.split("?")[0], m;
+    if ((m = /^\/game\/([^\/]+)\/(.+)$/.exec(path))) { var gm = game(m[1], m[2]); return gm && gm.m ? { j: J("game", { v: m[1], g: m[2] }) } : { err: "游戏不存在或未开启" }; }
+    if ((m = /^\/promo\/(.+)$/.exec(path))) return ACTS.indexOf(m[1]) >= 0 ? { j: J("act", { a: m[1] }) } : { err: "活动不存在或未展示" };
+    var t = null; S.targets.forEach(function (x) { if (x.type === "page" && x.h5 === path) t = x; });
+    if (!t) return { err: "站内页面不在系统页面清单里" };
+    if (t.st === "stop") return { err: "该页面已停用" };
+    if (ks.some(function (k) { return !(t.param && k === "cat"); })) return { err: "该页面不支持此附加参数" };
+    var cat = /[?&]cat=([^&#]+)/.exec(s); return { j: J("page", cat ? { id: t.id, param: decodeURIComponent(cat[1]) } : { id: t.id }) };
+  }
+  /* 弹窗三种类型（产品 2026-12-23，PRD N136）：普通弹窗（rot + one，1 张图片 + 跳转链接）、轮播图片弹窗（rot，多张图片按日期换）由运营新增、删除；特殊弹窗由技术开发后接入。
+     rotc = { start, end（可空）, days 更换周期 1～30 天, imgs: [{ n 图片名, c 示意底色序号, link 跳转链接（可空） }] }
+     换图：开始时间所在的自然日算第 1 天，图片序号 = 向下取整（（今天 − 开始日期）÷ 周期）÷ 张数的余数 + 1，GMT+8 00:00 换图 */
+  var DAY1 = "2026-12-01", NOWT = "10:30:00";   /* 演示时间：第 1 天 = 2026-12-01，时刻固定 10:30:00（与后台页头「当前时间」一致） */
+  function dn(s) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ""); return m ? Math.round(Date.UTC(+m[1], +m[2] - 1, +m[3]) / 864e5) : NaN; }
+  function ds(n) { return new Date(n * 864e5).toISOString().slice(0, 10); }
+  function dayStr(day) { return ds(dn(DAY1) + (day || 1) - 1); }
+  function rotIdx(rc, date) { var d = dn(date) - dn(rc.start), n = rc.imgs.length; return !n || isNaN(d) || d < 0 || !(+rc.days >= 1) ? -1 : Math.floor(d / +rc.days) % n; }
+  function rotState(rc, day) { var t = dayStr(day) + " " + NOWT; return rc.start && t < rc.start ? "未开始" : rc.end && t >= rc.end ? "已结束" : "进行中"; }
+  /* 第 i 张从 date 起下一次显示的第一天（今天正在显示的返回 date） */
+  function rotNext(rc, i, date) { var d = Math.max(dn(date), dn(rc.start)), n = rc.imgs.length * (+rc.days || 1); for (var x = 0; x <= n; x++) if (rotIdx(rc, ds(d + x)) === i) return ds(d + x); return ""; }
+  function rotPop(k, name, rotc, one) { return { k: k, cat: "q", rot: true, one: !!one, name: name, zh: name, src: "平台配置 › 弹窗管理（本页修改配置）", scene: "登录 / 游客 Home", elig: "在开始和结束时间内", who: ALL, period: !!rotc.end, status: "-", btns: [], evs: [], upd: "-", on: false, rotc: rotc }; }
+  /* 演示用示例：普通弹窗 1 张图片；轮播图片弹窗 5 张图片、每 1 天换一张。放在普通队列第 1 位，两种状态都「每天首次打开」；已有示例时只移到第 1 位 */
+  function rotDemo(S, name, one) {
+    var dk = one ? "oneDemo" : "rotDemo";
+    for (var i = 0; i < S.popups.length; i++) if (S.popups[i].k === dk) {
+      ["login", "guest"].forEach(function (q) { S.queues[q].sort(function (a, b) { return (b.k === dk) - (a.k === dk); }); }); return;
+    }
+    var fb = "https://www.facebook.com/" + (name === "789Games" ? "789games" : "789bingo") + ".official";
+    var p = one ? rotPop(dk, "充值提醒（示例）", { start: DAY1 + " 00:00:00", end: "", days: 1, imgs: [{ n: "弹窗图 1", c: 2, link: "/user/walletbox" }] }, true) : rotPop(dk, "十二月轮播图片（示例）", { start: DAY1 + " 00:00:00", end: "", days: 1, imgs: ["/user/walletbox", "/promo/Christmas Lucky Spin", "", "/game/JDB/14001", fb].map(function (l, n) { return { n: "轮换图 " + (n + 1), c: n, link: l }; }) });
+    p.on = true; p.upd = DAY1 + " 10:30"; S.popups.push(p);
+    ["login", "guest"].forEach(function (q) { S.queues[q].unshift({ k: p.k, on: true, freq: "daily", today: false }); });
+  }
   function fresh() { return { "789Bingo": site("789Bingo"), "789Games": site("789Games") }; }
   /* 两个站的管理后台各有一个弹窗管理，各自配置、各自生效，没有跨站切换；原型里每站一份独立数据 */
   var PM = window.PM = {
@@ -249,12 +310,33 @@
     /* 某个显示方式对这个弹窗能不能选：能选返回空串，不能选返回原因 */
     freqWhy: function (p, f) {
       var t = PM.typeOf(p);
-      if (f === "period" && !p.period) return t === "D" ? "素材没有起止时间" : t === "E" ? "公告没有起止时间" : "没有起止时间";
+      if (f === "period" && !p.period) return p.rot ? "没有填结束时间" : t === "D" ? "素材没有起止时间" : t === "E" ? "公告没有起止时间" : "没有起止时间";
       if (f === "once" && t === "B") return "领取类不提供：只弹一次，玩家错过后无法再领取";
       return "";
     },
     /* 这一类能不能开「当日免打扰」 */
     todayType: function (p) { var t = PM.typeOf(p); return t === "C" || t === "D" || t === "E"; },
+    /* 目标用户（PRD N137）：只有普通弹窗、轮播图片弹窗可选；旧数据没有这一项时按全部用户 */
+    AUD: { all: "全部用户", dep: "已存款用户" },
+    /* 已存款用户的金额条件：累计成功充值满多少披索，默认 1 */
+    audAmt: function (p) { return +(p.rotc && p.rotc.amt) || 1; },
+    audTxt: function (p) { return PM.audOf(p) === "dep" ? PM.AUD.dep + "（累计充值满 ₱" + PM.audAmt(p) + "）" : PM.AUD.all; },
+    audOf: function (p) { return p.rot && p.rotc.aud === "dep" ? "dep" : "all"; },
+    /* 三种类型的名称（PRD N136） */
+    kindOf: function (p) { return !p.rot ? "特殊弹窗" : p.one ? "普通弹窗" : "轮播图片弹窗"; },
+    /* 跳转还原成后台填写的链接写法 */
+    linkOf: function (S, j) {
+      if (!j || j.t === "close") return ""; if (j.t === "url") return j.u || ""; if (j.t === "game") return "/game/" + j.v + "/" + j.g; if (j.t === "act") return "/promo/" + j.a;
+      var t = PM.target(S, j.id); return t ? t.h5 + (j.param ? "?cat=" + j.param : "") : "";
+    },
+    /* 特殊弹窗里在弹窗管理配内容的：合规弹窗只读；素材、公告的内容在原菜单；开启通知引导用自己的设置 */
+    special: function (p) { return !p.rot && p.cat !== "fix" && !p.ntf && !p.material && !p.notice && !p.ro; },
+    /* 前台取文字：运营填了用运营的，没填返回空串（由调用处用默认内容） */
+    openText: function (p, id) { var r = ""; ((p.open || {}).t || []).forEach(function (x) { if (x.id === id) r = x.v; }); return r; },
+    openImg: function (p) { var r = ""; ((p.open || {}).i || []).forEach(function (x) { if (!r) r = x.v; }); return r; },
+    /* 普通弹窗、轮播图片弹窗（PRD N136～N140） */
+    parseLink: parseLink, dayStr: dayStr, rotIdx: rotIdx, rotState: rotState, rotNext: rotNext, rotPop: rotPop, rotDemo: rotDemo, ROT_MAX: 10,
+    ART: ["linear-gradient(135deg,#632f81,#8c59b6)", "linear-gradient(135deg,#b3261e,#e8a317)", "linear-gradient(135deg,#1c8f70,#124a79)", "linear-gradient(135deg,#124a79,#3d8fd8)", "linear-gradient(135deg,#ff6a3d,#e8a317)"],
     /* 开启通知引导的重复展示间隔（PRD N135） */
     GAP: { launch: "每次启动", d1: "1 天", d3: "3 天", d7: "7 天" },
     gapDays: function (g) { return { d1: 1, d3: 3, d7: 7 }[g] || 0; },
@@ -276,14 +358,14 @@
       return "-";
     },
     stopped: function (S, j) { if (!j || (j.t !== "page" && j.t !== "ext")) return false; var t = PM.target(S, j.id); return !!(t && t.st === "stop"); },
-    /* 有可配按钮的弹窗（合规、公告、素材、钱包 / 认证 / 系统类除外）——按钮跳转在来源菜单配置（PRD N118） */
+    /* 有可配按钮的弹窗（合规、公告、素材、钱包 / 认证 / 系统类除外）——内容在弹窗管理「修改配置」里配置（PRD N118） */
     configurable: function (p) { return p.cat !== "fix" && !p.notice && !p.material && !p.ro && p.btns.some(function (b) { return b.kind !== "sys"; }); },
     /* 按来源菜单分组：活动中心各活动一组，非活动来源各一组 */
     groups: function (S) { var g = []; S.popups.forEach(function (p) { if (PM.configurable(p) && g.indexOf(p.src) < 0) g.push(p.src); }); return g; },
     /* 弹窗在某状态下的情况：{ fix } / { na } / { inst } / { on, pos } */
     stateOf: function (S, p, q) {
       if (p.cat === "fix") return { fix: true };
-      if (p.cat === "inst" || p.cat === "bar") return { inst: true };
+      if (p.cat === "inst" || p.cat === "bar" || p.cat === "act") return { inst: true };
       var a = S.queues[q]; for (var i = 0; i < a.length; i++) if (a[i].k === p.k) return { on: a[i].on, pos: i + 1, it: a[i] };
       return { na: true };
     }

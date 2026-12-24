@@ -13,7 +13,7 @@
         "page":  "prototype/front/平台首页配置-Home弹窗队列.html",
         "steps":  [
                       "js:var s=PM.load(),c=s[\"789Bingo\"];c.cap.login=0;c.queues.login.forEach(function(i){if(i.k===\"actImg\"){i.on=true;i.today=true;i.freq=\"first\"}if(i.k===\"loginNotice\"){i.on=true}});PM.save(s)",
-                      "js:window.__go=function(t){var n=0;(function f(){var h=document.querySelector(\"#pop h3\"),x;if(++n\u003e60)return;if(h\u0026\u0026new RegExp(t).test(h.textContent))return;x=document.querySelector(\"#pop [data-x]\");var age=document.querySelector(\"#pop [data-dev=D102]\");var b=document.querySelector(\"#pop [data-b]\");if(h){(x\u0026\u0026!age?x:b||x).click()}setTimeout(f,350)})()}",
+                      "js:window.__go=function(t){var n=0;(function f(){var h=document.querySelector(\"#pop h3\"),x;if(++n\u003e60)return;if(h\u0026\u0026new RegExp(t).test(h.textContent))return;x=document.querySelector(\"#pop [data-x]\");var age=document.querySelector(\"#pop [data-dev=D102]\");var b=document.querySelector(age?\"#pop [data-b=\u00271\u0027]\":\"#pop [data-b]\");if(h){(x\u0026\u0026!age?x:b||x).click()}setTimeout(f,350)})()}",
                       "js:document.querySelector(\"[data-scene=old]\").click()",
                       "等:300",
                       "js:__go(\u0027^(圣诞冠军赛|Crown Rush)\u0027)",
@@ -26,7 +26,7 @@
         "page":  "prototype/front/平台首页配置-Home弹窗队列.html",
         "steps":  [
                       "js:var s=PM.load(),c=s[\"789Bingo\"];c.cap.login=0;c.queues.login.forEach(function(i){if(i.k===\"actImg\"){i.on=true;i.today=true;i.freq=\"first\"}if(i.k===\"loginNotice\"){i.on=true}});PM.save(s)",
-                      "js:window.__go=function(t){var n=0;(function f(){var h=document.querySelector(\"#pop h3\"),x;if(++n\u003e60)return;if(h\u0026\u0026new RegExp(t).test(h.textContent))return;x=document.querySelector(\"#pop [data-x]\");var age=document.querySelector(\"#pop [data-dev=D102]\");var b=document.querySelector(\"#pop [data-b]\");if(h){(x\u0026\u0026!age?x:b||x).click()}setTimeout(f,350)})()}",
+                      "js:window.__go=function(t){var n=0;(function f(){var h=document.querySelector(\"#pop h3\"),x;if(++n\u003e60)return;if(h\u0026\u0026new RegExp(t).test(h.textContent))return;x=document.querySelector(\"#pop [data-x]\");var age=document.querySelector(\"#pop [data-dev=D102]\");var b=document.querySelector(age?\"#pop [data-b=\u00271\u0027]\":\"#pop [data-b]\");if(h){(x\u0026\u0026!age?x:b||x).click()}setTimeout(f,350)})()}",
                       "js:document.querySelector(\"[data-scene=old]\").click()",
                       "等:300",
                       "js:__go(\u0027^(精选活动|Featured Promo)\u0027)",
@@ -39,7 +39,7 @@
         "page":  "prototype/front/平台首页配置-Home弹窗队列.html",
         "steps":  [
                       "js:var s=PM.load(),c=s[\"789Bingo\"];c.cap.login=0;c.queues.login.forEach(function(i){if(i.k===\"actImg\"){i.on=true;i.today=true;i.freq=\"first\"}if(i.k===\"loginNotice\"){i.on=true}});PM.save(s)",
-                      "js:window.__go=function(t){var n=0;(function f(){var h=document.querySelector(\"#pop h3\"),x;if(++n\u003e60)return;if(h\u0026\u0026new RegExp(t).test(h.textContent))return;x=document.querySelector(\"#pop [data-x]\");var age=document.querySelector(\"#pop [data-dev=D102]\");var b=document.querySelector(\"#pop [data-b]\");if(h){(x\u0026\u0026!age?x:b||x).click()}setTimeout(f,350)})()}",
+                      "js:window.__go=function(t){var n=0;(function f(){var h=document.querySelector(\"#pop h3\"),x;if(++n\u003e60)return;if(h\u0026\u0026new RegExp(t).test(h.textContent))return;x=document.querySelector(\"#pop [data-x]\");var age=document.querySelector(\"#pop [data-dev=D102]\");var b=document.querySelector(age?\"#pop [data-b=\u00271\u0027]\":\"#pop [data-b]\");if(h){(x\u0026\u0026!age?x:b||x).click()}setTimeout(f,350)})()}",
                       "js:document.querySelector(\"[data-scene=old]\").click()",
                       "js:P.set(\"ntBtn\",false)",
                       "js:__go(\u0027^(公告|Announcement)$\u0027)",
@@ -52,7 +52,7 @@
         "page":  "prototype/front/平台首页配置-Home弹窗队列.html",
         "steps":  [
                       "js:var s=PM.load(),c=s[\"789Bingo\"];c.cap.login=0;c.queues.login.forEach(function(i){if(i.k===\"actImg\"){i.on=true;i.today=true;i.freq=\"first\"}if(i.k===\"loginNotice\"){i.on=true}});PM.save(s)",
-                      "js:window.__go=function(t){var n=0;(function f(){var h=document.querySelector(\"#pop h3\"),x;if(++n\u003e60)return;if(h\u0026\u0026new RegExp(t).test(h.textContent))return;x=document.querySelector(\"#pop [data-x]\");var age=document.querySelector(\"#pop [data-dev=D102]\");var b=document.querySelector(\"#pop [data-b]\");if(h){(x\u0026\u0026!age?x:b||x).click()}setTimeout(f,350)})()}",
+                      "js:window.__go=function(t){var n=0;(function f(){var h=document.querySelector(\"#pop h3\"),x;if(++n\u003e60)return;if(h\u0026\u0026new RegExp(t).test(h.textContent))return;x=document.querySelector(\"#pop [data-x]\");var age=document.querySelector(\"#pop [data-dev=D102]\");var b=document.querySelector(age?\"#pop [data-b=\u00271\u0027]\":\"#pop [data-b]\");if(h){(x\u0026\u0026!age?x:b||x).click()}setTimeout(f,350)})()}",
                       "js:document.querySelector(\"[data-scene=old]\").click()",
                       "js:__go(\u0027^(公告|Announcement)$\u0027)",
                       "等:7000"
@@ -74,6 +74,25 @@
         "steps":  [
                       "js:P.toast(\"该游戏维护中（示意）\",20000)",
                       "等:300"
+                  ]
+    },
+    {
+        "file":  "P09-S01.png",
+        "state":  "P09 普通弹窗、轮播图片弹窗 S01 没有勾选项（普通弹窗）",
+        "page":  "prototype/front/平台首页配置-Home弹窗队列.html",
+        "steps":  [
+                      "js:document.querySelector(\"[data-scene=one]\").click()",
+                      "等:1500"
+                  ]
+    },
+    {
+        "file":  "P09-S02.png",
+        "state":  "P09 普通弹窗、轮播图片弹窗 S02 有当日免打扰（轮播图片弹窗）",
+        "page":  "prototype/front/平台首页配置-Home弹窗队列.html",
+        "steps":  [
+                      "js:var s=PM.load(),c=s[\"789Bingo\"];PM.rotDemo(c,\"789Bingo\",false);c.queues.login.forEach(function(i){if(i.k===\"rotDemo\"){i.on=true;i.freq=\"first\";i.today=true}});PM.save(s)",
+                      "js:document.querySelector(\"[data-scene=rot]\").click()",
+                      "等:1500"
                   ]
     }
 ]

@@ -11,6 +11,8 @@ window.PROTO_EN = {
   "当日免打扰": "Don't show again today（示意）",
   "查看详情": "View Details（示意）",
   "该游戏维护中（示意）": "Game under maintenance（示意）",
+  "轮换图 {n}": "Image {n}",
+  "弹窗图 {n}": "Image {n}",
 
   /* —— Home 画面 —— */
   "手机画面": "Phone screen",
