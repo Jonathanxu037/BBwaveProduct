@@ -142,5 +142,6 @@ window.PROTO_CHANGES = [
   { ver: "v1.4", date: "2026-12-04", page: "prototype/v1.3/admin/VIP会员体系-后台VIP配置页面.html", view: "bonus-inc", target: "#lvBody", title: "升级奖金须逐级递增（开发问题 D6）", items: ["新增场景「升级奖金未逐级递增 → 不能保存」：升级奖金须逐级递增，改后不满足的校验不通过、不能保存（用户 2026-12-04）"] },
   { ver: "v1.4", date: "2026-12-04", page: "prototype/v1.3/admin/VIP会员体系-后台VIP配置页面.html", view: "list", target: ".lv-pg", title: "活动奖励统计翻页与筛选（开发问题 D14）", items: ["分页改为只有「上一页」「下一页」，每页最多 50 条，不显示总条数和页码，不能跳页（用户 2026-12-04）", "不填会员账号时须选结算月份；查询总计只显示已到账金额；「发放状态」去掉「领取中」「领取结果异常」"] },
   { ver: "v1.4", date: "2026-12-04", page: "prototype/v1.3/admin/VIP会员体系-后台VIP配置页面.html", view: "release", target: "#tb", title: "风控放行直接到账（开发问题 D7）", items: ["「放行」后奖金一律直接到账（生日前的生日奖金放行后为待领取，说明「生日当天到账」）（用户 2026-12-04）"] },
-  { ver: "v1.4", date: "2026-12-04", page: "prototype/v1.3/admin/VIP会员体系-后台VIP配置页面.html", view: "reissue-amt", target: "#reAmt", title: "补发金额上限为原金额（开发问题 D5）", items: ["补发金额不能超过原奖金金额（用户 2026-12-04）"] }
+  { ver: "v1.4", date: "2026-12-04", page: "prototype/v1.3/admin/VIP会员体系-后台VIP配置页面.html", view: "reissue-amt", target: "#reAmt", title: "补发金额上限为原金额（开发问题 D5）", items: ["补发金额不能超过原奖金金额（用户 2026-12-04）"] },
+  { ver: "v1.4", date: "2026-12-24", page: "prototype/v1.3/front/VIP会员体系-VIP通知页面.html", view: "up-anim-game", target: "#lp", title: "第三方游戏中只显示升级动画", items: ["第三方游戏中只显示升级动画，没有奖金、「领取」和 ×，自动消失；点「‹ 返回平台」后弹领取弹窗（用户 2026-12-24）"] }
 ];

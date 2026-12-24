@@ -31,6 +31,8 @@ window.NAV_DATA = {
               { title: "附录 D 页面控件说明", href: "docs/v1.3/VIP会员体系-需求开发PRD文档.html#appD" }   /* 2026-10-30 规范 v5.99 研发说明标签 */
             ] },
               { title: "开发自查清单", href: "docs/v1.3/VIP会员体系-开发自查清单.html", type: "doc", roles: ["dev"] },
+              { title: "设计说明", href: "docs/v1.3/VIP会员体系-设计说明.html", type: "doc", roles: ["dev"] },   /* 给 UI 设计看，中英双语（需求包框架规范第 6.5 节）；2026-12-11 新建 */
+              { title: "测试说明", href: "docs/v1.3/VIP会员体系-测试说明.html", type: "doc", roles: ["dev"] },   /* 给测试看，中英双语（需求包框架规范第 6.5 节）；2026-12-11 新建 */
               { title: "UI设计物料清单", href: "docs/v1.3/VIP会员体系-UI设计物料清单.html", type: "doc", roles: ["dev"] }   /* 2026-11-02 新建（第 14 批 P3），列出需要 UI 设计的全部物料；PRD 附录 E 指向本页 */
             ]},
             { title: "运营文档", href: "docs/v1.3/VIP会员体系-需求修改总结.html", children: [

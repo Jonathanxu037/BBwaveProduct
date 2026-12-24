@@ -1,0 +1,586 @@
+[
+    {
+        "file":  "P01-S01.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+
+                  ]
+    },
+    {
+        "file":  "P01-S02.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027logout\u0027",
+                      "等:700"
+                  ]
+    },
+    {
+        "file":  "P01-S03.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027nokyc\u0027",
+                      "等:700"
+                  ]
+    },
+    {
+        "file":  "P01-S06.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027risk\u0027",
+                      "等:700"
+                  ]
+    },
+    {
+        "file":  "P01-S07.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027nokyc-risk\u0027",
+                      "等:700"
+                  ]
+    },
+    {
+        "file":  "P01-S09.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027error\u0027",
+                      "等:700"
+                  ]
+    },
+    {
+        "file":  "P04-S01.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP通知页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027txn\u0027",
+                      "等:700"
+                  ]
+    },
+    {
+        "file":  "P05-S01.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+
+                  ]
+    },
+    {
+        "file":  "P05-S03.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:document.querySelector(\u0027#ticks [data-k=\"8\"]\u0027).click()",
+                      "等:500"
+                  ]
+    },
+    {
+        "file":  "P06-S01.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+
+                  ]
+    },
+    {
+        "file":  "P06-S02.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027diamond-cur\u0027",
+                      "等:700"
+                  ]
+    },
+    {
+        "file":  "P06-S03.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027kept\u0027",
+                      "等:700"
+                  ]
+    },
+    {
+        "file":  "P06-S04.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027demoted-back\u0027",
+                      "等:700"
+                  ]
+    },
+    {
+        "file":  "P06-S05.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027demoted\u0027",
+                      "等:700"
+                  ]
+    },
+    {
+        "file":  "P06-S06.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027svip\u0027",
+                      "等:700"
+                  ]
+    },
+    {
+        "file":  "P06-S07.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027vip0\u0027",
+                      "等:700"
+                  ]
+    },
+    {
+        "file":  "P06-S08.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027vip0back\u0027",
+                      "等:700"
+                  ]
+    },
+    {
+        "file":  "P06-S09.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027logout\u0027",
+                      "等:700"
+                  ]
+    },
+    {
+        "file":  "P06-S10.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:document.querySelector(\u0027#ticks [data-k=\"3\"]\u0027).click()",
+                      "等:500"
+                  ]
+    },
+    {
+        "file":  "P06-S11.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027demoted\u0027",
+                      "等:700",
+                      "js:document.querySelector(\u0027#ticks [data-k=\"11\"]\u0027).click()",
+                      "等:500"
+                  ]
+    },
+    {
+        "file":  "P06-S12.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:document.querySelector(\u0027#ticks [data-k=\"6\"]\u0027).click()",
+                      "等:500"
+                  ]
+    },
+    {
+        "file":  "P06-S13.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:document.querySelector(\u0027#ticks [data-k=\"9\"]\u0027).click()",
+                      "等:500"
+                  ]
+    },
+    {
+        "file":  "P07-S01.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:document.getElementById(\u0027tblCard\u0027).scrollIntoView()",
+                      "等:500"
+                  ]
+    },
+    {
+        "file":  "P07-S02.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027vip0\u0027",
+                      "等:700",
+                      "js:document.getElementById(\u0027tblCard\u0027).scrollIntoView()",
+                      "等:500"
+                  ]
+    },
+    {
+        "file":  "P08-S01.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027nokyc\u0027",
+                      "等:700"
+                  ]
+    },
+    {
+        "file":  "P08-S03.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027kyc-dup\u0027",
+                      "等:700"
+                  ]
+    },
+    {
+        "file":  "P09-S01.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027logout\u0027",
+                      "等:700"
+                  ]
+    },
+    {
+        "file":  "P10-S01.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027risk\u0027",
+                      "等:700"
+                  ]
+    },
+    {
+        "file":  "P11-S01.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027error\u0027",
+                      "等:700",
+                      "js:document.getElementById(\u0027errBox\u0027).hidden=true;document.getElementById(\u0027skel\u0027).hidden=false",
+                      "等:500"
+                  ]
+    },
+    {
+        "file":  "P12-S01.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:document.querySelector(\u0027#track .vc-vc[data-k=\"5\"] .dtlb\u0027).click()",
+                      "等:600"
+                  ]
+    },
+    {
+        "file":  "P12-S02.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:document.querySelector(\u0027#ticks [data-k=\"7\"]\u0027).click()",
+                      "等:500",
+                      "js:document.querySelector(\u0027#track .vc-vc[data-k=\"7\"] .dtlb\u0027).click()",
+                      "等:600"
+                  ]
+    },
+    {
+        "file":  "P12-S03.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027demoted\u0027",
+                      "等:700",
+                      "js:document.querySelector(\u0027#track .vc-vc[data-k=\"10\"] .dtlb\u0027).click()",
+                      "等:600"
+                  ]
+    },
+    {
+        "file":  "P12-S04.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027vip0back\u0027",
+                      "等:700",
+                      "js:document.querySelector(\u0027#track .vc-vc[data-k=\"0\"] .dtlb\u0027).click()",
+                      "等:600"
+                  ]
+    },
+    {
+        "file":  "P12-S05.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027svip\u0027",
+                      "等:700",
+                      "js:document.querySelector(\u0027#track .vc-vc[data-k=\"25\"] .dtlb\u0027).click()",
+                      "等:600"
+                  ]
+    },
+    {
+        "file":  "P13-S01.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:document.querySelector(\u0027#track .vc-vc[data-k=\"5\"] .dtlb\u0027).click()",
+                      "等:600"
+                  ]
+    },
+    {
+        "file":  "P13-S03.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027bd-claimed\u0027",
+                      "等:700",
+                      "js:document.querySelector(\u0027#track .vc-vc[data-k=\"14\"] .dtlb\u0027).click()",
+                      "等:600"
+                  ]
+    },
+    {
+        "file":  "P13-S04.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027auto-all\u0027",
+                      "等:700",
+                      "js:document.querySelector(\u0027#track .vc-vc[data-k=\"5\"] .dtlb\u0027).click()",
+                      "等:600"
+                  ]
+    },
+    {
+        "file":  "P13-S05.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027up-expired\u0027",
+                      "等:700",
+                      "js:document.querySelector(\u0027#track .vc-vc[data-k=\"5\"] .dtlb\u0027).click()",
+                      "等:600"
+                  ]
+    },
+    {
+        "file":  "P13-S06.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027risk\u0027",
+                      "等:700",
+                      "js:document.querySelector(\u0027#track .vc-vc[data-k=\"5\"] .dtlb\u0027).click()",
+                      "等:600"
+                  ]
+    },
+    {
+        "file":  "P13-S07.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027bd-wait\u0027",
+                      "等:700",
+                      "js:document.querySelector(\u0027#track .vc-vc[data-k=\"14\"] .dtlb\u0027).click()",
+                      "等:600"
+                  ]
+    },
+    {
+        "file":  "P13-S08.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027bd-early\u0027",
+                      "等:700",
+                      "js:document.querySelector(\u0027#track .vc-vc[data-k=\"14\"] .dtlb\u0027).click()",
+                      "等:600"
+                  ]
+    },
+    {
+        "file":  "P13-S09.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:document.querySelector(\u0027#ticks [data-k=\"7\"]\u0027).click()",
+                      "等:500",
+                      "js:document.querySelector(\u0027#track .vc-vc[data-k=\"7\"] .dtlb\u0027).click()",
+                      "等:600"
+                  ]
+    },
+    {
+        "file":  "P14-S01.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:document.getElementById(\u0027infoBtn\u0027).click()",
+                      "等:500"
+                  ]
+    },
+    {
+        "file":  "P15-S01.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:document.getElementById(\u0027tblCard\u0027).scrollIntoView()",
+                      "等:500",
+                      "js:document.getElementById(\u0027helpBtn\u0027).click()",
+                      "等:500"
+                  ]
+    },
+    {
+        "file":  "P16-S01.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:document.querySelector(\u0027#track .qhb[data-tip=\"mon\"]\u0027).click()",
+                      "等:500"
+                  ]
+    },
+    {
+        "file":  "P17-S01.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:document.querySelector(\u0027#track .pclb\u0027).click()",
+                      "等:900"
+                  ]
+    },
+    {
+        "file":  "P18-S01.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP通知页面.html",
+        "steps":  [
+                      "等:300"
+                  ]
+    },
+    {
+        "file":  "P18-S02.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP通知页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027up-full\u0027",
+                      "等:700"
+                  ]
+    },
+    {
+        "file":  "P18-S03.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP通知页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027auto-up\u0027",
+                      "等:700"
+                  ]
+    },
+    {
+        "file":  "P18-S04.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP通知页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027up-risk\u0027",
+                      "等:700"
+                  ]
+    },
+    {
+        "file":  "P18-S08.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP通知页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027up-anim-game\u0027",
+                      "等:700"
+                  ]
+    },
+    {
+        "file":  "P18-S09.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP通知页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027up-game-fb\u0027",
+                      "等:700"
+                  ]
+    },
+    {
+        "file":  "P18-S11.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP通知页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027c-fail\u0027",
+                      "等:700",
+                      "js:document.getElementById(\u0027lpC\u0027).click()",
+                      "等:1000"
+                  ]
+    },
+    {
+        "file":  "P19-S01.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP通知页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027bd-pop\u0027",
+                      "等:700"
+                  ]
+    },
+    {
+        "file":  "P19-S02.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP通知页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027bd-auto-pop\u0027",
+                      "等:700"
+                  ]
+    },
+    {
+        "file":  "P20-S01.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP通知页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027mo-pop\u0027",
+                      "等:700"
+                  ]
+    },
+    {
+        "file":  "P20-S02.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP通知页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027mo-multi\u0027",
+                      "等:700"
+                  ]
+    },
+    {
+        "file":  "P20-S03.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP通知页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027mo-fail\u0027",
+                      "等:700",
+                      "js:document.getElementById(\u0027lpC\u0027).click()",
+                      "等:1000"
+                  ]
+    },
+    {
+        "file":  "P21-S01.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP通知页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027bd-manual\u0027",
+                      "等:700"
+                  ]
+    },
+    {
+        "file":  "P21-S02.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP通知页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027mix-bd\u0027",
+                      "等:700"
+                  ]
+    },
+    {
+        "file":  "P21-S04.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP通知页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027up-bd\u0027",
+                      "等:700"
+                  ]
+    },
+    {
+        "file":  "P21-S05.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP通知页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027all3-pop\u0027",
+                      "等:700"
+                  ]
+    },
+    {
+        "file":  "P22-S01.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP通知页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027login-remind\u0027",
+                      "等:700"
+                  ]
+    },
+    {
+        "file":  "P22-S02.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP通知页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027rm-all\u0027",
+                      "等:700"
+                  ]
+    },
+    {
+        "file":  "P22-S05.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP通知页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027rm-allfail\u0027",
+                      "等:700",
+                      "js:document.getElementById(\u0027rmOk\u0027).click()",
+                      "等:900"
+                  ]
+    },
+    {
+        "file":  "P23-S01.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP中心页面.html",
+        "steps":  [
+                      "js:document.getElementById(\u0027infoBtn\u0027).click()",
+                      "等:500"
+                  ]
+    },
+    {
+        "file":  "P23-S02.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP通知页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027rm-all\u0027",
+                      "等:700"
+                  ]
+    },
+    {
+        "file":  "P24-S01.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP通知页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027inbox\u0027",
+                      "等:700"
+                  ]
+    },
+    {
+        "file":  "P25-S01.png",
+        "page":  "prototype/v1.3/front/VIP会员体系-VIP通知页面.html",
+        "steps":  [
+                      "js:location.hash=\u0027dnd\u0027",
+                      "等:700"
+                  ]
+    }
+]

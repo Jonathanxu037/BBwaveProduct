@@ -459,6 +459,7 @@ window.PROTO_EN = {
   "VIP中心": "VIP Center",
   "历史最高 {lv}": "Highest: {lv}",
   "我的 VIP 进度": "My VIP Progress（示意）",
+  /* 检查 B16（2026-12-11）：下一条和「生日快乐！{a} 待领取，{e}有效。」是旧站内信示例句式，v1.3 原型已不用（v1.3 站内信示例直接用 PRD 第 6 章英文，截止日期单独成句），只有 v1.2 等封存原型在用，保留；v1.3 以 PRD 第 6 章为准 */
   "升级到 {lv}，{a} 待领取，{e}有效。": "Reached {lv}! Claim {a} {e}.",   /* {e} =「MM-DD 前」，按下方「MM-DD 前」条目换成「by Oct 27」（第 11 批 C14 英文日期） */
   "升级到 {lv}，{a} 已到账。": "Reached {lv}! {a} credited.（示意）",
   "升级到 {lv}，{a} 待领取，有效至 {d}。": "Reached {lv}! Claim {a}. Valid until {d}.",   /* 第 17 批 W05（v1.3）：截止日期单独成句，与 PRD 第 6 章一致，每笔都有截止日期；第 12 批 C12（v1.3 站内信「有效至 MM-DD」）：须排在下一条「升级到 {lv}」之前，否则被它先匹配 */
@@ -677,6 +678,8 @@ window.PROTO_EN = {
   /* 2026-11-10 删除单行键「{a} 生日奖金 ＋ {b} 升级奖金待领取」：v1.2、v1.3 原型都不再使用（都手动时分两行显示）。D12（用户 2026-11-09）：升级弹窗内沿用现网 Level-Up Bonus */
   "{a} 升级奖金待领取": "{a} Level-Up Bonus to claim",
   "{a} 生日奖金待领取": "{a} Birthday Bonus to claim",
+  /* 用户 2026-12-11（检查 A05、B06）：生日奖金自动领取时，统一领取弹窗奖金行显示到账金额；写法同「升级奖金 {a} 已到账」→「{a} Upgrade Bonus credited」。旧键「{amount} 生日奖励已到账。」仍被 v1.0、v1.1、完整需求封存原型使用，保留 */
+  "{a} 生日奖金已到账": "{a} Birthday Bonus credited",
   /* 用户 2026-11-17（Q113）：生日、每月奖金手动领取时用统一领取弹窗（现网升级弹窗样式）；每月奖金弹窗标题和奖金行 */
   "{a} 每月奖金待领取": "{a} Monthly Bonus to claim",
   "10 月每月奖金来了！": "Your Oct Monthly Bonus is here!",

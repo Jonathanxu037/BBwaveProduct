@@ -39,13 +39,13 @@
 <div class="desk"><article class="paper">
 
 <h1 class="doc-title">VIP会员体系-v1.2-需求问题</h1>
-<div class="doc-meta"><span>整理日期：2026-10-27（GMT+8）</span><span>更新：2026-10-31（第 11 批决定）</span><span>状态：供 Claire 知悉，必要时确认</span></div>
+<div class="doc-meta"><span>整理日期：2026-10-27（GMT+8）</span><span>更新：2026-10-31（第 11 批决定）</span><span>状态：供需求方知悉，必要时确认</span></div>
 <div class="rq-sum"><div><b>12</b>问题合计</div></div>
 <hr class="doc-rule">
 
 <h2 id="g2">一、原文没有写到、由需求补充的规则，供知悉</h2>
 <p class="rq-intro">以下规则原文和答复均未规定，由产品在需求中补充；如有不同意见，请写明调整建议。</p>
-<div class="note">「原文」指原始需求文档；「C-xx」为 Claire 答复编号；「N」开头为 PRD 规则编号，「Q」开头为 PRD 待确认问题编号。</div>
+<div class="note">「原文」指原始需求文档；「C-xx」为需求方答复编号；「N」开头为 PRD 规则编号，「Q」开头为 PRD 待确认问题编号。</div>
 
 <div class="rq-card" id="E-10"><div class="rq-hd"><span class="rq-id">E-10</span><span class="rq-tt">月度工资按当月达到保级投注的最高等级 k 发放</span><span class="rq-it">v1.2</span></div>
 <div class="rq-bd"><div class="rq-o"><span class="rq-lb">原始需求</span>原文七：保级奖励每月发放一次，完成当前等级当月保级有效投注才能获得；v1.2 方案未写明月度工资是否以保级为前提。</div><div class="rq-c"><span class="rq-lb">需求现在的写法</span><ul><li>升级、保级、月度工资（即保级工资）分别核算。</li><li>月度工资按 k 级生成：k = 当月有效投注达到保级投注的最高等级，不超过历史最高；k = VIP0 不发。</li><li>未保级也发 k 级月度工资，次月只降 1 级；降级玩家 k 高于考核等级时，次月直接恢复到 k，可一次恢复多级。</li><li>考核等级 = 月末 23:59:59 的当前等级；当月升级的按升级后等级考核（C-04 月中升级按新等级考核）。</li><li>与原文七「完成当前等级保级才能获得」不同，以用户决定为准。</li></ul></div></div>

@@ -205,20 +205,20 @@ table.lv-t#lvTable input.s{width:92px}
           <!-- ============ 页签 1：VIP会员等级配置（原「VIP会员等级配置」「VIP会员等级奖励配置」两个页签合并，用户 2026-10-31） ============ -->
           <section id="sLevels" role="tabpanel" aria-labelledby="tab-levels" hidden>
             <div class="lv-lock" id="lockBar" data-dev="D168" role="status" hidden>月度结算进行中，结算完成后才能修改</div>
-            <div class="lv-row"><span class="fl"><span class="ui-nw" data-dev="D200" data-dev-inline>VIP会员系统<i class="qm" tabindex="0" data-h="VIP会员系统">?</i></span></span>
+            <div class="lv-row" data-dev="D200" data-dev-inline><span class="fl"><span class="ui-nw">VIP会员系统<i class="qm" tabindex="0" data-h="VIP会员系统">?</i></span></span>
               <label><input type="radio" name="rSys" value="1"> 开启</label><label><input type="radio" name="rSys" value="0" checked> 关闭</label></div>
             <div class="lv-sub" id="rwRules">VIP会员等级奖励规则</div>
             <!-- v1.3 Q124（用户 2026-11-18）：去掉「KYC 限制」开关，规则固定为需完成 KYC：未完成 KYC 的玩家只累计、不定级、不生成奖金、不参与月度结算、不发生日提醒；完成 KYC 时按累计定级，补发已达到等级的升级奖金（N23） -->
 
-            <div class="lv-row glow" id="cmUp"><span class="fl"><span class="ui-nw" data-dev="D212" data-dev-inline>升级奖金领取方式<i class="qm" tabindex="0" data-h="领取方式">?</i></span></span>
+            <div class="lv-row glow" id="cmUp" data-dev="D212" data-dev-inline><span class="fl"><span class="ui-nw">升级奖金领取方式<i class="qm" tabindex="0" data-h="领取方式">?</i></span></span>
               <label><input type="radio" name="rClaimUp" value="auto"> 自动领取</label><label><input type="radio" name="rClaimUp" value="manual" checked> 手动领取</label></div>
-            <div class="lv-row glow" id="cmMon"><span class="fl"><span class="ui-nw" data-dev="D212" data-dev-inline>每月奖金领取方式<i class="qm" tabindex="0" data-h="领取方式">?</i></span></span>
+            <div class="lv-row glow" id="cmMon" data-dev="D212" data-dev-inline><span class="fl"><span class="ui-nw">每月奖金领取方式<i class="qm" tabindex="0" data-h="领取方式">?</i></span></span>
               <label><input type="radio" name="rClaimMon" value="auto"> 自动领取</label><label><input type="radio" name="rClaimMon" value="manual" checked> 手动领取</label></div>
-            <div class="lv-row glow" id="cmBd"><span class="fl"><span class="ui-nw" data-dev="D212" data-dev-inline>生日奖金领取方式<i class="qm" tabindex="0" data-h="领取方式">?</i></span></span>
+            <div class="lv-row glow" id="cmBd" data-dev="D212" data-dev-inline><span class="fl"><span class="ui-nw">生日奖金领取方式<i class="qm" tabindex="0" data-h="领取方式">?</i></span></span>
               <label><input type="radio" name="rClaimBd" value="auto"> 自动领取</label><label><input type="radio" name="rClaimBd" value="manual" checked> 手动领取</label></div>
             
-            <div class="lv-row glow" id="vdRow"><span class="fl"><span class="ui-nw">领奖有效期<i class="qm" tabindex="0" data-h="领奖有效期（天）">?</i></span></span>
-              <span class="ui-nw" data-dev="D213" data-dev-inline>升级奖金 <input class="bo-inp" id="gDaysUp" value="15" inputmode="numeric" aria-label="升级奖金领奖有效期（天）" style="width:64px"> 天</span><span class="ui-nw" style="margin-left:14px">每月奖金 <input class="bo-inp" id="gDaysMon" value="15" inputmode="numeric" aria-label="每月奖金领奖有效期（天）" style="width:64px"> 天</span><span class="ui-nw" style="margin-left:14px">生日奖金 <input class="bo-inp" id="gDaysBd" value="15" inputmode="numeric" aria-label="生日奖金领奖有效期（天）" style="width:64px"> 天</span><!-- v1.3（用户 2026-11-18）：原控件后灰字说明改放进「?」帮助，点击才显示 --><i class="qm" tabindex="0" data-h="领奖有效期说明" style="margin-left:10px">?</i><span class="lv-ferr" id="eDays"></span></div>
+            <div class="lv-row glow" id="vdRow" data-dev="D213" data-dev-inline><span class="fl"><span class="ui-nw">领奖有效期<i class="qm" tabindex="0" data-h="领奖有效期（天）">?</i></span></span>
+              <span class="ui-nw">升级奖金 <input class="bo-inp" id="gDaysUp" value="15" inputmode="numeric" aria-label="升级奖金领奖有效期（天）" style="width:64px"> 天</span><span class="ui-nw" style="margin-left:14px">每月奖金 <input class="bo-inp" id="gDaysMon" value="15" inputmode="numeric" aria-label="每月奖金领奖有效期（天）" style="width:64px"> 天</span><span class="ui-nw" style="margin-left:14px">生日奖金 <input class="bo-inp" id="gDaysBd" value="15" inputmode="numeric" aria-label="生日奖金领奖有效期（天）" style="width:64px"> 天</span><!-- v1.3（用户 2026-11-18）：原控件后灰字说明改放进「?」帮助，点击才显示 --><i class="qm" tabindex="0" data-h="领奖有效期说明" style="margin-left:10px">?</i><span class="lv-ferr" id="eDays"></span></div>
             <!-- v1.3（用户 2026-11-17）：去掉「月度结算时间」（研发配置，固定每月 1 日 04:00:00 GMT+8 开始结算上一个自然月）和「结算告警时间」（结算异常由技术侧监控，告知运维值班或技术人员，Q130 用户 2026-11-18）两项设置 -->
             <div class="lv-row"><span class="fl"><span class="ui-nw">流水倍数<i class="qm" tabindex="0" data-h="流水倍数">?</i></span></span>
               <input class="bo-inp" id="gTurn" data-dev="D170" value="1" inputmode="numeric" aria-label="流水倍数" style="width:120px"><span>倍</span><span class="lv-ferr" id="eTurn"></span></div>
@@ -233,11 +233,11 @@ table.lv-t#lvTable input.s{width:92px}
               <div class="nt-tabs" role="tablist" aria-label="通知类型" data-dev="D203"><button type="button" role="tab" id="ntTabSms" data-nttab="sms" aria-selected="true" aria-controls="ntPaneSms">短信</button><button type="button" role="tab" id="ntTabPush" data-nttab="push" aria-selected="false" aria-controls="ntPanePush">推送</button></div></div>
             <div id="ntPaneSms" role="tabpanel" aria-labelledby="ntTabSms">
             <div class="lv-row glow"><span class="fl"></span><span class="v12-tip">内容用英文（平台没有中文用户），变量按英文输出；金额写 PHP，如 PHP{金额}</span><!-- v1.3 第 17 批 W05：只维护一套模板，截止日期单独成句 --></div>
-            <div class="lv-row glow nt-row" id="smsBdRow"><span class="fl"><span class="ui-nw" data-dev="D198" data-dev-inline>生日提醒<i class="qm" tabindex="0" data-h="生日提醒">?</i></span></span>
+            <div class="lv-row glow nt-row" id="smsBdRow"><span class="fl"><span class="ui-nw">生日提醒<i class="qm" tabindex="0" data-h="生日提醒">?</i></span></span>
               <div class="nt-ctl">
-                <div class="nt-top"><label><input type="checkbox" id="cBd" checked> 发送</label><!-- v1.3（用户 2026-11-17）：去掉发送时间下拉，由技术写死：生日当天 10:00:00 发送；1 日生日在该玩家当月结算完成后发送 --><!-- v1.3 Q127、Q129（用户 2026-11-18）：生日当天 10:00–21:00（GMT+8）发送 --><span class="v12-tip">生日当天 10:00–21:00 发送</span><i class="qm" tabindex="0" data-h="待领取提醒发送时间">?</i><span class="lv-ferr" id="eNtBd" role="alert"></span></div>
+                <div class="nt-top"><label><input type="checkbox" id="cBd" data-dev="D198" checked> 发送</label><!-- v1.3（用户 2026-11-17）：去掉发送时间下拉，由技术写死：生日当天 10:00:00 发送；1 日生日在该玩家当月结算完成后发送 --><!-- v1.3 Q127、Q129（用户 2026-11-18）：生日当天 10:00–21:00（GMT+8）发送 --><span class="v12-tip">生日当天 10:00–21:00 发送</span><i class="qm" tabindex="0" data-h="待领取提醒发送时间">?</i><span class="lv-ferr" id="eNtBd" role="alert"></span></div>
                 <textarea id="ntBd" data-dev="D195" aria-label="生日提醒内容" placeholder="请输入短信内容"></textarea>
-                <div class="nt-bar"><span>插入变量：</span><button type="button" class="nt-chip" data-nt="ntBd" data-v="{金额}">{金额}</button><button type="button" class="nt-chip" data-nt="ntBd" data-v="{截止日期}">{截止日期}</button><span class="nt-cnt" id="cntBd">0 / 500</span></div>
+                <div class="nt-bar" data-dev="D355" data-dev-inline><span>插入变量：</span><button type="button" class="nt-chip" data-nt="ntBd" data-v="{金额}">{金额}</button><button type="button" class="nt-chip" data-nt="ntBd" data-v="{截止日期}">{截止日期}</button><span class="nt-cnt" id="cntBd">0 / 500</span></div>
                 <div class="nt-pv" id="pvBd"></div>
               </div></div>
             <!-- v1.3 Q126（用户 2026-11-18）：去掉「到账提醒」短信整行，VIP 奖金到账（升级、每月、生日）都不发短信 -->
@@ -304,9 +304,9 @@ table.lv-t#lvTable input.s{width:92px}
                 <thead><tr><th>会员账号</th><th>会员等级</th><th data-dev="D228" data-dev-inline><span class="ui-nw">生成时间<i class="qm" tabindex="0" data-h="生成时间">?</i></span></th><th><span class="ui-nw">奖励类型<i class="qm" tabindex="0" data-h="奖励类型">?</i></span></th><th>奖励金额</th><th data-dev="D90" data-dev-inline><span class="ui-nw">申请领取时间<i class="qm" tabindex="0" data-h="申请领取时间">?</i></span></th><th data-dev="D283" data-dev-inline><span class="ui-nw">发放时间<i class="qm" tabindex="0" data-h="发放时间">?</i></span></th><th><span class="ui-nw">状态<i class="qm" tabindex="0" data-h="发放状态">?</i></span></th><th data-dev="D174" data-dev-inline><span class="ui-nw">说明<i class="qm" tabindex="0" data-h="说明">?</i></span></th><th data-dev="D282" data-dev-inline><span class="ui-nw">操作人<i class="qm" tabindex="0" data-h="操作人">?</i></span></th><th style="min-width:120px" data-dev="D175 D95 D176">操作</th></tr></thead>
                 <tbody id="tb"></tbody>
               </table>
-              <div class="lv-pg" role="navigation" aria-label="分页">
+              <div class="lv-pg" role="navigation" aria-label="分页" data-dev="D354" data-dev-inline>
                 <!-- 开发问题 D14（用户 2026-12-04）：只有「上一页」「下一页」，每页最多 50 条，不显示总条数和页码，不能跳页 -->
-                <button type="button" id="pgPrev" data-dev="D354" aria-label="上一页" style="width:auto;padding:0 10px">上一页</button><button type="button" id="pgNext" aria-label="下一页" style="width:auto;padding:0 10px">下一页</button>
+                <button type="button" id="pgPrev" aria-label="上一页" style="width:auto;padding:0 10px">上一页</button><button type="button" id="pgNext" aria-label="下一页" style="width:auto;padding:0 10px">下一页</button>
               </div>
             </div>
             <p class="ui-reqnote">现网「活动奖励统计」改造（PRD 7.4）：筛选、汇总、表格列、合计行的位置和样式同现网。奖励类型：升级奖金 / 每月奖金 / 生日奖金 / 等级调整补偿（列表显示中文）；发放状态 7 种；会员等级显示 VIP 等级名。不设审核，列「发放时间」「操作人」。<span class="vmark" data-v="v1.4">「查询总计」不填会员账号时只显示已到账的笔数和金额，填会员账号时按 7 种状态分别列该玩家的笔数和金额；不填会员账号时须选结算月份；分页只有「上一页」「下一页」，每页最多 50 条（用户 2026-12-04，开发问题 D14）。<button class="vtag" data-v="v1.4">v1.4</button></span>新增「生成时间」列，列表按生成时间倒序（不设生成时间查询条件，用户 2026-11-17）；「申请领取时间」= 玩家领取时间，未领取显示「-」；「发放时间」= 实际到账时间。截止时间、不发放 / 暂停发放 / 作废原因、补发对应的原记录在状态后的「说明」列显示。时间均为 GMT+8，在筛选栏右侧统一注明。操作列按状态显示放行、作废、补发、重试；放行、作废、补发确认后直接执行（规则 N32「放行」、N33「作废与补发」）。<span class="vmark" data-v="v1.3">没有「整批作废」：门槛下调、新增等级生成的记录在「说明」列标「配置变更」，配错时由运营逐条作废未领取的记录（已领取不追回）；筛选栏没有「生成时间」查询条件（用户 2026-11-17）。<button class="vtag" data-v="v1.3">v1.3</button></span>导出另加「结算月份」列。可按「失败原因」筛选「发放失败」的记录，原因显示在「说明」列（W14）。数据均为示例。</p>
@@ -316,7 +316,7 @@ table.lv-t#lvTable input.s{width:92px}
           <section id="sSettle" role="tabpanel" aria-labelledby="tab-settle" hidden>
             <div id="stMain">
               <div class="lv-filter">
-                <span class="it"><span class="ui-nw">结算月份<i class="qm" tabindex="0" data-h="结算月份">?</i></span>:<span class="lv-range"><input type="month" id="stFrom" data-dev="D99" value="2026-04" aria-label="开始月份">~<input type="month" id="stTo" value="2026-09" aria-label="结束月份"></span></span>
+                <span class="it"><span class="ui-nw">结算月份<i class="qm" tabindex="0" data-h="结算月份">?</i></span>:<span class="lv-range" data-dev="D99" data-dev-inline><input type="month" id="stFrom" value="2026-04" aria-label="开始月份">~<input type="month" id="stTo" value="2026-09" aria-label="结束月份"></span></span>
                 <span class="it">结算状态:<select class="bo-inp" id="stSt" data-dev="D280" style="width:120px" aria-label="结算状态"><option value="">全部</option><option>已完成</option><option>部分完成</option><option>结算中</option><option>结算失败</option><option>已中止</option><option>未结算（系统关闭）</option></select></span>
                 <span class="it"><span class="ui-nw"><label><input type="checkbox" id="stNoTest" data-dev="D339" checked> 过滤测试用户</label><i class="qm" tabindex="0" data-h="过滤测试用户">?</i></span></span>
                 <button class="lv-btn" type="button" id="stSearch" data-dev="D101">🔍 搜索</button><span class="v12-tip">时间均为 GMT+8</span>
@@ -344,7 +344,7 @@ table.lv-t#lvTable input.s{width:92px}
                   <thead><tr><th>会员账号</th><th><span class="ui-nw">考核等级<i class="qm" tabindex="0" data-h="考核等级">?</i></span></th><th>历史最高等级</th><th>当月有效投注</th><th>月度流水门槛</th><th data-dev="D229" data-dev-inline><span class="ui-nw">每月奖金等级<i class="qm" tabindex="0" data-h="每月奖金等级">?</i></span></th><th data-dev="D112" data-dev-inline><span class="ui-nw">结算结果<i class="qm" tabindex="0" data-h="结算结果">?</i></span></th><th>结算后等级</th><th data-dev="D231" data-dev-inline><span class="ui-nw">每月奖金<i class="qm" tabindex="0" data-h="金额显示">?</i></span></th><th><span class="ui-nw">生日奖金<i class="qm" tabindex="0" data-h="金额显示">?</i></span></th><th data-dev="D232" data-dev-inline><span class="ui-nw">到账核算<i class="qm" tabindex="0" data-h="到账核算（明细）">?</i></span></th><th data-dev="D273" data-dev-inline><span class="ui-nw">失败原因<i class="qm" tabindex="0" data-h="失败原因">?</i></span></th><th data-dev="D233" data-dev-inline>操作</th></tr></thead>
                   <tbody id="sdBody"></tbody>
                 </table>
-                <div class="lv-pg" role="navigation" aria-label="明细分页"><span>Total <span id="sdTotal">0</span></span><select data-dev="D114" aria-label="每页条数"><option selected>10/page</option><option>20/page</option><option>50/page</option></select><button type="button" aria-label="上一页" disabled>‹</button><span class="on">1</span><button type="button" aria-label="下一页" disabled>›</button></div>
+                <div class="lv-pg" role="navigation" aria-label="明细分页" data-dev="D114" data-dev-inline><span>Total <span id="sdTotal">0</span></span><select aria-label="每页条数"><option selected>10/page</option><option>20/page</option><option>50/page</option></select><button type="button" aria-label="上一页" disabled>‹</button><span class="on">1</span><button type="button" aria-label="下一页" disabled>›</button></div>
               </div>
             </div>
             <p class="ui-reqnote">新增页签（PRD 7.5，Q23 只补回月度结算记录查询）：每月 1 日 04:00（GMT+8，研发配置，用户 2026-11-17）结算开始后生成一行，按结算月份倒序；点「明细」查看当月每位参与玩家的结算结果，可按账号、考核等级、结果筛选并导出。发放状态只在「活动奖励统计」维护，放行、作废、补发也在那里处理。列表「已到账」数字可点，跳到活动奖励统计并带上结算月份等筛选；明细有「生日奖金」「到账核算」（应到账 / 实际到账 / 未到账差额），金额已到账正常显示、未到账浅色显示，没有显示「-」；「查看记录」跳到活动奖励统计（该会员 + 结算月份）。有单人结算失败时状态为橙色「部分完成」（可点，进入明细只看「未完成」行），失败行红色，操作列「重新结算」「完成」；整次失败为「结算失败」，操作列「重新结算」补跑（规则 N19「结算任务」）。结算时间点处于 VIP会员系统关闭状态的月份照常生成一行，状态「未结算（系统关闭）」，操作列「重新结算」（v1.3 第 17 批 W10，场景「结算点在关闭期间 → 未结算（系统关闭）」）。结算口径：k = 当月有效投注达到月度流水门槛的最高等级（不超过历史最高）；k = 考核等级为保级成功，k 更高为恢复，k 更低为降 1 级；都按 k 级生成每月奖金，k 为 VIP0 不生成。参与人数 = 保级成功 + 恢复 + 降级 + 结算失败。数据均为示例。</p>
