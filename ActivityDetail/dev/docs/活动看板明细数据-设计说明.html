@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>活动看板明细数据-设计说明</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<!-- 设计说明：只写前台页面（需求包框架规范第 6.5 节 v6.61）。本需求只改后台，没有前台页面，第 3 节以后不写。 -->
+<div class="with-nav">
+<div class="desk"><article class="paper">
+
+<h1 class="doc-title"><span class="zh">活动看板明细数据 · 设计说明 · v1.0</span><span class="en">Promotion Dashboard Details · Design Notes · v1.0</span></h1>
+<div class="doc-meta">
+  <span><span class="zh">版本：v1.0</span><span class="en">Version: v1.0</span></span>
+  <span><span class="zh">端：管理后台</span><span class="en">Platform: back office</span></span>
+  <span><span class="zh">依据：</span><span class="en">Source: </span><a href="活动看板明细数据-需求开发PRD文档.html"><span class="zh">需求开发 PRD 文档</span><span class="en">PRD (Chinese)</span></a></span>
+</div>
+<hr class="doc-rule">
+<p class="workload" style="background:#FFF8E6;border-left:4px solid #E8A33D;padding:10px 14px;border-radius:6px"><b><span class="zh">本需求无前台页面，不需要 UI 设计（前台页面 0 个，弹窗、蒙层等元素 0 个，状态合计 0 个）。</span><span class="en">This requirement has no front-end screens, so no UI design is needed (0 screens, 0 pop-ups / overlays / other elements, 0 states in total).</span></b></p>
+
+<h2 id="d1"><span class="zh">1. 设计范围</span><span class="en">1. Design scope</span></h2>
+<p class="zh">无。本需求只修改管理后台【平台概况 › 监控大盘】的「活动金额」弹窗，玩家端没有变化。</p>
+<p class="en">None. This requirement only changes the "活动金额" (Promotion Amount) pop-up on the back-office page 平台概况 › 监控大盘 (Platform Overview › Monitoring Dashboard). Nothing changes for players.</p>
+
+<h2 id="d2"><span class="zh">2. 设计依据</span><span class="en">2. Design references</span></h2>
+<ul>
+<li><span class="zh">弹窗、页签、表格、筛选和分页沿用现有后台组件，布局见<a href="../prototype/admin/活动看板明细数据-监控大盘活动金额明细.html#detail">后台原型</a>。</span><span class="en">The pop-up, tabs, table, filters and paging use the existing back-office components. See the <a href="../prototype/admin/活动看板明细数据-监控大盘活动金额明细.html#detail">back-office prototype</a> for the layout.</span></li>
+<li><span class="zh">原型里的淡色光晕只标示新增内容，不用还原。</span><span class="en">The soft glow in the prototype only marks new content. Do not build it.</span></li>
+</ul>
+
+</article></div>
+</div>
+<script>window.NAV_ROOT = "../";</script>
+<script src="../assets/nav-data.js"></script>
+<script src="../assets/nav.js"></script>
+<script src="../assets/doc-lang.js"></script>
+</body>
+</html>

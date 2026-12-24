@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>活动看板明细数据-需求开发PRD文档</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="with-nav">
+<div id="fp-banner" class="fp-banner" hidden><span id="fp-text"></span><button type="button" id="fp-clear">清除标注</button></div>
+<div class="desk"><article class="paper" id="doc">
+
+<h1 class="doc-title">活动看板明细数据 · 监控大盘活动金额增加逐笔活动明细 · 产品开发需求文档（PRD）· v1.0</h1>
+<div class="doc-meta"><span>版本：v1.0</span><span>平台：789Bingo（PH）、789Games（PH）</span><span>端：管理后台</span><span>状态：确认中</span><span>时区：GMT+8</span></div>
+<hr class="doc-rule">
+
+<h2 id="ver">需求版本管理表</h2>
+<div class="tbl"><table id="vtable" data-fit>
+<tr><th>版本号</th><th>时间</th><th>修改人</th><th>概述</th><th>涉及章节</th></tr>
+<tr data-v="v1.0" data-sum="创建活动看板明细数据 v1.0"><td>v1.0</td><td>2026-12-23</td><td>产品</td><td class="w">创建活动看板明细数据 v1.0</td><td>全文</td></tr>
+</table></div>
+
+<h2 id="toc">全文目录</h2>
+<nav class="toc-full" aria-label="全文目录"><ol id="toc-list"></ol></nav>
+
+<h2 id="c0">0. 本迭代范围</h2>
+<p>与其他章节冲突时，以本章为准。789Bingo 和 789Games 两站规则相同。</p>
+<p><b>开发人员和开发 AI 请先看</b>：有 4 个技术问题还没有结论，开始开发前先看 <a href="#c9">9. 待确认事项</a>里的问题、AI 提示和建议方案。</p>
+<p>本文简称：「报表」指弹窗内的「活动费用报表」页签，「明细」指弹窗内的「活动明细」页签。独立菜单页写全路径【数据报表 › 活动费用报表】【数据报表 › 活动报表】。</p>
+<div class="tbl"><table data-fit>
+<tr><th>类别</th><th>本迭代包含</th><th>顺延至</th></tr>
+<tr data-fp="F01"><td>活动费用报表页签</td><td class="w">增加「费用名称」列，每种奖金一行；增加「操作」列，每行可点「查看明细」；去掉「活动状态」「活动目的」两列和「活动目的」筛选；789Bingo 新增「占存款额的百分比」列</td><td>-</td></tr>
+<tr data-fp="F02"><td>活动明细页签</td><td class="w">新增页签，逐笔显示活动费用的发放记录，含筛选、合计、分页、导出</td><td>-</td></tr>
+<tr data-fp="F03"><td>数据与权限</td><td class="w">明细合计与报表一致；查看和导出权限与报表相同</td><td>-</td></tr>
+<tr><td>不包含</td><td class="w">「活动金额」卡片的数值和统计方式、趋势图、预警配置、预警记录；【数据报表 › 活动费用报表】【数据报表 › 活动报表】两个独立菜单页</td><td>不顺延</td></tr>
+</table></div>
+
+<h2 id="c1">1. 项目概述</h2>
+<div class="tbl"><table data-fit>
+<tr><th>项目</th><th>说明</th></tr>
+<tr><td>需求描述</td><td class="w">在管理后台【平台概况 › 监控大盘】点「活动金额」卡片打开的弹窗中：新增「活动明细」页签，逐笔显示活动费用的发放记录；「活动费用报表」页签增加「费用名称」列和「查看明细」，去掉「活动状态」「活动目的」。趋势图和活动费用的统计范围不变。</td></tr>
+<tr><td>背景与目标</td><td class="w">弹窗目前只能看到每个活动的费用总数，看不到发给了谁、发的是哪种奖金。本需求让运营从总数直接查到每一笔，用于核对费用和排查异常发放。</td></tr>
+<tr><td>范围</td><td class="w">做：弹窗内的活动费用报表和活动明细两个页签。不做：见 <a href="#c0">0. 本迭代范围</a>。</td></tr>
+<tr><td>多端范围</td><td class="w">管理后台：做。H5、iOS、Android：不涉及。</td></tr>
+<tr><td>时间与时区</td><td class="w">时间按 GMT+8 显示；明细的日期归属与报表相同（N12），报表按哪个时区归日见 Q5</td></tr>
+</table></div>
+
+<h2 id="c2">2. 整体业务流程</h2>
+<h3 id="c2-1">2.1 主流程</h3>
+<div class="flow">
+  <div class="fs"><div class="no">1</div><div><b>打开弹窗（沿用现有）</b>：监控大盘 → 点「活动金额」卡片 → 弹窗显示「趋势图」。</div></div>
+  <div class="fa">↓</div>
+  <div class="fs key" data-fp="F01-01 F01-02"><div class="no">2</div><div><b>看汇总</b>：切换到「活动费用报表」→ 按日期、活动、费用名称查看参与人数和活动费用。</div></div>
+  <div class="fa">↓</div>
+  <div class="fs key" data-fp="F01-03 F02-01"><div class="no">3</div><div><b>进入明细</b>：从报表行或页签进入「活动明细」（见 <a href="#c2-2">2.2 进入活动明细的两种方式</a>）。</div></div>
+  <div class="fa">↓</div>
+  <div class="fs" data-fp="F02-02 F02-04"><div class="no">4</div><div><b>查询和导出</b>：调整筛选 → 点「搜索」→ 查看记录和合计 → 需要时点「导出」。</div></div>
+</div>
+<h3 id="c2-2">2.2 进入活动明细的两种方式</h3>
+<div class="brs">
+  <div class="bc" data-fp="F01-03"><h5>A - 点报表行的「查看明细」</h5><div class="s"><b>切换到「活动明细」</b><small>只带入该行的一个活动、费用名称、日期；清空会员名和订单号</small></div><div class="d">↓</div><div class="s"><b>显示该行的发放记录</b><small>合计等于该行的活动费用</small></div></div>
+  <div class="bc" data-fp="F02-01"><h5>B - 直接点「活动明细」页签</h5><div class="s"><b>切换到「活动明细」</b><small>首次进入：今日、全部活动、全部费用名称；再次进入：保留上次的条件和页码</small></div><div class="d">↓</div><div class="s"><b>显示符合条件的发放记录</b><small>没有记录时显示「暂无数据」</small></div></div>
+</div>
+
+<h2 id="c3">3. 业务规则</h2>
+<h3 id="c3-1">3.1 现状（不改动，仅作依据）</h3>
+<div class="tbl"><table data-fit>
+<tr><th>规则</th><th>说明</th><th>依据</th></tr>
+<tr><td>弹窗入口</td><td class="w">点「活动金额」卡片打开「业务指标实时监控」弹窗，含「趋势图」「活动费用报表」两个页签</td><td class="w">789Bingo、789Games QA 后台，2026-12-23 查看</td></tr>
+<tr><td>切换「监控指标」</td><td class="w">在「趋势图」切换到其他指标时，页签都不显示；切回「活动金额」后恢复显示</td><td class="w">789Games QA 后台，2026-12-23 查看；789Bingo 未查看，由开发核对</td></tr>
+<tr><td>活动费用报表列</td><td class="w">日期、活动名称、活动状态、活动目的、参与人数、活动费用、占存款额的百分比（789Bingo 没有这一列）；按活动汇总，每个活动每天一行；两站都有小计行</td><td class="w">789Bingo、789Games QA 后台，2026-12-23 查看</td></tr>
+<tr><td>「活动」筛选</td><td class="w">带勾选框的两级多选：先分「进行中」「已下架」，再选活动；两站相同</td><td class="w">789Bingo、789Games QA 后台，2026-12-23 查看</td></tr>
+<tr><td>活动费用报表更新间隔</td><td class="w">沿用报表现有间隔，本次不改</td><td>-</td></tr>
+<tr><td>监控大盘刷新</td><td class="w">统计今日 00:00:00–23:59:59，每 5 分钟刷新</td><td class="w">《789Bingo管理后台知识库》监控大盘</td></tr>
+<tr><td>活动费用统计范围</td><td class="w">只统计真人实际到账的奖励；实物奖品不计入</td><td class="w">业务口径；沿用报表现有统计范围，本次不改</td></tr>
+<tr><td>活动账变</td><td class="w">部分活动有单独的账变类型（如签到奖励、转盘奖励），其余共用「活动金额」；共用的仅凭账变类型不能区分是哪个活动、哪种奖金</td><td class="w">《789Bingo管理后台知识库》账变类型</td></tr>
+<tr><td>已有的活动奖励流水</td><td class="w">【数据报表 › 活动报表】已有活动奖励流水，本次不改；本需求让运营从总数直接查到对应的每一笔</td><td class="w">《789Bingo管理后台知识库》活动报表</td></tr>
+</table></div>
+
+<h3 id="c3-2">3.2 本需求规则</h3>
+<div class="tbl"><table data-fit>
+<tr><th>编号</th><th>规则</th><th>起因</th><th>功能点</th></tr>
+<tr id="n1" data-fp="F01-01" data-brief="弹窗内活动费用报表的列为日期、活动名称、费用名称、参与人数、活动费用、占存款额的百分比、操作；筛选为活动（可多选）和查询日期"><td>N1</td><td class="w">列依次为：日期、活动名称、费用名称、参与人数、活动费用、占存款额的百分比、操作。两站相同，其中 789Bingo 的「占存款额的百分比」为新增。<br>筛选为：活动、查询日期。「活动」沿用现有的两级多选：先分「进行中」「已下架」，再选一个或多个活动；不选时为「全部」。<br>去掉「活动状态」「活动目的」两列和「活动目的」筛选。<br>导出的列与页面一致，不含「操作」。</td><td class="w">现状缺口：报表没有奖金名称，也不能从报表查到每一笔</td><td><span class="fp">F01-01</span> 报表列与筛选</td></tr>
+<tr id="n2" data-fp="F01-02" data-brief="费用名称为会员在该活动领取的奖金名称；同一日期、同一活动有多种奖金时，每种奖金单独一行；取不到名称的显示「-」并合为一行"><td>N2</td><td class="w">「费用名称」显示会员在该活动领取的奖金名称；同一日期、同一活动每种奖金一行。各种情况的显示见表后「费用名称的显示」。<br>所有情况都照常计入金额；上线前的日期，每天每个活动的总金额与上线前一致。</td><td class="w">现状缺口：同一活动的多种奖金合在一起，看不出各发了多少</td><td><span class="fp">F01-02</span> 按费用名称分行</td></tr>
+<tr id="n3" data-fp="F01-02" data-brief="每行按日期 + 活动 + 费用名称统计；参与人数行内按会员去重，小计为各行相加；占比为活动费用除以当日存款额"><td>N3</td><td class="w">每行按「日期 + 活动 + 费用名称」统计，算法见表后「每行和小计的算法」。<br>小计统计当前条件下的全部行，不限当前页。<br>活动费用、小计、合计按原始金额累加，最后保留 2 位小数；占比用取整前的金额计算，四舍五入保留 2 位小数。<br>存款额的统计范围和存款额为 0 时的显示，两站相同，见 Q6。</td><td class="w">分行后需要明确每行和小计的算法</td><td><span class="fp">F01-02</span> 按费用名称分行</td></tr>
+<tr id="n4" data-fp="F01-03" data-brief="点「查看明细」切换到活动明细，带入该行的活动、费用名称和日期，清空会员名和订单号，从第 1 页显示"><td>N4</td><td class="w">报表每行的「操作」列显示「查看明细」，小计行不显示。<br>点击后切换到「活动明细」，直接显示结果的第 1 页：只选中该行的一个活动，费用名称取该行的值，开始日期和结束日期都取该行日期，清空会员名和订单号。</td><td class="w">从总数直接查到每一笔</td><td><span class="fp">F01-03</span> 查看明细</td></tr>
+<tr id="n5" data-fp="F02-01" data-brief="每发放一笔奖金显示一行，按发放时间倒序，时间相同按订单号倒序"><td>N5</td><td class="w">每发放一笔奖金显示一行，字段见 <a href="#c4-2">4.2 活动明细页签</a>。按发放时间倒序，时间相同按订单号倒序。<br>人工补发、扣回、红包与报表保持一致：报表已计入的，明细逐笔显示，扣回为负数；报表没有计入的，明细不显示。费用名称的显示见 N2。</td><td class="w">现状缺口：弹窗内没有逐笔记录</td><td><span class="fp">F02-01</span> 明细列表</td></tr>
+<tr id="n6" data-fp="F02-01" data-brief="首次点页签进入时默认今日、全部活动、全部费用名称；离开监控大盘或手动刷新浏览器页面前，保留最近一次的条件和页码"><td>N6</td><td class="w"><b>默认条件</b>：今日、全部活动、全部费用名称，会员名和订单号为空。「今日」和日期快捷按钮按报表归日的时区计算，与报表相同。<br><b>使用默认条件</b>：打开监控大盘后首次点「活动明细」页签；离开监控大盘或手动刷新浏览器页面后再进入。<br><b>保留最近一次的条件和页码</b>：切换页签、关闭弹窗再打开、每 5 分钟自动刷新。自动刷新不关闭弹窗。保留的是已选的具体日期，过了零点不自动改成新的一天；要看新的一天，重新选择日期。<br>点「查看明细」进入时按 N4 处理。</td><td class="w">减少重复设置条件</td><td><span class="fp">F02-01</span> 明细列表</td></tr>
+<tr id="n7" data-fp="F02-02" data-brief="选择一个或多个活动后，费用名称只列所选活动的奖金并恢复为「全部」；活动为「全部」时列出所有费用名称"><td>N7</td><td class="w">「活动」可多选，与报表相同（N1）。「费用名称」为单选，选项跟随「活动」：<br>① 选择一个或多个活动：只列所选活动的费用名称；<br>② 活动为「全部」：列出所有费用名称；<br>③ 有取不到费用名称的发放时：选项包含「-」。<br>每次改变所选活动，费用名称恢复为「全部」，点「搜索」后才更新列表。选项不随查询日期变化。</td><td class="w">避免选到不属于所选活动的费用名称</td><td><span class="fp">F02-02</span> 筛选与联动</td></tr>
+<tr id="n8" data-fp="F02-02" data-brief="活动、费用名称、会员名、订单号、查询日期需同时满足；会员名和订单号精确匹配；搜索后回到第 1 页"><td>N8</td><td class="w">活动、费用名称、会员名、订单号、查询日期需同时满足；为「全部」或为空的条件不限制。<br><b>会员名、订单号</b>：去掉首尾空格后精确匹配。<br><b>查询日期</b>：含开始日和结束日；最长跨度和清空日期的处理与报表现有相同，至少能查一整月，不要求填写会员名；报表能查到的日期，明细都能查到（发放记录的保留时长见 Q7）。<br>点「搜索」或日期快捷按钮后更新列表，回到第 1 页。</td><td class="w">按会员或订单快速定位</td><td><span class="fp">F02-02</span> 筛选与联动</td></tr>
+<tr id="n9" data-fp="F02-03" data-brief="合计统计全部符合条件的记录，不因翻到哪一页而改变；报表统计到新发放后，搜索或翻页时列表、总条数和合计一起更新"><td>N9</td><td class="w">列表末行显示「合计」= 当前条件下全部记录的发放金额之和，不限当前页；没有记录时不显示。<br>没有新发放时，翻页后合计不变；报表统计到新发放后，点「搜索」或翻页时，列表、总条数和合计一起更新。</td><td class="w">与报表金额核对</td><td><span class="fp">F02-03</span> 合计与分页</td></tr>
+<tr id="n10" data-fp="F02-04" data-brief="导出当前列表对应条件下的全部记录，不限当前页，列和排序与页面一致"><td>N10</td><td class="w">导出当前列表对应条件下的全部记录，不限当前页，列和排序与页面一致。条件以最近一次点「搜索」、日期快捷按钮或「查看明细」为准。<br>导出方式、数量上限、超过上限的处理和操作日志沿用后台现有导出；会员名的显示和脱敏与本站【资金明细】相同。</td><td class="w">线下核对</td><td><span class="fp">F02-04</span> 导出</td></tr>
+<tr id="n11" data-fp="F03-02" data-brief="能查看弹窗内活动费用报表的账号，即可查看活动明细"><td>N11</td><td class="w">不新增权限项，与报表相同：<br>① 能查看报表的账号，可以查看明细；<br>② 能导出报表的账号，可以导出明细；<br>③ 能查看但不能导出报表的账号，可以查看明细，不能导出。</td><td class="w">同一弹窗内权限保持一致</td><td><span class="fp">F03-02</span> 查看权限</td></tr>
+<tr id="n12" data-fp="F03-01" data-brief="同一日期、活动、费用名称的明细合计等于报表该行的活动费用；两者统计范围、日期归属和数据截止时间相同"><td>N12</td><td class="w">同一日期、同一活动、同一费用名称：明细合计 = 报表该行的活动费用。<br>明细和报表的统计范围、日期归属、数据截止时间相同；报表还没有统计到的发放，明细也不显示。<br>发放时间按 GMT+8 显示；报表按哪个时区归日见 Q5。</td><td class="w">避免总数和明细对不上</td><td><span class="fp">F03-01</span> 数据一致</td></tr>
+</table></div>
+
+<h4>费用名称的显示（N2）</h4>
+<div class="tbl"><table data-fit>
+<tr><th>情况</th><th>费用名称</th><th>报表分行</th><th>后续处理</th></tr>
+<tr data-fp="F01-02"><td class="w">能取到奖金名称（含上线前的发放）</td><td>奖金名称</td><td class="w">每种奖金一行；当日没有发放的奖金不成行</td><td>-</td></tr>
+<tr data-fp="F01-02"><td class="w">上线前的发放，取不到奖金名称</td><td>「-」</td><td class="w">同一日期、同一活动合为一行</td><td>-</td></tr>
+<tr data-fp="F01-02"><td class="w">上线后的活动奖金，取不到奖金名称</td><td>「-」</td><td class="w">同一日期、同一活动合为一行</td><td class="w">由开发补上名称</td></tr>
+<tr data-fp="F01-02"><td class="w">人工补发、扣回、红包，没有对应的奖金名称</td><td>「-」</td><td class="w">同一日期、同一活动合为一行</td><td class="w">属于正常，不用补名称</td></tr>
+</table></div>
+<h4>每行和小计的算法（N3）</h4>
+<div class="tbl"><table data-fit>
+<tr><th>列</th><th>每行</th><th>小计</th></tr>
+<tr data-fp="F01-02"><td>参与人数</td><td class="w">领取该奖金的会员数，同一会员只计 1 次，费用名称为「-」的行也一样；当天在该行只有扣回、没有领取奖金的会员不计入</td><td class="w">各行相加；同一会员出现在多行时重复计算</td></tr>
+<tr data-fp="F01-02"><td>活动费用</td><td class="w">该奖金的发放金额之和，扣回按负数计入</td><td class="w">各行相加</td></tr>
+<tr data-fp="F01-02"><td>占存款额的百分比</td><td class="w">该行活动费用 ÷ 该日存款额 × 100%</td><td class="w">活动费用小计 ÷ 查询日期内每一天的存款额之和 × 100%；同一天只计一次，当天没有发放也计入；只有部分日期存款额为 0 时照常计算</td></tr>
+</table></div>
+<p>示例：查询 2 天，存款额为 62,000.00 和 58,500.00，某活动只在第 1 天发放 160.00 → 该行显示 0.26%，小计显示 0.13%。</p>
+
+<h3 id="c3-3">3.3 与知识库的冲突与取舍</h3>
+<p>已比对《789Bingo平台知识库》《789Bingo管理后台知识库》。</p>
+<div class="tbl"><table data-fit>
+<tr><th>冲突点</th><th>说法 A（出处）</th><th>说法 B（出处）</th><th>以哪个为准</th></tr>
+<tr><td class="w">活动费用报表是否显示活动状态、活动目的</td><td class="w">显示，活动目的来自【活动配置 › 活动目的管理】（《789Bingo管理后台知识库》活动费用报表）</td><td class="w">不显示（N1）</td><td class="w">监控大盘弹窗内以本需求为准；【数据报表 › 活动费用报表】菜单页和活动目的管理保持现状</td></tr>
+<tr><td class="w">活动发放的账变类型</td><td class="w">签到、充值活动、转盘、老用户充值转盘等有单独类型，部分活动用通用类型（《789Bingo管理后台知识库》账变类型）</td><td class="w">明细显示每笔发放的实际子类型名称（4.2 活动明细页签）</td><td class="w">不冲突，以【资金明细】实际显示为准</td></tr>
+<tr><td class="w">后台时间按哪个时区显示</td><td class="w">列表时间多为 GMT-4（《789Bingo管理后台知识库》）；多数报表已改为本地时区（《789Bingo平台知识库》）</td><td class="w">活动明细的发放时间按 GMT+8 显示（4.2 活动明细页签）</td><td class="w">活动明细按 GMT+8 显示；【资金明细】现有显示不改，两处时间可能相差 12 小时，用订单号核对</td></tr>
+</table></div>
+
+<h2 id="c4">4. 运营后台需求</h2>
+<p>位置：【平台概况 › 监控大盘】›「活动金额」卡片 ›「业务指标实时监控」弹窗。原型：<a href="../prototype/admin/活动看板明细数据-监控大盘活动金额明细.html#cost">监控大盘活动金额明细</a>。</p>
+<h3 id="c4-1">4.1 活动费用报表页签</h3>
+<div class="tbl"><table data-fit>
+<tr><th>字段 / 操作</th><th>说明</th><th>功能点</th></tr>
+<tr data-fp="F01-01"><td>筛选</td><td class="w">活动（两级多选，N1）、查询日期；快捷按钮沿用各站现有：789Games 为今日、昨日、本月报表、上月报表；789Bingo 为本周报表、上周、本月报表、上月报表</td><td><span class="fp">F01-01</span></td></tr>
+<tr><td>日期、活动名称</td><td class="w">沿用现有</td><td>-</td></tr>
+<tr data-fp="F01-02"><td>费用名称</td><td class="w">新增，位于「活动名称」之后（N2）</td><td><span class="fp">F01-02</span></td></tr>
+<tr data-fp="F01-02"><td>参与人数、活动费用、占存款额的百分比</td><td class="w">按行统计（N3）；金额保留 2 位小数，带千分位；「占存款额的百分比」列 789Bingo 为新增（N1）</td><td><span class="fp">F01-02</span></td></tr>
+<tr data-fp="F01-03"><td>操作</td><td class="w">新增「查看明细」（N4）</td><td><span class="fp">F01-03</span></td></tr>
+<tr data-fp="F01-02"><td>小计</td><td class="w">参与人数、活动费用、占存款额的百分比的小计（N3）；活动名称、费用名称、操作为空白；没有数据时不显示小计</td><td><span class="fp">F01-02</span></td></tr>
+<tr data-fp="F01-01"><td>导出</td><td class="w">沿用现有，列按 N1</td><td><span class="fp">F01-01</span></td></tr>
+</table></div>
+<h3 id="c4-2">4.2 活动明细页签</h3>
+<ul>
+<li><b>位置</b>：「活动费用报表」页签之后，两站相同。</li>
+<li><b>显示条件</b>：只在「监控指标」为「活动金额」时显示；切换到其他指标时，与「活动费用报表」页签一起不显示，切回后一起恢复。</li>
+<li><b>筛选</b>：依次为活动、费用名称、会员名、订单号、查询日期；快捷按钮与报表相同（N7、N8）。</li>
+</ul>
+<div class="tbl"><table data-fit>
+<tr><th>字段</th><th>口径</th><th>功能点</th></tr>
+<tr data-fp="F02-01"><td>发放时间</td><td class="w">奖金到账时间（扣回为扣款时间），格式 YYYY-MM-DD HH:mm:ss，GMT+8</td><td><span class="fp">F02-01</span></td></tr>
+<tr data-fp="F02-01"><td>订单号</td><td class="w">该笔发放的订单号</td><td><span class="fp">F02-01</span></td></tr>
+<tr data-fp="F02-01"><td>会员名</td><td class="w">领取奖金的会员；显示和脱敏与本站【资金明细】相同</td><td><span class="fp">F02-01</span></td></tr>
+<tr data-fp="F02-01"><td>活动名称</td><td class="w">与活动费用报表一致</td><td><span class="fp">F02-01</span></td></tr>
+<tr data-fp="F02-01"><td>费用名称</td><td class="w">与活动费用报表一致（N2）</td><td><span class="fp">F02-01</span></td></tr>
+<tr data-fp="F02-01"><td>账变类型</td><td class="w">该笔发放在【资金明细】「交易类型」列显示的子类型名称，两站按各自实际名称显示</td><td><span class="fp">F02-01</span></td></tr>
+<tr data-fp="F02-01 F02-03"><td>发放金额</td><td class="w">该笔实际到账金额（₱），保留 2 位小数，带千分位；扣回为负数（N5）；末行为合计（N9）</td><td><span class="fp">F02-01</span> <span class="fp">F02-03</span></td></tr>
+</table></div>
+<h3 id="c4-3">4.3 列表分页</h3>
+<div class="tbl"><table data-fit>
+<tr><th>列表（所在页面）</th><th>分页方式</th><th>每页条数（默认 / 可选）</th><th>默认排序</th><th>筛选、搜索、操作后停在哪一页</th><th>空列表 / 加载失败</th><th>导出</th></tr>
+<tr data-fp="F02-03"><td class="w">活动明细（监控大盘弹窗）</td><td>页码分页</td><td>20 / 10、20、50、100</td><td class="w">发放时间倒序，时间相同按订单号倒序</td><td class="w">搜索、改每页条数后回到第 1 页</td><td class="w">「暂无数据」/ 见第 5 章</td><td class="w">全部符合条件的记录（N10）</td></tr>
+<tr data-fp="F01-01"><td class="w">活动费用报表（监控大盘弹窗）</td><td>沿用现有</td><td>沿用现有</td><td class="w">沿用现有</td><td class="w">沿用现有</td><td class="w">「暂无数据」，不显示小计 / 沿用现有</td><td class="w">沿用现有，列按 N1</td></tr>
+</table></div>
+<ul>
+<li>分页栏显示总条数、每页条数、上一页、页码、下一页、前往页码。第 1 页时「上一页」置灰，末页时「下一页」置灰。</li>
+<li>前往页码小于 1 时到第 1 页，大于总页数时到末页；输入非数字时停在当前页。</li>
+</ul>
+<h3 id="c4-4">4.4 帮助提示内容</h3>
+<div class="tbl"><table data-fit>
+<tr><th>数据项 / 操作</th><th>说明内容</th></tr>
+<tr data-fp="F01-02"><td>费用名称</td><td class="w">会员在该活动领取的奖金名称；一个活动有多种奖金时，每种一行。</td></tr>
+<tr data-fp="F01-02"><td>参与人数</td><td class="w">领取该奖金的会员数，同一会员只计 1 次；小计为各行相加。</td></tr>
+</table></div>
+
+<h2 id="c5">5. 接口与异常</h2>
+<div class="tbl"><table data-fit>
+<tr><th>场景</th><th>处理方式</th><th>用户提示</th></tr>
+<tr data-fp="F02-01"><td class="w">没有符合条件的记录</td><td class="w">列表为空，不显示合计，总条数为 0</td><td>暂无数据</td></tr>
+<tr data-fp="F02-02"><td class="w">开始日期晚于结束日期</td><td class="w">按没有符合条件的记录处理</td><td>暂无数据</td></tr>
+<tr data-fp="F02-01"><td class="w">明细加载失败或超时</td><td class="w">保留当前筛选条件，可再次点「搜索」；活动费用报表和趋势图不受影响</td><td>沿用后台现有的加载失败提示</td></tr>
+<tr data-fp="F02-04"><td class="w">导出失败</td><td class="w">页面条件和列表不变，可再次导出</td><td>沿用后台现有的导出失败提示</td></tr>
+<tr data-fp="F02-03"><td class="w">查看期间产生新发放</td><td class="w">报表统计到后，点「搜索」或翻页时一起更新列表、总条数和合计；报表还没有统计到的，明细不显示（N9、N12）</td><td>-</td></tr>
+<tr data-fp="F01-02"><td class="w">上线后的活动奖金取不到费用名称</td><td class="w">显示「-」，照常计入金额，不隐藏，由开发补上名称（N2）</td><td>-</td></tr>
+<tr data-fp="F02-04"><td class="w">导出数量超过上限</td><td class="w">沿用后台现有导出的处理</td><td>沿用后台现有的提示</td></tr>
+<tr data-fp="F03-02"><td class="w">账号不能查看报表</td><td class="w">不能查看活动明细，也不能取得明细数据</td><td>沿用后台现有的无权限处理</td></tr>
+<tr data-fp="F03-02"><td class="w">账号能查看、不能导出报表</td><td class="w">可以查看明细，不能导出；绕过页面直接请求导出同样被拒绝。后台不能单独设置导出权限时不适用</td><td>沿用后台现有的无权限处理</td></tr>
+</table></div>
+
+<h2 id="c6">6. 验收标准</h2>
+<p>两站分别验收。</p>
+<ol>
+<li data-fp="F01-01"><span class="fp">F01-01</span> 报表列与筛选：打开弹窗的「活动费用报表」→<br>① 列的名称和顺序与 N1 一致，没有「活动状态」「活动目的」列和「活动目的」筛选；<br>② 「活动」可选择一个或多个活动；<br>③ 导出文件的列与页面一致，不含「操作」；<br>④ 「费用名称」「参与人数」旁的「?」提示与「4.4 帮助提示内容」一致。</li>
+<li data-fp="F01-01"><span class="fp">F01-01</span> 报表列与筛选：打开【数据报表 › 活动费用报表】【数据报表 › 活动报表】两个菜单页 → 与上线前一致。</li>
+<li data-fp="F01-02"><span class="fp">F01-02</span> 按费用名称分行：同一活动同日发放 2 种奖金 → 显示 2 行，费用名称分别为对应奖金名称，2 行活动费用之和等于该活动当日发放总额；只发放 1 种 → 显示 1 行。</li>
+<li data-fp="F01-02"><span class="fp">F01-02</span> 按费用名称分行：<br>① 同一会员同日领取同一奖金 2 次 → 该行参与人数计 1；<br>② 同一会员领取 2 种奖金 → 2 行各计 1，该会员在小计中计 2 次；<br>③ 会员当天在该行只有扣回 → 不计入参与人数，扣回金额从活动费用中减去。</li>
+<li data-fp="F01-02"><span class="fp">F01-02</span> 按费用名称分行：<br>① 查询上线前的日期 → 每天每个活动的总金额与上线前一致；能取到费用名称的按奖金分行；取不到的，同一日期、同一活动只显示 1 行，费用名称为「-」，金额计入小计；<br>② 点「-」行的「查看明细」→ 明细的费用名称为「-」，合计等于该行活动费用；<br>③ 上线后的活动奖金取不到费用名称 → 同样显示「-」并计入小计。</li>
+<li data-fp="F01-03"><span class="fp">F01-03</span> 查看明细：先在「活动明细」搜索并翻到第 2 页，填写会员名和订单号；再回到报表，点任意一行「查看明细」→ 切换到「活动明细」第 1 页，活动、费用名称、日期与该行一致，会员名和订单号为空；小计行没有「查看明细」。</li>
+<li data-fp="F02-01"><span class="fp">F02-01</span> 明细列表：<br>① 首次点「活动明细」页签 → 显示今日全部活动的记录，每笔一行，按发放时间倒序，列名、顺序和格式与 4.2 一致；<br>② 翻到第 2 页后，切到其他页签再回来、关闭弹窗再打开、等待 5 分钟自动刷新 → 条件和页码不变，自动刷新时弹窗不关闭；<br>③ 手动刷新浏览器页面 → 恢复默认条件。</li>
+<li data-fp="F02-02"><span class="fp">F02-02</span> 筛选与联动：<br>① 选择有 2 种奖金的活动 → 费用名称只有「全部」和这 2 种；<br>② 再切换到其他活动 → 费用名称恢复为「全部」，选项为新活动的奖金；<br>③ 同时选择 2 个活动并搜索 → 费用名称只列这 2 个活动的奖金，列表只显示这 2 个活动的记录；<br>④ 活动选「全部」→ 列出所有费用名称；<br>⑤ 改变查询日期 → 选项不变；<br>⑥ 有取不到费用名称的发放时 → 选项包含「-」，选中并搜索后只显示这类记录。</li>
+<li data-fp="F02-02"><span class="fp">F02-02</span> 筛选与联动：<br>① 输入完整会员名 → 只显示该会员的记录；只输入一部分 → 暂无数据；<br>② 只输入完整订单号 → 只显示该笔记录；<br>③ 五个条件都填写同一笔记录的值 → 只显示该笔；<br>④ 同时输入会员名和不属于该会员的订单号 → 暂无数据。</li>
+<li data-fp="F02-03"><span class="fp">F02-03</span> 合计与分页：<br>① 每页 20 条时，20 条记录为 1 页，21 条为 2 页；<br>② 没有新发放时，翻页后合计不变；<br>③ 第 1 页「上一页」置灰，末页「下一页」置灰；<br>④ 前往 0 → 到第 1 页；前往大于总页数的页码 → 到末页。</li>
+<li data-fp="F02-04"><span class="fp">F02-04</span> 导出：<br>① 结果超过 1 页且未超过导出上限时导出 → 文件条数等于页面总条数，金额之和等于页面合计，列和排序与页面一致；<br>② 点「查看明细」后直接导出 → 导出该行的明细。</li>
+<li data-fp="F03-01"><span class="fp">F03-01</span> 数据一致：<br>① 先在报表点「搜索」更新，再逐行点「查看明细」→ 明细合计等于该行活动费用；<br>② 按报表归日的时区（Q5），取 23:59:59 和次日 00:00:00 各一笔发放 → 分别归入当日和次日，报表与明细一致；<br>③ 报表已计入的人工补发、扣回、红包 → 明细逐笔显示，扣回为负数。</li>
+<li data-fp="F03-02"><span class="fp">F03-02</span> 查看权限：<br>① 能查看报表的账号 → 可以查看明细；<br>② 不能查看报表的账号 → 不能查看明细，绕过页面直接请求明细数据同样被拒绝；<br>③ 能查看但不能导出报表的账号 → 可以查看明细，不能导出，绕过页面直接请求导出同样被拒绝（后台不能单独设置导出权限时不适用）。</li>
+<li data-fp="F01-02"><span class="fp">F01-02</span> 按费用名称分行：两日存款额为 10,000.00 和 30,000.00，活动费用为 100.00 和 600.00 → 两行的占存款额的百分比显示 1.00%、2.00%，小计显示 1.75%。</li>
+</ol>
+
+<h2 id="c7">7. 上线方式</h2>
+<ul>
+<li>两站各自上线，不设开关。</li>
+<li>上线前必须有结论：Q3（发放记录能否区分奖金名称）、Q5（报表按哪个时区归日）、Q6（存款额口径）、Q7（发放记录保留时长）。</li>
+<li>上线前，运营核对两站哪些账号能查看、能导出报表：能查看的账号上线后可看到会员名和逐笔金额。</li>
+<li>上线当天每站核对今日数据，次日再核对上线当天的完整数据：按 N12 逐行比对报表和明细。</li>
+<li>出现问题时回退到上线前版本；本需求只展示数据，不影响奖金发放和会员余额。</li>
+</ul>
+
+<h2 id="c8">8. 风险与依赖</h2>
+<div class="tbl"><table data-fit>
+<tr><th>风险</th><th>等级</th><th>应对</th></tr>
+<tr data-fp="F01-02"><td class="w">部分活动的发放记录没有区分奖金，费用名称无法取得</td><td>高</td><td class="w">开发先逐个活动核对（Q3），不能区分的活动列出清单，由产品确定每种奖金的名称写法</td></tr>
+<tr data-fp="F03-01"><td class="w">「活动金额」卡片与报表的总数不一致，运营会质疑明细</td><td>中</td><td class="w">N12 只保证明细与报表一致。差额由开发排查原因，不影响本次开发和上线。<br>2026-12-23 在两站 QA 后台查看：<br>① 789Games：卡片 ₱1,485.69，报表小计 ₱1,733.69，卡片少 ₱248.00；报表的查询日期未记录，由开发重新取数。<br>② 789Bingo：卡片 ₱5,989.95，报表 2026-12-23 各行之和 ₱414.90，卡片多 ₱5,575.05。</td></tr>
+<tr data-fp="F02-01"><td class="w">查询日期较长时记录多，加载变慢</td><td>低</td><td class="w">默认只查今日，并使用分页；具体实现由技术确定</td></tr>
+<tr data-fp="F02-02"><td class="w">发放记录的保留时长比报表短，较早的日期报表有金额、明细为空</td><td>中</td><td class="w">开发在需求评审时确认保留时长（Q7），保证报表能查到的日期，明细都能查到（N8）</td></tr>
+</table></div>
+
+<h2 id="c9">9. 待确认事项</h2>
+<div class="tbl"><table data-fit>
+<tr><th>编号</th><th>事项</th><th>负责人</th><th>预计确认时间</th><th>状态</th></tr>
+<tr id="q3" data-brief="每个活动的发放记录能否区分到具体奖金名称，待开发逐个活动核对"><td>Q3</td><td class="w">每个活动的发放记录能否区分到具体奖金名称？名称取自哪里？请列出不能区分的活动。</td><td>开发</td><td>需求评审时</td><td>待确认</td></tr>
+<tr id="q5" data-brief="两站弹窗内活动费用报表按 GMT+8 还是 GMT-4 归日，待开发核对"><td>Q5</td><td class="w">① 两站的报表目前按 GMT+8 还是 GMT-4 归日？<br>② 占比用的当日存款额是否按同一时区？<br>③ 各活动的归日时区是否一致？<br>④ 两站【资金明细】的时间按哪个时区显示？</td><td>开发</td><td>需求评审时</td><td>待确认</td></tr>
+<tr id="q6" data-brief="789Games 的存款额包含哪些存款、存款额为 0 时显示什么，待开发核对"><td>Q6</td><td class="w">① 789Games 的存款额包含哪些存款（是否含后台加钱、是否剔除测试账号）？<br>② 存款额为 0 时，该行和小计显示什么？<br>③ 现有占比小计是否按 N3 计算？如果不是，以 789Games 现有的算法为准。</td><td>开发</td><td>需求评审时</td><td>待确认</td></tr>
+<tr id="q7" data-brief="两站发放记录的保留时长是否不短于活动费用报表，待开发核对"><td>Q7</td><td class="w">① 两站的发放记录各保留多久？<br>② 报表最早能查到哪一天？<br>③ 发放记录的保留时长比报表短时，怎样保证报表能查到的日期，明细都能查到（N8）？</td><td>开发</td><td>需求评审时</td><td>待确认</td></tr>
+</table></div>
+
+<h3 id="c9-1">9.1 给开发人员和开发 AI 的提示</h3>
+<p>用 AI 扫描本需求时，AI 要先把上表 4 个问题提示给开发人员，再开始设计和写代码：</p>
+<ol>
+<li>开始前先列出 4 个问题、影响范围和 9.2 的建议方案，提醒开发人员这些问题还没有结论。</li>
+<li>对照 789Bingo、789Games 两站现有的代码和数据逐条核对，两站分别给出结论和依据；查不到的写「未查到」，请开发人员确认，不要猜测。核对数据时，不要把会员名、订单号等会员数据提供给 AI 工具；只提供字段说明、汇总数，或去掉会员信息的示例。</li>
+<li>核对结果符合建议方案的前提时，优先采用建议方案；不符合时，说明原因并给出替代方案，由开发人员判断；属于第 5 点的，先由产品确认。</li>
+<li>没有结论前，不要把建议方案当成已确认的规则；受影响的部分先不定稿，其他部分可以先做。</li>
+<li>结论会改变页面显示、金额算法、可查日期，或需要改动奖金发放环节时，由开发人员先告诉产品，产品确认并更新本文后再开发。</li>
+</ol>
+
+<h3 id="c9-2">9.2 建议方案</h3>
+<p>按本需求的主要目标给出：从费用总数能查到每一笔，明细与报表金额一致，两站规则相同。以下是建议，不是已确认的规则，具体实现由技术确定。</p>
+<h4>Q3 费用名称取自哪里</h4>
+<ul>
+<li><b>影响</b>：报表分行、「费用名称」筛选、「查看明细」。</li>
+<li><b>建议</b>：按以下顺序取名称，报表和明细用同一个来源：<br>① 发放记录里已有奖金名称的，直接使用；<br>② 没有名称，但能对应到活动里具体奖金的，取该奖金的名称；<br>③ 两种都做不到的，从上线起在发放时一并记录所属活动和奖金名称；上线前的发放显示「-」（N2）。只增加记录，发放金额、到账时间和账变类型不变；采用这一做法时先告诉产品，由产品补充奖金发放的回归范围和回退要求。<br>人工补发、扣回、红包没有对应的奖金名称，显示「-」，不用补名称。</li>
+<li><b>不建议</b>：按金额或备注文字推测名称，容易把费用归错。</li>
+<li><b>需要给产品</b>：两站的活动核对清单，写明每个活动能否区分、名称取自哪里。不能区分的活动，由产品确定每种奖金的名称写法；补上之前显示「-」（N2），不用一个名称代替整个活动。</li>
+</ul>
+<h4>Q5 报表按哪个时区归日</h4>
+<ul>
+<li><b>影响</b>：明细的日期归属、占比、跨天核对。</li>
+<li><b>建议</b>：<br>① 报表现有的归日时区不改，否则上线前每天的金额会变化，不符合 N2；<br>② 明细直接沿用报表的归日结果，不另外计算；各活动的归日时区不一致时，明细也按报表对该活动的归日处理；<br>③ 占比用的当日存款额与报表按同一时区归日；789Games 现有的两者不一致时，先告诉产品，不直接修改。</li>
+<li><b>举例</b>：如果报表按 GMT-4 归日，发放时间为 2026-12-24 11:00:00（GMT+8）的记录属于 2026-12-23，查询 2026-12-23 时显示；在 GMT+8 的 2026-12-24 10:00:00 打开明细，默认的「今日」是 2026-12-23。</li>
+<li><b>需要给产品</b>：两站各自的归日时区，以及【资金明细】的显示时区。如果不是 GMT+8，由产品决定是否在页面上加说明。</li>
+</ul>
+<h4>Q6 存款额口径和为 0 时的显示</h4>
+<ul>
+<li><b>影响</b>：「占存款额的百分比」列和小计，其中 789Bingo 为新增列。</li>
+<li><b>建议</b>：<br>① 存款额沿用 789Games 现有的统计范围，789Bingo 按同一范围统计，不新定口径；<br>② 存款额为 0 时，沿用 789Games 现有的显示；现有显示为空白、报错或异常数值时，两站都改为显示「-」；<br>③ 小计先核对 789Games 现有的算法：与 N3 相同时直接沿用；不同时以现有算法为准，由产品更新 N3、示例和验收标准。</li>
+<li><b>需要给产品</b>：存款额包含和不包含的项目、为 0 时的现有显示、现有小计的算法。</li>
+</ul>
+<h4>Q7 发放记录保留多久</h4>
+<ul>
+<li><b>影响</b>：较早日期的明细查询和导出。</li>
+<li><b>建议</b>：先查两站发放记录的保留时长和报表最早可查的日期，再按结果处理：<br>① 发放记录不比报表短：直接使用，不用另外处理；<br>② 发放记录比报表短，但较早的记录有归档：明细同时能查到归档的记录；<br>③ 较早的记录已删除、无法恢复：上线前先延长保留时长，避免缺口扩大；把缺少明细的日期列给产品，由产品决定这些日期怎么显示。产品确定后，同步修改查询日期规则（N8）、测试说明和开发自查清单；确定之前仍按 N8 执行。</li>
+<li><b>不建议</b>：报表有金额而明细直接显示「暂无数据」，运营会误以为没有发放。</li>
+<li><b>需要给产品</b>：两站发放记录的保留时长、报表最早可查的日期、缺少明细的日期范围。</li>
+</ul>
+
+<h2 id="c10">10. 各角色协作 Tips</h2>
+<div class="roles-cards">
+  <div class="rc" style="--c:#C89A3C"><h4>设计</h4><ul><li>弹窗、页签、表格沿用现有样式；原型的淡色光晕只标示新增内容，不用还原。</li></ul></div>
+  <div class="rc" style="--c:#6A2BB8"><h4>前端</h4><ul><li>从「查看明细」进入时，先按活动更新费用名称选项，再选中该行的费用名称。</li></ul></div>
+  <div class="rc" style="--c:#1560A8"><h4>后端</h4><ul><li>先完成 Q3（发放记录能否区分奖金名称）的逐个活动核对，再开始报表分行。</li><li>4 个待确认问题的建议方案见 <a href="#c9-2">9.2 建议方案</a>。</li></ul></div>
+  <div class="rc" style="--c:#1B7A4C"><h4>测试</h4><ul><li>优先核对有多种奖金的活动，再核对跨天发放。</li></ul></div>
+  <div class="rc" style="--c:#B5601A"><h4>运营</h4><ul><li>发现某行费用异常时，点「查看明细」查看每一笔；要查某个会员当天的全部领取记录，把活动和费用名称改为「全部」，填写会员名后点「搜索」。</li></ul></div>
+  <div class="rc" style="--c:#8A1020"><h4>客服</h4><ul><li>玩家端没有变化，不需要对外说明。</li></ul></div>
+</div>
+
+<h2 id="appA">附录 A 评审清单核对</h2>
+<h3 id="appA-1">A.1 通用评审清单（知识库「四、通用需求评审清单」12 项）</h3>
+<div class="tbl"><table data-fit>
+<tr><th>项</th><th>结论</th><th>位置</th></tr>
+<tr><td>1. 合规</td><td class="w">涉及：能查看报表的账号，上线后可看到会员名和逐笔金额；不新增权限项，不改变玩家规则</td><td>N11、7. 上线方式</td></tr>
+<tr><td>2. 资金</td><td class="w">只展示发放记录，不产生账变</td><td>7. 上线方式</td></tr>
+<tr><td>3. 口径</td><td class="w">涉及：分行统计、小计、占比、明细与报表一致</td><td>N3、N9、N12</td></tr>
+<tr><td>4. 防刷与风控</td><td class="w">不涉及：不改变领取规则</td><td>-</td></tr>
+<tr><td>5. 多端范围</td><td class="w">只涉及管理后台，两站都做</td><td>1. 项目概述</td></tr>
+<tr><td>6. 后台配套</td><td class="w">涉及：弹窗内两个页签；不新增配置项</td><td>4. 运营后台需求</td></tr>
+<tr><td>7. 系统约束</td><td class="w">涉及：部分活动共用账变类型，费用名称来源待核对</td><td>9. 待确认事项</td></tr>
+<tr><td>8. 性能</td><td class="w">涉及：默认查今日并分页</td><td>8. 风险与依赖</td></tr>
+<tr><td>9. 安全</td><td class="w">涉及：无权限账号不能取得明细数据，不能导出</td><td>N11</td></tr>
+<tr><td>10. 上线方式</td><td class="w">两站各自上线，不设开关</td><td>7. 上线方式</td></tr>
+<tr><td>11. 验收</td><td class="w">14 条，含边界值、跨天、占比和权限</td><td>6. 验收标准</td></tr>
+<tr><td>12. 工单规范</td><td class="w">两站分别建需求单</td><td>-</td></tr>
+</table></div>
+<p>本需求不发放奖励，不涉及「全站报表接入」。</p>
+<h3 id="appA-2">A.2 异常边界覆盖（8 类）</h3>
+<div class="tbl"><table data-fit>
+<tr><th>类别</th><th>本需求处理位置</th></tr>
+<tr><td>边界值</td><td class="w">4.3 列表分页（页码越界、刚好一页）；存款额为 0 见 N3、Q6</td></tr>
+<tr><td>时间</td><td class="w">N12 日期归属；第 5 章 开始日期晚于结束日期</td></tr>
+<tr><td>异常</td><td class="w">第 5 章 加载失败、导出失败</td></tr>
+<tr><td>并发与重复</td><td class="w">第 5 章 查看期间产生新发放；只读页面，重复点击不产生数据</td></tr>
+<tr><td>状态</td><td class="w">N6 切换页签、关闭弹窗、自动刷新后保留条件和页码</td></tr>
+<tr><td>用户与权限</td><td class="w">N11；第 5 章 无权限</td></tr>
+<tr><td>端与版本</td><td class="w">不涉及：只有管理后台</td></tr>
+<tr><td>数据</td><td class="w">对账见 N12；历史数据和取不到费用名称见 N2；人工补发、扣回、红包见 N2、N5</td></tr>
+</table></div>
+
+<h2 id="appB">附录 B 原型对照表</h2>
+<p>原型页面：<a href="../prototype/admin/活动看板明细数据-监控大盘活动金额明细.html">监控大盘活动金额明细</a>。示例数据为虚构。</p>
+<div class="tbl"><table data-fit>
+<tr><th>原型视图</th><th>功能点</th><th>可演示的交互</th><th>是否模拟</th></tr>
+<tr data-fp="F01-01 F01-02"><td><a href="../prototype/admin/活动看板明细数据-监控大盘活动金额明细.html#cost">活动费用报表</a></td><td><span class="fp">F01-01</span> <span class="fp">F01-02</span></td><td class="w">按活动（可多选）和日期查询；「签到活动」分 2 行显示 2 种奖金；小计</td><td>真实交互</td></tr>
+<tr data-fp="F01-03"><td>活动费用报表</td><td><span class="fp">F01-03</span></td><td class="w">点「查看明细」带入活动、费用名称、日期</td><td>真实交互</td></tr>
+<tr data-fp="F02-01 F02-02 F02-03"><td><a href="../prototype/admin/活动看板明细数据-监控大盘活动金额明细.html#detail">活动明细</a></td><td><span class="fp">F02-01</span> <span class="fp">F02-02</span> <span class="fp">F02-03</span></td><td class="w">活动与费用名称联动、各项筛选、合计、分页、无数据</td><td>真实交互；无数据可用模拟场景切换</td></tr>
+<tr data-fp="F02-04"><td>活动明细</td><td><span class="fp">F02-04</span></td><td class="w">点「导出」显示成功提示</td><td>只提示，不生成文件</td></tr>
+<tr data-fp="F03-01"><td>活动费用报表、活动明细</td><td><span class="fp">F03-01</span></td><td class="w">每行活动费用与明细合计一致</td><td>真实交互</td></tr>
+<tr data-fp="F01-02"><td>-</td><td><span class="fp">F01-02</span></td><td class="w">取不到费用名称显示「-」和筛选中的「-」选项不演示，见 N2、N7</td><td>不演示</td></tr>
+<tr data-fp="F03-02"><td>-</td><td><span class="fp">F03-02</span></td><td class="w">权限不演示，见 N11</td><td>不演示</td></tr>
+</table></div>
+
+<h2 id="appD">附录 D 页面控件说明</h2>
+<p>本表由页面自动读取 <code>assets/dev-notes.js</code> 生成；开发和产品角色查看原型时，控件旁的「研发说明」显示同一份内容。</p>
+<div class="tbl"><table id="devTable" class="dev-tbl" data-fit data-iter=""><tr><th>编号</th><th>控件</th><th>说明</th><th>计算公式与规则</th></tr></table></div>
+
+</article></div>
+</div>
+<script>window.NAV_ROOT = "../";</script>
+<script src="../assets/nav-data.js"></script>
+<script src="../assets/nav.js"></script>
+<script src="../assets/proto-en.js"></script>
+<script src="../assets/dev-notes.js"></script>
+<script>
+(function () {
+  /* 功能点名称（与开发自查清单保持一致） */
+  var FP = {
+    F01: "活动费用报表", "F01-01": "报表列与筛选", "F01-02": "按费用名称分行", "F01-03": "查看明细",
+    F02: "活动明细", "F02-01": "明细列表", "F02-02": "筛选与联动", "F02-03": "合计与分页", "F02-04": "导出",
+    F03: "数据与权限", "F03-01": "数据一致", "F03-02": "查看权限"
+  };
+  var doc = document.getElementById("doc");
+
+  /* 子功能点锚点：第一处相关内容 */
+  Object.keys(FP).forEach(function (code) {
+    if (code.length === 3 || document.getElementById(code)) return;
+    var el = [].filter.call(doc.querySelectorAll('[data-fp~="' + code + '"]'), function (e) { var f = e.querySelector(".fp"); return f && f.textContent === code; })[0] ||
+      doc.querySelector('[data-fp~="' + code + '"]');
+    if (!el) return;
+    if (!el.id) { el.id = code; return; }
+    var a = document.createElement("span"); a.id = code;
+    (el.tagName === "TR" ? el.cells[0] : el).prepend(a);
+  });
+  /* 大功能点（如 F01）没有单独位置时，锚到它第一处相关内容 */
+  Object.keys(FP).forEach(function (code) {
+    if (code.length !== 3 || document.getElementById(code)) return;
+    var el = doc.querySelector('[data-fp~="' + code + '"]') || doc.querySelector('[data-fp^="' + code + '-"]');
+    if (!el) return;
+    var s = document.createElement("span"); s.id = code; (el.tagName === "TR" ? el.cells[0] : el).prepend(s);
+  });
+
+  /* 全文目录：按正文 h2 / h3 自动生成 */
+  var list = document.getElementById("toc-list"), sub = null;
+  doc.querySelectorAll("h2, h3").forEach(function (h) {
+    if (h.id === "toc" || !h.id) return;
+    var li = document.createElement("li"), a = document.createElement("a");
+    a.href = "#" + h.id; a.textContent = h.textContent; li.appendChild(a);
+    if (h.tagName === "H2") { list.appendChild(li); sub = document.createElement("ol"); li.appendChild(sub); }
+    else if (sub) sub.appendChild(li);
+  });
+  list.querySelectorAll("ol").forEach(function (o) { if (!o.children.length) o.remove(); });
+
+  /* 版本标注（v1.0 首版没有标注；以后的版本沿用这段逻辑） */
+  var rows = [].slice.call(document.querySelectorAll("#vtable tr[data-v]"));
+  /* 最新版本按版本号判断（不依赖表格的排列顺序） */
+  function vnum(v) { var m = /(\d+)\.(\d+)/.exec(v || ""); return m ? (+m[1]) * 1000 + (+m[2]) : -1; }
+  var latest = rows.reduce(function (a, r) { return vnum(r.dataset.v) > vnum(a) ? r.dataset.v : a; }, rows[0].dataset.v), sum = {};
+  rows.forEach(function (r) { sum[r.dataset.v] = r.dataset.sum; });
+  doc.querySelectorAll(".vmark").forEach(function (m) { if (m.dataset.v !== latest) m.classList.add("old"); });
+  var tip = null;
+  function hideTip() { if (tip) { tip.remove(); tip = null; } }
+  doc.querySelectorAll(".vtag").forEach(function (t) {
+    if (t.dataset.v !== latest) t.classList.add("old");
+    t.tabIndex = 0;
+    function show(e) {
+      if (e) e.stopPropagation();
+      hideTip();
+      tip = document.createElement("div"); tip.className = "vtip"; tip.textContent = t.dataset.v + "：" + (sum[t.dataset.v] || "");
+      document.body.appendChild(tip);
+      var r = t.getBoundingClientRect();
+      tip.style.left = Math.max(8, Math.min(r.left + scrollX, innerWidth - 370)) + "px"; tip.style.top = (r.bottom + scrollY + 6) + "px";
+    }
+    t.addEventListener("mouseenter", show); t.addEventListener("click", show); t.addEventListener("focus", show);
+    t.addEventListener("mouseleave", hideTip);
+  });
+  document.addEventListener("click", hideTip);
+  /* 涉及章节（生成内容规范第五章第 3 节）：按项数折叠，不分新旧版本——3 项以内直接列出；超过 3 项只显示「查看详细（共 N 项）」，点开后清单末尾有「收起」 */
+  document.querySelectorAll("[data-chg]").forEach(function (b) {
+    var ul = document.getElementById(b.dataset.chg); if (!ul) return;
+    var n = ul.querySelectorAll("li:not(.chg-fold)").length;
+    if (n <= 3) { ul.hidden = false; b.hidden = true; return; }
+    b.textContent = "查看详细（共 " + n + " 项）"; ul.hidden = true;
+    var fold = document.createElement("li"); fold.className = "chg-fold";
+    var fb = document.createElement("button"); fb.type = "button"; fb.className = "linkbtn"; fb.textContent = "收起";
+    fb.onclick = function () { ul.hidden = true; b.hidden = false; b.focus(); };
+    fold.appendChild(fb); ul.appendChild(fold);
+    b.onclick = function () { ul.hidden = false; b.hidden = true; };
+  });
+
+  /* 附录 C 前台文案中英对照：读取 assets/proto-en.js（window.PROTO_EN）自动生成 */
+  (function () {
+    var t = document.getElementById("enTable"), D = window.PROTO_EN || {}, keys = Object.keys(D); if (!t) return;
+    if (!keys.length) { var r0 = t.insertRow(); var c0 = r0.insertCell(); c0.colSpan = 3; c0.className = "w"; c0.textContent = "还没有填写英文对照（打包前在 assets/proto-en.js 填写）。"; return; }
+    keys.forEach(function (k, i) { var r = t.insertRow(); r.insertCell().textContent = i + 1; var a = r.insertCell(); a.className = "w"; a.textContent = k; var raw = String(D[k] == null ? "" : D[k]), tbd = /[（(]\s*(示意|placeholder)\s*[)）]/i.test(raw); if (tbd) { var g = document.createElement("span"); g.textContent = "英文未定稿"; g.title = "对照表里这条英文标了「示意」，还没定稿，见文案确认页"; g.style.cssText = "display:inline-block;margin-left:6px;padding:0 6px;border-radius:8px;background:#FFF3E0;color:#B45309;font-size:12px;white-space:nowrap"; a.appendChild(g); } var b = r.insertCell(); b.className = "w"; b.textContent = raw.replace(/\s*[（(]\s*(示意|placeholder)\s*[)）]\s*/gi, " ").replace(/\s{2,}/g, " ").trim(); });   /* 英文列只放界面实际显示的英文：去掉「（示意）」「(placeholder)」标记，和原型画面一致；未定稿的在中文列标「英文未定稿」（2026-12-16） */
+  })();
+
+  /* 附录 D 页面控件说明：读取 assets/dev-notes.js（window.DEV_NOTES）自动生成，按所在页面分组；多迭代 PRD 在表格上写 data-iter="v1.1"，只列这个迭代的控件 */
+  (function () {
+    var t = document.getElementById("devTable"), D = window.DEV_NOTES || {}, it = t ? t.getAttribute("data-iter") || "" : "";
+    if (!t) return;
+    var ids = Object.keys(D).filter(function (k) { var x = D[k].iter; return !it || !x || [].concat(x).indexOf(it) >= 0; });
+    if (!ids.length) { var r0 = t.insertRow(); var c0 = r0.insertCell(); c0.colSpan = 4; c0.className = "w"; c0.textContent = "还没有填写控件说明（在 assets/dev-notes.js 填写，原型控件加 data-dev 编号）。"; return; }
+    function line(box, k, v, cls) { if (!v) return; var p = document.createElement("div"); var b = document.createElement("span"); b.className = "dev-k"; b.textContent = k + "："; p.appendChild(b); var s = document.createElement("span"); if (cls) s.className = cls; s.textContent = v; p.appendChild(s); box.appendChild(p); }
+    var page = null;
+    ids.forEach(function (k) {
+      var d = D[k];
+      if (d.page !== page) { page = d.page; var g = t.insertRow(); var gc = g.insertCell(); gc.colSpan = 4; gc.className = "w"; gc.innerHTML = "<b></b>"; gc.firstChild.textContent = page || "（未写所在页面）"; }
+      var r = t.insertRow(); r.id = "dev-" + k; r.setAttribute("data-brief", (d.name || k) + "：" + (d.what || ""));
+      var c1 = r.insertCell(); c1.className = "dev-id"; c1.textContent = k;
+      r.insertCell().textContent = d.name || "";
+      var c3 = r.insertCell(); c3.className = "w"; line(c3, "作用", d.what); line(c3, "场景与状态", d.scene); line(c3, "交互结果", d.result); line(c3, "限制", d.limit);
+      var c4 = r.insertCell(); c4.className = "w"; line(c4, "公式", d.formula, "dev-f"); line(c4, "规则", d.rules);
+    });
+    /* 从原型「在 PRD 中查看」跳来（#dev-D01）时，行是刚生成的，浏览器打开页面时还找不到它：生成后定位一次，
+       表格自动列宽和字体加载会改变行的位置，load 后和稍后各再定位一次；用户自己滚动过就不再拉回 */
+    function goDev() {
+      var h = decodeURIComponent(location.hash.slice(1)); if (!/^dev-/.test(h)) return;
+      var row = document.getElementById(h); if (!row) return;
+      doc.querySelectorAll("tr.dev-hit").forEach(function (x) { x.classList.remove("dev-hit"); });
+      row.classList.add("dev-hit"); row.scrollIntoView({ block: "center", behavior: "instant" });   /* 不用平滑滚动：多次定位时平滑滚动会互相打断，后台标签页里也不执行 */
+    }
+    var moved = false;
+    ["wheel", "touchmove", "keydown"].forEach(function (ev) { window.addEventListener(ev, function () { moved = true; }, { once: true, passive: true }); });
+    function again() { if (!moved) goDev(); }
+    goDev();
+    window.addEventListener("load", function () { again(); setTimeout(again, 400); setTimeout(again, 1200); });
+    window.addEventListener("hashchange", function () { moved = false; goDev(); });
+  })();
+
+  /* 引用编号（规则 N、待确认 Q、功能点 F、控件说明 D）换成可点击的编号按钮（点击打开 PRD 并标出相关位置）由公共 assets/nav.js 统一处理（生成内容规范第五章第 2 节「引用编号」），本页不再自带脚本 */
+  /* 表格自动列宽（生成内容规范第五章第 2 节「表格排版」，参考「用户提款风控规则升级」需求包）：带 data-fit 的表，
+     表格宽度等于正文宽度、不出现水平滚动；从有富余的列把宽度挪给撑高行的列，直到整张表的高度不能再降低。单元格允许换行，不会溢出或重叠。
+     没写 <colgroup> 时自动补上。打开页面、窗口大小变化、目录栏展开收起、字体加载完成后各算一次 */
+  (function () {
+    function cols(tbl) {
+      var cs = tbl.querySelectorAll("col"); if (cs.length) return cs;
+      var first = tbl.rows[0]; if (!first) return cs;
+      var n = 0; [].forEach.call(first.cells, function (c) { n += c.colSpan || 1; });
+      var g = document.createElement("colgroup"); for (var i = 0; i < n; i++) g.appendChild(document.createElement("col"));
+      tbl.insertBefore(g, tbl.firstChild); return tbl.querySelectorAll("col");
+    }
+    function fit(tbl, force) {
+      var cl = cols(tbl); if (!cl.length) return;
+      var n = cl.length, W = tbl.parentNode.clientWidth; if (!W) return;
+      /* 宽度和上次计算时一样就不重算（列宽已经设好），避免窗口事件、切换标签时卡顿（2026-10-26，来源「客服系统待回复列表优化」实测） */
+      if (!force && tbl._fitW === W) return;
+      tbl._fitW = W;
+      var MIN = 44, STEP = Math.max(4, Math.round(W / 120));
+      var rows = [].slice.call(tbl.rows), len = [];
+      for (var c = 0; c < n; c++) { var m = 1; rows.forEach(function (r) { var cell = r.cells[c]; if (cell && cell.colSpan === 1) m = Math.max(m, cell.textContent.trim().length); }); len.push(Math.sqrt(m)); }
+      /* 每列下限：不会折行的元素（功能点标签 .fp、.nw、code、nobr）不能被挤出单元格（2026-10-26，来源「实体奖品管理」） */
+      var mn = []; for (var k = 0; k < n; k++) mn.push(MIN);
+      rows.forEach(function (r) { for (var k = 0; k < r.cells.length && k < n; k++) { var cell = r.cells[k]; if (cell.colSpan !== 1) continue; [].forEach.call(cell.querySelectorAll(".fp,.nw,.ui-nw,code,nobr"), function (e) { mn[k] = Math.max(mn[k], Math.ceil(e.getBoundingClientRect().width) + 20); }); } });
+      var sum = len.reduce(function (a, b) { return a + b; }, 0), w = len.map(function (l, i) { return Math.max(mn[i], Math.floor(W * l / sum)); });
+      /* 下限加起来超过可用宽度时，只从高于下限的列里按富余量扣，保证标签所在列不被按比例压到下限以下（2026-12-15，修复窄屏 3–5px 横向滚动） */
+      (function () { var tot = w.reduce(function (a, b) { return a + b; }, 0), over = tot - W; if (over <= 0) return; var sl = w.map(function (x, i) { return Math.max(0, x - mn[i]); }), ss = sl.reduce(function (a, b) { return a + b; }, 0); if (ss > 0) w = w.map(function (x, i) { return Math.floor(x - Math.min(sl[i], over * sl[i] / ss)); }); })();
+      var cells = [].slice.call(tbl.querySelectorAll("th,td")), rg = document.createRange();
+      /* 评分 = 表格总高度为主，各单元格文字高度之和为辅：先压最高的行，同高时也让其他格子少折行 */
+      function apply() { var s = w.reduce(function (a, b) { return a + b; }, 0); for (var i = 0; i < n; i++) cl[i].style.width = (w[i] / s * 100).toFixed(3) + "%"; var t = 0; cells.forEach(function (x) { rg.selectNodeContents(x); t += rg.getBoundingClientRect().height; }); return tbl.offsetHeight * 1000 + t; }
+      var best = apply(), guard = 0, improved = true;
+      while (improved && guard++ < 150) {
+        improved = false; var move = null;
+        /* 每轮同时试 1、2、4、8 倍步长，取评分下降最多的一次：一格要少折一行常要挪 20px 以上，只试单步会停在原处（2026-10-26，来源「用户提款风控规则升级」） */
+        [1, 2, 4, 8].forEach(function (k) {
+          var d = STEP * k;
+          for (var to = 0; to < n; to++) for (var from = 0; from < n; from++) {
+            if (to === from || w[from] - d < mn[from]) continue;
+            w[from] -= d; w[to] += d; var h = apply();
+            if (h < best - 0.5) { best = h; move = [from, to, d]; }
+            w[from] += d; w[to] -= d;
+          }
+        });
+        if (move) { w[move[0]] -= move[2]; w[move[1]] += move[2]; improved = true; }
+        apply();
+      }
+    }
+    function fitAll(force) { doc.querySelectorAll("table[data-fit]").forEach(function (t) { fit(t, force === true); }); }
+    var tm = 0; function later() { clearTimeout(tm); tm = setTimeout(fitAll, 150); }
+    window.addEventListener("resize", later); window.addEventListener("navtoggle", later);
+    /* 打开页面只算一次：等页面和字体都加载完（字体会改变文字宽度），不在脚本执行、字体就绪、load 时各算一遍 */
+    var loaded = document.readyState === "complete" ? Promise.resolve() : new Promise(function (r) { window.addEventListener("load", r); });
+    Promise.all([loaded, document.fonts && document.fonts.ready ? document.fonts.ready : null]).then(function () { fitAll(true); });
+  })();
+  /* 荧光蓝标注：网址以 #编号 结尾时出现（来自原型、开发自查清单等页面的编号标签和「在 PRD 中查看」） */
+  var banner = document.getElementById("fp-banner"), hits = [], pos = -1;
+  function report() { try { if (parent !== window) parent.postMessage({ type: "prd-hits", total: hits.length, pos: pos }, "*"); } catch (e) {} }
+  function clearHit() { doc.querySelectorAll(".fp-hit,.fp-cur").forEach(function (e) { e.classList.remove("fp-hit", "fp-cur"); }); hits = []; pos = -1; banner.hidden = true; }
+  function go(i) {
+    if (!hits.length) return;
+    pos = (i + hits.length) % hits.length;
+    hits.forEach(function (h) { h.classList.remove("fp-cur"); });
+    hits[pos].classList.add("fp-cur");
+    hits[pos].scrollIntoView({ block: "center", behavior: "instant" });   /* 不用平滑滚动：多次定位时会互相打断，后台标签页里也不执行 */
+    report();
+  }
+  /* 编号定位（所有需求通用，用户 2026-11-02）：原型和文档里点编号标签（规则 N、待确认 Q、功能点 F、研发说明 D）或研发说明弹窗「在 PRD 中查看」，
+     打开 PRD 并带 #编号；本页标出所有相关位置（荧光蓝底色，优先级最高），跳到文档中最前面的一处。
+     - F：data-fp 含该功能点的块；N / Q：定义行 + 正文里引用它的段落、表格行、列表项；
+     - D：研发说明关联的规则行（dev-notes 的 rules）+ 附录 D 行 + 正文里引用它的位置。 */
+  window.PRD_CODE_HL = true;
+  function mentions(code, add) {
+    var re = new RegExp("\\b" + code + "\\b"), w = document.createTreeWalker(doc, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) {
+      if (!re.test(n.nodeValue) || !n.parentNode.closest || n.parentNode.closest("h1,h2,h3,.toc-full,#fp-banner,script,style")) continue;
+      var p = n.parentNode.closest("button") ? n.parentNode.closest("button").parentNode : n.parentNode;   /* 编号按钮里的文字：标它所在的整段，不只标按钮 */
+      add(p.closest("tr,li,p,dd,blockquote,h4") || p.closest(".vmark") || p);
+    }
+  }
+  function applyHit() {
+    var code = decodeURIComponent(location.hash.slice(1)), set = [];
+    clearHit();
+    function add(e) { if (e && set.indexOf(e) < 0 && !set.some(function (s) { return s.contains(e); })) { set = set.filter(function (s) { return !e.contains(s); }); set.push(e); } }
+    var title = "";
+    if (/^F\d{2}(-\d{2})?$/.test(code) && FP[code]) {
+      doc.querySelectorAll("[data-fp]").forEach(function (e) {
+        if (e.dataset.fp.split(/\s+/).some(function (c) { return c === code || c.indexOf(code + "-") === 0; })) add(e);
+      });
+      var big = code.slice(0, 3);
+      title = code.length > 3 ? big + " " + FP[big] + " › " + code + " " + FP[code] : code + " " + FP[code];
+    } else if (/^[NQ]\d{1,3}$/.test(code)) {
+      var row = document.getElementById(code.toLowerCase()); if (!row) { report(); return; }
+      add(row); mentions(code, add);
+      title = code + " " + (row.getAttribute("data-brief") || (row.cells[1] ? row.cells[1].textContent.trim().slice(0, 40) : ""));
+    } else if (/^D\d{2,3}$/.test(code)) {
+      var d = (window.DEV_NOTES || {})[code]; if (!d) { report(); return; }
+      String(d.rules || "").split(/[、,，\s]+/).forEach(function (r) { var m = /^[NQ]\d{1,3}/.exec(r); var e = m && document.getElementById(m[0].toLowerCase()); if (e) add(e); });
+      add(document.getElementById("dev-" + code)); mentions(code, add);
+      title = code + " " + (d.name || "");
+    } else { report(); return; }
+    hits = set.filter(Boolean).sort(function (a, b) { return a.compareDocumentPosition(b) & 4 ? -1 : 1; });
+    hits.forEach(function (e) { e.classList.add("fp-hit"); });
+    if (!hits.length) { report(); return; }
+    if (title.length > 60) title = title.slice(0, 60) + "…";
+    document.getElementById("fp-text").textContent = "正在查看：" + title + "（共标出 " + hits.length + " 处，已跳到最前面一处）";
+    banner.hidden = false;
+    go(0);
+    /* 表格自动列宽、字体加载、编号按钮替换会改变上方高度：用户没动之前再定位几次 */
+    var moved = false, stop = function () { moved = true; };
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (ev) { window.addEventListener(ev, stop, { once: true, passive: true, capture: true }); });
+    [300, 900, 2000].forEach(function (ms) { setTimeout(function () { if (!moved && hits.length) go(pos); }, ms); });
+  }
+  document.getElementById("fp-clear").onclick = function () { clearHit(); history.replaceState(null, "", location.pathname); report(); };
+  window.addEventListener("message", function (e) {
+    var d = e.data || {};
+    if (d.type === "prd-step") go(pos + d.dir);
+    if (d.type === "prd-show") { if (location.hash === "#" + d.code) applyHit(); else location.hash = d.code; }
+  });
+  window.addEventListener("hashchange", applyHit);
+  applyHit();
+})();
+</script>
+</body>
+</html>

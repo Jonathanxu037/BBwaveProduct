@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>活动看板明细数据-后台操作手册</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="with-nav">
+  <header class="mh">
+    <div class="k"><span data-site-tag>789BINGO</span> · 后台操作手册 <span class="vp">v1.0</span></div>
+    <h1>活动看板明细数据 · 活动费用查询操作手册</h1>
+    <p>写给运营和客服：在监控大盘查看每种奖金发了多少、发给了谁。789Bingo 和 789Games 操作相同，只有日期快捷按钮不同。</p>
+    <div class="btns"><a class="b1" href="../prototype/admin/活动看板明细数据-监控大盘活动金额明细.html">打开后台原型 ›</a><a class="b2" href="活动看板明细数据-需求开发PRD文档.html">查看 PRD ›</a></div>
+  </header>
+
+  <div class="mk">
+    <b>重要结论</b>
+    <ul>
+      <li>弹窗里的「活动费用报表」每种奖金一行，不再显示「活动状态」「活动目的」；789Bingo 新增「占存款额的百分比」列（PRD「0. 本迭代范围」）。</li>
+      <li>新增「活动明细」，明细合计与活动费用报表对应行的金额一致（PRD「0. 本迭代范围」）。</li>
+      <li>【数据报表 › 活动费用报表】【数据报表 › 活动报表】两个菜单页没有变化（PRD「0. 本迭代范围」）。</li>
+      <li>只用于查看和导出，不影响奖金发放和会员余额（PRD「7. 上线方式」）。</li>
+    </ul>
+  </div>
+
+  <div class="mbody">
+    <nav class="mtoc" aria-label="手册目录">
+      <a href="#m0">整体操作流程</a>
+      <a href="#m1">01 活动费用报表</a>
+      <a href="#m2">02 活动明细</a>
+      <a href="#m3">03 权限与数据时间</a>
+      <a href="#m9">常见问题</a>
+    </nav>
+    <div>
+      <section class="mcard" id="m0">
+        <h2>整体操作流程</h2>
+        <div class="msteps">
+          <div class="mstep"><i>1</i><div>进入【平台概况 › 监控大盘】，点「活动金额」卡片，打开「业务指标实时监控」弹窗。</div></div>
+          <div class="mstep"><i>2</i><div>切换到「活动费用报表」，查看每个活动、每种奖金的参与人数和活动费用。</div></div>
+          <div class="mstep"><i>3</i><div>点某一行的「查看明细」，查看这笔费用由哪些发放组成。</div></div>
+          <div class="mstep"><i>4</i><div>需要查某个会员或订单时，在「活动明细」填写会员名或订单号，点「搜索」。</div></div>
+          <div class="mstep"><i>5</i><div>需要线下核对时点「导出」。</div></div>
+        </div>
+      </section>
+
+      <section class="mcard" id="m1">
+        <h2><span class="no2">01</span>活动费用报表</h2>
+        <p>按日期、活动、费用名称查看发放总数。原型：<a href="../prototype/admin/活动看板明细数据-监控大盘活动金额明细.html#cost">活动费用报表</a>。</p>
+        <h3>菜单路径与权限</h3>
+        <p>【平台概况 › 监控大盘】›「活动金额」卡片 ›「活动费用报表」。权限沿用现有。</p>
+        <h3>筛选</h3>
+        <table data-fit>
+          <tr><th>筛选项</th><th>说明</th></tr>
+          <tr><td>活动</td><td>可选一个或多个：先分「进行中」「已下架」，再选活动</td></tr>
+          <tr><td>查询日期</td><td>可手动选择，也可点快捷按钮</td></tr>
+          <tr><td>快捷按钮（789Games）</td><td>今日、昨日、本月报表、上月报表</td></tr>
+          <tr><td>快捷按钮（789Bingo）</td><td>本周报表、上周、本月报表、上月报表</td></tr>
+        </table>
+        <h3>字段说明</h3>
+        <table data-fit>
+          <tr><th>字段</th><th>含义</th></tr>
+          <tr><td>日期、活动名称</td><td>奖金发放的日期和所属活动</td></tr>
+          <tr><td>费用名称</td><td>会员在该活动领取的奖金名称；一个活动有多种奖金时，每种一行。取不到名称的显示「-」，同一日期、同一活动合为一行</td></tr>
+          <tr><td>参与人数</td><td>领取该奖金的会员数，同一会员只计 1 次，只有扣回的会员不计入；小计为各行相加</td></tr>
+          <tr><td>活动费用</td><td>该奖金的发放金额之和（₱），扣回按负数计入</td></tr>
+          <tr><td>占存款额的百分比</td><td>该行活动费用 ÷ 该日存款额 × 100%；小计 = 活动费用小计 ÷ 查询日期内每一天的存款额之和 × 100%，不是各行百分比相加</td></tr>
+          <tr><td>操作</td><td>「查看明细」：查看该行的逐笔发放记录</td></tr>
+        </table>
+        <h3>操作步骤</h3>
+        <div class="msteps">
+          <div class="mstep"><i>1</i><div>选择活动和查询日期，点「搜索」；或点日期快捷按钮。</div></div>
+          <div class="mstep"><i>2</i><div>找到要核对的行，点「查看明细」，切换到「活动明细」并自动带入该行的活动、费用名称和日期。</div></div>
+        </div>
+        <h3>注意事项</h3>
+        <ul>
+          <li>一个会员领取多种奖金时，小计的参与人数会重复计算，不等于实际人数。</li>
+        </ul>
+      </section>
+
+      <section class="mcard" id="m2">
+        <h2><span class="no2">02</span>活动明细</h2>
+        <p>逐笔查看奖金发放记录，每发放一笔显示一行，最新的在最上面。原型：<a href="../prototype/admin/活动看板明细数据-监控大盘活动金额明细.html#detail">活动明细</a>。</p>
+        <h3>菜单路径与权限</h3>
+        <p>【平台概况 › 监控大盘】›「活动金额」卡片 ›「活动明细」。能查看弹窗内活动费用报表的账号即可查看。</p>
+        <h3>筛选说明</h3>
+        <table data-fit>
+          <tr><th>筛选项</th><th>说明</th><th>默认值</th></tr>
+          <tr><td>活动</td><td>可选一个或多个；选择后，费用名称只列所选活动的奖金</td><td>全部</td></tr>
+          <tr><td>费用名称</td><td>每次改变所选活动后恢复为「全部」；「-」表示取不到名称的发放</td><td>全部</td></tr>
+          <tr><td>会员名</td><td>填写完整会员名，只填一部分查不到</td><td>空</td></tr>
+          <tr><td>订单号</td><td>填写完整订单号，只填一部分查不到</td><td>空</td></tr>
+          <tr><td>查询日期</td><td>包含开始日和结束日，日期归属与活动费用报表相同；也可点日期快捷按钮，按钮与活动费用报表相同</td><td>今日</td></tr>
+        </table>
+        <h3>字段说明</h3>
+        <table data-fit>
+          <tr><th>字段</th><th>含义</th></tr>
+          <tr><td>发放时间</td><td>奖金到账时间，扣回为扣款时间（GMT+8）</td></tr>
+          <tr><td>订单号</td><td>该笔发放的订单号</td></tr>
+          <tr><td>会员名</td><td>领取奖金的会员；显示和脱敏与本站【资金明细】相同</td></tr>
+          <tr><td>活动名称、费用名称</td><td>与活动费用报表一致</td></tr>
+          <tr><td>账变类型</td><td>该笔发放在【资金明细】「交易类型」列显示的子类型名称</td></tr>
+          <tr><td>发放金额</td><td>该笔实际到账金额（₱）；扣回显示为负数</td></tr>
+          <tr><td>合计</td><td>当前条件下全部记录的发放金额之和，不限当前页</td></tr>
+        </table>
+        <h3>操作步骤</h3>
+        <div class="msteps">
+          <div class="mstep"><i>1</i><div>设置筛选条件，点「搜索」；或点日期快捷按钮。多个条件需同时满足。</div></div>
+          <div class="mstep"><i>2</i><div>查看记录和末行的合计。</div></div>
+          <div class="mstep"><i>3</i><div>点「导出」，导出当前搜索结果的全部记录，不限当前页。</div></div>
+        </div>
+        <h3>注意事项</h3>
+        <ul>
+          <li>修改条件后，先点「搜索」再导出，否则导出的仍是当前列表的结果。点「查看明细」后可以直接导出该行的明细。</li>
+          <li>条件和页码会保留：切换页签、关闭弹窗再打开、每 5 分钟自动刷新。</li>
+          <li>恢复默认条件：离开监控大盘，或手动刷新浏览器页面。</li>
+          <li><span class="warn-2">※ 导出文件含会员名和金额，只用于内部核对，不外传。</span></li>
+        </ul>
+      </section>
+
+      <section class="mcard" id="m3">
+        <h2><span class="no2">03</span>权限与数据时间</h2>
+        <ul>
+          <li>权限：没有新增权限项。能查看弹窗内活动费用报表的账号，可以查看活动明细；能导出该报表的账号，可以导出活动明细。</li>
+          <li>日期归属：与活动费用报表相同；发放时间按 GMT+8 显示。和【资金明细】核对时，两处时间可能相差 12 小时，以订单号核对，不以时间核对。</li>
+          <li>数据范围：活动明细和活动费用报表相同；报表还没有统计到的发放，明细也不显示。</li>
+        </ul>
+      </section>
+
+      <section class="mcard" id="m9">
+        <h2>常见问题</h2>
+        <dl class="faq">
+          <dt>同一个活动为什么有好几行？</dt>
+          <dd>每个日期、每种奖金各一行：当天发放了多种奖金，或查询了多天，都会有多行。同一天的几行相加，就是该活动当天的总费用。</dd>
+          <dt>费用名称为什么显示「-」？</dt>
+          <dd>① 人工补发、扣回、红包：没有对应的奖金名称，属于正常。<br>② 上线前的部分发放：取不到奖金名称。<br>③ 上线后的活动奖金：转技术补上名称。<br>三种情况的金额都照常计入。</dd>
+          <dt>某行费用异常，怎么查？</dt>
+          <dd>点该行「查看明细」，查看每笔的会员和金额。要查某个会员当天的全部领取记录，把活动和费用名称改为「全部」，填写会员名后点「搜索」。</dd>
+          <dt>输入会员名后为什么显示「暂无数据」？</dt>
+          <dd>先确认填写的是完整会员名，再检查活动、费用名称和日期是否选对。全部条件需同时满足。</dd>
+          <dt>在哪里看「活动状态」「活动目的」？</dt>
+          <dd>在【数据报表 › 活动费用报表】菜单页查看，该页面没有变化。</dd>
+        </dl>
+      </section>
+    </div>
+  </div>
+</div>
+<script>window.NAV_ROOT = "../";</script>
+<script src="../assets/nav-data.js"></script>
+<script src="../assets/nav.js"></script>
+</body>
+</html>

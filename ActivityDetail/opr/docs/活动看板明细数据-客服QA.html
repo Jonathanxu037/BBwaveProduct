@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>活动看板明细数据-客服QA</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<!-- 只给内部人员使用的需求：只写中文，不写玩家问法、英文和复制按钮（需求包框架规范第 6.2 节） -->
+<body class="qa-page" data-lang="zh">
+<div class="with-nav">
+<div class="desk"><article class="paper qa">
+
+<h1 class="doc-title">活动看板明细数据 · 客服 QA</h1>
+<div class="doc-meta"><span>版本：v1.0</span><span>适用：运营、客服</span><span>依据：PRD、<a href="活动看板明细数据-后台操作手册.html">后台操作手册</a></span></div>
+<hr class="doc-rule">
+
+<h2 id="q0">适用范围</h2>
+<p>本需求上线后，管理后台【平台概况 › 监控大盘】的「活动金额」弹窗。789Bingo 和 789Games 规则相同，只有日期快捷按钮不同。只给内部人员使用，不对玩家说明。</p>
+
+<h2 id="q1">这次改了什么</h2>
+<ul>
+  <li>玩家端没有变化，奖金的领取和发放规则不变。</li>
+  <li>「活动费用报表」每种奖金一行，每行可点「查看明细」。</li>
+  <li>新增「活动明细」，可按会员名或订单号查到每一笔奖金发放。</li>
+</ul>
+
+<h2 id="q2">核查步骤</h2>
+<p>需要确认某个会员是否领到奖金时，按顺序查：</p>
+<ol class="qa-steps">
+  <li><b>打开明细</b>：【平台概况 › 监控大盘】→ 点「活动金额」卡片 →「活动明细」。</li>
+  <li><b>填写条件</b>：填写完整会员名，选择查询日期，活动和费用名称选「全部」，点「搜索」。</li>
+  <li><b>核对记录</b>：看发放时间、活动名称、费用名称、发放金额。有记录表示该笔奖金已到账。</li>
+  <li><b>没有记录时</b>：检查会员名是否完整、日期是否正确。【资金明细】和活动明细的显示时区可能不同，时间可能相差 12 小时；查不到时把日期前后各放宽 1 天，用订单号核对。刚到账的奖金，等活动费用报表更新后再查。仍查不到的，按「转交与升级」处理。</li>
+</ol>
+
+<h2 id="q3">问答</h2>
+<section class="qa-card" id="qa1">
+  <h3><span class="qa-no">1</span>怎么查某个会员领了哪些活动奖金？</h3>
+  <div class="qa-row"><b>谁会问</b><div>客服、运营</div></div>
+  <div class="qa-row"><b>怎么答</b><div>在「活动明细」填写完整会员名并选择日期，活动和费用名称选「全部」，点「搜索」。列表就是该会员在所选日期的活动奖金记录。</div></div>
+  <div class="qa-row"><b>先查什么</b><div>会员名是否完整；只填一部分查不到。</div></div>
+</section>
+<section class="qa-card" id="qa2">
+  <h3><span class="qa-no">2</span>同一个活动为什么有好几行？</h3>
+  <div class="qa-row"><b>谁会问</b><div>运营</div></div>
+  <div class="qa-row"><b>怎么答</b><div>每个日期、每种奖金各一行；同一天的几行相加，就是该活动当天的总费用。</div></div>
+  <div class="qa-row"><b>先查什么</b><div>看「日期」和「费用名称」是否不同。</div></div>
+</section>
+<section class="qa-card" id="qa3">
+  <h3><span class="qa-no">3</span>参与人数的小计为什么比实际人数多？</h3>
+  <div class="qa-row"><b>谁会问</b><div>运营</div></div>
+  <div class="qa-row"><b>怎么答</b><div>小计是各行相加。同一会员领取多种奖金时，每行各计 1 次，小计会重复计算。</div></div>
+  <div class="qa-row"><b>先查什么</b><div>在「活动明细」按会员名查询，看是否有多个费用名称。</div></div>
+</section>
+<section class="qa-card" id="qa4">
+  <h3><span class="qa-no">4</span>费用名称为什么显示「-」？</h3>
+  <div class="qa-row"><b>谁会问</b><div>运营</div></div>
+  <div class="qa-row"><b>怎么答</b><div>① 人工补发、扣回、红包：没有对应的奖金名称，属于正常。<br>② 上线前的部分发放：取不到奖金名称。<br>金额都照常计入，不影响核对。</div></div>
+  <div class="qa-row"><b>先查什么</b><div>看「账变类型」是不是人工补发、扣回或红包，再看发放时间是否在上线之前。都不是时转技术。</div></div>
+</section>
+<section class="qa-card" id="qa5">
+  <h3><span class="qa-no">5</span>为什么看不到「活动明细」？</h3>
+  <div class="qa-row"><b>谁会问</b><div>运营、客服</div></div>
+  <div class="qa-row"><b>怎么答</b><div>能查看弹窗内「活动费用报表」的账号才能看到。没有权限时，按公司现有流程申请弹窗内活动费用报表的查看权限。</div></div>
+  <div class="qa-row"><b>先查什么</b><div>该账号能否看到弹窗内的「活动费用报表」；能看到报表却看不到明细时转技术。</div></div>
+</section>
+<section class="qa-card" id="qa6">
+  <h3><span class="qa-no">6</span>「活动状态」「活动目的」去哪里看？</h3>
+  <div class="qa-row"><b>谁会问</b><div>运营</div></div>
+  <div class="qa-row"><b>怎么答</b><div>在【数据报表 › 活动费用报表】菜单页查看，该页面没有变化。</div></div>
+  <div class="qa-row"><b>先查什么</b><div>-</div></div>
+</section>
+
+<h2 id="q4">转交与升级</h2>
+<div class="tbl"><table class="qa-tbl">
+  <thead><tr><th>情况</th><th>转给</th><th>要收集的信息</th></tr></thead>
+  <tbody>
+    <tr><td>明细合计与报表该行的活动费用不一致</td><td>技术</td><td>站点、日期、活动名称、费用名称、两边的金额、截图</td></tr>
+    <tr><td>会员资金明细里有奖金，报表更新后活动明细仍查不到</td><td>技术</td><td>站点、会员名、订单号、到账时间、金额</td></tr>
+    <tr><td>会员符合领奖条件，但资金明细和活动明细都没有记录</td><td>运营</td><td>站点、会员名、活动名称、参与时间</td></tr>
+    <tr><td>某个会员的领取次数或金额异常</td><td>运营</td><td>站点、会员名、日期、活动明细导出文件（先按该会员名搜索再导出；文件只发给处理人，不外传）</td></tr>
+    <tr><td>上线后的活动奖金，费用名称显示「-」（人工补发、扣回、红包除外）</td><td>技术</td><td>站点、活动名称、订单号、发放时间、截图</td></tr>
+    <tr><td>能看到弹窗内的「活动费用报表」，看不到「活动明细」</td><td>技术</td><td>站点、后台账号名、发现时间、截图</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="q5">资料未覆盖的问题</h2>
+<ul class="qa-open">
+  <li>「活动金额」卡片与活动费用报表的小计为什么不一致：开发核对中，有人问起时转产品。</li>
+</ul>
+
+</article></div>
+</div>
+<script>window.NAV_ROOT = "../";</script>
+<script src="../assets/nav-data.js"></script>
+<script src="../assets/nav.js"></script>
+</body>
+</html>

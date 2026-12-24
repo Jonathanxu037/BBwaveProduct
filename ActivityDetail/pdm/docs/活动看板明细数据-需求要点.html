@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>活动看板明细数据-需求要点</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="with-nav">
+<div class="desk"><article class="paper">
+
+<h1 class="doc-title">活动看板明细数据 · 需求要点 · v1.0</h1>
+<div class="doc-meta"><span>版本：v1.0</span><span>端：管理后台（789Bingo、789Games）</span><span>依据：<a href="活动看板明细数据-需求开发PRD文档.html">需求开发 PRD 文档</a></span></div>
+<hr class="doc-rule">
+
+<h2 id="k1">一句话需求</h2>
+<div class="oneline">在管理后台【平台概况 › 监控大盘】点「活动金额」卡片打开的弹窗中：新增「活动明细」页签，逐笔显示活动费用的发放记录；「活动费用报表」页签增加「费用名称」列和「查看明细」，去掉「活动状态」「活动目的」。趋势图和活动费用的统计范围不变。</div>
+
+<h2 id="k2">业务流程</h2>
+<div class="flow">
+  <div class="fs"><div class="no">1</div><div><b>打开弹窗（沿用现有）</b>：监控大盘 → 点「活动金额」卡片。</div></div>
+  <div class="fa">↓</div>
+  <div class="fs key"><div class="no">2</div><div><b>看汇总</b>：切换到「活动费用报表」，每种奖金一行。</div></div>
+  <div class="fa">↓</div>
+  <div class="fs key"><div class="no">3</div><div><b>进入明细</b>：两种方式见下方 A、B。</div></div>
+  <div class="fa">↓</div>
+  <div class="fs"><div class="no">4</div><div><b>查询和导出</b>：调整筛选 → 点「搜索」→ 需要时点「导出」。</div></div>
+</div>
+<div class="brs">
+  <div class="bc"><h5>A - 点报表行的「查看明细」</h5><p class="s"><b>带入该行的一个活动、费用名称、日期</b><small>明细合计等于该行的活动费用</small></p></div>
+  <div class="bc"><h5>B - 直接点「活动明细」页签</h5><p class="s"><b>首次进入显示今日全部活动</b><small>再次进入保留最近一次的条件和页码</small></p></div>
+</div>
+
+<h2 id="k3">开发功能点</h2>
+<p><b>开发人员和开发 AI 请先看</b>：有 4 个技术问题还没有结论（费用名称来源、报表归日时区、存款额口径、发放记录保留时长）。开始开发前，先看 PRD <a href="活动看板明细数据-需求开发PRD文档.html#c9">9. 待确认事项</a>里的问题、AI 提示和建议方案。</p>
+
+<div class="fpcard" id="F01-01">
+  <h3><span class="code">F01-01</span>报表列与筛选<a href="活动看板明细数据-需求开发PRD文档.html#F01-01">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul>
+      <li>列依次为：日期、活动名称、费用名称、参与人数、活动费用、占存款额的百分比、操作。两站相同，其中 789Bingo 的「占存款额的百分比」为新增。</li>
+      <li>去掉「活动状态」「活动目的」两列和「活动目的」筛选。</li>
+      <li>「活动」沿用现有的两级多选：先分「进行中」「已下架」，再选一个或多个活动。</li>
+      <li>「费用名称」「参与人数」旁显示「?」提示，内容见 PRD「4.4 帮助提示内容」。</li>
+      <li>导出的列与页面一致，不含「操作」。</li>
+      <li>【数据报表 › 活动费用报表】【数据报表 › 活动报表】两个菜单页不改。</li>
+    </ul>
+    <b>公式</b>
+    <div class="formula">无</div>
+    <b>涉及端</b>
+    <div class="ends"><span>后台前端</span><span>后端</span></div>
+  </div>
+</div>
+
+<div class="fpcard" id="F01-02">
+  <h3><span class="code">F01-02</span>按费用名称分行<a href="活动看板明细数据-需求开发PRD文档.html#F01-02">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul>
+      <li>费用名称显示会员在该活动领取的奖金名称，上线前能取到名称的发放也一样。每个活动的发放记录能否区分奖金名称、名称取自哪里，待开发核对。</li>
+      <li>同一日期、同一活动每种奖金一行；当日没有发放的奖金不显示。</li>
+      <li>取不到名称的显示「-」，同一日期、同一活动合为一行，照常计入金额。</li>
+      <li>上线后的活动奖金显示「-」时，由开发补上名称；人工补发、扣回、红包显示「-」属于正常，不用补名称。</li>
+      <li>小计统计当前条件下的全部行，不限当前页；没有数据时不显示小计。</li>
+    </ul>
+    <b>示意</b>
+    <div class="tbl"><table data-fit>
+      <tr><th>日期</th><th>活动名称</th><th>费用名称</th><th>说明</th></tr>
+      <tr><td>上线后某日</td><td>签到活动</td><td>每日签到奖金</td><td>有 2 种奖金，分 2 行</td></tr>
+      <tr><td>上线后某日</td><td>签到活动</td><td>连续签到奖金</td><td>同上</td></tr>
+      <tr><td>上线前某日</td><td>签到活动</td><td>-</td><td>取不到名称，合为 1 行</td></tr>
+    </table></div>
+    <b>公式</b>
+    <div class="formula">参与人数 = 领取该奖金的会员数（同一会员只计 1 次，只有扣回的会员不计入）；小计 = 各行相加<br>活动费用 = 该奖金的发放金额之和（扣回按负数计入）；小计 = 各行相加<br>占存款额的百分比 = 该行活动费用 ÷ 该日存款额 × 100%，四舍五入保留 2 位小数<br>占比小计 = 活动费用小计 ÷ 查询日期内每一天的存款额之和 × 100%；同一天只计一次，当天没有发放也计入<br>示例：2 天存款额为 62,000.00 和 58,500.00，某活动只在第 1 天发放 160.00 → 该行 0.26%，小计 0.13%<br>金额按原始金额累加，最后保留 2 位小数；占比用取整前的金额计算<br>存款额的统计范围和存款额为 0 时的显示：两站相同，待开发核对</div>
+    <b>涉及端</b>
+    <div class="ends"><span>后台前端</span><span>后端</span></div>
+  </div>
+</div>
+
+<div class="fpcard" id="F01-03">
+  <h3><span class="code">F01-03</span>查看明细<a href="活动看板明细数据-需求开发PRD文档.html#F01-03">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul>
+      <li>报表每行的「操作」列显示「查看明细」，小计行不显示。</li>
+      <li>点击后切换到「活动明细」第 1 页，带入该行的一个活动、费用名称、日期。</li>
+      <li>清空会员名和订单号。</li>
+    </ul>
+    <b>公式</b>
+    <div class="formula">开始日期 = 结束日期 = 该行日期</div>
+    <b>涉及端</b>
+    <div class="ends"><span>后台前端</span></div>
+  </div>
+</div>
+
+<div class="fpcard" id="F02-01">
+  <h3><span class="code">F02-01</span>明细列表<a href="活动看板明细数据-需求开发PRD文档.html#F02-01">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul>
+      <li>「活动费用报表」之后新增「活动明细」页签，每发放一笔奖金显示一行。</li>
+      <li>只在「监控指标」为「活动金额」时显示；切换到其他指标时，与「活动费用报表」页签一起不显示。</li>
+      <li>字段依次为：发放时间、订单号、会员名、活动名称、费用名称、账变类型、发放金额。发放时间为奖金到账时间，扣回为扣款时间。</li>
+      <li>账变类型显示该笔在【资金明细】「交易类型」列的子类型名称；会员名的显示和脱敏与【资金明细】相同。</li>
+      <li>人工补发、扣回、红包：报表已计入的逐笔显示，扣回为负数；报表没有计入的不显示。</li>
+      <li>按发放时间倒序，时间相同按订单号倒序。</li>
+      <li>默认条件：今日、全部活动、全部费用名称；「今日」按报表归日的时区计算，与报表相同。首次点页签、离开监控大盘或手动刷新浏览器页面后，使用默认条件。</li>
+      <li>切换页签、关闭弹窗再打开、每 5 分钟自动刷新，都保留最近一次的条件和页码；过了零点，已选日期不自动改成新的一天。</li>
+    </ul>
+    <b>公式</b>
+    <div class="formula">无</div>
+    <b>涉及端</b>
+    <div class="ends"><span>后台前端</span><span>后端</span></div>
+  </div>
+</div>
+
+<div class="fpcard" id="F02-02">
+  <h3><span class="code">F02-02</span>筛选与联动<a href="活动看板明细数据-需求开发PRD文档.html#F02-02">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul>
+      <li>筛选：活动、费用名称、会员名、订单号、查询日期；快捷按钮与活动费用报表相同。</li>
+      <li>「活动」可多选；费用名称只列所选活动的，活动为「全部」时列出所有费用名称；有取不到费用名称的发放时，选项包含「-」。</li>
+      <li>每次改变所选活动，费用名称恢复为「全部」；点「搜索」才更新列表。选项不随查询日期变化。</li>
+
+      <li>最长跨度和清空日期的处理与活动费用报表现有相同；至少能查一整月，不要求填写会员名。</li>
+      <li>报表能查到的日期，明细都能查到（发放记录的保留时长待开发核对）。</li>
+      <li>会员名、订单号去掉首尾空格后精确匹配。</li>
+      <li>点「搜索」或日期快捷按钮后回到第 1 页。</li>
+    </ul>
+    <b>判定条件</b>
+    <div class="formula">显示的记录 = 同时满足全部已填条件；为「全部」或为空的条件不限制<br>开始日期 ≤ 发放日期 ≤ 结束日期（日期归属与活动费用报表相同）</div>
+    <b>涉及端</b>
+    <div class="ends"><span>后台前端</span><span>后端</span></div>
+  </div>
+</div>
+
+<div class="fpcard" id="F02-03">
+  <h3><span class="code">F02-03</span>合计与分页<a href="活动看板明细数据-需求开发PRD文档.html#F02-03">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul>
+      <li>列表末行显示合计；没有新发放时，翻页后合计不变；没有记录时不显示。</li>
+      <li>报表统计到新发放后，点「搜索」或翻页时，列表、总条数和合计一起更新。</li>
+      <li>页码分页，默认每页 20 条，可选 10、20、50、100；改每页条数后回到第 1 页。</li>
+      <li>前往页码小于 1 到第 1 页，大于总页数到末页，非数字停在当前页。</li>
+    </ul>
+    <b>公式</b>
+    <div class="formula">合计 = 当前条件下全部记录的发放金额之和（不限当前页）</div>
+    <b>涉及端</b>
+    <div class="ends"><span>后台前端</span><span>后端</span></div>
+  </div>
+</div>
+
+<div class="fpcard" id="F02-04">
+  <h3><span class="code">F02-04</span>导出<a href="活动看板明细数据-需求开发PRD文档.html#F02-04">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul>
+      <li>导出当前列表对应条件下的全部记录，不限当前页；条件以最近一次点「搜索」、日期快捷按钮或「查看明细」为准。</li>
+      <li>列和排序与页面一致；导出方式、数量上限、超过上限的处理和操作日志沿用后台现有导出；会员名的显示和脱敏与本站【资金明细】相同。</li>
+    </ul>
+    <b>公式</b>
+    <div class="formula">无</div>
+    <b>涉及端</b>
+    <div class="ends"><span>后台前端</span><span>后端</span></div>
+  </div>
+</div>
+
+<div class="fpcard" id="F03-01">
+  <h3><span class="code">F03-01</span>数据一致<a href="活动看板明细数据-需求开发PRD文档.html#F03-01">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul>
+      <li>明细和报表的统计范围、日期归属、数据截止时间相同；发放时间按 GMT+8 显示。报表按哪个时区归日，待开发核对。</li>
+      <li>报表还没有统计到的发放，明细也不显示。</li>
+    </ul>
+    <b>公式</b>
+    <div class="formula">同一日期、活动、费用名称：活动明细合计 = 活动费用报表该行的活动费用</div>
+    <b>涉及端</b>
+    <div class="ends"><span>后端</span></div>
+  </div>
+</div>
+
+<div class="fpcard" id="F03-02">
+  <h3><span class="code">F03-02</span>查看权限<a href="活动看板明细数据-需求开发PRD文档.html#F03-02">查看 PRD ›</a></h3>
+  <div class="fpgrid">
+    <b>要做什么</b>
+    <ul>
+      <li>不新增权限项。</li>
+      <li>没有权限的账号不能查看，也不能取得明细数据。</li>
+      <li>能查看但不能导出报表的账号，可以查看明细，不能导出。</li>
+    </ul>
+    <b>判定条件</b>
+    <div class="formula">可查看活动明细 = 可查看弹窗内活动费用报表<br>可导出活动明细 = 可导出弹窗内活动费用报表</div>
+    <b>涉及端</b>
+    <div class="ends"><span>后台前端</span><span>后端</span></div>
+  </div>
+</div>
+
+</article></div>
+</div>
+<script>window.NAV_ROOT = "../";</script>
+<script src="../assets/nav-data.js"></script>
+<script src="../assets/nav.js"></script>
+</body>
+</html>

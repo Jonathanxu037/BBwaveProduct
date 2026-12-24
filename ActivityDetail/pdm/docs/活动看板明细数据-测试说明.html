@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>活动看板明细数据-测试说明</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<!-- 测试说明：给测试人员（含菲律宾籍测试人员）看，中英双语（需求包框架规范第 6.5 节）。
+     内容以 PRD 为准，冲突时改 PRD 后同步这里（中英都改）。 -->
+<div class="with-nav">
+<div class="desk"><article class="paper">
+
+<h1 class="doc-title"><span class="zh">活动看板明细数据 · 测试说明 · v1.0</span><span class="en">Promotion Dashboard Details · Test Notes · v1.0</span></h1>
+<div class="doc-meta">
+  <span><span class="zh">版本：v1.0</span><span class="en">Version: v1.0</span></span>
+  <span><span class="zh">端：管理后台（789Bingo、789Games）</span><span class="en">Platform: back office (789Bingo, 789Games)</span></span>
+  <span><span class="zh">依据：</span><span class="en">Source: </span><a href="活动看板明细数据-需求开发PRD文档.html#c6"><span class="zh">PRD「验收标准」一章</span><span class="en">PRD chapter "Acceptance criteria" (Chinese)</span></a></span>
+</div>
+<hr class="doc-rule">
+
+<h2 id="t1"><span class="zh">1. 测试范围</span><span class="en">1. Scope</span></h2>
+<ul>
+<li><span class="zh">要测：【平台概况 › 监控大盘】点「活动金额」卡片打开的弹窗里，「活动费用报表」和「活动明细」两个页签。两站分别测试。</span><span class="en">In scope: the 活动费用报表 (Promotion Cost Report) and 活动明细 (Promotion Details) tabs. To open them, go to 平台概况 › 监控大盘 (Platform Overview › Monitoring Dashboard) and click the 活动金额 (Promotion Amount) card. Test both sites separately.</span></li>
+<li><span class="zh">只做回归，不做功能测试：「活动金额」卡片的数值和统计方式、趋势图、预警配置、预警记录（没有改动）。</span><span class="en">Regression only, no functional testing: the value and calculation of the Promotion Amount card, the trend chart, alert settings and alert records (not changed).</span></li>
+</ul>
+<p class="zh">后台界面是中文，英文版在界面名称后附英文意思，对照如下。</p>
+<p class="en">The back office is in Chinese. The table below gives the English meaning of the labels used in this document.</p>
+<div class="tbl"><table data-fit>
+<thead><tr><th><span class="zh">界面文字</span><span class="en">Label on screen</span></th><th><span class="zh">英文意思</span><span class="en">Meaning</span></th></tr></thead>
+<tbody>
+<tr><td>活动名称</td><td>Promotion name</td></tr>
+<tr><td>费用名称</td><td>Bonus name</td></tr>
+<tr><td>参与人数</td><td>Number of participants</td></tr>
+<tr><td>活动费用</td><td>Promotion cost</td></tr>
+<tr><td>占存款额的百分比</td><td>Percentage of deposits</td></tr>
+<tr><td>查看明细</td><td>View details</td></tr>
+<tr><td>小计 / 合计</td><td>Subtotal / Total</td></tr>
+<tr><td>全部</td><td>All</td></tr>
+<tr><td>搜索 / 导出</td><td>Search / Export</td></tr>
+<tr><td>暂无数据</td><td>No data</td></tr>
+<tr><td>会员名</td><td>Member name</td></tr>
+<tr><td>订单号</td><td>Order number</td></tr>
+<tr><td>发放时间</td><td>Payout time</td></tr>
+<tr><td>账变类型</td><td>Transaction type</td></tr>
+<tr><td>发放金额</td><td>Payout amount</td></tr>
+<tr><td>查询日期</td><td>Date range</td></tr>
+</tbody></table></div>
+
+<h2 id="t2"><span class="zh">2. 测试前准备</span><span class="en">2. Before testing</span></h2>
+<ul>
+<li><span class="zh">环境：789Bingo QA、789Games QA（地址和账号向项目负责人获取，本页不写）。</span><span class="en">Environment: 789Bingo QA and 789Games QA (get the address and accounts from the project lead; they are not listed here).</span></li>
+<li><span class="zh">账号类型：能查看弹窗内活动费用报表的后台账号、不能查看的后台账号、能查看但不能导出的后台账号（后台不能单独设置导出权限时不适用）、可领取活动奖金的测试会员至少 2 个。</span><span class="en">Account types: a back-office account that can view the Promotion Cost Report in the pop-up, one that cannot, one that can view but not export it (not applicable if the back office has no separate export permission), and at least 2 test members who can receive bonuses.</span></li>
+<li><span class="zh">数据准备：① 一个活动同一天发放 2 种奖金；② 一个活动只发放 1 种奖金；③ 同一会员同一天领取同一奖金 2 次；④ 同一会员领取 2 种奖金；⑤ 按报表归日的时区，23:59:59 和次日 00:00:00 各一笔发放，由开发协助准备；⑥ 上线前能取到和取不到费用名称的发放；⑦ 两组条件，结果分别恰好 20 条和 21 条；⑧ 查询日期内每天的存款额，由开发提供；⑨ 报表已计入的人工补发、扣回、红包各一笔，其中被扣回的会员当天没有领取奖金。</span><span class="en">Data setup: (1) a promotion that pays 2 types of bonus on the same day; (2) a promotion that pays only 1 type; (3) one member who receives the same bonus twice in one day; (4) one member who receives 2 types of bonus; (5) one payout at 23:59:59 and one at 00:00:00 the next day, in the time zone the report uses for its dates (prepared with help from the development team); (6) payouts made before release, some with a bonus name and some without; (7) two sets of filters that return exactly 20 and exactly 21 records; (8) the deposit amount for each day in the date range (provided by the development team); (9) one manual bonus, one deduction and one red packet that the report already includes. The member with the deduction must not receive any bonus that day.</span></li>
+<li><span class="zh">部署前留底：两站的活动费用报表弹窗、【数据报表 › 活动费用报表】【数据报表 › 活动报表】各截图并导出一份，用于核对「与上线前一致」。</span><span class="en">Before deployment, on both sites, take a screenshot and an export of the Promotion Cost Report in the pop-up, 数据报表 › 活动费用报表 (Data Reports › Promotion Cost Report) and 数据报表 › 活动报表 (Data Reports › Promotion Report). Use them to check "same as before release".</span></li>
+<li><span class="zh">报表归日的时区、存款额为 0 时的显示由开发核对中，见 PRD「9. 待确认事项」Q5、Q6；有结论后再测 T12 的跨天部分和 E12。费用名称来源、发放记录保留时长见 Q3、Q7；有结论后再测每种奖金一行、上线前的发放和查询最早日期。</span><span class="en">The development team is checking which time zone the report uses for its dates and what shows when deposits are 0 (see Q5 and Q6 in PRD chapter 9). Test the midnight part of T12 and case E12 after they are confirmed. For where bonus names come from and how long payout records are kept, see Q3 and Q7. After they are confirmed, test one row per bonus, payouts made before release, and the earliest date that can be searched.</span></li>
+</ul>
+
+<h2 id="t3"><span class="zh">3. 测试场景</span><span class="en">3. Test scenarios</span></h2>
+<p class="zh">「验收标准」列是 PRD「6. 验收标准」里的条目序号。</p>
+<p class="en">The "Acceptance criterion" column gives the item number in PRD chapter 6, "Acceptance criteria".</p>
+<div class="tbl"><table data-fit>
+<thead><tr><th><span class="zh">编号</span><span class="en">ID</span></th><th><span class="zh">场景</span><span class="en">Scenario</span></th><th><span class="zh">操作步骤</span><span class="en">Steps</span></th><th><span class="zh">预期结果</span><span class="en">Expected result</span></th><th><span class="zh">验收标准</span><span class="en">Acceptance criterion</span></th></tr></thead>
+<tbody>
+<tr><td>T01</td>
+<td><span class="zh">报表列和筛选</span><span class="en">Report columns and filters</span></td>
+<td><span class="zh">打开弹窗的「活动费用报表」，查看「费用名称」「参与人数」旁的「?」，选择 2 个活动并搜索，再点「导出」</span><span class="en">Open the 活动费用报表 tab in the pop-up. Check the "?" next to 费用名称 and 参与人数. Select 2 promotions and search, then click 导出</span></td>
+<td><span class="zh">列依次为日期、活动名称、费用名称、参与人数、活动费用、占存款额的百分比、操作；没有「活动状态」「活动目的」列和「活动目的」筛选；导出文件的列相同，不含「操作」；两站的列相同，其中 789Bingo 的「占存款额的百分比」为新增；「?」提示与 PRD「4.4 帮助提示内容」一致；只显示所选 2 个活动的行</span><span class="en">Columns in order: 日期 (date), 活动名称, 费用名称, 参与人数, 活动费用, 占存款额的百分比, 操作 (action). There is no 活动状态 (status) or 活动目的 (purpose) column, and no 活动目的 filter. The exported file has the same columns without 操作. Both sites have the same columns; 占存款额的百分比 is new on 789Bingo. The "?" text matches PRD section 4.4. Only rows for the 2 selected promotions show</span></td><td>1</td></tr>
+<tr><td>T02</td>
+<td><span class="zh">独立菜单页不变</span><span class="en">Separate menu pages are unchanged</span></td>
+<td><span class="zh">打开【数据报表 › 活动费用报表】【数据报表 › 活动报表】，与部署前的留底比对</span><span class="en">Open 数据报表 › 活动费用报表 (Data Reports › Promotion Cost Report) and 数据报表 › 活动报表 (Data Reports › Promotion Report), and compare them with the copies saved before deployment</span></td>
+<td><span class="zh">与上线前一致</span><span class="en">Same as before release</span></td><td>2</td></tr>
+<tr><td>T03</td>
+<td><span class="zh">每种奖金一行</span><span class="en">One row per bonus</span></td>
+<td><span class="zh">查看同一天发放 2 种奖金的活动和只发放 1 种奖金的活动</span><span class="en">Check a promotion that paid 2 types of bonus on the same day, and one that paid only 1 type</span></td>
+<td><span class="zh">前者 2 行，费用名称分别为对应奖金名称，2 行活动费用之和等于该活动当日发放总额；后者 1 行</span><span class="en">The first has 2 rows, each with its own bonus name, and the 2 costs add up to the total paid by that promotion that day. The second has 1 row</span></td><td>3</td></tr>
+<tr><td>T04</td>
+<td><span class="zh">参与人数</span><span class="en">Number of participants</span></td>
+<td><span class="zh">查看同一会员领取同一奖金 2 次、领取 2 种奖金、当天只有扣回时的人数</span><span class="en">Check the count when one member receives the same bonus twice, when one member receives 2 types of bonus, and when a member has only a deduction that day</span></td>
+<td><span class="zh">同一奖金只计 1 人；2 种奖金在 2 行各计 1 人，该会员在小计中计 2 次；只有扣回的会员不计入，扣回金额从活动费用中减去</span><span class="en">The same bonus counts the member once. With 2 types, the member counts as 1 in each row and is counted twice in the subtotal. A member with only a deduction is not counted, and the deduction is subtracted from the cost</span></td><td>4</td></tr>
+<tr><td>T05</td>
+<td><span class="zh">上线前的发放和没有费用名称的发放</span><span class="en">Payouts before release and payouts without a bonus name</span></td>
+<td><span class="zh">查询上线前的日期，与部署前的留底比对；点费用名称为「-」的行的「查看明细」</span><span class="en">Search dates before release and compare them with the copies saved before deployment. Click 查看明细 on a row with "-" as the bonus name</span></td>
+<td><span class="zh">① 每天每个活动的总金额与上线前一致；<br>② 能取到费用名称的，每种奖金一行；<br>③ 取不到的，同一日期、同一活动只有 1 行，费用名称为「-」，金额计入小计；<br>④ 「-」行的明细，费用名称也为「-」，合计等于该行活动费用；<br>⑤ 上线后的活动奖金取不到费用名称时，同样显示「-」并计入小计；<br>⑥ 人工补发、扣回、红包显示「-」属于正常，不算缺陷</span><span class="en">(1) The daily total of each promotion is the same as before release.<br>(2) Payouts with a bonus name show one row per bonus.<br>(3) Payouts without a bonus name show as 1 row for the same date and promotion, with "-" as the bonus name. The amount is included in the subtotal.<br>(4) The details of a "-" row also show "-", and the total equals the cost on that row.<br>(5) A promotion bonus paid after release that has no bonus name also shows "-" and is included in the subtotal.<br>(6) "-" is normal for manual bonuses, deductions and red packets. It is not a bug</span></td><td>5</td></tr>
+<tr><td>T06</td>
+<td><span class="zh">查看明细</span><span class="en">View details</span></td>
+<td><span class="zh">先在「活动明细」搜索并翻到第 2 页，填写会员名和订单号；再回到报表，点任意一行的「查看明细」</span><span class="en">In 活动明细, search and go to page 2, then fill in a member name and an order number. Go back to the report and click 查看明细 on any row</span></td>
+<td><span class="zh">切换到「活动明细」第 1 页，活动、费用名称、日期与该行一致，会员名和订单号为空；小计行没有「查看明细」</span><span class="en">活动明细 opens on page 1 with the same promotion, bonus name and date as that row. Member name and order number are empty. The subtotal row has no 查看明细</span></td><td>6</td></tr>
+<tr><td>T07</td>
+<td><span class="zh">首次进入和保留条件</span><span class="en">First visit and saved filters</span></td>
+<td><span class="zh">首次点「活动明细」页签；修改条件后搜索并翻到第 2 页，分别：① 切到其他页签再回来；② 关闭弹窗再打开；③ 等待 5 分钟自动刷新</span><span class="en">Click the 活动明细 tab for the first time. Change the filters, search and go to page 2. Then: (1) switch to another tab and come back; (2) close and reopen the pop-up; (3) wait for the automatic refresh after 5 minutes</span></td>
+<td><span class="zh">首次进入：显示今日全部活动的记录，每笔一行，按发放时间倒序。列依次为发放时间、订单号、会员名、活动名称、费用名称、账变类型、发放金额，时间为 GMT+8，金额保留 2 位小数、带千分位。<br>①②③：条件和页码都不变；自动刷新时弹窗不关闭</span><span class="en">The first visit shows today's records for all promotions, one row per payout, newest first. Columns in order: 发放时间, 订单号, 会员名, 活动名称, 费用名称, 账变类型, 发放金额. Times are in GMT+8, and amounts have 2 decimals and thousands separators.<br>(1), (2) and (3): the filters and page number are kept. The automatic refresh does not close the pop-up</span></td><td>7</td></tr>
+<tr><td>T08</td>
+<td><span class="zh">活动与费用名称联动</span><span class="en">Bonus name follows the promotion</span></td>
+<td><span class="zh">依次：① 选择有 2 种奖金的活动；② 切换到其他活动；③ 同时选 2 个活动并搜索；④ 选「全部」；⑤ 改变查询日期；⑥ 费用名称选「-」并搜索</span><span class="en">In order: (1) select a promotion with 2 types of bonus; (2) switch to another promotion; (3) select 2 promotions together and search; (4) select 全部; (5) change the date range; (6) select "-" as the bonus name and search</span></td>
+<td><span class="zh">① 费用名称只有「全部」和这 2 种；<br>② 费用名称恢复为「全部」，选项为新活动的奖金；<br>③ 费用名称只列这 2 个活动的奖金，列表只显示这 2 个活动的记录；<br>④ 列出所有费用名称；<br>⑤ 选项不变；<br>⑥ 只显示没有费用名称的记录</span><span class="en">(1) The bonus name list shows only 全部 and those 2 names.<br>(2) The bonus name goes back to 全部, and the list shows the new promotion's bonuses.<br>(3) Only the bonuses of these 2 promotions are listed, and only their records show.<br>(4) All bonus names are listed.<br>(5) The options do not change.<br>(6) Only records without a bonus name show</span></td><td>8</td></tr>
+<tr><td>T09</td>
+<td><span class="zh">会员名、订单号和组合查询</span><span class="en">Search by member name, order number and combined filters</span></td>
+<td><span class="zh">分别：① 输入完整会员名；② 只输入完整订单号；③ 五个条件都填写同一笔记录的值；④ 输入部分会员名；⑤ 会员名加不属于该会员的订单号</span><span class="en">Try each: (1) a full member name; (2) only a full order number; (3) all five filters set to the values of one record; (4) part of a member name; (5) a member name with an order number that belongs to someone else</span></td>
+<td><span class="zh">① 只显示该会员的记录；②③ 只显示该笔记录；④⑤ 显示「暂无数据」</span><span class="en">(1) shows only that member's records. (2) and (3) show only that record. (4) and (5) show 暂无数据</span></td><td>9</td></tr>
+<tr><td>T10</td>
+<td><span class="zh">合计与分页</span><span class="en">Total and paging</span></td>
+<td><span class="zh">每页 20 条，用准备好的两组条件分别查询 20 条和 21 条结果；翻页，查看翻页按钮；前往 0 和大于总页数的页码</span><span class="en">With 20 records per page, use the two prepared sets of filters to get 20 results and then 21 results. Change pages and check the page buttons. Go to page 0 and to a page number above the last page</span></td>
+<td><span class="zh">分别为 1 页和 2 页；没有新发放时，翻页后合计不变；第 1 页「上一页」置灰，末页「下一页」置灰；前往 0 到第 1 页，大于总页数到末页</span><span class="en">1 page and 2 pages. If there are no new payouts, the total does not change between pages. The previous button is disabled on page 1 and the next button is disabled on the last page. Page 0 goes to page 1, and a number that is too high goes to the last page</span></td><td>10</td></tr>
+<tr><td>T11</td>
+<td><span class="zh">导出明细</span><span class="en">Export details</span></td>
+<td><span class="zh">① 结果超过 1 页且未超过导出上限时点「导出」；② 点报表某行「查看明细」后直接点「导出」</span><span class="en">(1) Click 导出 when the results have more than 1 page and are within the export limit. (2) Click 查看明细 on a report row, then click 导出 right away</span></td>
+<td><span class="zh">① 文件条数等于页面总条数，金额之和等于页面合计，列和排序与页面一致；② 导出该行的明细</span><span class="en">(1) The number of records in the file equals the record count on the page, the amounts add up to the total on the page, and the columns and order are the same as on the page. (2) The file contains the details of that row</span></td><td>11</td></tr>
+<tr><td>T12</td>
+<td><span class="zh">明细与报表一致、跨天</span><span class="en">Details match the report, including across midnight</span></td>
+<td><span class="zh">① 先在报表点「搜索」更新，再逐行点「查看明细」比对金额；② 按报表归日的时区，核对 23:59:59 和次日 00:00:00 的发放；③ 核对人工补发、扣回、红包</span><span class="en">(1) Click 搜索 in the report first to update it, then click 查看明细 on each row and compare the amounts. (2) Check the payouts at 23:59:59 and 00:00:00 the next day, in the time zone the report uses for its dates. (3) Check the manual bonus, the deduction and the red packet</span></td>
+<td><span class="zh">① 明细合计等于该行活动费用；<br>② 两笔分别归入当日和次日，报表与明细一致；<br>③ 报表已计入的，在明细逐笔显示，扣回为负数</span><span class="en">(1) The details total equals the cost on that row.<br>(2) The two payouts fall on the first day and the next day, in both the report and the details.<br>(3) Those that the report includes each show as one row in the details, and deductions are negative</span></td><td>12</td></tr>
+<tr><td>T13</td>
+<td><span class="zh">查看权限</span><span class="en">Access rights</span></td>
+<td><span class="zh">分别用三种账号：① 能查看弹窗内活动费用报表：打开明细；② 不能查看：打开明细，再绕过页面直接请求明细；③ 能查看但不能导出：导出明细，再绕过页面直接请求导出</span><span class="en">Use three accounts. (1) Can view the Promotion Cost Report in the pop-up: open the details. (2) Cannot view it: open the details, then try to get them directly without using the page. (3) Can view but not export it: export the details, then try to export directly without using the page</span></td>
+<td><span class="zh">① 可以查看；<br>② 不能查看，直接请求也被拒绝；<br>③ 可以查看，不能导出，直接请求也被拒绝（后台不能单独设置导出权限时不适用）</span><span class="en">(1) Can view the details.<br>(2) Cannot view the details, and the direct request is also refused.<br>(3) Can view but cannot export the details, and the direct request is also refused (not applicable if the back office has no separate export permission)</span></td><td>13</td></tr>
+<tr><td>T14</td>
+<td><span class="zh">占存款额的百分比</span><span class="en">Percentage of deposits</span></td>
+<td><span class="zh">查询 2 天，两日存款额为 10,000.00 和 30,000.00，活动费用为 100.00 和 600.00；没有这样的数据时，用开发提供的每日存款额按同样方法计算</span><span class="en">Search 2 days with deposits of 10,000.00 and 30,000.00 and promotion costs of 100.00 and 600.00. If this data is not available, use the daily deposits provided by the development team and calculate the same way</span></td>
+<td><span class="zh">两行显示 1.00%、2.00%，小计显示 1.75%（700 ÷ 40,000），不是各行百分比相加</span><span class="en">The rows show 1.00% and 2.00%, and the subtotal shows 1.75% (700 ÷ 40,000). It is not the sum of the row percentages</span></td><td>14</td></tr>
+</tbody></table></div>
+
+<h2 id="t4"><span class="zh">4. 异常与边界</span><span class="en">4. Exceptions and boundaries</span></h2>
+<div class="tbl"><table data-fit>
+<thead><tr><th><span class="zh">编号</span><span class="en">ID</span></th><th><span class="zh">情况</span><span class="en">Case</span></th><th><span class="zh">预期结果</span><span class="en">Expected result</span></th></tr></thead>
+<tbody>
+<tr><td>E01</td><td><span class="zh">没有符合条件的记录</span><span class="en">No records match the filters</span></td><td><span class="zh">活动明细显示「暂无数据」，不显示合计，总条数为 0；活动费用报表显示「暂无数据」，不显示小计</span><span class="en">活动明细 shows 暂无数据, no total row, and a record count of 0. 活动费用报表 shows 暂无数据 and no subtotal row</span></td></tr>
+<tr><td>E02</td><td><span class="zh">开始日期晚于结束日期</span><span class="en">Start date is later than end date</span></td><td><span class="zh">显示「暂无数据」</span><span class="en">Shows 暂无数据</span></td></tr>
+<tr><td>E03</td><td><span class="zh">断网、明细加载失败或超时（打开活动明细后断开电脑网络，再点「搜索」）</span><span class="en">No network, or the details fail to load or time out (open 活动明细, disconnect the computer from the network, then click 搜索)</span></td><td><span class="zh">显示后台现有的加载失败提示；筛选条件保留，可再次点「搜索」；报表和趋势图不受影响</span><span class="en">Shows the existing back-office loading error. The filters are kept and you can click 搜索 again. The report and trend chart are not affected</span></td></tr>
+<tr><td>E04</td><td><span class="zh">导出失败（列表显示后断开电脑网络，再点「导出」）</span><span class="en">Export fails (after the list shows, disconnect the computer from the network, then click 导出)</span></td><td><span class="zh">显示后台现有的导出失败提示；条件和列表不变，可再次导出</span><span class="en">Shows the existing back-office export error. The filters and list do not change, and you can export again</span></td></tr>
+<tr><td>E05</td><td><span class="zh">查看期间产生新的发放</span><span class="en">New payouts are made while you are viewing</span></td><td><span class="zh">报表统计到新发放后，点「搜索」或翻页时，列表、总条数和合计一起更新；报表还没有统计到的，明细不显示，不算缺陷</span><span class="en">After the report includes the new payouts, the list, record count and total update together when you click 搜索 or change pages. Payouts that the report does not include yet do not show in the details. This is not a bug</span></td></tr>
+<tr><td>E06</td><td><span class="zh">会员名或订单号首尾带空格</span><span class="en">Spaces before or after the member name or order number</span></td><td><span class="zh">与不带空格的结果相同</span><span class="en">Same result as without spaces</span></td></tr>
+<tr><td>E07</td><td><span class="zh">切换活动后不点「搜索」</span><span class="en">Change the promotion without clicking 搜索</span></td><td><span class="zh">列表不变</span><span class="en">The list does not change</span></td></tr>
+<tr><td>E08</td><td><span class="zh">修改条件后不点「搜索」，直接导出</span><span class="en">Change the filters, then export without clicking 搜索</span></td><td><span class="zh">按当前列表对应的条件导出</span><span class="en">The export uses the filters of the list that is showing now</span></td></tr>
+<tr><td>E09</td><td><span class="zh">前往页码输入非数字</span><span class="en">Enter a non-number as the page number</span></td><td><span class="zh">停在当前页</span><span class="en">Stays on the current page</span></td></tr>
+<tr><td>E10</td><td><span class="zh">在第 2 页改每页条数</span><span class="en">Change the records per page while on page 2</span></td><td><span class="zh">回到第 1 页</span><span class="en">Goes back to page 1</span></td></tr>
+<tr><td>E11</td><td><span class="zh">多笔发放时间相同</span><span class="en">Several payouts have the same time</span></td><td><span class="zh">按订单号倒序，翻页时不重复、不遗漏</span><span class="en">Sorted by order number in descending order, with no repeated or missing records between pages</span></td></tr>
+<tr><td>E12</td><td><span class="zh">某日存款额为 0</span><span class="en">Deposits for the day are 0</span></td><td><span class="zh">两站显示相同，按 PRD「9. 待确认事项」Q6 的结论核对；只有部分日期为 0 时，小计照常计算</span><span class="en">Both sites show the same result. Check it against the answer to Q6 in PRD chapter 9. If deposits are 0 on only some of the days, the subtotal is still calculated as usual</span></td></tr>
+<tr><td>E13</td><td><span class="zh">手动刷新浏览器页面，或离开监控大盘再回来，然后进入活动明细</span><span class="en">Refresh the browser page manually, or leave the dashboard and come back, then open 活动明细</span></td><td><span class="zh">恢复默认条件：今日、全部活动、全部费用名称</span><span class="en">The filters go back to the default: today, all promotions, all bonus names</span></td></tr>
+<tr><td>E14</td><td><span class="zh">活动明细：查询一整月；查询报表能查到的最早日期；超过最长跨度；清空日期</span><span class="en">In 活动明细: search a full month; search the earliest date the report can show; go over the longest allowed date range; clear the dates</span></td><td><span class="zh">能查一整月，不要求填写会员名；报表能查到的日期，明细都能查到；超过最长跨度和清空日期时，处理与活动费用报表现有相同</span><span class="en">A full month can be searched without a member name. Any date the report can show also has details. Going over the longest range and clearing the dates work the same as in the current 活动费用报表</span></td></tr>
+<tr><td>E15</td><td><span class="zh">导出数量超过上限</span><span class="en">Export more records than the export limit</span></td><td><span class="zh">处理方式、提示和操作日志与后台现有导出相同</span><span class="en">The handling, the message and the operation log are the same as for existing back-office exports</span></td></tr>
+<tr><td>E16</td><td><span class="zh">在「趋势图」把「监控指标」切换为其他指标，再切回「活动金额」；点其他指标卡片打开弹窗</span><span class="en">In 趋势图 (trend chart), change 监控指标 (metric) to another metric, then back to 活动金额. Also open the pop-up from another metric card</span></td><td><span class="zh">其他指标不显示「活动费用报表」「活动明细」页签；切回「活动金额」后，两个页签都恢复显示</span><span class="en">With any other metric, the 活动费用报表 and 活动明细 tabs do not show. After switching back to 活动金额, both tabs show again</span></td></tr>
+<tr><td>E17</td><td><span class="zh">选「今日」后不关闭页面，过了零点（按报表归日的时区）再等自动刷新</span><span class="en">Choose today and keep the page open until after midnight (in the time zone the report uses for its dates), then wait for the automatic refresh</span></td><td><span class="zh">查询日期不变，不自动改成新的一天</span><span class="en">The search date does not change to the new day</span></td></tr>
+</tbody></table></div>
+
+<h2 id="t5"><span class="zh">5. 兼容性</span><span class="en">5. Compatibility</span></h2>
+<ul>
+<li><span class="zh">只涉及管理后台，浏览器范围与现有后台相同。活动名称、费用名称较长时能看到全部文字，不与其他列重叠。</span><span class="en">Back office only. Use the same browsers that the back office supports today. Long promotion names and bonus names must be fully readable and must not overlap other columns.</span></li>
+</ul>
+
+<h2 id="t6"><span class="zh">6. 数据与报表核对</span><span class="en">6. Data and report checks</span></h2>
+<ul>
+<li><span class="zh">同一日期、活动、费用名称：活动明细合计 = 活动费用报表该行的活动费用。</span><span class="en">For the same date, promotion and bonus name: the 活动明细 total = the cost on that row of 活动费用报表.</span></li>
+<li><span class="zh">每个活动各行活动费用之和 = 分行前该活动当日的活动费用。</span><span class="en">For each promotion, the costs of all its rows add up to its cost for that day before the rows were split.</span></li>
+<li><span class="zh">抽查明细：订单号、会员名、账变类型、发放金额与该会员资金明细中的同一笔一致。两处时间可能相差 12 小时，以订单号核对，不以时间核对。</span><span class="en">Spot-check the details: order number, member name, transaction type and amount match the same record in the member's fund details. The times on the two pages may be 12 hours apart, so match records by order number, not by time.</span></li>
+<li><span class="zh">「活动金额」卡片与报表小计的差额由开发排查，见 PRD「8. 风险与依赖」；差额不作为本次改动的缺陷。</span><span class="en">The Promotion Amount card and the report subtotal may differ. The development team is checking why (see PRD chapter 8). Do not report this difference as a bug of this change.</span></li>
+</ul>
+
+<h2 id="t7"><span class="zh">7. 回归范围</span><span class="en">7. Regression</span></h2>
+<ul>
+<li><span class="zh">监控大盘：「活动金额」卡片、其他指标卡片、每 5 分钟自动刷新、趋势图、预警配置、预警记录。</span><span class="en">Monitoring Dashboard: the Promotion Amount card, other cards, the automatic refresh every 5 minutes, the trend chart, alert settings and alert records.</span></li>
+<li><span class="zh">【数据报表 › 活动费用报表】【数据报表 › 活动报表】两个菜单页，以及活动目的管理。</span><span class="en">The menu pages 数据报表 › 活动费用报表 (Promotion Cost Report) and 数据报表 › 活动报表 (Promotion Report), and 活动目的管理 (Promotion Purpose Management).</span></li>
+</ul>
+
+<h2 id="t8"><span class="zh">8. 通过标准</span><span class="en">8. Exit criteria</span></h2>
+<ul>
+<li><span class="zh">两站第 3、4 节全部场景通过，PRD「验收标准」一章逐条满足；遗留问题经产品确认后才可上线。</span><span class="en">All scenarios in sections 3 and 4 pass on both sites and every acceptance criterion in the PRD is met. Any open issue needs product approval before release.</span></li>
+</ul>
+
+</article></div>
+</div>
+<script>window.NAV_ROOT = "../";</script>
+<script src="../assets/nav-data.js"></script>
+<script src="../assets/nav.js"></script>
+<script src="../assets/doc-lang.js"></script>
+</body>
+</html>

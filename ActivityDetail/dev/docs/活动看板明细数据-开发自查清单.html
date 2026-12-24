@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>活动看板明细数据-开发自查清单</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="with-nav">
+  <header class="ck-head" id="ckhead">
+    <div class="ck-top">
+      <div>
+        <div class="k"><span data-site-tag>789BINGO</span> · 功能自查</div>
+        <h1>活动看板明细数据 · 开发自查清单 · <span id="hdVer">v1.0</span></h1>
+        <div class="d">勾选状态保存在本机浏览器，按角色分别保存；换电脑或换浏览器后看不到，留档请导出 CSV。</div>
+      </div>
+      <div class="ck-total"><b id="tp">0%</b><span id="tn">0 / 0 项</span><div class="pbar"><i id="tb" style="width:0"></i></div></div>
+    </div>
+    <div class="filters">
+      <div class="fgroup" data-g="role"><span class="gl">角色</span></div>
+      <div class="fgroup" data-g="type"><span class="gl">类型</span></div>
+      <div class="fgroup" data-g="state"><span class="gl">状态</span></div>
+      <div class="fgroup"><button class="pill" type="button" id="exall">全部展开</button><button class="pill" type="button" id="coall">全部收起</button><button class="pill" type="button" id="csv">导出 CSV</button><button class="pill" type="button" id="prt">打印</button></div>
+      <button class="clearbtn" type="button" id="clear">清空勾选</button>
+    </div>
+  </header>
+  <div class="split" id="split">
+    <div class="ck-left" id="list"></div>
+    <div class="divider" id="divider" role="separator" aria-label="拖动调整宽度"></div>
+    <div class="ck-right">
+      <div class="rhead">PRD 需求文档 <button type="button" id="up" aria-label="上一处标注">↑</button><button type="button" id="dn" aria-label="下一处标注">↓</button><span class="cnt2" id="hitn"></span></div>
+      <iframe id="prd" src="活动看板明细数据-需求开发PRD文档.html" title="PRD 需求文档"></iframe>
+    </div>
+  </div>
+</div>
+
+<script>
+/* 顶栏右侧「在新标签页打开」。左侧目录栏默认始终显示，方便跳到其他页面；
+   需要更宽的两栏时，点目录栏右上角「隐藏」，再点顶栏「展开目录」恢复（需求包框架规范第 3.1.5 节） */
+window.NAV_NEWWIN_TEXT = "在新标签页打开";
+window.addEventListener("navtoggle", function () { setTimeout(fitHead, 0); });
+</script>
+<script>window.NAV_ROOT = "../";</script>
+<script src="../assets/nav-data.js"></script>
+<script src="../assets/nav.js"></script>
+<script>
+/* 自查项：[类型, 适用角色, 关键, 检查什么, 预期结果, 新增或修改的版本, 可选：固定编号]。新自查项只追加在各组末尾，保证已有编号不变；不得不插在中间时，给它写第 7 位固定编号（本组唯一）。页面会检查编号重复并在顶部提示（2026-12-18）。
+   类型 fn 功能 / bd 边界值 / ex 异常 / un 非常规；角色 d 设计 / f 前端 / b 后端 / q 测试。功能点名称与 PRD 保持一致。
+   预期结果写用户或运营看到的业务结果，不写字段值、接口返回、状态码和测试工具（生成内容规范第五章第 0 节「只写产品层面」）。 */
+var DATA = [
+ { c: "F01", n: "活动费用报表页签", s: [
+  { c: "F01-01", n: "报表列与筛选", i: [
+   ["fn", "dfq", 1, "打开弹窗的「活动费用报表」，核对列和筛选", "列依次为日期、活动名称、费用名称、参与人数、活动费用、占存款额的百分比、操作；没有「活动状态」「活动目的」列和「活动目的」筛选；两站的列相同（789Bingo 新增「占存款额的百分比」）；「活动」为两级多选，可选一个或多个活动"],
+   ["fn", "fbq", 0, "导出活动费用报表", "导出文件的列与页面一致，不含「操作」"],
+   ["fn", "fq", 1, "打开【数据报表 › 活动费用报表】【数据报表 › 活动报表】两个菜单页", "与上线前一致"],
+   ["ex", "dfq", 0, "查询日期内没有任何发放", "显示「暂无数据」，不显示小计"],
+   ["fn", "dfq", 0, "按 PRD 附录 D「页面控件说明」核对筛选栏、「导出」", "作用、出现场景和结果与说明一致"]
+  ]},
+  { c: "F01-02", n: "按费用名称分行", i: [
+   ["fn", "fbq", 1, "同一活动同一天发放 2 种奖金", "显示 2 行，费用名称分别为对应奖金名称；2 行活动费用之和等于该活动当日发放总额；费用名称来源见 PRD「9. 待确认事项」Q3"],
+   ["bd", "bq", 0, "活动配置了 2 种奖金，当天只发放其中 1 种", "只显示 1 行，没有发放的奖金不显示"],
+   ["bd", "bq", 1, "同一会员同一天领取同一奖金 2 次；另一会员领取 2 种奖金", "领取同一奖金 2 次的会员，该行只计 1 人；领取 2 种奖金的会员，2 行各计 1 人，在小计中计 2 次；费用名称为「-」的行，同一会员也只计 1 人；当天在该行只有扣回的会员不计入，扣回金额从活动费用中减去"],
+   ["fn", "bq", 1, "核对占存款额的百分比和小计", "每行 = 该行活动费用 ÷ 该日存款额 × 100%；小计 = 活动费用小计 ÷ 查询日期内每一天的存款额之和 × 100%，同一天只计一次，当天没有发放也计入；四舍五入保留 2 位小数。例：2 天存款额为 62,000.00 和 58,500.00，某活动只在第 1 天发放 160.00 → 该行 0.26%，小计 0.13%"],
+   ["bd", "fbq", 0, "某日存款额为 0", "两站显示相同，按 PRD「9. 待确认事项」Q6 的结论核对；只有部分日期为 0 时，小计照常计算"],
+   ["bd", "fbq", 1, "查询上线前取不到费用名称的日期", "费用名称显示「-」，同一日期、同一活动的这类记录只有 1 行，金额计入小计"],
+   ["fn", "dfq", 0, "查看「费用名称」「参与人数」旁的「?」", "提示文字与 PRD「4.4 帮助提示内容」一致"],
+   ["fn", "bq", 1, "两日存款额为 10,000.00 和 30,000.00，活动费用为 100.00 和 600.00", "两行占比显示 1.00%、2.00%，小计显示 1.75%"],
+   ["fn", "bq", 1, "查询上线前能取到费用名称的日期", "按奖金分行，每天每个活动的总金额与上线前一致"],
+   ["ex", "bq", 1, "上线后的活动奖金取不到费用名称", "显示「-」，照常计入金额，不隐藏，由开发补上名称；人工补发、扣回、红包显示「-」属于正常"],
+   ["bd", "bq", 0, "多笔金额含 2 位以上小数，如 3 笔 1.005", "按原始金额累加后再保留 2 位小数，报表与明细合计相同"]
+  ]},
+  { c: "F01-03", n: "查看明细", i: [
+   ["fn", "fq", 1, "点报表任意一行的「查看明细」", "切换到「活动明细」第 1 页；活动、费用名称与该行相同，开始日期和结束日期都是该行日期"],
+   ["un", "fq", 0, "先在活动明细填写会员名和订单号并翻到第 2 页，再回报表点「查看明细」", "会员名和订单号被清空，从第 1 页显示"],
+   ["bd", "fq", 0, "查看小计行；点费用名称为「-」的行的「查看明细」", "小计行没有「查看明细」；「-」行带入「-」，只显示取不到费用名称的记录"]
+  ]}
+ ]},
+ { c: "F02", n: "活动明细页签", s: [
+  { c: "F02-01", n: "明细列表", i: [
+   ["fn", "dfq", 1, "打开监控大盘后首次点「活动明细」页签", "条件为今日（按报表归日的时区）、全部活动、全部费用名称，会员名和订单号为空；每发放一笔显示一行"],
+   ["fn", "dfbq", 0, "核对列表字段", "依次为发放时间、订单号、会员名、活动名称、费用名称、账变类型、发放金额；时间为 GMT+8，金额保留 2 位小数、带千分位"],
+   ["bd", "bq", 0, "同一秒有多笔发放", "按订单号倒序；翻页时记录不重复、不遗漏"],
+   ["fn", "fq", 0, "设置条件并翻到第 2 页后，切到其他页签再回来；关闭弹窗再打开；等待每 5 分钟自动刷新；最后手动刷新浏览器页面", "前三种情况条件和页码保留，自动刷新不关闭弹窗；过了零点，已选日期不自动改成新的一天；手动刷新浏览器页面后恢复默认条件"],
+   ["ex", "dfq", 0, "没有符合条件的记录", "显示「暂无数据」，不显示合计，总条数为 0"],
+   ["ex", "fq", 1, "明细加载失败或超时", "显示后台现有的加载失败提示，筛选条件保留，可再次点「搜索」；报表和趋势图不受影响"],
+   ["fn", "bq", 1, "核对账变类型和会员名", "账变类型与该笔在【资金明细】「交易类型」列的子类型名称相同；会员名的显示和脱敏与【资金明细】相同"],
+   ["fn", "fq", 0, "在「趋势图」把「监控指标」切换为其他指标，再切回「活动金额」", "其他指标不显示「活动费用报表」「活动明细」页签，切回后都恢复；其他指标卡片的弹窗也不显示「活动明细」"]
+  ]},
+  { c: "F02-02", n: "筛选与联动", i: [
+   ["fn", "fbq", 1, "选择有 2 种奖金的活动，再切换到其他活动，最后选「全部」", "费用名称先只列「全部」和这 2 种；切换后恢复为「全部」，只列新活动的奖金；活动为「全部」时列出所有费用名称；改变查询日期后选项不变"],
+   ["fn", "fq", 0, "切换活动后不点「搜索」", "列表不变，点「搜索」后才更新"],
+   ["fn", "bq", 1, "同时填写活动、费用名称、会员名、订单号、查询日期", "只显示同时满足全部条件的记录"],
+   ["bd", "fbq", 0, "会员名或订单号：完整输入、只输入一部分、首尾带空格", "完整输入能查到；只输入一部分显示「暂无数据」；首尾空格不影响结果"],
+   ["bd", "fbq", 0, "开始日期等于结束日期；开始日期晚于结束日期", "相等时显示当天记录；开始晚于结束时显示「暂无数据」"],
+   ["fn", "fq", 0, "在第 2 页点「搜索」或日期快捷按钮", "按新条件显示，回到第 1 页"],
+   ["bd", "fbq", 0, "有取不到费用名称的发放时，查看费用名称选项", "选项包含「-」，选中后只显示这类记录"],
+   ["fn", "fbq", 1, "同时选择 2 个活动并搜索", "费用名称只列这 2 个活动的奖金；列表只显示这 2 个活动的记录"],
+   ["bd", "bq", 0, "点「上月报表」；查询报表能查到的最早日期；清空日期", "能查一整月，不要求填写会员名；报表能查到的日期明细都能查到（保留时长见 PRD「9. 待确认事项」Q7）；清空日期的处理与活动费用报表现有相同"]
+  ]},
+  { c: "F02-03", n: "合计与分页", i: [
+   ["fn", "bq", 1, "结果超过 1 页时查看合计并翻页", "合计等于当前条件下全部记录的发放金额之和；没有新发放时，翻页合计不变"],
+   ["bd", "fbq", 0, "每页 20 条时，结果为 20 条、21 条", "20 条为 1 页，21 条为 2 页；总条数正确"],
+   ["bd", "fq", 0, "在第 1 页和末页查看翻页按钮；前往 0、大于总页数的页码、非数字", "第 1 页「上一页」置灰，末页「下一页」置灰；前往 0 到第 1 页，大于总页数到末页，非数字停在当前页"],
+   ["fn", "fq", 0, "在第 2 页把每页条数改为 50", "回到第 1 页，每页显示 50 条；可选 10、20、50、100"],
+   ["un", "bq", 0, "查看期间产生新的发放，再翻页或点「搜索」", "报表统计到新发放后，列表、总条数和合计一起更新；报表还没有统计到的，明细不显示"]
+  ]},
+  { c: "F02-04", n: "导出", i: [
+   ["fn", "fbq", 1, "结果超过 1 页且未超过导出上限时导出", "文件包含全部符合条件的记录，条数等于总条数，金额之和等于页面合计；列和排序与页面一致"],
+   ["un", "fq", 0, "修改筛选条件但不点「搜索」，直接导出", "按当前列表对应的条件导出，与页面列表一致"],
+   ["ex", "fq", 0, "导出失败", "显示后台现有的导出失败提示，条件和列表不变，可再次导出"],
+   ["fn", "fq", 0, "点「查看明细」后直接导出", "导出该行的明细"],
+   ["bd", "fbq", 0, "导出数量超过上限；查看操作日志", "处理方式、提示和操作日志与后台现有导出相同"]
+  ]}
+ ]},
+ { c: "F03", n: "数据与权限", s: [
+  { c: "F03-01", n: "数据一致", i: [
+   ["fn", "bq", 1, "先在报表点「搜索」更新，再逐行点「查看明细」，比对明细合计和报表该行活动费用", "两者相等"],
+   ["bd", "bq", 1, "按报表归日的时区（PRD「9. 待确认事项」Q5），23:59:59 和次日 00:00:00 各有一笔发放", "分别归入当日和次日，报表与明细一致"],
+   ["un", "bq", 0, "刚发放、报表还没有统计到的记录", "明细也不显示；报表更新后两边同时出现"],
+   ["fn", "bq", 1, "上线当天分别在 789Bingo 和 789Games 核对今日，次日再核对上线当天的完整数据", "两站规则相同，各自的报表与明细一致"],
+   ["un", "bq", 1, "核对人工补发、扣回、红包", "报表已计入的，明细逐笔显示，扣回为负数，没有奖金名称的显示「-」；报表没有计入的，明细也不显示"]
+  ]},
+  { c: "F03-02", n: "查看权限", i: [
+   ["fn", "fbq", 1, "用能查看弹窗内活动费用报表的账号打开弹窗", "可以查看活动明细；导出权限与弹窗内活动费用报表的导出相同"],
+   ["un", "bq", 1, "用没有权限的账号查看，或绕过页面直接请求明细", "不能查看，也不能取得明细数据"],
+   ["un", "bq", 1, "用能查看但不能导出弹窗内活动费用报表的账号导出明细，或绕过页面直接请求导出（后台不能单独设置导出权限时不适用）", "可以查看明细，不能导出，直接请求也被拒绝"]
+  ]}
+ ]}
+];
+/* VER：文档版本号（如 v1.3，和 PRD 需求版本管理表一致），不是迭代名。
+   ITER：多迭代需求包的迭代名（如 "v1.0"、"完整需求"，需求包框架规范第 3 节），单版本需求留空。
+   勾选状态按「需求 + 迭代 + 文档版本」分开保存；升版本后第一次打开时，自动找本机保存过的、版本号比 VER 小的最近一版，
+   沿用其中没有改动的自查项的勾选（本版新增或修改的项，即 it.v === VER 的项，清空重查）。不需要手工填写上一版本。 */
+var VER = "v1.0", ITER = "", BASE = "活动看板明细数据功能需求-" + (ITER ? ITER + "-" : ""), KEY = BASE + VER + "-checklist";
+document.getElementById("hdVer").textContent = VER;   /* 标题版本号跟着 VER 显示，升版本只改 VER */
+var PREV = (function () {
+  function vn(v) { var m = /^v(\d+)\.(\d+)$/.exec(v || ""); return m ? (+m[1]) * 1000 + (+m[2]) : -1; }
+  var best = "", bestN = -1, cur = vn(VER);
+  try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k.indexOf(BASE) !== 0 || !/-checklist$/.test(k)) continue;
+    var v = k.slice(BASE.length, -"-checklist".length), n = vn(v); if (n >= 0 && n < cur && n > bestN) { best = k; bestN = n; } } } catch (e) {}
+  return best;
+})();
+var RN = { d: "设计", f: "前端", b: "后端", q: "测试" }, TN = { fn: "功能", bd: "边界值", ex: "异常", un: "非常规" };
+var F = { role: "all", type: "all", state: "all" };
+var store = {};
+try { store = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { store = null; }
+try { var sv = JSON.parse(localStorage.getItem(KEY + "-filters") || "{}"); if (sv.role) F = sv; } catch (e) {}
+/* 新版本首次打开：沿用上一版未改动自查项的勾选；本版新增或修改的自查项清空 */
+var MIGRATE = store === null; if (MIGRATE) store = {};
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); localStorage.setItem(KEY + "-filters", JSON.stringify(F)); } catch (e) {} }
+function done(it, role) {
+  var rs = role === "all" ? it.r.split("") : [role];
+  return rs.every(function (r) { return store[r + ":" + it.id]; });
+}
+function setDone(it, on) { (F.role === "all" ? it.r.split("") : [F.role]).forEach(function (r) { if (on) store[r + ":" + it.id] = 1; else delete store[r + ":" + it.id]; }); }
+/* 展开数据 */
+var ITEMS = [];
+DATA.forEach(function (fp) { fp.s.forEach(function (s) { s.i.forEach(function (x, k) {
+  var it = { id: s.c + "-" + (x[6] || (k + 1)), fp: fp, sub: s, t: x[0], r: x[1], key: !!x[2], q: x[3], e: x[4], v: x[5] || "" }; ITEMS.push(it); s.items = (s.items || []).concat(it);
+}); }); });
+/* 编号查重（2026-12-18）：勾选状态按编号保存，编号重复时勾一项另一项也被勾上、导出重号、进度不准，所以发现重复就在页面顶部和控制台提示。
+   重复的常见原因：同一个子功能点代码写了两组；第 7 位固定编号和别的项相同。追加的自查项写第 7 位固定编号时，必须在本组里唯一。 */
+(function () {
+  var seen = {}, dup = []; ITEMS.forEach(function (it) { if (seen[it.id] && dup.indexOf(it.id) < 0) dup.push(it.id); seen[it.id] = 1; });
+  if (!dup.length) return;
+  var msg = "自查项编号重复：" + dup.join("、") + "。勾选、导出和进度统计会出错，请修改数据里的子功能点代码或第 7 位编号。";
+  if (window.console) console.error(msg);
+  var w = document.createElement("div"); w.id = "dupWarn"; w.className = "no-ref"; w.setAttribute("role", "alert"); w.textContent = msg;
+  w.style.cssText = "margin:8px 0;padding:8px 12px;border:1px solid #E5A3A3;border-radius:6px;background:#FDECEC;color:#C00000;font-weight:bold";
+  var L = document.getElementById("list"); if (L && L.parentNode) L.parentNode.insertBefore(w, L);
+})();
+function inRole(it) { return F.role === "all" || it.r.indexOf(F.role) >= 0; }
+function visible(it) {
+  if (!inRole(it)) return false;
+  if (F.type === "fn" && it.t !== "fn") return false;
+  if (F.type === "bd" && it.t !== "bd") return false;
+  if (F.type === "ex" && it.t !== "ex" && it.t !== "un") return false;
+  var d = done(it, F.role);
+  if (F.state === "todo" && d) return false;
+  if (F.state === "done" && !d) return false;
+  if (F.state === "key" && !it.key) return false;
+  return true;
+}
+function stat(list) { var n = list.length, c = list.filter(function (it) { return done(it, F.role); }).length; return { n: n, c: c, p: n ? Math.round(c * 100 / n) : 0 }; }
+var closed = {};
+function render() {
+  var html = "";
+  DATA.forEach(function (fp) {
+    var all = []; fp.s.forEach(function (s) { all = all.concat(s.items.filter(inRole)); });
+    var vis = all.filter(visible); if (!vis.length) return;
+    var st = stat(all), tag = st.c === 0 ? '<span class="stt">未开始</span>' : st.c === st.n ? '<span class="stt done">已完成</span>' : '<span class="stt ing">进行中</span>';
+    html += '<section class="fpc' + (closed[fp.c] ? " closed" : "") + '" data-fp="' + fp.c + '"><div class="fpc-h">' +
+      '<button class="tri" type="button" data-tog="' + fp.c + '" aria-label="展开或收起">▼</button><span class="code">' + fp.c + '</span><span class="nm">' + fp.n + "</span>" + tag +
+      '<span class="mbar"><i style="width:' + st.p + '%"></i></span><span class="num">' + st.c + " / " + st.n + "</span>" +
+      '<button class="selall" type="button" data-sel="' + fp.c + '">全选本组</button><button class="gopr" type="button" data-pr="' + fp.c + '">查看 PRD ›</button></div><div class="fpc-b">';
+    fp.s.forEach(function (s) {
+      var sv = s.items.filter(visible); if (!sv.length) return;
+      var ss = stat(s.items.filter(inRole));
+      html += '<div class="sub-h"><span class="code2">' + s.c + '</span><span class="nm">' + s.n + '</span><span class="mbar"><i style="width:' + ss.p + '%"></i></span><span class="num">' + ss.c + " / " + ss.n + '</span><button class="gopr" type="button" data-pr="' + s.c + '">查看 PRD ›</button></div><ul class="items">';
+      sv.forEach(function (it) {
+        var d = done(it, F.role);
+        html += '<li class="' + (d ? "done" : "") + (it.v ? " vmark" + (it.v === VER ? "" : " old") : "") + '"><input type="checkbox" data-id="' + it.id + '"' + (d ? " checked" : "") + ' aria-label="' + it.q.replace(/"/g, "&quot;") + '"><div><span class="tx">' + it.q +
+          '<span class="tags"><span class="lb t-' + it.t + '">' + TN[it.t] + "</span>" + it.r.split("").map(function (r) { return '<span class="lb r-' + r + '">' + RN[r] + "</span>"; }).join("") + (it.key ? '<span class="lb key">关键</span>' : "") +
+          (it.v ? '<sup class="vtag' + (it.v === VER ? "" : " old") + '" title="' + it.v + '">' + it.v + "</sup>" : "") +
+          '</span></span><span class="ex">预期：' + it.e + "</span></div></li>";
+      });
+      html += "</ul>";
+    });
+    html += "</div></section>";
+  });
+  document.getElementById("list").innerHTML = html || '<div class="empty">当前筛选下没有检查项</div>';
+  var t = stat(ITEMS.filter(inRole));
+  document.getElementById("tp").textContent = t.p + "%";
+  document.getElementById("tn").textContent = t.c + " / " + t.n + " 项";
+  document.getElementById("tb").style.width = t.p + "%";
+}
+var byId = {}; ITEMS.forEach(function (it) { byId[it.id] = it; });
+if (MIGRATE && PREV) { try { var old = JSON.parse(localStorage.getItem(PREV) || "{}"); Object.keys(old).forEach(function (k) { var it = byId[k.split(":")[1]]; if (it && it.v !== VER) store[k] = old[k]; }); } catch (e) {} save(); }
+var list = document.getElementById("list");
+list.addEventListener("change", function (e) { var id = e.target.dataset.id; if (!id) return; setDone(byId[id], e.target.checked); save(); render(); });
+list.addEventListener("click", function (e) {
+  var b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.tog) { closed[b.dataset.tog] = !closed[b.dataset.tog]; b.closest(".fpc").classList.toggle("closed"); }
+  if (b.dataset.sel) {
+    var its = ITEMS.filter(function (it) { return it.fp.c === b.dataset.sel && visible(it); });
+    var allOn = its.every(function (it) { return done(it, F.role); });
+    its.forEach(function (it) { setDone(it, !allOn); }); save(); render();
+  }
+  if (b.dataset.pr) showPRD(b.dataset.pr);
+});
+/* 查看 PRD：宽屏在右栏定位并标荧光蓝；窄屏在新页面打开 */
+var frame = document.getElementById("prd"), ready = false, pending = null;
+frame.addEventListener("load", function () { ready = true; if (pending) { frame.contentWindow.postMessage({ type: "prd-show", code: pending }, "*"); pending = null; } });
+function showPRD(code) {
+  if (window.matchMedia("(max-width:699px)").matches) { window.open("活动看板明细数据-需求开发PRD文档.html#" + code, "_blank"); return; }
+  if (!ready) { pending = code; return; }   /* PRD 还没加载完：加载完成后再定位 */
+  frame.contentWindow.postMessage({ type: "prd-show", code: code }, "*");
+}
+document.getElementById("up").onclick = function () { frame.contentWindow.postMessage({ type: "prd-step", dir: -1 }, "*"); };
+document.getElementById("dn").onclick = function () { frame.contentWindow.postMessage({ type: "prd-step", dir: 1 }, "*"); };
+window.addEventListener("message", function (e) {
+  var d = e.data || {}; if (d.type !== "prd-hits") return;
+  document.getElementById("hitn").textContent = d.total ? "第 " + (d.pos + 1) + " / " + d.total + " 处标注" : "";
+});
+/* 筛选 */
+var GROUPS = { role: [["all", "全部"], ["d", "设计"], ["f", "前端"], ["b", "后端"], ["q", "测试"]], type: [["all", "全部"], ["fn", "功能"], ["bd", "边界值"], ["ex", "异常与非常规操作"]], state: [["all", "全部"], ["todo", "未完成"], ["done", "已完成"], ["key", "仅关键项"]] };
+Object.keys(GROUPS).forEach(function (g) {
+  var box = document.querySelector('[data-g="' + g + '"]');
+  GROUPS[g].forEach(function (o) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "pill"; b.textContent = o[1]; b.setAttribute("aria-pressed", F[g] === o[0]);
+    b.onclick = function () { F[g] = o[0]; box.querySelectorAll(".pill").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); save(); render(); };
+    box.appendChild(b);
+  });
+});
+document.getElementById("exall").onclick = function () { closed = {}; render(); };
+document.getElementById("coall").onclick = function () { DATA.forEach(function (fp) { closed[fp.c] = true; }); render(); };
+document.getElementById("prt").onclick = function () { window.print(); };
+document.getElementById("clear").onclick = function () {
+  var m = document.createElement("div"); m.className = "cfm";
+  m.innerHTML = '<div role="dialog" aria-modal="true"><p><b>清空勾选</b></p><p>将清空本需求 ' + VER + ' 在本浏览器里所有角色的勾选，不能撤销。</p><div class="row2"><button class="obtn" type="button" data-x="0">取消</button><button class="obtn" type="button" data-x="1" style="border-color:#C00000;color:#C00000">确认清空</button></div></div>';
+  m.onclick = function (e) { var x = e.target.dataset.x; if (x === undefined) return; if (x === "1") { store = {}; save(); render(); } m.remove(); };
+  document.body.appendChild(m);
+};
+document.getElementById("csv").onclick = function () {
+  var rows = [["大功能点", "子功能点", "编号", "类型", "适用角色", "关键", "检查什么", "预期结果", "设计", "前端", "后端", "测试"]];
+  ITEMS.forEach(function (it) {
+    rows.push([it.fp.c + " " + it.fp.n, it.sub.c + " " + it.sub.n, it.id, TN[it.t], it.r.split("").map(function (r) { return RN[r]; }).join("/"), it.key ? "是" : "",
+      it.q, it.e].concat(["d", "f", "b", "q"].map(function (r) { return it.r.indexOf(r) < 0 ? "-" : store[r + ":" + it.id] ? "已勾" : "未勾"; })));
+  });
+  var csv = "﻿" + rows.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(","); }).join("\r\n");
+  var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); a.download = "活动看板明细数据-开发自查清单-" + VER + ".csv";
+  document.body.appendChild(a); a.click(); a.remove();
+};
+/* 分隔条拖动 */
+(function () {
+  var split = document.getElementById("split"), dv = document.getElementById("divider"), drag = false;
+  dv.addEventListener("mousedown", function (e) { drag = true; frame.style.pointerEvents = "none"; e.preventDefault(); });
+  window.addEventListener("mouseup", function () { drag = false; frame.style.pointerEvents = ""; });
+  window.addEventListener("mousemove", function (e) {
+    if (!drag) return;
+    var r = split.getBoundingClientRect(), p = Math.min(70, Math.max(25, (e.clientX - r.left) * 100 / r.width));
+    split.style.setProperty("--lw", p + "%");
+  });
+})();
+/* 分栏高度 = 视口 - 顶栏 - 头图 */
+function fitHead() { document.getElementById("split").style.setProperty("--headh", document.getElementById("ckhead").offsetHeight + "px"); }
+window.addEventListener("resize", fitHead);
+render(); setTimeout(fitHead, 0);
+</script>
+</body>
+</html>
