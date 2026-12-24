@@ -143,5 +143,8 @@ window.PROTO_CHANGES = [
   { ver: "v1.4", date: "2026-12-04", page: "prototype/v1.3/admin/VIP会员体系-后台VIP配置页面.html", view: "list", target: ".lv-pg", title: "活动奖励统计翻页与筛选（开发问题 D14）", items: ["分页改为只有「上一页」「下一页」，每页最多 50 条，不显示总条数和页码，不能跳页（用户 2026-12-04）", "不填会员账号时须选结算月份；查询总计只显示已到账金额；「发放状态」去掉「领取中」「领取结果异常」"] },
   { ver: "v1.4", date: "2026-12-04", page: "prototype/v1.3/admin/VIP会员体系-后台VIP配置页面.html", view: "release", target: "#tb", title: "风控放行直接到账（开发问题 D7）", items: ["「放行」后奖金一律直接到账（生日前的生日奖金放行后为待领取，说明「生日当天到账」）（用户 2026-12-04）"] },
   { ver: "v1.4", date: "2026-12-04", page: "prototype/v1.3/admin/VIP会员体系-后台VIP配置页面.html", view: "reissue-amt", target: "#reAmt", title: "补发金额上限为原金额（开发问题 D5）", items: ["补发金额不能超过原奖金金额（用户 2026-12-04）"] },
-  { ver: "v1.4", date: "2026-12-24", page: "prototype/v1.3/front/VIP会员体系-VIP通知页面.html", view: "up-anim-game", target: "#lp", title: "第三方游戏中只显示升级动画", items: ["第三方游戏中只显示升级动画，没有奖金、「领取」和 ×，自动消失；点「‹ 返回平台」后弹领取弹窗（用户 2026-12-24）"] }
+  { ver: "v1.4", date: "2026-12-24", page: "prototype/v1.3/front/VIP会员体系-VIP通知页面.html", view: "up-anim-game", target: "#lp", title: "第三方游戏中只显示升级动画", items: ["第三方游戏中只显示升级动画，没有奖金、「领取」和 ×，自动消失；点「‹ 返回平台」后弹领取弹窗（用户 2026-12-24）"] },
+  { ver: "v1.4", date: "2026-12-24", page: "prototype/v1.3/front/VIP会员体系-VIP通知页面.html", view: "login-remind", target: "#rmGo", title: "「查看权益」改为文字链接", items: ["「领取」占满一行；「查看权益」由按钮改为「领取」下方的文字链接（用户 2026-12-24）"] },
+  { ver: "v1.4", date: "2026-12-24", page: "prototype/v1.3/admin/VIP会员体系-后台VIP配置页面.html", view: "sys-on", target: "#dSw", title: "第一次开启确认框去掉人数和金额", items: ["不再试算，去掉定级人数、生日奖金人数和合计金额，填谷歌验证码即可确认；保留文字说明和「预计首次结算」；再次开启的确认框不变（用户 2026-12-24）"] },
+  { ver: "v1.4", date: "2026-12-24", page: "prototype/v1.3/admin/VIP会员体系-后台VIP配置页面.html", view: "settle-abort", target: "#dGo", title: "「已中止」去掉未结算人数", items: ["「已中止」悬停提示和「继续结算」确认框只显示中止时间和已结算人数（用户 2026-12-24）"] }
 ];
